@@ -26,6 +26,7 @@
 #include <cmath>
 #include <utility>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -201,7 +202,7 @@ void TxApplet::buildUI()
     {
         auto* row = new QHBoxLayout;
         row->setSpacing(4);
-        auto* label = new QLabel("RF Power:");
+        auto* label = new QLabel(QCoreApplication::translate("AetherSDR::TxApplet", "RF Power:"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(label, "QLabel { color: {{color.text.secondary}}; font-size: 10px; }");
         label->setFixedWidth(62);
         row->addWidget(label);
@@ -227,7 +228,7 @@ void TxApplet::buildUI()
     {
         auto* row = new QHBoxLayout;
         row->setSpacing(4);
-        auto* label = new QLabel("Tune Pwr:");
+        auto* label = new QLabel(QCoreApplication::translate("AetherSDR::TxApplet", "Tune Pwr:"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(label, "QLabel { color: {{color.text.secondary}}; font-size: 10px; }");
         label->setFixedWidth(62);
         row->addWidget(label);
@@ -261,8 +262,8 @@ void TxApplet::buildUI()
         m_profileCombo->setAccessibleDescription("Select transmit profile");
         row->addWidget(m_profileCombo, 1);  // 1 out of 2 = 50%
 
-        m_successInd = makeIndicator("Success");
-        m_bypInd     = makeIndicator("Byp");
+        m_successInd = makeIndicator(QCoreApplication::translate("AetherSDR::TxApplet", "Success"));
+        m_bypInd     = makeIndicator(QCoreApplication::translate("AetherSDR::TxApplet", "Byp"));
         m_memInd     = makeIndicator("Mem");
         auto* indRow = new QHBoxLayout;
         indRow->setSpacing(0);
@@ -285,7 +286,7 @@ void TxApplet::buildUI()
             "QPushButton:hover { background: #204060; }"
             "QPushButton:disabled { background-color: #1a1a2a; color: #556070; "
             "border: 1px solid #2a3040; }";
-        m_tuneBtn = new QPushButton("TUNE");
+        m_tuneBtn = new QPushButton(QCoreApplication::translate("AetherSDR::TxApplet", "TUNE"));
         markTxKeying(m_tuneBtn);   // emits a tune carrier — keys TX (#3646)
         markShortcutAction(m_tuneBtn, "tune_toggle");
         m_tuneBtn->setStyleSheet(btnStyle);
@@ -367,9 +368,9 @@ void TxApplet::buildUI()
         insetLayout->setContentsMargins(4, 0, 4, 0);
         insetLayout->setSpacing(2);
 
-        m_activeInd = makeIndicator("Active");
-        m_calInd    = makeIndicator("Cal");
-        m_availInd  = makeIndicator("Avail");
+        m_activeInd = makeIndicator(QCoreApplication::translate("AetherSDR::TxApplet", "Active"));
+        m_calInd    = makeIndicator(QCoreApplication::translate("AetherSDR::TxApplet", "Cal"));
+        m_availInd  = makeIndicator(QCoreApplication::translate("AetherSDR::TxApplet", "Avail"));
         // Larger font for status words inside the inset
         const QString indStyle =
             "QLabel { color: #405060; font-size: 11px; font-weight: bold; background: transparent; }";
@@ -612,13 +613,13 @@ void TxApplet::setTransmitModel(TransmitModel* model)
             AetherSDR::ThemeManager::instance().applyStyleSheet(m_tuneBtn, "QPushButton { background: #cc2222; border: 1px solid {{color.accent.danger}}; "
                 "border-radius: 3px; color: {{color.text.primary}}; font-size: 10px; font-weight: bold; "
                 "padding: 2px; }");
-            m_tuneBtn->setText("TUNING...");
+            m_tuneBtn->setText(QCoreApplication::translate("AetherSDR::TxApplet", "TUNING..."));
         } else {
             AetherSDR::ThemeManager::instance().applyStyleSheet(m_tuneBtn, "QPushButton { background: {{color.background.2}}; border: 1px solid {{color.background.2}}; "
                 "border-radius: 3px; color: {{color.text.primary}}; font-size: 10px; font-weight: bold; "
                 "padding: 2px; }"
                 "QPushButton:hover { background: {{color.background.1}}; }");
-            m_tuneBtn->setText("TUNE");
+            m_tuneBtn->setText(QCoreApplication::translate("AetherSDR::TxApplet", "TUNE"));
         }
     });
 
@@ -991,7 +992,7 @@ void TxApplet::buildAtuContextMenu(QMenu& menu)
     // QAction also does not highlight on hover. (#5510)
     menu.setToolTipsVisible(true);
 
-    auto* preTune = menu.addAction(QString::fromUtf8("Pre-tune bands\xE2\x80\xA6"));
+    auto* preTune = menu.addAction(QCoreApplication::translate("AetherSDR::TxApplet", "Pre-tune bands\xE2\x80\xA6"));
     const bool memOn = m_model && m_model->memoriesEnabled();
     const bool pathAvailable = !m_model || m_model->atuAvailable();
     preTune->setEnabled(m_radioHasTunerMemories && pathAvailable && memOn);
@@ -1005,7 +1006,7 @@ void TxApplet::buildAtuContextMenu(QMenu& menu)
     preTune->setStatusTip(preTune->toolTip());
     connect(preTune, &QAction::triggered, this, &TxApplet::openPreTuneDialog);
 
-    auto* clearMem = menu.addAction(QString::fromUtf8("Clear ATU memories\xE2\x80\xA6"));
+    auto* clearMem = menu.addAction(QCoreApplication::translate("AetherSDR::TxApplet", "Clear ATU memories\xE2\x80\xA6"));
     clearMem->setEnabled(m_radioHasTunerMemories && pathAvailable);
     if (!m_radioHasTunerMemories) {
         clearMem->setToolTip(tr("ATU memory controls are unavailable for this radio"));
@@ -1046,20 +1047,19 @@ void TxApplet::buildTuneContextMenu(QMenu& menu)
         || twoToneTuneAvailable(m_radioModel->isConnected(),
                                 m_radioModel->backendCapabilities());
 
-    auto* mono = menu.addAction("Mono Tone");
+    auto* mono = menu.addAction(QCoreApplication::translate("AetherSDR::TxApplet", "Mono Tone"));
     mono->setCheckable(true);
     mono->setChecked(!(twoToneOk && current == QStringLiteral("two_tone")));
-    mono->setToolTip("Next Tune press transmits a single carrier (normal Tune).");
+    mono->setToolTip(QCoreApplication::translate("AetherSDR::TxApplet", "Next Tune press transmits a single carrier (normal Tune)."));
     connect(mono, &QAction::triggered, this, [this]() {
         if (m_model)
             m_model->setTuneMode(QStringLiteral("single_tone"));
     });
 
-    auto* two = menu.addAction("Two Tone");
+    auto* two = menu.addAction(QCoreApplication::translate("AetherSDR::TxApplet", "Two Tone"));
     two->setCheckable(true);
     two->setChecked(twoToneOk && current == QStringLiteral("two_tone"));
-    two->setToolTip("Next Tune press transmits a two-tone test signal\n"
-                    "(for IMD / linearity measurement).");
+    two->setToolTip(QCoreApplication::translate("AetherSDR::TxApplet", "Next Tune press transmits a two-tone test signal\n" "(for IMD / linearity measurement)."));
     if (!twoToneOk) {
         two->setEnabled(false);
         two->setToolTip(twoToneTuneUnavailableReason());
@@ -1104,9 +1104,9 @@ void TxApplet::confirmAndClearAtuMemories()
     const QPointer<TransmitModel> model(m_model);
     ScopedChildWidget<QMessageBox> boxOwner(this->window());
     QMessageBox& box = *boxOwner.get();
-    box.setWindowTitle("Clear ATU memories");
+    box.setWindowTitle(QCoreApplication::translate("AetherSDR::TxApplet", "Clear ATU memories"));
     box.setIcon(QMessageBox::Warning);
-    box.setText("Clear the radio's entire ATU memory database?");
+    box.setText(QCoreApplication::translate("AetherSDR::TxApplet", "Clear the radio's entire ATU memory database?"));
     box.setInformativeText(
         "This removes every stored ATU tune for every band on every antenna. "
         "The next transmission on any untuned frequency will require a live "

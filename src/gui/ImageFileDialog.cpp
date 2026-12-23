@@ -29,6 +29,7 @@
 #include <QFutureWatcher>
 
 #include <algorithm>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -316,7 +317,7 @@ QString getBackgroundImagePath(QWidget* parent, const QString& caption)
         auto* smallIconsButton = new QToolButton(&dlg);
         smallIconsButton->setObjectName(QStringLiteral("imageDialogSmallIconsButton"));
         smallIconsButton->setCheckable(true);
-        smallIconsButton->setToolTip(QStringLiteral("Small icons"));
+        smallIconsButton->setToolTip(QCoreApplication::translate("AetherSDR::ImageFileDialog", "Small icons"));
         smallIconsButton->setIcon(dlg.style()->standardIcon(QStyle::SP_FileDialogListView));
         // Tooltips aren't reliably exposed to assistive tech on icon-only
         // buttons; set the accessible name/description explicitly.
@@ -328,7 +329,7 @@ QString getBackgroundImagePath(QWidget* parent, const QString& caption)
         auto* thumbButton = new QToolButton(&dlg);
         thumbButton->setObjectName(QStringLiteral("imageDialogThumbnailToggle"));
         thumbButton->setCheckable(true);
-        thumbButton->setToolTip(QStringLiteral("Large thumbnails"));
+        thumbButton->setToolTip(QCoreApplication::translate("AetherSDR::ImageFileDialog", "Large thumbnails"));
         thumbButton->setIcon(dlg.style()->standardIcon(QStyle::SP_FileDialogContentsView));
         thumbButton->setAccessibleName(QStringLiteral("Large thumbnails"));
         thumbButton->setAccessibleDescription(

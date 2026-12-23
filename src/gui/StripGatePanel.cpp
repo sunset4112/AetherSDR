@@ -26,6 +26,7 @@
 #include <QTimer>
 #include <QVBoxLayout>
 #include <cmath>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -68,7 +69,7 @@ StripGatePanel::StripGatePanel(AudioEngine* engine, QWidget* parent)
     : QWidget(parent)
     , m_audio(engine)
 {
-    setWindowTitle("Aetherial Gate");
+    setWindowTitle(QCoreApplication::translate("AetherSDR::StripGatePanel", "Aetherial Gate"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(this, kWindowStyle);
     resize(kDefaultWidth, kDefaultHeight);
 
@@ -133,7 +134,7 @@ StripGatePanel::StripGatePanel(AudioEngine* engine, QWidget* parent)
     // Level / Curve — a pair, not a toggle. Both states stay on screen, and
     // the lit one is the one being shown.
     {
-        toolbar->addWidget(new QLabel("View:"));
+        toolbar->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::StripGatePanel", "View:")));
         auto* group = new QButtonGroup(this);
         group->setExclusive(true);
 
@@ -150,8 +151,8 @@ StripGatePanel::StripGatePanel(AudioEngine* engine, QWidget* parent)
         m_viewLevelBtn = makeViewBtn(QStringLiteral("Level"), 0);
         m_viewCurveBtn = makeViewBtn(QStringLiteral("Curve"), 1);
         m_viewLevelBtn->setChecked(true);
-        m_viewLevelBtn->setToolTip("Live level history.");
-        m_viewCurveBtn->setToolTip("Static transfer curve.");
+        m_viewLevelBtn->setToolTip(QCoreApplication::translate("AetherSDR::StripGatePanel", "Live level history."));
+        m_viewCurveBtn->setToolTip(QCoreApplication::translate("AetherSDR::StripGatePanel", "Static transfer curve."));
 
         connect(group, &QButtonGroup::idClicked, this, [this](int page) {
             if (m_viewStack) m_viewStack->setCurrentIndex(page);
@@ -165,7 +166,7 @@ StripGatePanel::StripGatePanel(AudioEngine* engine, QWidget* parent)
         // an even row read as one set of four choices, when they are two
         // questions -- what the display shows, and how the gate behaves.
         toolbar->addSpacing(16);
-        toolbar->addWidget(new QLabel("Mode:"));
+        toolbar->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::StripGatePanel", "Mode:")));
         auto* group = new QButtonGroup(this);
         group->setExclusive(true);
 
@@ -185,11 +186,9 @@ StripGatePanel::StripGatePanel(AudioEngine* engine, QWidget* parent)
         // now do its job: switching snaps ratio and floor to that mode's preset
         // pair, and leaves every other knob where the operator put it.
         m_gateBtn->setToolTip(
-            "Gate: hard gating below the threshold.\n"
-            "Snaps ratio + floor to the gate pair; other knobs stay put.");
+            QCoreApplication::translate("AetherSDR::StripGatePanel", "Gate: hard gating below the threshold.\n" "Snaps ratio + floor to the gate pair; other knobs stay put."));
         m_expanderBtn->setToolTip(
-            "Expander: gentle downward expansion below the threshold.\n"
-            "Snaps ratio + floor to the expander pair; other knobs stay put.");
+            QCoreApplication::translate("AetherSDR::StripGatePanel", "Expander: gentle downward expansion below the threshold.\n" "Snaps ratio + floor to the expander pair; other knobs stay put."));
 
         connect(m_gateBtn, &QPushButton::clicked, this,
                 [this]() { applyMode(true); });
@@ -203,7 +202,7 @@ StripGatePanel::StripGatePanel(AudioEngine* engine, QWidget* parent)
     {
         toolbar->addStretch(1);
 
-        auto* lookLbl = new QLabel("Peek:");
+        auto* lookLbl = new QLabel(QCoreApplication::translate("AetherSDR::StripGatePanel", "Peek:"));
         toolbar->addWidget(lookLbl);
 
         m_lookahead = new QSlider(Qt::Horizontal);
@@ -217,8 +216,7 @@ StripGatePanel::StripGatePanel(AudioEngine* engine, QWidget* parent)
         m_lookahead->setMaximumWidth(120);
         m_lookahead->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
         m_lookahead->setToolTip(
-            "Lookahead: how far ahead of the threshold crossing the gate "
-            "opens, so an attack is not clipped.");
+            QCoreApplication::translate("AetherSDR::StripGatePanel", "Lookahead: how far ahead of the threshold crossing the gate " "opens, so an attack is not clipped."));
         applyPrimarySliderStyle(m_lookahead);
         toolbar->addWidget(m_lookahead);
 
@@ -231,7 +229,7 @@ StripGatePanel::StripGatePanel(AudioEngine* engine, QWidget* parent)
             if (!m_lookaheadValue || i < 0 || i >= kLookaheadOptions.size()) return;
             const float v = kLookaheadOptions[i];
             m_lookaheadValue->setText(v <= 0.0f
-                ? QStringLiteral("Off")
+                ? QCoreApplication::translate("AetherSDR::StripGatePanel", "Off")
                 : QString::number(v, 'g', 2) + QStringLiteral(" ms"));
         };
         showValue(0);
@@ -438,7 +436,7 @@ void StripGatePanel::syncControlsFromEngine()
         if (m_lookaheadValue) {
             const float v = kLookaheadOptions[bestIdx];
             m_lookaheadValue->setText(v <= 0.0f
-                ? QStringLiteral("Off")
+                ? QCoreApplication::translate("AetherSDR::StripGatePanel", "Off")
                 : QString::number(v, 'g', 2) + QStringLiteral(" ms"));
         }
     }

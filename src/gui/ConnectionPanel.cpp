@@ -84,6 +84,7 @@
 #include <QMediaDevices>
 #include <QAudioDevice>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -746,8 +747,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     outer->addWidget(bodyContainer, 1);
 
     auto* introLabel = makeWrappedLabel(
-        "Pick the simplest path for your station. Most first-time users should start with "
-        "\"On This Network\" and only use the IP path for VPN or routed connections.",
+        QCoreApplication::translate("AetherSDR::ConnectionPanel", "Pick the simplest path for your station. Most first-time users should start with " "\"On This Network\" and only use the IP path for VPN or routed connections."),
         kHintLabelStyle);
     introLabel->hide();
 
@@ -807,8 +807,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     localLayout->setContentsMargins(0, 0, 0, 0);
     localLayout->setSpacing(8);
     localLayout->addWidget(makeWrappedLabel(
-        "Discovery finds radios automatically on your local network. If nothing appears, "
-        "guest Wi-Fi isolation, VPN software, or firewall rules may be blocking discovery.",
+        QCoreApplication::translate("AetherSDR::ConnectionPanel", "Discovery finds radios automatically on your local network. If nothing appears, " "guest Wi-Fi isolation, VPN software, or firewall rules may be blocking discovery."),
         kHintLabelStyle));
 
     m_localStateStack = new QStackedWidget(localPage);
@@ -818,7 +817,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     auto* localListLayout = new QVBoxLayout(localListPage);
     localListLayout->setContentsMargins(0, 0, 0, 0);
     localListLayout->setSpacing(8);
-    auto* localGroup = new QGroupBox("Available radios", localListPage);
+    auto* localGroup = new QGroupBox(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Available radios"), localListPage);
     auto* localGroupLayout = new QVBoxLayout(localGroup);
     m_radioList = new QListWidget(localGroup);
     m_radioList->setObjectName(QStringLiteral("connectionLocalRadioList"));
@@ -854,7 +853,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
 
     auto* localActionRow = new QHBoxLayout;
     localActionRow->addStretch();
-    m_localConnectBtn = new QPushButton("Connect Selected Radio", localListPage);
+    m_localConnectBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Connect Selected Radio"), localListPage);
     m_localConnectBtn->setObjectName(QStringLiteral("connectionLocalConnectButton"));
     m_localConnectBtn->setAccessibleName(tr("Connect selected local radio"));
     m_localConnectBtn->setEnabled(false);
@@ -872,19 +871,18 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     auto* emptyCalloutLayout = new QVBoxLayout(emptyCallout);
     emptyCalloutLayout->setContentsMargins(14, 14, 14, 14);
     emptyCalloutLayout->setSpacing(8);
-    auto* emptyTitle = new QLabel("No local radios found yet", emptyCallout);
+    auto* emptyTitle = new QLabel(QCoreApplication::translate("AetherSDR::ConnectionPanel", "No local radios found yet"), emptyCallout);
     AetherSDR::ThemeManager::instance().applyStyleSheet(emptyTitle, "QLabel { color: {{color.text.primary}}; font-size: 15px; font-weight: bold; "
         "background: transparent; border: none; }");
     emptyCalloutLayout->addWidget(emptyTitle);
     emptyCalloutLayout->addWidget(makeWrappedLabel(
-        "AetherSDR is still listening for discovery packets. If your station is on a VPN "
-        "or another routed network, switch to \"Connect by IP\" instead.",
+        QCoreApplication::translate("AetherSDR::ConnectionPanel", "AetherSDR is still listening for discovery packets. If your station is on a VPN " "or another routed network, switch to \"Connect by IP\" instead."),
         kHintLabelStyle));
 
-    auto* retryBtn = new QPushButton("Retry Discovery", emptyCallout);
-    auto* useSmartLinkBtn = new QPushButton("Remote with SmartLink", emptyCallout);
-    auto* connectByIpBtn = new QPushButton("Connect by IP", emptyCallout);
-    auto* diagnosticsBtn = new QPushButton("Open Network Diagnostics", emptyCallout);
+    auto* retryBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Retry Discovery"), emptyCallout);
+    auto* useSmartLinkBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Remote with SmartLink"), emptyCallout);
+    auto* connectByIpBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Connect by IP"), emptyCallout);
+    auto* diagnosticsBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Open Network Diagnostics"), emptyCallout);
     emptyCalloutLayout->addWidget(retryBtn);
     emptyCalloutLayout->addWidget(connectByIpBtn);
     emptyCalloutLayout->addWidget(useSmartLinkBtn);
@@ -902,11 +900,10 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     smartLinkLayout->setContentsMargins(0, 0, 0, 0);
     smartLinkLayout->setSpacing(8);
     smartLinkLayout->addWidget(makeWrappedLabel(
-        "Use SmartLink when the radio is at another location. Sign in, choose a remote radio, "
-        "then connect over the internet.",
+        QCoreApplication::translate("AetherSDR::ConnectionPanel", "Use SmartLink when the radio is at another location. Sign in, choose a remote radio, " "then connect over the internet."),
         kHintLabelStyle));
 
-    auto* accountGroup = new QGroupBox("SmartLink account", smartLinkPage);
+    auto* accountGroup = new QGroupBox(QCoreApplication::translate("AetherSDR::ConnectionPanel", "SmartLink account"), smartLinkPage);
     auto* accountLayout = new QVBoxLayout(accountGroup);
     accountLayout->setSpacing(6);
 
@@ -926,7 +923,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
 
     m_emailEdit = new QLineEdit(m_loginForm);
     applyStyle(m_emailEdit, editStyle);
-    m_emailEdit->setPlaceholderText("flexradio account email");
+    m_emailEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::ConnectionPanel", "flexradio account email"));
     m_emailEdit->setObjectName(QStringLiteral("smartlinkEmail"));
     m_emailEdit->setAccessibleName(tr("SmartLink account email"));
     m_emailEdit->setAccessibleDescription(
@@ -937,14 +934,14 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     m_passwordEdit = new QLineEdit(m_loginForm);
     applyStyle(m_passwordEdit, editStyle);
     m_passwordEdit->setEchoMode(QLineEdit::Password);
-    m_passwordEdit->setPlaceholderText("password");
+    m_passwordEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::ConnectionPanel", "password"));
     m_passwordEdit->setObjectName(QStringLiteral("smartlinkPassword"));
     m_passwordEdit->setAccessibleName(tr("SmartLink account password"));
     m_passwordEdit->setAccessibleDescription(
         tr("FlexRadio account password used to sign in to SmartLink"));
-    loginLayout->addRow("Email:", m_emailEdit);
-    loginLayout->addRow("Password:", m_passwordEdit);
-    m_loginBtn = new QPushButton("Sign In", m_loginForm);
+    loginLayout->addRow(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Email:"), m_emailEdit);
+    loginLayout->addRow(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Password:"), m_passwordEdit);
+    m_loginBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Sign In"), m_loginForm);
     loginLayout->addRow(QString(), m_loginBtn);
     accountLayout->addWidget(m_loginForm);
 
@@ -953,10 +950,10 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     accountActionRow->setContentsMargins(0, 0, 0, 0);
     accountActionRow->setSpacing(10);
 
-    m_logoutBtn = new QPushButton("Sign Out", accountActionBar);
+    m_logoutBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Sign Out"), accountActionBar);
     m_logoutBtn->setVisible(false);
     accountActionRow->addWidget(m_logoutBtn);
-    m_wanDisconnectClientsBtn = new QPushButton("Disconnect Remote Clients", accountActionBar);
+    m_wanDisconnectClientsBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Disconnect Remote Clients"), accountActionBar);
     m_wanDisconnectClientsBtn->setVisible(false);
     m_wanDisconnectClientsBtn->setEnabled(false);
     accountActionRow->addWidget(m_wanDisconnectClientsBtn);
@@ -968,7 +965,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     accountLayout->addWidget(m_slUserLabel);
     smartLinkLayout->addWidget(accountGroup);
 
-    auto* remoteGroup = new QGroupBox("Remote radios", smartLinkPage);
+    auto* remoteGroup = new QGroupBox(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Remote radios"), smartLinkPage);
     auto* remoteLayout = new QVBoxLayout(remoteGroup);
     remoteLayout->setSpacing(10);
     m_wanList = new QListWidget(remoteGroup);
@@ -984,7 +981,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     m_wanList->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     remoteLayout->addWidget(m_wanList);
     m_smartLinkEmptyLabel = makeWrappedLabel(
-        "Remote radios appear here after SmartLink sign-in.",
+        QCoreApplication::translate("AetherSDR::ConnectionPanel", "Remote radios appear here after SmartLink sign-in."),
         kHintLabelStyle);
     remoteLayout->addWidget(m_smartLinkEmptyLabel);
     smartLinkLayout->addWidget(remoteGroup);
@@ -994,7 +991,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     wanActionRow->setContentsMargins(0, 0, 0, 0);
     wanActionRow->setSpacing(10);
     wanActionRow->addStretch();
-    m_wanConnectBtn = new QPushButton("Connect Remote Radio", wanActionBar);
+    m_wanConnectBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Connect Remote Radio"), wanActionBar);
     m_wanConnectBtn->setObjectName(QStringLiteral("connectionSmartLinkConnectButton"));
     m_wanConnectBtn->setAccessibleName(tr("Connect selected SmartLink radio"));
     m_wanConnectBtn->setEnabled(false);
@@ -1023,7 +1020,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     m_manualHintLabel->setObjectName(QStringLiteral("connectionManualHintLabel"));
     manualLayout->addWidget(m_manualHintLabel);
 
-    auto* manualGroup = new QGroupBox("Radio IP address", manualPage);
+    auto* manualGroup = new QGroupBox(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Radio IP address"), manualPage);
     // Baseline floor for the collapsed page. The rows and the result line carry
     // explicit minimums of their own, but a word-wrapped QLabel under-reports
     // its height, so without this the surrounding layout can still hand the
@@ -1110,7 +1107,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     m_manualIpEdit->setAccessibleDescription(
         tr("IP address or host name for a routed or VPN radio connection"));
     m_manualIpEdit->setClearButtonEnabled(true);
-    m_manualIpEdit->setPlaceholderText("Example: 10.0.0.25");
+    m_manualIpEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Example: 10.0.0.25"));
     // NO HEIGHT ON THE EDITOR. The combo around it is 30 px with 4 px of
     // vertical padding, which leaves a 22 px content box; a 26 px minimum on
     // the editor overflows that box and Qt resolves it downward, so the
@@ -1257,9 +1254,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     // helper gives its field a FIXED row height, which would clip a label that
     // wraps.
     auto* ananHint = makeWrappedLabel(
-        QStringLiteral("Sample rate, ADC choice, dither, randomization, filter bypass and the "
-                       "radio's own speaker are in Settings > Radio Setup > ANAN Front End. "
-                       "They apply to the next connect."),
+        QCoreApplication::translate("AetherSDR::ConnectionPanel", "Sample rate, ADC choice, dither, randomization, filter bypass and the " "radio's own speaker are in Settings > Radio Setup > ANAN Front End. " "They apply to the next connect."),
         kHintLabelStyle);
     ananHint->setObjectName(QStringLiteral("connectionManualAnanSetupHint"));
     ananHint->setParent(manualGroup);
@@ -1282,10 +1277,10 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
 
     auto* manualActionRow = new QHBoxLayout;
     manualActionRow->setSpacing(10);
-    auto* manualDiagnosticsBtn = new QPushButton("Network Diagnostics", manualGroup);
+    auto* manualDiagnosticsBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Network Diagnostics"), manualGroup);
     manualActionRow->addWidget(manualDiagnosticsBtn);
     manualActionRow->addStretch();
-    m_manualConnectBtn = new QPushButton("Connect by IP", manualGroup);
+    m_manualConnectBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Connect by IP"), manualGroup);
     m_manualConnectBtn->setObjectName(QStringLiteral("connectionManualConnectButton"));
     m_manualConnectBtn->setAccessibleName(tr("Connect by IP"));
     manualActionRow->addWidget(m_manualConnectBtn);
@@ -1308,7 +1303,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
 
     m_manualAdvancedToggle = new QToolButton(manualGroup);
     m_manualAdvancedToggle->setObjectName(QStringLiteral("connectionManualAdvancedToggle"));
-    m_manualAdvancedToggle->setText("Advanced: choose the VPN source path");
+    m_manualAdvancedToggle->setText(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Advanced: choose the VPN source path"));
     m_manualAdvancedToggle->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
     m_manualAdvancedToggle->setCheckable(true);
     m_manualAdvancedToggle->setArrowType(Qt::RightArrow);
@@ -1321,14 +1316,13 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     manualAdvancedLayout->setContentsMargins(8, 4, 8, 4);
     manualAdvancedLayout->setSpacing(6);
     auto* manualAdvancedHint = makeWrappedLabel(
-        "Most users can leave this on Auto. Pick a source path only if your VPN creates more "
-        "than one active network adapter or a saved path is no longer available.",
+        QCoreApplication::translate("AetherSDR::ConnectionPanel", "Most users can leave this on Auto. Pick a source path only if your VPN creates more " "than one active network adapter or a saved path is no longer available."),
         kHintLabelStyle);
     manualAdvancedHint->setObjectName(QStringLiteral("connectionManualAdvancedHint"));
     manualAdvancedLayout->addWidget(manualAdvancedHint);
     auto* sourceRow = new QHBoxLayout;
     sourceRow->setContentsMargins(0, 0, 0, 0);
-    sourceRow->addWidget(new QLabel("Source path:", m_manualAdvancedWidget));
+    sourceRow->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Source path:"), m_manualAdvancedWidget));
     m_manualSourceCombo = new QComboBox(m_manualAdvancedWidget);
     m_manualSourceCombo->setObjectName(QStringLiteral("connectionManualSourcePath"));
     m_manualSourceCombo->setAccessibleName(tr("Manual connection source path"));
@@ -1353,31 +1347,28 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     auto* optionsLayout = new QVBoxLayout(m_linkOptionsWidget);
     optionsLayout->setContentsMargins(12, 10, 12, 10);
     optionsLayout->setSpacing(6);
-    auto* optionsTitle = new QLabel("Connection options for slower links", m_linkOptionsWidget);
+    auto* optionsTitle = new QLabel(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Connection options for slower links"), m_linkOptionsWidget);
     AetherSDR::ThemeManager::instance().applyStyleSheet(optionsTitle, "QLabel { color: {{color.text.primary}}; font-weight: bold; background: transparent; border: none; }");
     optionsLayout->addWidget(optionsTitle);
     m_lowBwHintLabel = makeWrappedLabel(QString(), kHintLabelStyle);
     optionsLayout->addWidget(m_lowBwHintLabel);
-    m_lowBwCheck = new QCheckBox("Use low bandwidth mode", m_linkOptionsWidget);
+    m_lowBwCheck = new QCheckBox(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Use low bandwidth mode"), m_linkOptionsWidget);
     const auto remoteLowBandwidth = AppSettings::instance()
         .value("LowBandwidthRemotePreferred",
                AppSettings::instance().value("LowBandwidthConnect", "False"))
         .toString();
     m_lowBwCheck->setChecked(remoteLowBandwidth == "True");
-    m_lowBwCheck->setToolTip("Reduces FFT and waterfall traffic from the radio.");
+    m_lowBwCheck->setToolTip(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Reduces FFT and waterfall traffic from the radio."));
     applyStyle(m_lowBwCheck, lowBandwidthCheckStyle);
     optionsLayout->addWidget(m_lowBwCheck);
     root->addWidget(m_linkOptionsWidget);
 
-    m_adaptiveThrottleCheck = new QCheckBox("Enable adaptive frame-rate throttle", this);
+    m_adaptiveThrottleCheck = new QCheckBox(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Enable adaptive frame-rate throttle"), this);
     const bool adaptiveEnabled = AppSettings::instance()
         .value("AdaptiveThrottleEnabled", "False").toString() == "True";
     m_adaptiveThrottleCheck->setChecked(adaptiveEnabled);
     m_adaptiveThrottleCheck->setToolTip(
-        "Automatically reduces FFT/waterfall frame rate when network quality degrades, "
-        "reducing the chance of a disconnect on congested links. "
-        "Toggling while connected takes effect at the next quality update; "
-        "reconnect to lift an already-applied cap immediately.");
+        QCoreApplication::translate("AetherSDR::ConnectionPanel", "Automatically reduces FFT/waterfall frame rate when network quality degrades, " "reducing the chance of a disconnect on congested links. " "Toggling while connected takes effect at the next quality update; " "reconnect to lift an already-applied cap immediately."));
     applyStyle(m_adaptiveThrottleCheck, lowBandwidthCheckStyle);
     connect(m_adaptiveThrottleCheck, &QCheckBox::toggled, this, [this](bool on) {
         auto& s = AppSettings::instance();
@@ -1390,7 +1381,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     preferencesLayout->setContentsMargins(0, 0, 0, 0);
     preferencesLayout->addWidget(m_adaptiveThrottleCheck);
 
-    m_autoConnectCheck = new QCheckBox("Connect to last radio on start up", this);
+    m_autoConnectCheck = new QCheckBox(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Connect to last radio on start up"), this);
     m_autoConnectCheck->setChecked(
         AppSettings::instance().value("AutoConnectToLastRadio", "True").toString() == "True");
     applyStyle(m_autoConnectCheck, lowBandwidthCheckStyle);
@@ -1436,7 +1427,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     // persists. Toggling just writes the setting and shows/hides the entry — the
     // connection (and backend selection) happens only when the user connects to
     // it, exactly like a real radio.
-    m_showDemoCheck = new QCheckBox("Show the AetherSDR demo simulator", this);
+    m_showDemoCheck = new QCheckBox(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Show the AetherSDR demo simulator"), this);
     m_showDemoCheck->setChecked(
         AppSettings::instance().value("ShowDemoRadio", "True").toString() == "True");
     applyStyle(m_showDemoCheck, lowBandwidthCheckStyle);
@@ -1475,9 +1466,9 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     // ── Footer ────────────────────────────────────────────────────────────
     auto* footerRow = new QHBoxLayout;
     footerRow->setSpacing(8);
-    m_statusLabel = makeWrappedLabel("Choose how you want to connect.", kHintLabelStyle);
+    m_statusLabel = makeWrappedLabel(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Choose how you want to connect."), kHintLabelStyle);
     footerRow->addWidget(m_statusLabel, 1);
-    m_disconnectBtn = new QPushButton("Disconnect", this);
+    m_disconnectBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Disconnect"), this);
     m_disconnectBtn->setObjectName(QStringLiteral("connectionDisconnectButton"));
     m_disconnectBtn->setAccessibleName(tr("Disconnect from radio"));
     m_disconnectBtn->setVisible(false);
@@ -1599,7 +1590,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
             return;
         if (!prepareWorkspaceLogin(email)) { return; }
         m_loginBtn->setEnabled(false);
-        m_loginBtn->setText("Signing In...");
+        m_loginBtn->setText(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Signing In..."));
         emit smartLinkLoginRequested(email, pass);
     };
     connect(m_loginBtn, &QPushButton::clicked, this, doLogin);
@@ -2276,14 +2267,13 @@ void ConnectionPanel::updateSmartLinkUi()
             m_smartLinkEmptyLabel->setVisible(false);
         } else {
             m_smartLinkEmptyLabel->setText(
-                "No SmartLink radios are available right now. If the station is on your current "
-                "LAN, it will appear on the local page instead.");
+                QCoreApplication::translate("AetherSDR::ConnectionPanel", "No SmartLink radios are available right now. If the station is on your current " "LAN, it will appear on the local page instead."));
             m_smartLinkEmptyLabel->setVisible(true);
         }
     } else {
         if (m_slUserLabel->text().trimmed().isEmpty())
             setAccountLine(QStringLiteral("Sign in to see radios at remote stations."), AccountTone::Hint);
-        m_smartLinkEmptyLabel->setText("Remote radios appear here after SmartLink sign-in.");
+        m_smartLinkEmptyLabel->setText(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Remote radios appear here after SmartLink sign-in."));
         m_smartLinkEmptyLabel->setVisible(true);
     }
 
@@ -2329,12 +2319,10 @@ void ConnectionPanel::updateLowBandwidthVisibility()
 
     if (mode == SmartLinkMode) {
         m_lowBwHintLabel->setText(
-            "Recommended for SmartLink, hotel Wi-Fi, LTE, or other internet paths where "
-            "waterfall and FFT traffic may feel heavy.");
+            QCoreApplication::translate("AetherSDR::ConnectionPanel", "Recommended for SmartLink, hotel Wi-Fi, LTE, or other internet paths where " "waterfall and FFT traffic may feel heavy."));
     } else {
         m_lowBwHintLabel->setText(
-            "Helpful on VPN or routed links when the radio is reachable by IP but the network "
-            "feels slower than a normal local LAN.");
+            QCoreApplication::translate("AetherSDR::ConnectionPanel", "Helpful on VPN or routed links when the radio is reachable by IP but the network " "feels slower than a normal local LAN."));
     }
 }
 
@@ -2688,7 +2676,7 @@ void ConnectionPanel::setSmartLinkAccountModel(SmartLinkAccountModel* client)
         }
         m_passwordEdit->clear();
         m_loginBtn->setEnabled(true);
-        m_loginBtn->setText("Sign In");
+        m_loginBtn->setText(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Sign In"));
         setAccountLine(smartLinkUserText(m_smartLink), AccountTone::Info);
         updateSmartLinkUi();
     });
@@ -2717,7 +2705,7 @@ void ConnectionPanel::setSmartLinkAccountModel(SmartLinkAccountModel* client)
     });
     connect(client, &SmartLinkAccountModel::authFailed, this, [this](const QString& err) {
         m_passwordEdit->clear();
-        m_loginBtn->setText("Sign In");
+        m_loginBtn->setText(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Sign In"));
         m_loginBtn->setEnabled(true);
         setAccountLine(QStringLiteral("SmartLink sign-in failed: ") + err, AccountTone::Error);
         updateSmartLinkUi();
@@ -2887,8 +2875,7 @@ void ConnectionPanel::applySavedSourceSelection(const QString& ip, bool restoreF
             settings.bindAddress = resolved.address;
         } else {
             m_manualSourceWarningLabel->setText(
-                QStringLiteral("Saved VPN source path for %1 is unavailable. Pick a live path "
-                               "below before connecting.")
+                QCoreApplication::translate("AetherSDR::ConnectionPanel", "Saved VPN source path for %1 is unavailable. Pick a live path " "below before connecting.")
                     .arg(trimmedIp));
             m_manualSourceWarningLabel->setVisible(true);
         }
@@ -3146,10 +3133,7 @@ void ConnectionPanel::updateManualFamilyHints()
                   "session only.");
         m_manualHintLabel->setText(
             icom
-                ? QStringLiteral(
-                      "Enter the radio address and the network user name and password "
-                      "configured for network control. Standard UDP ports are used unless "
-                      "you choose a custom three-port NAT range. %1")
+                ? QCoreApplication::translate("AetherSDR::ConnectionPanel", "Enter the radio address and the network user name and password " "configured for network control. Standard UDP ports are used unless " "you choose a custom three-port NAT range. %1")
                       .arg(passwordStorageHint)
                 : hl2
                 ? QStringLiteral(
@@ -3168,7 +3152,7 @@ void ConnectionPanel::updateManualFamilyHints()
     }
     if (m_manualIpEdit) {
         m_manualIpEdit->setPlaceholderText(
-            icom ? QStringLiteral("Example: radio.local or 192.168.1.90")
+            icom ? QCoreApplication::translate("AetherSDR::ConnectionPanel", "Example: radio.local or 192.168.1.90")
           : hl2  ? QStringLiteral("Example: 192.168.1.21")
           : anan ? QStringLiteral("Example: 172.16.10.14")
                  : QStringLiteral("Example: 10.0.0.25"));
@@ -3386,8 +3370,7 @@ void ConnectionPanel::probeRadio(const QString& ip, bool restoreSavedFamily)
     const RadioBindSettings bindSettings = currentManualBindSettings(&staleSelection);
     if (bindSettings.mode == RadioBindMode::Explicit && staleSelection) {
         m_manualSourceWarningLabel->setText(
-            QStringLiteral("The selected VPN source path is unavailable. Choose a live path "
-                           "before connecting."));
+            QCoreApplication::translate("AetherSDR::ConnectionPanel", "The selected VPN source path is unavailable. Choose a live path " "before connecting."));
         m_manualSourceWarningLabel->setVisible(true);
         updateManualAdvancedVisibility();
         setManualMessage("Choose a live source path before trying again.", true);
@@ -3850,7 +3833,7 @@ void ConnectionPanel::refitToContent()
 void ConnectionPanel::resetManualConnectButton()
 {
     m_manualConnectPending = false;
-    m_manualConnectBtn->setText(QStringLiteral("Connect by IP"));
+    m_manualConnectBtn->setText(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Connect by IP"));
     m_manualConnectBtn->setEnabled(true);
     updateActionState();
 }
@@ -4092,7 +4075,7 @@ ConnectionPanel::AnanProbeResult ConnectionPanel::probeAnan(
     if (!bound) {
         if (explicitBind) {
             m_manualSourceWarningLabel->setText(
-                QStringLiteral("Failed to bind %1: %2")
+                QCoreApplication::translate("AetherSDR::ConnectionPanel", "Failed to bind %1: %2")
                     .arg(bindSettings.bindAddress.toString(), hpsdr.errorString()));
             m_manualSourceWarningLabel->setVisible(true);
             updateManualAdvancedVisibility();
@@ -4224,14 +4207,14 @@ void ConnectionPanel::probeFlexRadio(const QString& trimmedIp, const RadioBindSe
     if (bindSettings.mode == RadioBindMode::Explicit
         && !sock->bind(bindSettings.bindAddress, 0)) {
         m_manualSourceWarningLabel->setText(
-            QStringLiteral("Failed to bind %1: %2")
+            QCoreApplication::translate("AetherSDR::ConnectionPanel", "Failed to bind %1: %2")
                 .arg(bindSettings.bindAddress.toString(), sock->errorString()));
         m_manualSourceWarningLabel->setVisible(true);
         updateManualAdvancedVisibility();
         setManualMessage("AetherSDR could not use that VPN source path. Try Auto or choose another path.", true);
         sock->deleteLater();
         m_manualConnectPending = false;
-        m_manualConnectBtn->setText("Connect by IP");
+        m_manualConnectBtn->setText(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Connect by IP"));
         updateActionState();
         reportStartupProbeFailure(
             QStringLiteral("The saved source path for this radio is unavailable."));
@@ -4246,7 +4229,7 @@ void ConnectionPanel::probeFlexRadio(const QString& trimmedIp, const RadioBindSe
             sock->abort();
             sock->deleteLater();
             m_manualConnectPending = false;
-            m_manualConnectBtn->setText("Connect by IP");
+            m_manualConnectBtn->setText(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Connect by IP"));
             updateActionState();
             setManualMessage(
                 QStringLiteral("No radio responded at %1. If this is a VPN path, confirm the IP "
@@ -4355,7 +4338,7 @@ void ConnectionPanel::probeFlexRadio(const QString& trimmedIp, const RadioBindSe
             saveManualProfile(trimmedIp, bindSettings, *localSrc);
             rememberManualIp(trimmedIp);
 
-            m_manualConnectBtn->setText(QStringLiteral("Connect by IP"));
+            m_manualConnectBtn->setText(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Connect by IP"));
             updateActionState();
 
             if (m_manualConnectPending) {
@@ -4413,7 +4396,7 @@ void ConnectionPanel::probeFlexRadio(const QString& trimmedIp, const RadioBindSe
         setManualMessage(reason, true);
         sock->deleteLater();
         m_manualConnectPending = false;
-        m_manualConnectBtn->setText("Connect by IP");
+        m_manualConnectBtn->setText(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Connect by IP"));
         updateActionState();
         reportStartupProbeFailure(reason);
     });

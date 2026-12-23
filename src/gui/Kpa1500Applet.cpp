@@ -15,6 +15,7 @@
 #include <QStyle>
 #include <QVariant>
 #include <QVBoxLayout>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -193,20 +194,20 @@ Kpa1500Applet::Kpa1500Applet(QWidget* parent)
     vbox->addSpacing(4);
 
     // ── Info grid: temp / band / ATU ─────────────────────────────────────
-    m_tempLabel = new QLabel(QStringLiteral("TEMP  — C"), this);
+    m_tempLabel = new QLabel(QCoreApplication::translate("AetherSDR::Kpa1500Applet", "TEMP  — C"), this);
     theme.applyStyleSheet(m_tempLabel, telemetryLabelStyle());
-    m_bandLabel = new QLabel(QStringLiteral("BAND  —"), this);
+    m_bandLabel = new QLabel(QCoreApplication::translate("AetherSDR::Kpa1500Applet", "BAND  —"), this);
     theme.applyStyleSheet(m_bandLabel, telemetryLabelStyle());
-    m_atuLabel = new QLabel(QStringLiteral("ATU  —"), this);
+    m_atuLabel = new QLabel(QCoreApplication::translate("AetherSDR::Kpa1500Applet", "ATU  —"), this);
     theme.applyStyleSheet(m_atuLabel, telemetryLabelStyle());
 
-    m_driveLabel = new QLabel(QStringLiteral("DRIVE  — W"), this);
+    m_driveLabel = new QLabel(QCoreApplication::translate("AetherSDR::Kpa1500Applet", "DRIVE  — W"), this);
     m_driveLabel->setAccessibleName(tr("Drive power from the radio"));
-    m_supplyLabel = new QLabel(QStringLiteral("PA  — V  — A"), this);
+    m_supplyLabel = new QLabel(QCoreApplication::translate("AetherSDR::Kpa1500Applet", "PA  — V  — A"), this);
     m_supplyLabel->setAccessibleName(tr("PA supply voltage and current"));
-    m_fanLabel = new QLabel(QStringLiteral("FAN  —"), this);
+    m_fanLabel = new QLabel(QCoreApplication::translate("AetherSDR::Kpa1500Applet", "FAN  —"), this);
     m_fanLabel->setAccessibleName(tr("Fan speed"));
-    m_freqLabel = new QLabel(QStringLiteral("FREQ  — kHz"), this);
+    m_freqLabel = new QLabel(QCoreApplication::translate("AetherSDR::Kpa1500Applet", "FREQ  — kHz"), this);
     m_freqLabel->setAccessibleName(tr("Frequency the amplifier is set to"));
     for (QLabel* l : {m_driveLabel, m_supplyLabel, m_fanLabel, m_freqLabel}) {
         theme.applyStyleSheet(l, telemetryLabelStyle());
@@ -264,7 +265,7 @@ Kpa1500Applet::Kpa1500Applet(QWidget* parent)
     connect(&m_noticeTimer, &QTimer::timeout, m_noticeLabel, &QLabel::hide);
 
     // ── OPERATE / TUNE / ATU IN row ──────────────────────────────────────
-    m_operateBtn = makeSmallButton(QStringLiteral("STANDBY"), this);
+    m_operateBtn = makeSmallButton(QCoreApplication::translate("AetherSDR::Kpa1500Applet", "STANDBY"), this);
     m_operateBtn->setAccessibleDescription(
         tr("Switches the amplifier between operate and standby. The label shows the current "
            "state, not the action."));
@@ -279,7 +280,7 @@ Kpa1500Applet::Kpa1500Applet(QWidget* parent)
         emit operateToggled(!m_status.operate.value_or(false));
     });
 
-    m_tuneBtn = makeSmallButton(QStringLiteral("TUNE"), this);
+    m_tuneBtn = makeSmallButton(QCoreApplication::translate("AetherSDR::Kpa1500Applet", "TUNE"), this);
     m_tuneBtn->setAccessibleName(tr("Start antenna tuner"));
     m_tuneBtn->setAccessibleDescription(
         tr("Starts a full-search tune on the amplifier's internal tuner. The radio must supply RF "
@@ -299,7 +300,7 @@ Kpa1500Applet::Kpa1500Applet(QWidget* parent)
         }
     });
 
-    m_atuInlineBtn = makeSmallButton(QStringLiteral("ATU IN"), this);
+    m_atuInlineBtn = makeSmallButton(QCoreApplication::translate("AetherSDR::Kpa1500Applet", "ATU IN"), this);
     m_atuInlineBtn->setAccessibleDescription(
         tr("Switches the internal tuner in line or bypassed. The label shows the current state, "
            "not the action."));
@@ -344,7 +345,7 @@ Kpa1500Applet::Kpa1500Applet(QWidget* parent)
     connect(m_ant1Btn, &QPushButton::clicked, this, [this]() { emit antennaSelected(1); });
     connect(m_ant2Btn, &QPushButton::clicked, this, [this]() { emit antennaSelected(2); });
 
-    m_clearFaultBtn = makeSmallButton(QStringLiteral("CLR FAULT"), this);
+    m_clearFaultBtn = makeSmallButton(QCoreApplication::translate("AetherSDR::Kpa1500Applet", "CLR FAULT"), this);
     m_clearFaultBtn->setAccessibleName(tr("Clear amplifier fault"));
     theme.applyStyleSheet(m_clearFaultBtn, neutralBtnStyle());
     m_clearFaultBtn->hide();
@@ -361,7 +362,7 @@ Kpa1500Applet::Kpa1500Applet(QWidget* parent)
     vbox->addLayout(antRow);
 
     // ── POWER / FAN / TRACK row ──────────────────────────────────────────
-    m_powerBtn = makeSmallButton(QStringLiteral("POWER"), this);
+    m_powerBtn = makeSmallButton(QCoreApplication::translate("AetherSDR::Kpa1500Applet", "POWER"), this);
     m_powerBtn->setAccessibleDescription(
         tr("Wakes the amplifier or puts it to sleep, asking first. The label shows the current state."));
     theme.applyStyleSheet(m_powerBtn, makeStateBtnStyle({
@@ -393,7 +394,7 @@ Kpa1500Applet::Kpa1500Applet(QWidget* parent)
         emit powerRequested(on);
     });
 
-    auto* fanCaption = new QLabel(QStringLiteral("FAN MIN"), this);
+    auto* fanCaption = new QLabel(QCoreApplication::translate("AetherSDR::Kpa1500Applet", "FAN MIN"), this);
     theme.applyStyleSheet(fanCaption, telemetryLabelStyle());
     m_fanCombo = new QComboBox(this);
     m_fanCombo->setObjectName(QStringLiteral("kpa1500FanMinimum"));
@@ -411,7 +412,7 @@ Kpa1500Applet::Kpa1500Applet(QWidget* parent)
     });
 
     m_followTx = preferences().value("FollowTx").toBool(false);
-    m_trackBtn = makeSmallButton(QStringLiteral("TRACK"), this);
+    m_trackBtn = makeSmallButton(QCoreApplication::translate("AetherSDR::Kpa1500Applet", "TRACK"), this);
     m_trackBtn->setCheckable(true);
     m_trackBtn->setChecked(m_followTx);
     m_trackBtn->setAccessibleName(tr("Follow the TX slice frequency"));
@@ -490,7 +491,7 @@ void Kpa1500Applet::refreshControls()
     const bool asleep = m_status.powerOn == false || m_asleepOffline;
     const bool live = m_connected && !asleep;
     const bool operate = m_status.operate.value_or(false);
-    m_operateBtn->setText(operate ? QStringLiteral("OPERATE") : QStringLiteral("STANDBY"));
+    m_operateBtn->setText(operate ? QCoreApplication::translate("AetherSDR::Kpa1500Applet", "OPERATE") : QCoreApplication::translate("AetherSDR::Kpa1500Applet", "STANDBY"));
     // The label is a STATE, not an action, so spell that out for an AT
     // rather than leaving it to infer a verb (docs/a11y.md §1).
     m_operateBtn->setAccessibleName(operate ? tr("Amplifier in operate") : tr("Amplifier in standby"));
@@ -506,7 +507,7 @@ void Kpa1500Applet::refreshControls()
     setBtnState(m_operateBtn, operate && live ? QStringLiteral("operate") : QString());
 
     const bool atuIn = m_status.atuInline.value_or(false);
-    m_atuInlineBtn->setText(atuIn ? QStringLiteral("ATU IN") : QStringLiteral("ATU BYP"));
+    m_atuInlineBtn->setText(atuIn ? QCoreApplication::translate("AetherSDR::Kpa1500Applet", "ATU IN") : QCoreApplication::translate("AetherSDR::Kpa1500Applet", "ATU BYP"));
     m_atuInlineBtn->setAccessibleName(atuIn ? tr("Tuner in line") : tr("Tuner bypassed"));
     setBtnState(m_atuInlineBtn, atuIn && live ? QStringLiteral("active") : QString());
 
@@ -520,7 +521,7 @@ void Kpa1500Applet::refreshControls()
     m_antNumberLabel->setVisible(external);
 
     const bool tuning = m_status.tuning.value_or(false);
-    m_tuneBtn->setText(tuning ? QStringLiteral("TUNING") : QStringLiteral("TUNE"));
+    m_tuneBtn->setText(tuning ? QStringLiteral("TUNING") : QCoreApplication::translate("AetherSDR::Kpa1500Applet", "TUNE"));
     const QString tuneName = tuning ? tr("Cancel antenna tune") : tr("Start antenna tuner");
     if (m_tuneBtn->accessibleName() != tuneName) {
         m_tuneBtn->setAccessibleName(tuneName);
@@ -559,7 +560,7 @@ void Kpa1500Applet::refreshControls()
                                  : offline);
     }
     const bool on = m_status.powerOn.value_or(false);
-    m_powerBtn->setText(asleep ? QStringLiteral("ASLEEP") : QStringLiteral("POWER"));
+    m_powerBtn->setText(asleep ? QStringLiteral("ASLEEP") : QCoreApplication::translate("AetherSDR::Kpa1500Applet", "POWER"));
     m_powerBtn->setAccessibleName(asleep ? tr("Amplifier asleep, wake it")
                                          : tr("Amplifier on, put it to sleep"));
     setBtnState(m_powerBtn, on && m_connected ? QStringLiteral("on") : QString());
@@ -587,7 +588,7 @@ void Kpa1500Applet::setConnected(bool connected)
 {
     m_connected = connected;
 
-    m_statusPill->setText(connected ? QStringLiteral("CONNECTED") : QStringLiteral("—"));
+    m_statusPill->setText(connected ? QCoreApplication::translate("AetherSDR::Kpa1500Applet", "CONNECTED") : QStringLiteral("—"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_statusPill, connected
         ? "QLabel { background: {{color.background.0}}; color: {{color.accent.success}}; "
           "border: 1px solid {{color.accent.success}}; border-radius: 3px; font-size: 9px; "
@@ -642,7 +643,7 @@ void Kpa1500Applet::updateValueLabels()
         ? QStringLiteral("REF  %1").arg(static_cast<int>(m_status.reflectedWatts.value_or(0.0f)))
         : QStringLiteral("REF"));
     m_swrLabel->setText(fwd >= 1.0f
-        ? QStringLiteral("SWR  %1:1").arg(m_status.swr.value_or(1.0f), 0, 'f', 1)
+        ? QCoreApplication::translate("AetherSDR::Kpa1500Applet", "SWR  %1:1").arg(m_status.swr.value_or(1.0f), 0, 'f', 1)
         : QStringLiteral("SWR"));
 
     if (!m_valuesDirty) {
@@ -651,25 +652,25 @@ void Kpa1500Applet::updateValueLabels()
     m_valuesDirty = false;
 
     m_tempLabel->setText(m_status.tempC
-        ? QStringLiteral("TEMP  %1C").arg(*m_status.tempC)
-        : QStringLiteral("TEMP  — C"));
+        ? QCoreApplication::translate("AetherSDR::Kpa1500Applet", "TEMP  %1C").arg(*m_status.tempC)
+        : QCoreApplication::translate("AetherSDR::Kpa1500Applet", "TEMP  — C"));
 
     const QString band = m_status.band ? Kpa1500::bandName(*m_status.band) : QString();
-    m_bandLabel->setText(QStringLiteral("BAND  %1")
+    m_bandLabel->setText(QCoreApplication::translate("AetherSDR::Kpa1500Applet", "BAND  %1")
         .arg(band.isEmpty() ? QStringLiteral("—") : band));
 
     m_atuLabel->setText(QStringLiteral("ATU  %1")
         .arg(Kpa1500::atuModeLabel(m_status.atuMode.value_or(Kpa1500::AtuMode::Unknown))));
 
     m_driveLabel->setText(m_status.inputWatts
-        ? QStringLiteral("DRIVE  %1 W").arg(static_cast<int>(*m_status.inputWatts))
-        : QStringLiteral("DRIVE  — W"));
+        ? QCoreApplication::translate("AetherSDR::Kpa1500Applet", "DRIVE  %1 W").arg(static_cast<int>(*m_status.inputWatts))
+        : QCoreApplication::translate("AetherSDR::Kpa1500Applet", "DRIVE  — W"));
     m_supplyLabel->setText(m_status.paVolts && m_status.paAmps
-        ? QStringLiteral("PA  %1 V  %2 A").arg(*m_status.paVolts, 0, 'f', 1).arg(*m_status.paAmps)
-        : QStringLiteral("PA  — V  — A"));
+        ? QCoreApplication::translate("AetherSDR::Kpa1500Applet", "PA  %1 V  %2 A").arg(*m_status.paVolts, 0, 'f', 1).arg(*m_status.paAmps)
+        : QCoreApplication::translate("AetherSDR::Kpa1500Applet", "PA  — V  — A"));
     m_fanLabel->setText(m_status.fanSpeed
         ? QStringLiteral("FAN  %1").arg(*m_status.fanSpeed)
-        : QStringLiteral("FAN  —"));
+        : QCoreApplication::translate("AetherSDR::Kpa1500Applet", "FAN  —"));
     // TRACK sends nothing until the amp has answered ^ON on this link.
     const bool trackWaiting = m_followTx && m_connected && !m_status.powerOn.has_value();
     const QString trackWait = tr("Waiting for the amplifier's power state");
@@ -679,7 +680,7 @@ void Kpa1500Applet::updateValueLabels()
     } else if (m_followTx) {
         trackSuffix = QStringLiteral("  · TRACKING TX");
     }
-    m_freqLabel->setText(QStringLiteral("FREQ  %1 kHz%2")
+    m_freqLabel->setText(QCoreApplication::translate("AetherSDR::Kpa1500Applet", "FREQ  %1 kHz%2")
         .arg(m_status.frequencyKhz ? QString::number(*m_status.frequencyKhz) : QStringLiteral("—"),
              trackSuffix));
     const QString freqName = trackWaiting

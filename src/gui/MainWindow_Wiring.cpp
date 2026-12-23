@@ -120,6 +120,7 @@
 #include <memory>
 #include <cmath>
 #include <utility>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -6139,7 +6140,7 @@ void MainWindow::wirePanadapter(PanadapterApplet* applet)
                 // is connected, or the DX Cluster tab dropped. Say so instead
                 // of no-op'ing.
                 statusBar()->showMessage(
-                    "DX Cluster not connected — spot not forwarded", 5000);
+                    QCoreApplication::translate("AetherSDR::MainWindow", "DX Cluster not connected — spot not forwarded"), 5000);
             } else {
                 // DX Spider silently drops a `DX <freq> <call>` line with an
                 // empty remark, which looks identical to "the forward did
@@ -6155,7 +6156,7 @@ void MainWindow::wirePanadapter(PanadapterApplet* applet)
                     m_dxCluster->sendCommand(dxCmd);
                 });
                 statusBar()->showMessage(
-                    QString("Spot forwarded to DX Cluster: %1").arg(callsign), 5000);
+                    QCoreApplication::translate("AetherSDR::MainWindow", "Spot forwarded to DX Cluster: %1").arg(callsign), 5000);
             }
         }
     });
@@ -6200,7 +6201,7 @@ void MainWindow::wirePanadapter(PanadapterApplet* applet)
             m_radioModel.addSliceOnPan(panId);
         } else {
             statusBar()->showMessage(
-                QString("%1 supports a maximum of %2 slices")
+                QCoreApplication::translate("AetherSDR::MainWindow", "%1 supports a maximum of %2 slices")
                     .arg(m_radioModel.model()).arg(limit), 4000);
         }
     });
@@ -6262,7 +6263,7 @@ void MainWindow::wirePanadapter(PanadapterApplet* applet)
             m_radioModel.addSliceOnPan(applet->panId(), freqMhz);
         } else {
             statusBar()->showMessage(
-                QString("%1 supports a maximum of %2 slices")
+                QCoreApplication::translate("AetherSDR::MainWindow", "%1 supports a maximum of %2 slices")
                     .arg(m_radioModel.model()).arg(limit), 4000);
         }
     });

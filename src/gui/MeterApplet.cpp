@@ -11,6 +11,7 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QVBoxLayout>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -117,7 +118,7 @@ MeterApplet::MeterApplet(QWidget* parent)
     // ── Header row: section label + °C/°F toggle ─────────────────────────────
     m_tempFahrenheit = readMtrTempFahrenheit();
 
-    auto* header = new QLabel("Radio Hardware");
+    auto* header = new QLabel(QCoreApplication::translate("AetherSDR::MeterApplet", "Radio Hardware"));
     header->setStyleSheet(kSectionStyle);
 
     m_tempUnitBtn = new QPushButton(m_tempFahrenheit ? "°F" : "°C", this);

@@ -2,6 +2,7 @@
 #include "SliceLabel.h"
 #include "core/ThemeManager.h"
 
+#include <QCoreApplication>
 #ifdef HAVE_WEBSOCKETS
 #include "MeterSlider.h"
 #include "ControlAvailabilityRegistry.h"
@@ -83,7 +84,7 @@ void TciApplet::buildUI()
         auto* row = new QHBoxLayout;
         row->setContentsMargins(4, 1, 4, 1);
         row->setSpacing(4);
-        auto* chLabel = new QLabel(QString("RX%1:").arg(i + 1));
+        auto* chLabel = new QLabel(QCoreApplication::translate("AetherSDR::TciApplet", "RX%1:").arg(i + 1));
         chLabel->setStyleSheet(kDimLabel);
         chLabel->setFixedWidth(40);
         row->addWidget(chLabel);
@@ -162,7 +163,7 @@ void TciApplet::buildUI()
             saved = std::clamp(saved, 0, 2);
 
             QMenu menu(this);
-            menu.setTitle("TX overflow handling");
+            menu.setTitle(QCoreApplication::translate("AetherSDR::TciApplet", "TX overflow handling"));
             // Every entry below carries the explanation of what its overflow
             // mode does to the samples; without the opt-in Qt renders none of
             // them (#5546).
@@ -279,7 +280,7 @@ void TciApplet::buildUI()
     enableRow->setContentsMargins(4, 2, 4, 2);
     enableRow->setSpacing(4);
 
-    auto* portLabel = new QLabel("Port:");
+    auto* portLabel = new QLabel(QCoreApplication::translate("AetherSDR::TciApplet", "Port:"));
     portLabel->setStyleSheet(kDimLabel);
     enableRow->addWidget(portLabel);
 
@@ -292,12 +293,12 @@ void TciApplet::buildUI()
     m_tciPort->setAccessibleDescription(tr("TCP port the TCI server listens on"));
     enableRow->addWidget(m_tciPort);
 
-    m_tciStatus = new QLabel("(stopped)");
+    m_tciStatus = new QLabel(QCoreApplication::translate("AetherSDR::TciApplet", "(stopped)"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_tciStatus, "QLabel { color: {{color.background.3}}; font-size: 10px; }");
     enableRow->addWidget(m_tciStatus, 1);
 
     const bool tciAutoStart = settings.value("AutoStartTCI", "False").toString() == "True";
-    m_tciEnable = new QPushButton(tciAutoStart ? "Enabled" : "Disabled");
+    m_tciEnable = new QPushButton(tciAutoStart ? QCoreApplication::translate("AetherSDR::TciApplet", "Enabled") : QCoreApplication::translate("AetherSDR::TciApplet", "Disabled"));
     m_tciEnable->setCheckable(true);
     m_tciEnable->setObjectName(QStringLiteral("tciEnable"));
     m_tciEnable->setAccessibleName(tr("TCI server enable"));
@@ -330,7 +331,7 @@ void TciApplet::buildUI()
     });
 
     connect(m_tciEnable, &QPushButton::toggled, this, [this](bool on) {
-        m_tciEnable->setText(on ? "Enabled" : "Disabled");
+        m_tciEnable->setText(on ? QCoreApplication::translate("AetherSDR::TciApplet", "Enabled") : QCoreApplication::translate("AetherSDR::TciApplet", "Disabled"));
         int port = m_tciPort->text().toInt();
         if (port < 1024 || port > 65535) {
             port = 50001;
@@ -347,8 +348,8 @@ void TciApplet::buildUI()
                 if (!m_tciServer->isRunning() && m_tciEnable) {
                     QSignalBlocker b(m_tciEnable);
                     m_tciEnable->setChecked(false);
-                    m_tciEnable->setText("Disabled");
-                    m_tciStatus->setText("(port in use)");
+                    m_tciEnable->setText(QCoreApplication::translate("AetherSDR::TciApplet", "Disabled"));
+                    m_tciStatus->setText(QCoreApplication::translate("AetherSDR::TciApplet", "(port in use)"));
                     m_tciStatus->setStyleSheet(
                         "QLabel { color: #cc3333; font-size: 10px; }");
                     ss.setValue("AutoStartTCI", "False");
@@ -383,12 +384,12 @@ void TciApplet::updateTciStatus()
         return;
     }
     if (!m_tciServer || !m_tciServer->isRunning()) {
-        m_tciStatus->setText("(stopped)");
+        m_tciStatus->setText(QCoreApplication::translate("AetherSDR::TciApplet", "(stopped)"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_tciStatus, "QLabel { color: {{color.background.3}}; font-size: 10px; }");
     } else {
         int n = m_tciServer->clientCount();
         m_tciStatus->setText(
-            QStringLiteral(":%1 (%2 client%3)")
+            QCoreApplication::translate("AetherSDR::TciApplet", ":%1 (%2 client%3)")
                 .arg(m_tciServer->port())
                 .arg(n)
                 .arg(n == 1 ? "" : "s"));
@@ -454,7 +455,7 @@ void TciApplet::setRadioModel(RadioModel* model)
             int ch = sl->daxChannel();
             if (ch >= 1 && ch <= kChannels) {
                 m_rxStatus[ch - 1]->setText(
-                    QString("Slice %1").arg(
+                    QCoreApplication::translate("AetherSDR::TciApplet", "Slice %1").arg(
                         SliceLabel::richText(sl->sliceId(), sl->letter())));
             }
         }
@@ -476,7 +477,7 @@ void TciApplet::setRadioModel(RadioModel* model)
         for (auto* s : m_model->slices()) {
             if (s->isTxSlice()) {
                 m_txStatus->setText(
-                    QString("Slice %1").arg(
+                    QCoreApplication::translate("AetherSDR::TciApplet", "Slice %1").arg(
                         SliceLabel::richText(s->sliceId(), s->letter())));
                 return;
             }
@@ -566,7 +567,7 @@ void TciApplet::setTciEnabled(bool on)
     if (m_tciEnable) {
         QSignalBlocker b(m_tciEnable);
         m_tciEnable->setChecked(on);
-        m_tciEnable->setText(on ? "Enabled" : "Disabled");
+        m_tciEnable->setText(on ? QCoreApplication::translate("AetherSDR::TciApplet", "Enabled") : QCoreApplication::translate("AetherSDR::TciApplet", "Disabled"));
     }
     updateTciStatus();
 #else

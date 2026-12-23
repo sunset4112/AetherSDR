@@ -21,6 +21,7 @@
 #include <QVBoxLayout>
 #include <cmath>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -84,7 +85,7 @@ StripPuduPanel::StripPuduPanel(AudioEngine* engine, QWidget* parent)
     : QWidget(parent)
     , m_audio(engine)
 {
-    setWindowTitle(QStringLiteral("Aetherial Voice Processor"));
+    setWindowTitle(QCoreApplication::translate("AetherSDR::StripPuduPanel", "Aetherial Voice Processor"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(this, kWindowStyle);
     resize(kDefaultWidth, kDefaultHeight);
 
@@ -131,25 +132,21 @@ StripPuduPanel::StripPuduPanel(AudioEngine* engine, QWidget* parent)
 
         auto* group = new QButtonGroup(this);
         group->setExclusive(true);
-        m_modeA = new QPushButton("Even");
+        m_modeA = new QPushButton(QCoreApplication::translate("AetherSDR::StripPuduPanel", "Even"));
         m_modeA->setCheckable(true);
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_modeA, kModeStyle);
         m_modeA->setFixedHeight(24);
         m_modeA->setToolTip(
-            "Aphex-lineage asymmetric shaping — predominantly even "
-            "harmonics, warmer, diode-style character with Big Bottom "
-            "LF saturation.");
+            QCoreApplication::translate("AetherSDR::StripPuduPanel", "Aphex-lineage asymmetric shaping — predominantly even " "harmonics, warmer, diode-style character with Big Bottom " "LF saturation."));
         group->addButton(m_modeA, 0);
         row->addWidget(m_modeA);
 
-        m_modeB = new QPushButton("Odd");
+        m_modeB = new QPushButton(QCoreApplication::translate("AetherSDR::StripPuduPanel", "Odd"));
         m_modeB->setCheckable(true);
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_modeB, kModeStyle);
         m_modeB->setFixedHeight(24);
         m_modeB->setToolTip(
-            "Behringer-lineage symmetric tanh shaping — pure odd "
-            "harmonics, brighter / edgier, paired with a feed-forward "
-            "bass compressor.");
+            QCoreApplication::translate("AetherSDR::StripPuduPanel", "Behringer-lineage symmetric tanh shaping — pure odd " "harmonics, brighter / edgier, paired with a feed-forward " "bass compressor."));
         group->addButton(m_modeB, 1);
         row->addWidget(m_modeB);
 
@@ -178,8 +175,8 @@ StripPuduPanel::StripPuduPanel(AudioEngine* engine, QWidget* parent)
         grid->setVerticalSpacing(4);
         grid->setColumnMinimumWidth(3, 32);   // gap between Poo and Doo
 
-        grid->addWidget(makeBracketLabel("Body"),    0, 0, 1, 3);
-        grid->addWidget(makeBracketLabel("Clarity"), 0, 4, 1, 3);
+        grid->addWidget(makeBracketLabel(QCoreApplication::translate("AetherSDR::StripPuduPanel", "Body")),    0, 0, 1, 3);
+        grid->addWidget(makeBracketLabel(QCoreApplication::translate("AetherSDR::StripPuduPanel", "Clarity")), 0, 4, 1, 3);
 
         auto makeKnob = [](const QString& label) {
             auto* k = new ClientCompKnob;

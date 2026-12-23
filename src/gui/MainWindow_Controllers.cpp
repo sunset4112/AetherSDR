@@ -61,6 +61,7 @@
 #include <algorithm>
 #include <cmath>
 #include <tuple>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -1683,7 +1684,7 @@ void MainWindow::applyFlexControlWheelAction(const QString& actionId, int steps)
                     // the branch above with nothing on screen — see the
                     // comment at the top of this block.
                     statusBar()->showMessage(
-                        QStringLiteral("APF level: turn APF on first"), kApfOffHintMs);
+                        QCoreApplication::translate("AetherSDR::MainWindow", "APF level: turn APF on first"), kApfOffHintMs);
                 }
 #ifdef HAVE_HIDAPI
                 triggerTMate2TextOverlay(QStringLiteral("APF OFF"));

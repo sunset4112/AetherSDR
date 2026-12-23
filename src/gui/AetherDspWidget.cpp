@@ -40,6 +40,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -187,7 +188,7 @@ class ResetIconButton : public QPushButton {
 public:
     explicit ResetIconButton(QWidget* parent = nullptr) : QPushButton(parent)
     {
-        setToolTip("Reset Defaults");
+        setToolTip(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Reset Defaults"));
         // Icon-only, so the label a screen reader reads has to come from
         // somewhere other than the (empty) text.
         setAccessibleName(QStringLiteral("Reset Defaults"));
@@ -268,7 +269,7 @@ AetherDspWidget::AetherDspWidget(AudioEngine* audio, QWidget* parent)
 #ifndef Q_OS_MACOS
         if (i == MNR) {
             b->setEnabled(false);
-            b->setToolTip("MNR is only available on macOS.");
+            b->setToolTip(QCoreApplication::translate("AetherSDR::AetherDspWidget", "MNR is only available on macOS."));
             b->setAccessibleDescription(tr("MNR is only available on macOS."));
         }
 #endif
@@ -277,8 +278,7 @@ AetherDspWidget::AetherDspWidget(AudioEngine* audio, QWidget* parent)
 #ifndef HAVE_SPECBLEACH
         if (i == NR4) {
             b->setEnabled(false);
-            b->setToolTip("NR4 requires LLVM (clang-cl) on Windows.\n"
-                          "Install LLVM from llvm.org and rebuild to enable NR4.");
+            b->setToolTip(QCoreApplication::translate("AetherSDR::AetherDspWidget", "NR4 requires LLVM (clang-cl) on Windows.\n" "Install LLVM from llvm.org and rebuild to enable NR4."));
             b->setAccessibleDescription(
                 tr("NR4 requires LLVM (clang-cl) on Windows. Install LLVM and "
                    "rebuild to enable NR4."));
@@ -305,11 +305,9 @@ AetherDspWidget::AetherDspWidget(AudioEngine* audio, QWidget* parent)
         if (i == BNR) {
             b->setEnabled(false);
 #ifdef Q_OS_MACOS
-            b->setToolTip("BNR (NVIDIA GPU denoiser) is not available on macOS.\n"
-                          "Use DFNR for AI noise removal.");
+            b->setToolTip(QCoreApplication::translate("AetherSDR::AetherDspWidget", "BNR (NVIDIA GPU denoiser) is not available on macOS.\n" "Use DFNR for AI noise removal."));
 #else
-            b->setToolTip("BNR requires an NVIDIA RTX/GeForce GPU "
-                          "(not available in this build).");
+            b->setToolTip(QCoreApplication::translate("AetherSDR::AetherDspWidget", "BNR requires an NVIDIA RTX/GeForce GPU " "(not available in this build)."));
             b->setAccessibleDescription(
                 tr("BNR requires an NVIDIA RTX or GeForce GPU; not available in "
                    "this build."));
@@ -329,8 +327,7 @@ AetherDspWidget::AetherDspWidget(AudioEngine* audio, QWidget* parent)
                 b->setToolTip(reason);
                 b->setAccessibleDescription(reason);
             } else {
-                b->setToolTip("BNR requires an NVIDIA RTX 40-series or later GPU.\n"
-                              "Use DFNR for AI noise removal on other hardware.");
+                b->setToolTip(QCoreApplication::translate("AetherSDR::AetherDspWidget", "BNR requires an NVIDIA RTX 40-series or later GPU.\n" "Use DFNR for AI noise removal on other hardware."));
                 b->setAccessibleDescription(
                     tr("BNR requires an NVIDIA RTX 40-series or later GPU. Use "
                        "DFNR for AI noise removal on other hardware."));
@@ -869,10 +866,10 @@ QWidget* AetherDspWidget::buildNr2Page()
     }
 
     // AE Filter checkbox + Reset Defaults icon on the same row.
-    m_nr2AeCheck = new QCheckBox("AE Filter (artifact elimination)");
+    m_nr2AeCheck = new QCheckBox(QCoreApplication::translate("AetherSDR::AetherDspWidget", "AE Filter (artifact elimination)"));
     m_nr2AeCheck->setObjectName(QStringLiteral("nr2AeFilterCheck"));
     m_nr2AeCheck->setAccessibleName(QStringLiteral("NR2 AE Filter"));
-    m_nr2AeCheck->setToolTip("Reduces ringing and musical artifacts typical of frequency-domain noise reduction.");
+    m_nr2AeCheck->setToolTip(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Reduces ringing and musical artifacts typical of frequency-domain noise reduction."));
     m_nr2AeCheck->setChecked(true);
     connect(m_nr2AeCheck, &QCheckBox::toggled, this, [this](bool on) {
         Nr2SettingsModel::instance().setAeFilter(on);
@@ -893,13 +890,11 @@ QWidget* AetherDspWidget::buildNr2Page()
     // partly synthetic -- over a tapered low band. Off by default, as WDSP
     // ships it, so nothing changes for an existing install until it is asked
     // for.
-    m_nr2Post2Check = new QCheckBox("Noise fill (psychoacoustic)");
+    m_nr2Post2Check = new QCheckBox(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Noise fill (psychoacoustic)"));
     m_nr2Post2Check->setObjectName(QStringLiteral("nr2Post2RunCheck"));
     m_nr2Post2Check->setAccessibleName(QStringLiteral("NR2 noise fill"));
     m_nr2Post2Check->setToolTip(
-        "Mixes noise back into the gaps so the receiver does not sound dead\n"
-        "between syllables, and can let very weak signals through.\n"
-        "Also band-limits the output to the fill band.");
+        QCoreApplication::translate("AetherSDR::AetherDspWidget", "Mixes noise back into the gaps so the receiver does not sound dead\n" "between syllables, and can let very weak signals through.\n" "Also band-limits the output to the fill band."));
     m_nr2Post2Check->setAccessibleDescription(m_nr2Post2Check->toolTip());
     m_nr2Post2Check->setChecked(Nr2SettingsModel::instance().config().post2Run);
     connect(m_nr2Post2Check, &QCheckBox::toggled, this, [this](bool on) {
@@ -943,7 +938,7 @@ QWidget* AetherDspWidget::buildNr2Page()
 
     // Gain Max (reduction depth)
     {
-        auto* lbl = new QLabel("Reduction:");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Reduction:"));
         styled(lbl, labelStyle);
         sliderGrid->addWidget(lbl, row, 0);
         m_nr2GainMaxSlider = new GuardedSlider(Qt::Horizontal);
@@ -959,8 +954,7 @@ QWidget* AetherDspWidget::buildNr2Page()
             });
         applyChromeSliderStyle(m_nr2GainMaxSlider);
         m_nr2GainMaxSlider->setToolTip(
-            "Maximum spectral gain. Lower values force deeper reduction; "
-            "higher values retain more of the input level.");
+            QCoreApplication::translate("AetherSDR::AetherDspWidget", "Maximum spectral gain. Lower values force deeper reduction; " "higher values retain more of the input level."));
         sliderGrid->addWidget(m_nr2GainMaxSlider, row, 1);
         m_nr2GainMaxLabel = new QLabel("1.00");
         styled(m_nr2GainMaxLabel, valStyle);
@@ -977,7 +971,7 @@ QWidget* AetherDspWidget::buildNr2Page()
 
     // Gain floor (naturalness / musical-noise tradeoff)
     {
-        auto* lbl = new QLabel("Naturalness:");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Naturalness:"));
         styled(lbl, labelStyle);
         sliderGrid->addWidget(lbl, row, 0);
         m_nr2GainFloorSlider = new GuardedSlider(Qt::Horizontal);
@@ -997,9 +991,7 @@ QWidget* AetherDspWidget::buildNr2Page()
             });
         applyChromeSliderStyle(m_nr2GainFloorSlider);
         m_nr2GainFloorSlider->setToolTip(
-            "Minimum spectral gain. 0.00 permits the gain mask's full "
-            "suppression; higher values retain more broadband sound to reduce "
-            "metallic or musical artifacts.");
+            QCoreApplication::translate("AetherSDR::AetherDspWidget", "Minimum spectral gain. 0.00 permits the gain mask's full " "suppression; higher values retain more broadband sound to reduce " "metallic or musical artifacts."));
         sliderGrid->addWidget(m_nr2GainFloorSlider, row, 1);
         m_nr2GainFloorLabel = new QLabel("0.00");
         styled(m_nr2GainFloorLabel, valStyle);
@@ -1018,7 +1010,7 @@ QWidget* AetherDspWidget::buildNr2Page()
 
     // Gain Smooth
     {
-        auto* lbl = new QLabel("Smoothing:");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Smoothing:"));
         styled(lbl, labelStyle);
         sliderGrid->addWidget(lbl, row, 0);
         m_nr2SmoothSlider = new GuardedSlider(Qt::Horizontal);
@@ -1034,8 +1026,7 @@ QWidget* AetherDspWidget::buildNr2Page()
             });
         applyChromeSliderStyle(m_nr2SmoothSlider);
         m_nr2SmoothSlider->setToolTip(
-            "Temporal smoothing of the spectral gain mask. Higher values "
-            "change more slowly and can reduce musical artifacts.");
+            QCoreApplication::translate("AetherSDR::AetherDspWidget", "Temporal smoothing of the spectral gain mask. Higher values " "change more slowly and can reduce musical artifacts."));
         sliderGrid->addWidget(m_nr2SmoothSlider, row, 1);
         m_nr2SmoothLabel = new QLabel("0.85");
         styled(m_nr2SmoothLabel, valStyle);
@@ -1052,7 +1043,7 @@ QWidget* AetherDspWidget::buildNr2Page()
 
     // Q_SPP (voice threshold)
     {
-        m_nr2QsppTitleLabel = new QLabel("Threshold:");
+        m_nr2QsppTitleLabel = new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Threshold:"));
         styled(m_nr2QsppTitleLabel, labelStyle);
         sliderGrid->addWidget(m_nr2QsppTitleLabel, row, 0);
         m_nr2QsppSlider = new GuardedSlider(Qt::Horizontal);
@@ -1068,9 +1059,7 @@ QWidget* AetherDspWidget::buildNr2Page()
             });
         applyChromeSliderStyle(m_nr2QsppSlider);
         m_nr2QsppSlider->setToolTip(
-            "Speech-presence threshold used by the Linear and Gamma gain "
-            "methods. Lower values preserve quiet speech but may pass more "
-            "noise.");
+            QCoreApplication::translate("AetherSDR::AetherDspWidget", "Speech-presence threshold used by the Linear and Gamma gain " "methods. Lower values preserve quiet speech but may pass more " "noise."));
         sliderGrid->addWidget(m_nr2QsppSlider, row, 1);
         m_nr2QsppLabel = new QLabel("0.20");
         styled(m_nr2QsppLabel, valStyle);
@@ -1098,9 +1087,9 @@ QWidget* AetherDspWidget::buildNr2Page()
         m_nr2Post2NlevelSlider->setValue(
             static_cast<int>(std::lround(cfg.post2Nlevel * 100.0f)));
         m_nr2Post2NlevelSlider->setEnabled(cfg.post2Run);
-        m_nr2Post2NlevelSlider->setToolTip("How much noise is mixed back in. 0 injects nothing.");
+        m_nr2Post2NlevelSlider->setToolTip(QCoreApplication::translate("AetherSDR::AetherDspWidget", "How much noise is mixed back in. 0 injects nothing."));
         applyChromeSliderStyle(m_nr2Post2NlevelSlider);
-        auto* nlevelTitle = new QLabel("Fill level:");
+        auto* nlevelTitle = new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Fill level:"));
         styled(nlevelTitle, labelStyle);
         sliderGrid->addWidget(nlevelTitle, row, 0);
         sliderGrid->addWidget(m_nr2Post2NlevelSlider, row, 1);
@@ -1129,10 +1118,9 @@ QWidget* AetherDspWidget::buildNr2Page()
             static_cast<int>(std::lround(cfg.post2Factor * 100.0f)));
         m_nr2Post2FactorSlider->setEnabled(cfg.post2Run);
         m_nr2Post2FactorSlider->setToolTip(
-            "0 = the noise actually removed from this signal\n"
-            "1 = synthetic white noise");
+            QCoreApplication::translate("AetherSDR::AetherDspWidget", "0 = the noise actually removed from this signal\n" "1 = synthetic white noise"));
         applyChromeSliderStyle(m_nr2Post2FactorSlider);
-        auto* factorTitle = new QLabel("Fill character:");
+        auto* factorTitle = new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Fill character:"));
         styled(factorTitle, labelStyle);
         sliderGrid->addWidget(factorTitle, row, 0);
         sliderGrid->addWidget(m_nr2Post2FactorSlider, row, 1);
@@ -1162,11 +1150,9 @@ QWidget* AetherDspWidget::buildNr2Page()
             static_cast<int>(std::lround(cfg.post2TaperHz)));
         m_nr2Post2TaperSlider->setEnabled(cfg.post2Run);
         m_nr2Post2TaperSlider->setToolTip(
-            "Highest frequency the fill covers.\n"
-            "AUDIO ABOVE THIS IS REMOVED, so raise it for AM, FM or wide SSB.\n"
-            "2871 Hz matches WDSP's own default band.");
+            QCoreApplication::translate("AetherSDR::AetherDspWidget", "Highest frequency the fill covers.\n" "AUDIO ABOVE THIS IS REMOVED, so raise it for AM, FM or wide SSB.\n" "2871 Hz matches WDSP's own default band."));
         applyChromeSliderStyle(m_nr2Post2TaperSlider);
-        auto* taperTitle = styled(new QLabel("Fill bandwidth:"), labelStyle);
+        auto* taperTitle = styled(new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Fill bandwidth:")), labelStyle);
         sliderGrid->addWidget(taperTitle, row, 0);
         sliderGrid->addWidget(m_nr2Post2TaperSlider, row, 1);
         m_nr2Post2TaperLabel = styled(
@@ -1283,8 +1269,8 @@ QWidget* AetherDspWidget::buildNr4Page()
     }
 
     // Adaptive Noise checkbox + Reset Defaults icon on the same row.
-    m_nr4AdaptiveCheck = new QCheckBox("Adaptive Noise Estimation");
-    m_nr4AdaptiveCheck->setToolTip("Continuously re-estimates the noise floor as conditions change. Disable for stable environments.");
+    m_nr4AdaptiveCheck = new QCheckBox(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Adaptive Noise Estimation"));
+    m_nr4AdaptiveCheck->setToolTip(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Continuously re-estimates the noise floor as conditions change. Disable for stable environments."));
     m_nr4AdaptiveCheck->setChecked(true);
     connect(m_nr4AdaptiveCheck, &QCheckBox::toggled, this, [this](bool on) {
         auto& s = AppSettings::instance();
@@ -1314,14 +1300,14 @@ QWidget* AetherDspWidget::buildNr4Page()
     int row = 0;
 
     {
-        auto* lbl = new QLabel("Reduction (dB):");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Reduction (dB):"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(lbl, labelStyle);
         sliderGrid->addWidget(lbl, row, 0);
         m_nr4ReductionSlider = new GuardedSlider(Qt::Horizontal);
         m_nr4ReductionSlider->setRange(0, 400);
         m_nr4ReductionSlider->setValue(100);
         applyChromeSliderStyle(m_nr4ReductionSlider);
-        m_nr4ReductionSlider->setToolTip("Maximum noise reduction in dB. Higher values remove more noise but may affect speech.");
+        m_nr4ReductionSlider->setToolTip(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Maximum noise reduction in dB. Higher values remove more noise but may affect speech."));
         sliderGrid->addWidget(m_nr4ReductionSlider, row, 1);
         m_nr4ReductionLabel = new QLabel("10.0");
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_nr4ReductionLabel, valStyle);
@@ -1339,14 +1325,14 @@ QWidget* AetherDspWidget::buildNr4Page()
     }
 
     {
-        auto* lbl = new QLabel("Smoothing (%):");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Smoothing (%):"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(lbl, labelStyle);
         sliderGrid->addWidget(lbl, row, 0);
         m_nr4SmoothingSlider = new GuardedSlider(Qt::Horizontal);
         m_nr4SmoothingSlider->setRange(0, 100);
         m_nr4SmoothingSlider->setValue(0);
         applyChromeSliderStyle(m_nr4SmoothingSlider);
-        m_nr4SmoothingSlider->setToolTip("Time-domain smoothing of the noise estimate. Higher values produce steadier but slower reduction.");
+        m_nr4SmoothingSlider->setToolTip(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Time-domain smoothing of the noise estimate. Higher values produce steadier but slower reduction."));
         sliderGrid->addWidget(m_nr4SmoothingSlider, row, 1);
         m_nr4SmoothingLabel = new QLabel("0");
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_nr4SmoothingLabel, valStyle);
@@ -1363,14 +1349,14 @@ QWidget* AetherDspWidget::buildNr4Page()
     }
 
     {
-        auto* lbl = new QLabel("Whitening (%):");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Whitening (%):"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(lbl, labelStyle);
         sliderGrid->addWidget(lbl, row, 0);
         m_nr4WhiteningSlider = new GuardedSlider(Qt::Horizontal);
         m_nr4WhiteningSlider->setRange(0, 100);
         m_nr4WhiteningSlider->setValue(0);
         applyChromeSliderStyle(m_nr4WhiteningSlider);
-        m_nr4WhiteningSlider->setToolTip("Flattens the spectral shape of residual noise so it sounds more uniform.");
+        m_nr4WhiteningSlider->setToolTip(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Flattens the spectral shape of residual noise so it sounds more uniform."));
         sliderGrid->addWidget(m_nr4WhiteningSlider, row, 1);
         m_nr4WhiteningLabel = new QLabel("0");
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_nr4WhiteningLabel, valStyle);
@@ -1387,14 +1373,14 @@ QWidget* AetherDspWidget::buildNr4Page()
     }
 
     {
-        auto* lbl = new QLabel("Masking Depth:");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Masking Depth:"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(lbl, labelStyle);
         sliderGrid->addWidget(lbl, row, 0);
         m_nr4MaskingSlider = new GuardedSlider(Qt::Horizontal);
         m_nr4MaskingSlider->setRange(0, 100);
         m_nr4MaskingSlider->setValue(50);
         applyChromeSliderStyle(m_nr4MaskingSlider);
-        m_nr4MaskingSlider->setToolTip("Depth of spectral masking. Higher values suppress more noise in masked frequency regions.");
+        m_nr4MaskingSlider->setToolTip(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Depth of spectral masking. Higher values suppress more noise in masked frequency regions."));
         sliderGrid->addWidget(m_nr4MaskingSlider, row, 1);
         m_nr4MaskingLabel = new QLabel("0.50");
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_nr4MaskingLabel, valStyle);
@@ -1412,14 +1398,14 @@ QWidget* AetherDspWidget::buildNr4Page()
     }
 
     {
-        auto* lbl = new QLabel("Suppression:");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Suppression:"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(lbl, labelStyle);
         sliderGrid->addWidget(lbl, row, 0);
         m_nr4SuppressionSlider = new GuardedSlider(Qt::Horizontal);
         m_nr4SuppressionSlider->setRange(0, 100);
         m_nr4SuppressionSlider->setValue(50);
         applyChromeSliderStyle(m_nr4SuppressionSlider);
-        m_nr4SuppressionSlider->setToolTip("Overall suppression strength. Higher values apply more aggressive noise removal.");
+        m_nr4SuppressionSlider->setToolTip(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Overall suppression strength. Higher values apply more aggressive noise removal."));
         sliderGrid->addWidget(m_nr4SuppressionSlider, row, 1);
         m_nr4SuppressionLabel = new QLabel("0.50");
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_nr4SuppressionLabel, valStyle);
@@ -1476,7 +1462,7 @@ QWidget* AetherDspWidget::buildMnrPage()
     }
     {
         auto* row = new QHBoxLayout;
-        auto* lbl = new QLabel("Strength");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Strength"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(lbl, labelStyle);
         row->addWidget(lbl);
 
@@ -1488,7 +1474,7 @@ QWidget* AetherDspWidget::buildMnrPage()
         m_mnrStrengthSlider->setRange(0, 100);
         m_mnrStrengthSlider->setValue(100);
         applyChromeSliderStyle(m_mnrStrengthSlider);
-        m_mnrStrengthSlider->setToolTip("Adjust noise reduction aggressiveness (0 = bypass, 100 = maximum)");
+        m_mnrStrengthSlider->setToolTip(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Adjust noise reduction aggressiveness (0 = bypass, 100 = maximum)"));
         row->addWidget(m_mnrStrengthSlider, 1);
 
         m_mnrStrengthLabel = new QLabel("100%");
@@ -1506,8 +1492,7 @@ QWidget* AetherDspWidget::buildMnrPage()
         });
     }
 
-    auto* info = new QLabel("Smoothed minimum-statistics tracking learns steady background noise,\n"
-                            "then applies a shared Wiener mask that preserves stereo balance.");
+    auto* info = new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Smoothed minimum-statistics tracking learns steady background noise,\n" "then applies a shared Wiener mask that preserves stereo balance."));
     info->setWordWrap(true);
     AetherSDR::ThemeManager::instance().applyStyleSheet(info, "QLabel { color: {{color.text.secondary}}; font-size: 11px; }");
     body->addSpacing(8);
@@ -1536,9 +1521,7 @@ QWidget* AetherDspWidget::buildRn2Page()
     headerRow->addStretch(1);
     body->addLayout(headerRow);
     auto* lbl = new QLabel(
-        "RNNoise — open-source recurrent neural-network voice denoiser. "
-        "Removes stationary background noise (fans, hum, white-noise floor) "
-        "while preserving speech.  Lightweight and CPU-only.");
+        QCoreApplication::translate("AetherSDR::AetherDspWidget", "RNNoise — open-source recurrent neural-network voice denoiser. " "Removes stationary background noise (fans, hum, white-noise floor) " "while preserving speech.  Lightweight and CPU-only."));
     lbl->setWordWrap(true);
     lbl->setAlignment(Qt::AlignTop | Qt::AlignLeft);
     AetherSDR::ThemeManager::instance().applyStyleSheet(lbl, "QLabel { color: {{color.text.secondary}}; font-size: 12px; }");
@@ -1563,7 +1546,7 @@ QWidget* AetherDspWidget::buildRn2Page()
     // as the receiver going dead rather than quiet. Retaining a slice of the
     // original spectrum leaves a constant floor under the speech. Default 0 is
     // RN2's behavior since it shipped, so nothing changes until it is asked for.
-    auto* dryTitle = new QLabel("Noise Floor");
+    auto* dryTitle = new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Noise Floor"));
     grid->addWidget(dryTitle, 0, 0);
     m_rn2DryMixSlider = new QSlider(Qt::Horizontal);
     m_rn2DryMixSlider->setObjectName(QStringLiteral("rn2DryMixSlider"));
@@ -1577,10 +1560,7 @@ QWidget* AetherDspWidget::buildRn2Page()
         Rn2SettingsModel::instance().config().rxDryMix * 100.0f + 0.5f));
     applyChromeSliderStyle(m_rn2DryMixSlider);
     m_rn2DryMixSlider->setToolTip(
-        "How much of the original signal RN2 leaves under the denoised audio.\n"
-        "0% = full suppression (default) — silent between phrases\n"
-        "10–20% = a steady, quiet noise floor so the receiver still sounds live\n\n"
-        "Affects received audio only; the transmit denoiser is unchanged.");
+        QCoreApplication::translate("AetherSDR::AetherDspWidget", "How much of the original signal RN2 leaves under the denoised audio.\n" "0% = full suppression (default) — silent between phrases\n" "10–20% = a steady, quiet noise floor so the receiver still sounds live\n\n" "Affects received audio only; the transmit denoiser is unchanged."));
     grid->addWidget(m_rn2DryMixSlider, 0, 1);
     m_rn2DryMixLabel = new QLabel(
         QString::number(m_rn2DryMixSlider->value()) + QStringLiteral("%"));
@@ -1627,7 +1607,7 @@ void AetherDspWidget::updateBnrStatus()
             const QString green = AetherSDR::ThemeManager::instance()
                                       .value(QStringLiteral("color.accent.success"));
             m_bnrAfxStatus->setText(
-                QStringLiteral("<span style='color:%1;'>● Active</span>").arg(green));
+                QCoreApplication::translate("AetherSDR::AetherDspWidget", "<span style='color:%1;'>● Active</span>").arg(green));
         } else {
             m_bnrAfxStatus->setText(installed
                                         ? (updatable ? QStringLiteral("Installed — update available")
@@ -1653,7 +1633,7 @@ void AetherDspWidget::updateBnrStatus()
             if (NvidiaAfxPack::isAfxCapableGpu()) {
                 m_bnrAfxDownloadBtn->setText(tr("No pack for this GPU"));
                 m_bnrAfxDownloadBtn->setToolTip(
-                    QStringLiteral("No BNR pack for your GPU (%1) yet — use DFNR.")
+                    QCoreApplication::translate("AetherSDR::AetherDspWidget", "No BNR pack for your GPU (%1) yet — use DFNR.")
                         .arg(NvidiaAfxPack::detectArch()));
             }
         }
@@ -1689,7 +1669,7 @@ void AetherDspWidget::updateBnrStatus()
     }
 #else
     if (m_bnrAfxStatus)
-        m_bnrAfxStatus->setText(QStringLiteral("Not available in this build"));
+        m_bnrAfxStatus->setText(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Not available in this build"));
     clearBnrRows();
 #endif
 }
@@ -1751,8 +1731,7 @@ QWidget* AetherDspWidget::buildBnrPage()
     headerRow->addStretch(1);
     body->addLayout(headerRow);
 
-    auto* info = new QLabel("GPU-accelerated AI noise removal (NVIDIA Maxine) — "
-                            "runs in-process on a local NVIDIA GPU.");
+    auto* info = new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "GPU-accelerated AI noise removal (NVIDIA Maxine) — " "runs in-process on a local NVIDIA GPU."));
     info->setWordWrap(true);
     AetherSDR::ThemeManager::instance().applyStyleSheet(info, "QLabel { color: {{color.text.secondary}}; font-size: 12px; }");
     body->addWidget(info);
@@ -1762,33 +1741,32 @@ QWidget* AetherDspWidget::buildBnrPage()
     g->setColumnStretch(1, 1);
 
     // Status (row 0 — above the intensity line)
-    g->addWidget(new QLabel("Status"), 0, 0);
+    g->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Status")), 0, 0);
     m_bnrAfxStatus = new QLabel;
     m_bnrAfxStatus->setAccessibleName(tr("BNR status"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_bnrAfxStatus, "QLabel { color: {{color.text.secondary}}; font-size: 11px; }");
     g->addWidget(m_bnrAfxStatus, 0, 1);
 
     // Intensity (row 1)
-    g->addWidget(new QLabel("Intensity"), 1, 0);
+    g->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Intensity")), 1, 0);
     m_bnrAfxIntensitySlider = new QSlider(Qt::Horizontal);
     m_bnrAfxIntensitySlider->setRange(0, 100);
     m_bnrAfxIntensitySlider->setValue(static_cast<int>(NvidiaBnrSettings::intensity() * 100));
     applyChromeSliderStyle(m_bnrAfxIntensitySlider);
     m_bnrAfxIntensitySlider->setAccessibleName(tr("BNR intensity"));
     m_bnrAfxIntensitySlider->setAccessibleDescription(tr("Denoising strength, 0 = passthrough, 100 = maximum."));
-    m_bnrAfxIntensitySlider->setToolTip("Denoising strength (0 = passthrough, 100 = max).");
+    m_bnrAfxIntensitySlider->setToolTip(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Denoising strength (0 = passthrough, 100 = max)."));
     g->addWidget(m_bnrAfxIntensitySlider, 1, 1);
     m_bnrAfxIntensityLabel = new QLabel(QString::number(m_bnrAfxIntensitySlider->value()));
     m_bnrAfxIntensityLabel->setFixedWidth(40);
     g->addWidget(m_bnrAfxIntensityLabel, 1, 2);
 
     // Download button — created here, placed at the bottom-left of the page below.
-    m_bnrAfxDownloadBtn = new QPushButton("Download");
+    m_bnrAfxDownloadBtn = new QPushButton(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Download"));
     m_bnrAfxDownloadBtn->setAccessibleName(tr("Download BNR runtime"));
     m_bnrAfxDownloadBtn->setAccessibleDescription(tr("Download the NVIDIA AFX runtime and denoiser model "
                                                      "for this GPU into the app cache (one-time, ~1 GB)."));
-    m_bnrAfxDownloadBtn->setToolTip("Download the NVIDIA AFX runtime + denoiser model "
-                                    "for this GPU into the app's cache (one-time).");
+    m_bnrAfxDownloadBtn->setToolTip(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Download the NVIDIA AFX runtime + denoiser model " "for this GPU into the app's cache (one-time)."));
     connect(m_bnrAfxIntensitySlider, &QSlider::valueChanged, this, [this](int v) {
         m_bnrAfxIntensityLabel->setText(QString::number(v));
         const float r = v / 100.0f;
@@ -1841,7 +1819,7 @@ QWidget* AetherDspWidget::buildBnrPage()
         QStringList names;
         for (const auto& c : comps) names << c.name;
         rebuildBnrRows(names);
-        if (m_bnrAfxStatus) m_bnrAfxStatus->setText(QStringLiteral("Downloading…"));
+        if (m_bnrAfxStatus) m_bnrAfxStatus->setText(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Downloading…"));
         if (m_bnrAfxDownloadBtn) m_bnrAfxDownloadBtn->setEnabled(false);
     });
     connect(m_bnrAfxPack, &NvidiaAfxPack::componentProgress, this,
@@ -1853,7 +1831,7 @@ QWidget* AetherDspWidget::buildBnrPage()
         setBnrRowDetail(i, info.version, info.sha256, info.bytes);
     });
     connect(m_bnrAfxPack, &NvidiaAfxPack::finished, this, [this](bool ok, const QString& msg) {
-        if (!ok && m_bnrAfxStatus) m_bnrAfxStatus->setText(QStringLiteral("Failed: %1").arg(msg));
+        if (!ok && m_bnrAfxStatus) m_bnrAfxStatus->setText(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Failed: %1").arg(msg));
         updateBnrStatus();
     });
     connect(m_bnrAfxDownloadBtn, &QPushButton::clicked, this, [this]() {
@@ -1915,7 +1893,7 @@ void AetherDspWidget::rebuildBnrRows(const QStringList& names)
         r.bar->setValue(0);
         // Status text as a transparent overlay so its 10px left pad doesn't inset
         // the chunk (QProgressBar padding would push the fill in too).
-        r.barText = new QLabel(QStringLiteral("queued"), r.bar);
+        r.barText = new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "queued"), r.bar);
         AetherSDR::ThemeManager::instance().applyStyleSheet(r.barText,
             "QLabel { padding-left: 10px; background: transparent;"
             " color: {{color.text.primary}}; }");
@@ -2071,14 +2049,7 @@ QWidget* AetherDspWidget::buildNnrPage()
     body->addLayout(headerRow);
 
     auto* info = new QLabel(
-        "Neural noise reduction trained on off-air HF: over a hundred noise "
-        "recordings from real receivers, with speech put through an SSB "
-        "transmit chain before mixing. Voice modes only — it treats a steady "
-        "carrier as noise and removes it.\n\n"
-        "Runs after the AGC, so set the AGC threshold as far above the noise "
-        "floor as is practical. An AGC riding the noise floor moves the level "
-        "faster than this model's own 2-second level tracker follows, and the "
-        "result sounds worse than no noise reduction at all.");
+        QCoreApplication::translate("AetherSDR::AetherDspWidget", "Neural noise reduction trained on off-air HF: over a hundred noise " "recordings from real receivers, with speech put through an SSB " "transmit chain before mixing. Voice modes only — it treats a steady " "carrier as noise and removes it.\n\n" "Runs after the AGC, so set the AGC threshold as far above the noise " "floor as is practical. An AGC riding the noise floor moves the level " "faster than this model's own 2-second level tracker follows, and the " "result sounds worse than no noise reduction at all."));
     info->setWordWrap(true);
     AetherSDR::ThemeManager::instance().applyStyleSheet(
         info, "QLabel { color: {{color.text.secondary}}; font-size: 12px; }");
@@ -2104,7 +2075,7 @@ QWidget* AetherDspWidget::buildNnrPage()
     // MORE of the genuine received noise in place. That is the right answer on
     // a weak signal, and the tooltip says so, because "more is better" is the
     // wrong instinct here.
-    grid->addWidget(new QLabel("Strength:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Strength:")), row, 0);
     m_nnrStrengthSlider = new MarkedSlider(Nnr::maskFloorMarkerPosition());
     m_nnrStrengthSlider->setObjectName(QStringLiteral("nnrStrengthSlider"));
     m_nnrStrengthSlider->setAccessibleName(tr("NNR strength"));
@@ -2114,9 +2085,7 @@ QWidget* AetherDspWidget::buildNnrPage()
     m_nnrStrengthSlider->setValue(NnrSettings::strength());
     applyChromeSliderStyle(m_nnrStrengthSlider);
     m_nnrStrengthSlider->setToolTip(
-        "How much of the received noise NNR may remove.\n"
-        "Lower leaves more of the real band noise in place, which often makes\n"
-        "a weak signal easier to follow — the mark is WDSP's default.");
+        QCoreApplication::translate("AetherSDR::AetherDspWidget", "How much of the received noise NNR may remove.\n" "Lower leaves more of the real band noise in place, which often makes\n" "a weak signal easier to follow — the mark is WDSP's default."));
     grid->addWidget(m_nnrStrengthSlider, row, 1);
     m_nnrStrengthLabel = new QLabel(QString::number(m_nnrStrengthSlider->value()));
     m_nnrStrengthLabel->setFixedWidth(40);
@@ -2136,7 +2105,7 @@ QWidget* AetherDspWidget::buildNnrPage()
     // Model — both are compiled in, so this is a CPU budget choice rather than
     // an availability one. Premium costs roughly twice the processor time for
     // about half a dB; the engine reports back which slot actually took.
-    grid->addWidget(new QLabel("Model:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Model:")), row, 0);
     {
         auto* modelRow = new QHBoxLayout;
         modelRow->setContentsMargins(0, 0, 0, 0);
@@ -2150,9 +2119,8 @@ QWidget* AetherDspWidget::buildNnrPage()
             b->setAccessibleName(QString::fromLatin1(kModelNames[i])
                                  + QStringLiteral(" neural noise reduction model"));
             b->setToolTip(i == 0
-                ? QStringLiteral("Standard — the default. About 13% of one CPU core.")
-                : QStringLiteral("Premium — measurably better at poor signal-to-noise,\n"
-                                 "and about twice the CPU. Not suitable for a Pi."));
+                ? QCoreApplication::translate("AetherSDR::AetherDspWidget", "Standard — the default. About 13% of one CPU core.")
+                : QCoreApplication::translate("AetherSDR::AetherDspWidget", "Premium — measurably better at poor signal-to-noise,\n" "and about twice the CPU. Not suitable for a Pi."));
             b->setAccessibleDescription(b->toolTip());
             m_nnrModelGroup->addButton(b, i);
             modelRow->addWidget(b);
@@ -2231,7 +2199,7 @@ QWidget* AetherDspWidget::buildNnrPage()
                              "if an active AGC makes the output pump.")
             : QString();
         c.slider->setToolTip(
-            QStringLiteral("%1 %2 — WDSP's default is %3%4. The mark is that value.")
+            QCoreApplication::translate("AetherSDR::AetherDspWidget", "%1 %2 — WDSP's default is %3%4. The mark is that value.")
                 .arg(QString::fromLatin1(c.title).remove(QLatin1Char(':')))
                 .arg(QString::fromLatin1(c.spec->unit).isEmpty()
                          ? QString() : QStringLiteral("(%1)").arg(QString::fromLatin1(c.spec->unit)))
@@ -2287,11 +2255,9 @@ QWidget* AetherDspWidget::buildDfnrPage()
 
     auto& s = AppSettings::instance();
 
-    auto* info = new QLabel("AI-powered speech enhancement — higher fidelity than RNNoise "
-                            "in high-noise HF environments. CPU-only, 10 ms latency, 48 kHz.");
+    auto* info = new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "AI-powered speech enhancement — higher fidelity than RNNoise " "in high-noise HF environments. CPU-only, 10 ms latency, 48 kHz."));
 #ifndef HAVE_DFNR
-    info->setText("DFNR is unavailable in this build. Set up the platform "
-                  "DeepFilterNet library and rebuild AetherSDR to enable it.");
+    info->setText(QCoreApplication::translate("AetherSDR::AetherDspWidget", "DFNR is unavailable in this build. Set up the platform " "DeepFilterNet library and rebuild AetherSDR to enable it."));
     info->setToolTip(kDfnrUnavailableToolTip);
 #endif
     info->setWordWrap(true);
@@ -2318,7 +2284,7 @@ QWidget* AetherDspWidget::buildDfnrPage()
         headerRow->addWidget(dfnrResetBtn);
     }
 
-    auto* attenTitle = new QLabel("Attenuation Limit");
+    auto* attenTitle = new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Attenuation Limit"));
     grid->addWidget(attenTitle, 1, 0);
     m_dfnrAttenSlider = new QSlider(Qt::Horizontal);
     m_dfnrAttenSlider->setObjectName(QStringLiteral("dfnrAttenLimitSlider"));
@@ -2328,12 +2294,7 @@ QWidget* AetherDspWidget::buildDfnrPage()
     m_dfnrAttenSlider->setRange(0, 100);
     m_dfnrAttenSlider->setValue(static_cast<int>(s.value("DfnrAttenLimit", "100").toFloat()));
     applyChromeSliderStyle(m_dfnrAttenSlider);
-    m_dfnrAttenSlider->setToolTip("Maximum noise attenuation in dB.\n"
-                                   "0 dB = passthrough (no denoising)\n"
-                                   "100 dB = maximum noise removal\n\n"
-                                   "For weak signals: 20–30 dB\n"
-                                   "For casual listening: 40–60 dB\n"
-                                   "For strong signals: 80–100 dB");
+    m_dfnrAttenSlider->setToolTip(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Maximum noise attenuation in dB.\n" "0 dB = passthrough (no denoising)\n" "100 dB = maximum noise removal\n\n" "For weak signals: 20–30 dB\n" "For casual listening: 40–60 dB\n" "For strong signals: 80–100 dB"));
 #ifndef HAVE_DFNR
     attenTitle->setEnabled(false);
     attenTitle->setToolTip(kDfnrUnavailableToolTip);
@@ -2361,7 +2322,7 @@ QWidget* AetherDspWidget::buildDfnrPage()
         emit dfnrAttenLimitChanged(db);
     });
 
-    auto* betaTitle = new QLabel("Post-Filter Beta");
+    auto* betaTitle = new QLabel(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Post-Filter Beta"));
     grid->addWidget(betaTitle, 2, 0);
     m_dfnrBetaSlider = new QSlider(Qt::Horizontal);
     m_dfnrBetaSlider->setObjectName(QStringLiteral("dfnrPostFilterBetaSlider"));
@@ -2371,10 +2332,7 @@ QWidget* AetherDspWidget::buildDfnrPage()
     m_dfnrBetaSlider->setRange(0, 30);
     m_dfnrBetaSlider->setValue(static_cast<int>(s.value("DfnrPostFilterBeta", "0.0").toFloat() * 100));
     applyChromeSliderStyle(m_dfnrBetaSlider);
-    m_dfnrBetaSlider->setToolTip("Post-filter strength for additional noise suppression.\n"
-                                  "0 = disabled (default)\n"
-                                  "0.05–0.15 = subtle additional filtering\n"
-                                  "0.15–0.30 = aggressive post-processing");
+    m_dfnrBetaSlider->setToolTip(QCoreApplication::translate("AetherSDR::AetherDspWidget", "Post-filter strength for additional noise suppression.\n" "0 = disabled (default)\n" "0.05–0.15 = subtle additional filtering\n" "0.15–0.30 = aggressive post-processing"));
 #ifndef HAVE_DFNR
     betaTitle->setEnabled(false);
     betaTitle->setToolTip(kDfnrUnavailableToolTip);

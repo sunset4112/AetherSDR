@@ -23,6 +23,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -340,7 +341,7 @@ AgcCalibrationDialog::AgcCalibrationDialog(RadioModel* radio,
     m_targetRow = new QWidget(this);
     auto* targetLayout = new QHBoxLayout(m_targetRow);
     targetLayout->setContentsMargins(0, 0, 0, 0);
-    targetLayout->addWidget(new QLabel(QStringLiteral("Target audio noise (dB):"), m_targetRow));
+    targetLayout->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::AgcCalibrationDialog", "Target audio noise (dB):"), m_targetRow));
     m_targetSpin = new QDoubleSpinBox(m_targetRow);
     m_targetSpin->setRange(-80.0, 0.0);
     m_targetSpin->setSingleStep(1.0);
@@ -354,8 +355,8 @@ AgcCalibrationDialog::AgcCalibrationDialog(RadioModel* radio,
     });
 
     auto* buttons = new QHBoxLayout;
-    m_startStopBtn = new QPushButton(QStringLiteral("Auto Sweep"), this);
-    m_applyBtn = new QPushButton(QStringLiteral("Apply"), this);
+    m_startStopBtn = new QPushButton(QCoreApplication::translate("AetherSDR::AgcCalibrationDialog", "Auto Sweep"), this);
+    m_applyBtn = new QPushButton(QCoreApplication::translate("AetherSDR::AgcCalibrationDialog", "Apply"), this);
     m_applyBtn->setEnabled(false);
     buttons->addWidget(m_startStopBtn);
     buttons->addStretch(1);
@@ -363,8 +364,7 @@ AgcCalibrationDialog::AgcCalibrationDialog(RadioModel* radio,
     body->addLayout(buttons);
 
     m_hintLabel = new QLabel(
-        QStringLiteral("Tune to a clear spot, then Auto Sweep — or move the AGC-T "
-                       "slider and watch where the noise bends."), this);
+        QCoreApplication::translate("AetherSDR::AgcCalibrationDialog", "Tune to a clear spot, then Auto Sweep — or move the AGC-T " "slider and watch where the noise bends."), this);
     m_hintLabel->setProperty("agcRole", QStringLiteral("hint"));
     m_hintLabel->setWordWrap(true);
     body->addWidget(m_hintLabel);
@@ -666,9 +666,7 @@ void AgcCalibrationDialog::updateModeUi()
                  "calibration — NR crushes the noise floor the knee detector is "
                  "looking for."));
     } else if (m_hintLabel) {
-        m_hintLabel->setText(QStringLiteral(
-            "Tune to a clear spot, then Auto Sweep — or move the AGC-T "
-            "slider and watch where the noise bends."));
+        m_hintLabel->setText(QCoreApplication::translate("AetherSDR::AgcCalibrationDialog", "Tune to a clear spot, then Auto Sweep — or move the AGC-T " "slider and watch where the noise bends."));
     }
 
     // Update the audio source label regardless of slice state.
@@ -700,13 +698,12 @@ void AgcCalibrationDialog::updateModeUi()
     }
 
     if (!m_slice) {
-        m_modeLabel->setText(QStringLiteral("No active slice."));
+        m_modeLabel->setText(QCoreApplication::translate("AetherSDR::AgcCalibrationDialog", "No active slice."));
         m_startStopBtn->setEnabled(false);
         return;
     }
     if (externalReceive) {
-        m_modeLabel->setText(QStringLiteral(
-            "AGC-T calibration is available for Flex receive only."));
+        m_modeLabel->setText(QCoreApplication::translate("AetherSDR::AgcCalibrationDialog", "AGC-T calibration is available for Flex receive only."));
         m_startStopBtn->setEnabled(false);
         return;
     }
@@ -814,17 +811,17 @@ void AgcCalibrationDialog::onStarted(AgcTCalibrator::Strategy strategy, int orig
 {
     Q_UNUSED(originalValue);
     m_curve->setStrategy(strategy);
-    m_startStopBtn->setText(QStringLiteral("Stop"));
+    m_startStopBtn->setText(QCoreApplication::translate("AetherSDR::AgcCalibrationDialog", "Stop"));
     m_applyBtn->setEnabled(false);
     m_recShowsRecommendation = false;
-    m_recLabel->setText(QStringLiteral("Sweeping…"));
+    m_recLabel->setText(QCoreApplication::translate("AetherSDR::AgcCalibrationDialog", "Sweeping…"));
 }
 
 void AgcCalibrationDialog::onProgress(int currentValue, int percent)
 {
     m_curve->setCurrentValue(currentValue);
     m_recShowsRecommendation = false;
-    m_recLabel->setText(QStringLiteral("Sweeping… %1%").arg(percent));
+    m_recLabel->setText(QCoreApplication::translate("AetherSDR::AgcCalibrationDialog", "Sweeping… %1%").arg(percent));
 }
 
 void AgcCalibrationDialog::onPointAdded(int value, float rmsDb)
@@ -839,8 +836,8 @@ void AgcCalibrationDialog::onRecommendation(int value, bool isKnee)
     m_curve->setRecommended(value, isKnee);
     m_recShowsRecommendation = true;
     m_recLabel->setText(isKnee
-        ? QStringLiteral("Recommended AGC-T (knee): %1").arg(value)
-        : QStringLiteral("Recommended AGC-T (target): %1").arg(value));
+        ? QCoreApplication::translate("AetherSDR::AgcCalibrationDialog", "Recommended AGC-T (knee): %1").arg(value)
+        : QCoreApplication::translate("AetherSDR::AgcCalibrationDialog", "Recommended AGC-T (target): %1").arg(value));
     if (!m_engine.isRunning()) {
         m_applyBtn->setEnabled(true);
     }
@@ -849,11 +846,10 @@ void AgcCalibrationDialog::onRecommendation(int value, bool isKnee)
 void AgcCalibrationDialog::onQuietSpot(bool quiet, float marginDb)
 {
     if (quiet) {
-        m_quietLabel->setText(QStringLiteral("✓ Quiet spot (signal %1 dB over floor).")
+        m_quietLabel->setText(QCoreApplication::translate("AetherSDR::AgcCalibrationDialog", "✓ Quiet spot (signal %1 dB over floor).")
                                   .arg(marginDb, 0, 'f', 1));
     } else {
-        m_quietLabel->setText(QStringLiteral("⚠ Signal in passband (%1 dB over floor) "
-                                             "— tune to a clear spot for best results.")
+        m_quietLabel->setText(QCoreApplication::translate("AetherSDR::AgcCalibrationDialog", "⚠ Signal in passband (%1 dB over floor) " "— tune to a clear spot for best results.")
                                   .arg(marginDb, 0, 'f', 1));
     }
 }
@@ -863,13 +859,13 @@ void AgcCalibrationDialog::onFinished(bool applied)
     // Sweep finished — rewire so the manual slider path keeps receiving audio.
     rewireAudioSource();
 
-    m_startStopBtn->setText(QStringLiteral("Auto Sweep"));
+    m_startStopBtn->setText(QCoreApplication::translate("AetherSDR::AgcCalibrationDialog", "Auto Sweep"));
     if (applied) {
         m_applyBtn->setEnabled(false);
         m_recShowsRecommendation = false;
         m_recLabel->setText(m_engine.hasRecommendation()
-            ? QStringLiteral("Applied AGC-T = %1.").arg(m_engine.recommendedValue())
-            : QStringLiteral("Applied."));
+            ? QCoreApplication::translate("AetherSDR::AgcCalibrationDialog", "Applied AGC-T = %1.").arg(m_engine.recommendedValue())
+            : QCoreApplication::translate("AetherSDR::AgcCalibrationDialog", "Applied."));
     } else if (m_engine.hasRecommendation()) {
         // Sweep done; recommendation applied to the radio but not yet confirmed.
         m_applyBtn->setEnabled(true);

@@ -42,6 +42,7 @@
 #include <algorithm>
 #include <cmath>
 #include <memory>
+#include <QCoreApplication>
 
 namespace {
 // Normalizes a callsign before a "calling me?" comparison. Applied to BOTH
@@ -353,7 +354,7 @@ void MainWindow::wireSpotSubsystem()
 
     connect(m_eibiClient, &EibiClient::fetchFailed,
             this, [this](const QString& err) {
-        statusBar()->showMessage(QStringLiteral("EiBi schedule download failed: %1").arg(err), 5000);
+        statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "EiBi schedule download failed: %1").arg(err), 5000);
     });
 
     // Construct each client's sockets/timers on the SpotClients thread (#1929).

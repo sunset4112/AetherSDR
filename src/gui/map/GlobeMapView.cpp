@@ -44,6 +44,7 @@
 #include <cmath>
 #include <functional>
 #include <limits>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -239,7 +240,7 @@ GlobeMapView::GlobeMapView(QWidget* parent)
             });
 
     m_attribution = new QLabel(
-        QStringLiteral("© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors"), this);
+        QCoreApplication::translate("AetherSDR::GlobeMapView", "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors"), this);
     m_attribution->setObjectName(QStringLiteral("globeMapAttribution"));
     m_attribution->setOpenExternalLinks(true);
     m_legend = new QLabel(this);

@@ -27,6 +27,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -159,10 +160,10 @@ void TokenEditorWidget::buildHeaderRow(QVBoxLayout* root)
 void TokenEditorWidget::buildTypeRow(QVBoxLayout* root)
 {
     auto* row = new QHBoxLayout;
-    m_typeLabel = new QLabel(QStringLiteral("Type:"), this);
+    m_typeLabel = new QLabel(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "Type:"), this);
     row->addWidget(m_typeLabel);
-    m_typeFlat     = new QRadioButton(QStringLiteral("Flat color"), this);
-    m_typeGradient = new QRadioButton(QStringLiteral("Gradient"),    this);
+    m_typeFlat     = new QRadioButton(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "Flat color"), this);
+    m_typeGradient = new QRadioButton(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "Gradient"),    this);
     m_typeGroup    = new QButtonGroup(this);
     m_typeGroup->addButton(m_typeFlat,     0);
     m_typeGroup->addButton(m_typeGradient, 1);
@@ -186,7 +187,7 @@ QWidget* TokenEditorWidget::buildColorGroup()
     // Force the label to the same height as the gradient column's
     // label-row (which contains 22 px tool buttons), so the two
     // headers line up exactly across columns.
-    m_colorGroupLabel = new QLabel(QStringLiteral("<b>Color</b>"), group);
+    m_colorGroupLabel = new QLabel(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "<b>Color</b>"), group);
     m_colorGroupLabel->setFixedHeight(22);
     lay->addWidget(m_colorGroupLabel);
     m_colorPicker = new CompactColorPicker(group);
@@ -202,7 +203,7 @@ QWidget* TokenEditorWidget::buildColorGroup()
 
 void TokenEditorWidget::buildFontGroup(QVBoxLayout* root)
 {
-    m_fontGroupLabel = new QLabel(QStringLiteral("<b>Font</b>"), this);
+    m_fontGroupLabel = new QLabel(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "<b>Font</b>"), this);
     root->addWidget(m_fontGroupLabel);
 
     auto* row = new QHBoxLayout;
@@ -316,11 +317,11 @@ QWidget* TokenEditorWidget::buildGradientGroup()
     auto* labelRow = new QHBoxLayout;
     labelRow->setSpacing(4);
     labelRow->setContentsMargins(0, 0, 0, 0);
-    m_gradGroupLabel = new QLabel(QStringLiteral("<b>Gradient stops</b>"), group);
+    m_gradGroupLabel = new QLabel(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "<b>Gradient stops</b>"), group);
     m_gradGroupLabel->setFixedHeight(22);
     labelRow->addWidget(m_gradGroupLabel);
     labelRow->addStretch(1);
-    auto* angleLabel = new QLabel(QStringLiteral("Angle:"), group);
+    auto* angleLabel = new QLabel(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "Angle:"), group);
     labelRow->addWidget(angleLabel);
     m_gradAngleSpin = new QSpinBox(group);
     m_gradAngleSpin->setRange(0, 360);
@@ -331,14 +332,11 @@ QWidget* TokenEditorWidget::buildGradientGroup()
     m_gradAddBtn = new QToolButton(group);
     m_gradAddBtn->setText(QStringLiteral("+"));
     m_gradAddBtn->setFixedSize(22, 22);
-    m_gradAddBtn->setToolTip(QStringLiteral(
-        "Add a stop between the selected one and the next, or at the "
-        "midpoint of the gradient if nothing is selected."));
+    m_gradAddBtn->setToolTip(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "Add a stop between the selected one and the next, or at the " "midpoint of the gradient if nothing is selected."));
     m_gradDelBtn = new QToolButton(group);
     m_gradDelBtn->setText(QStringLiteral("−"));
     m_gradDelBtn->setFixedSize(22, 22);
-    m_gradDelBtn->setToolTip(QStringLiteral(
-        "Remove the selected stop.  Refuses below two stops."));
+    m_gradDelBtn->setToolTip(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "Remove the selected stop.  Refuses below two stops."));
     labelRow->addWidget(m_gradAddBtn);
     labelRow->addWidget(m_gradDelBtn);
     lay->addLayout(labelRow);
@@ -398,7 +396,7 @@ QWidget* TokenEditorWidget::buildGradientGroup()
 
 void TokenEditorWidget::buildRecentColorsGrid(QVBoxLayout* lay, QWidget* group)
 {
-    auto* label = new QLabel(QStringLiteral("<i>Recent colors</i>"), group);
+    auto* label = new QLabel(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "<i>Recent colors</i>"), group);
     label->setStyleSheet(QStringLiteral("QLabel { color: #8ea8c0; }"));
     lay->addWidget(label);
 
@@ -411,7 +409,7 @@ void TokenEditorWidget::buildRecentColorsGrid(QVBoxLayout* lay, QWidget* group)
         b->setFixedSize(28, 24);
         b->setIconSize(QSize(28, 24));
         b->setAutoRaise(false);
-        b->setToolTip(QStringLiteral("Empty slot"));
+        b->setToolTip(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "Empty slot"));
         b->setContextMenuPolicy(Qt::CustomContextMenu);
         // Transparent button frame so the icon (a rounded swatch
         // matching the hex swatch) is the only thing the user sees.
@@ -519,7 +517,7 @@ void TokenEditorWidget::refreshRecentButtons()
             // swatches but filled with a dim background tone.
             const QColor empty(0x1a, 0x22, 0x30);
             b->setIcon(QIcon(makeRecentSwatchPixmap(empty, kSwatchSz)));
-            b->setToolTip(QStringLiteral("Empty slot"));
+            b->setToolTip(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "Empty slot"));
             b->setEnabled(false);
         }
     }
@@ -557,22 +555,16 @@ void TokenEditorWidget::buildButtonRow(QVBoxLayout* root)
     //   OK     → font row    (buildFontGroup())
     // No layout is added here; this function exists only to keep the
     // construction + signal wiring of all three buttons in one place.
-    m_resetBtn = new QPushButton(QStringLiteral("Reset to default"), this);
+    m_resetBtn = new QPushButton(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "Reset to default"), this);
     m_resetBtn->setEnabled(false);
-    m_resetBtn->setToolTip(QStringLiteral(
-        "Restore this token's controls to its canonical value from the "
-        "bundled Default Dark theme.  Buffered locally — click OK to "
-        "commit, Cancel to back out."));
-    m_cancelBtn = new QPushButton(QStringLiteral("Cancel"), this);
+    m_resetBtn->setToolTip(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "Restore this token's controls to its canonical value from the " "bundled Default Dark theme.  Buffered locally — click OK to " "commit, Cancel to back out."));
+    m_cancelBtn = new QPushButton(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "Cancel"), this);
     m_okBtn     = new QPushButton(QStringLiteral("OK"),     this);
     m_okBtn->setDefault(true);
     m_cancelBtn->setEnabled(false);
     m_okBtn->setEnabled(false);
-    m_cancelBtn->setToolTip(QStringLiteral(
-        "Discard local edits and reload from the active theme's saved values."));
-    m_okBtn->setToolTip(QStringLiteral(
-        "Commit the current values to the theme.  The rest of the app "
-        "re-themes once when you click this, not on every drag."));
+    m_cancelBtn->setToolTip(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "Discard local edits and reload from the active theme's saved values."));
+    m_okBtn->setToolTip(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "Commit the current values to the theme.  The rest of the app " "re-themes once when you click this, not on every drag."));
 
     connect(m_resetBtn,  &QPushButton::clicked, this, &TokenEditorWidget::onResetClicked);
     connect(m_okBtn,     &QPushButton::clicked, this, &TokenEditorWidget::onOkClicked);
@@ -757,8 +749,7 @@ void TokenEditorWidget::setToken(const QString& key)
     m_cancelBtn->setEnabled(false);
 
     if (key.isEmpty()) {
-        m_header->setText(QStringLiteral(
-            "<i>Click a token in the list below to edit it here.</i>"));
+        m_header->setText(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "<i>Click a token in the list below to edit it here.</i>"));
         m_target = TargetNone;
         // Clear the gradient list so the "Gradient stops" group doesn't
         // show stale rows when nothing is selected.
@@ -831,7 +822,7 @@ void TokenEditorWidget::onColorPickerChanged(const QColor& c)
         if (auto* item = m_gradStopList->item(sel)) {
             item->setIcon(stopSwatchIcon(c));
             const auto& s = m_gradientBuf.stops[sel];
-            item->setText(QStringLiteral("%1  at %2  %3")
+            item->setText(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "%1  at %2  %3")
                               .arg(sel, 2, 10, QChar('0'))
                               .arg(QString::number(s.at, 'f', 4), -8)
                               .arg(colorToTokenHex(c)));
@@ -955,7 +946,7 @@ void TokenEditorWidget::onGradientStopMoved(int index, qreal newAt)
     m_gradStrip->setGradient(m_gradientBuf);
     if (auto* item = m_gradStopList->item(index)) {
         const auto& s = m_gradientBuf.stops[index];
-        item->setText(QStringLiteral("%1  at %2  %3")
+        item->setText(QCoreApplication::translate("AetherSDR::TokenEditorWidget", "%1  at %2  %3")
                           .arg(index, 2, 10, QChar('0'))
                           .arg(QString::number(s.at, 'f', 4), -8)
                           .arg(colorToTokenHex(s.color)));

@@ -19,6 +19,7 @@
 #include <QTimer>
 #include <QVBoxLayout>
 #include <cmath>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -76,7 +77,7 @@ ClientGateEditor::ClientGateEditor(AudioEngine* engine, QWidget* parent)
     : QWidget(parent, Qt::Window | Qt::FramelessWindowHint)
     , m_audio(engine)
 {
-    setWindowTitle("Aetherial Gate");
+    setWindowTitle(QCoreApplication::translate("AetherSDR::ClientGateEditor", "Aetherial Gate"));
     setStyleSheet(kWindowStyle);
     resize(kDefaultWidth, kDefaultHeight);
 
@@ -140,7 +141,7 @@ ClientGateEditor::ClientGateEditor(AudioEngine* engine, QWidget* parent)
     {
         auto* lookWrap = new QHBoxLayout;
         lookWrap->setSpacing(4);
-        auto* lookLbl = new QLabel("Peek:");
+        auto* lookLbl = new QLabel(QCoreApplication::translate("AetherSDR::ClientGateEditor", "Peek:"));
         lookWrap->addWidget(lookLbl);
         m_lookahead = new QComboBox;
         m_lookahead->setStyleSheet(
@@ -162,14 +163,12 @@ ClientGateEditor::ClientGateEditor(AudioEngine* engine, QWidget* parent)
     }
 
     // Flip button (Expander ↔ Gate) — bottom-most control.
-    m_flip = new QPushButton("Flip");
+    m_flip = new QPushButton(QCoreApplication::translate("AetherSDR::ClientGateEditor", "Flip"));
     m_flip->setCheckable(true);
     m_flip->setStyleSheet(kFlipStyle);
     m_flip->setFixedHeight(22);
     m_flip->setToolTip(
-        "Flip between downward Expander (gentle) and Gate (hard) "
-        "modes.  Snaps ratio + floor to preset pairs; other knobs "
-        "stay where you left them.");
+        QCoreApplication::translate("AetherSDR::ClientGateEditor", "Flip between downward Expander (gentle) and Gate (hard) " "modes.  Snaps ratio + floor to preset pairs; other knobs " "stay where you left them."));
     connect(m_flip, &QPushButton::toggled, this, [this](bool checked) {
         applyMode(checked ? 1 : 0);
     });
@@ -322,7 +321,7 @@ void ClientGateEditor::syncControlsFromEngine()
     {
         QSignalBlocker b(m_flip);
         m_flip->setChecked(g->mode() == ClientGate::Mode::Gate);
-        m_flip->setText(g->mode() == ClientGate::Mode::Gate ? "Gate" : "Expander");
+        m_flip->setText(g->mode() == ClientGate::Mode::Gate ? QCoreApplication::translate("AetherSDR::ClientGateEditor", "Gate") : QCoreApplication::translate("AetherSDR::ClientGateEditor", "Expander"));
     }
     {
         QSignalBlocker b(m_threshold);  m_threshold->setValue(g->thresholdDb());

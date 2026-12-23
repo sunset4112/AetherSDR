@@ -9,6 +9,7 @@
 #include <QSignalBlocker>
 #include <QTimer>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -73,7 +74,7 @@ ContainerTitleBar::ContainerTitleBar(const QString& title, QWidget* parent)
     // bridge drag has to be able to land here, not on the container.
     setAccessibleName(QStringLiteral("containerTitleBar"));
 
-    auto* grip = new QLabel(QString::fromUtf8("\xe2\x8b\xae\xe2\x8b\xae"));
+    auto* grip = new QLabel(QCoreApplication::translate("AetherSDR::ContainerTitleBar", "\xe2\x8b\xae\xe2\x8b\xae"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(grip, "QLabel { background: transparent; color: {{color.text.secondary}}; font-size: 10px; }");
     layout->addWidget(grip);
 
@@ -82,14 +83,14 @@ ContainerTitleBar::ContainerTitleBar(const QString& title, QWidget* parent)
     layout->addWidget(m_titleLabel);
     layout->addStretch();
 
-    m_pinBtn = new QPushButton(QString::fromUtf8("\xf0\x9f\x93\x8c"));  // 📌
+    m_pinBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ContainerTitleBar", "\xf0\x9f\x93\x8c"));  // 📌
     m_pinBtn->setStyleSheet(kPinBtnStyle);
     m_pinBtn->setFixedSize(16, 16);
     m_pinBtn->setCheckable(true);
     // Accessible names so the agent automation bridge can drive the
     // title-bar controls (scoped by the container's objectName). (#3646)
     m_pinBtn->setAccessibleName(QStringLiteral("containerPin"));
-    m_pinBtn->setToolTip("Always on top");
+    m_pinBtn->setToolTip(QCoreApplication::translate("AetherSDR::ContainerTitleBar", "Always on top"));
     m_pinBtn->setCursor(Qt::ArrowCursor);
     m_pinBtn->setVisible(false);  // shown only in float mode
     connect(m_pinBtn, &QPushButton::toggled, this,
@@ -99,21 +100,21 @@ ContainerTitleBar::ContainerTitleBar(const QString& title, QWidget* parent)
             });
     layout->addWidget(m_pinBtn);
 
-    m_floatBtn = new QPushButton(QString::fromUtf8("\xe2\xa7\x89"));  // ⧉ two joined squares (#2430 follow-up)
+    m_floatBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ContainerTitleBar", "\xe2\xa7\x89"));  // ⧉ two joined squares (#2430 follow-up)
     m_floatBtn->setStyleSheet(kFloatBtnStyle);
     m_floatBtn->setFixedSize(18, 18);
     m_floatBtn->setAccessibleName(QStringLiteral("containerFloatToggle"));
-    m_floatBtn->setToolTip("Pop out into a floating window");
+    m_floatBtn->setToolTip(QCoreApplication::translate("AetherSDR::ContainerTitleBar", "Pop out into a floating window"));
     m_floatBtn->setCursor(Qt::ArrowCursor);
     connect(m_floatBtn, &QPushButton::clicked,
             this, &ContainerTitleBar::floatToggleClicked);
     layout->addWidget(m_floatBtn);
 
-    m_closeBtn = new QPushButton(QString::fromUtf8("\xc3\x97"));  // ×
+    m_closeBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ContainerTitleBar", "\xc3\x97"));  // ×
     m_closeBtn->setStyleSheet(kBtnStyle);
     m_closeBtn->setFixedSize(16, 16);
     m_closeBtn->setAccessibleName(QStringLiteral("containerClose"));
-    m_closeBtn->setToolTip("Hide this container");
+    m_closeBtn->setToolTip(QCoreApplication::translate("AetherSDR::ContainerTitleBar", "Hide this container"));
     m_closeBtn->setCursor(Qt::ArrowCursor);
     connect(m_closeBtn, &QPushButton::clicked,
             this, &ContainerTitleBar::closeClicked);
@@ -138,11 +139,11 @@ void ContainerTitleBar::setFloatingState(bool isFloating)
     // canonical "open in new window" affordance and reads as pop-out
     // at a glance.
     m_floatBtn->setText(isFloating
-        ? QString::fromUtf8("\xe2\x86\x99")
-        : QString::fromUtf8("\xe2\xa7\x89"));
+        ? QCoreApplication::translate("AetherSDR::ContainerTitleBar", "\xe2\x86\x99")
+        : QCoreApplication::translate("AetherSDR::ContainerTitleBar", "\xe2\xa7\x89"));
     m_floatBtn->setToolTip(isFloating
-        ? "Return to panel"
-        : "Pop out into a floating window");
+        ? QCoreApplication::translate("AetherSDR::ContainerTitleBar", "Return to panel")
+        : QCoreApplication::translate("AetherSDR::ContainerTitleBar", "Pop out into a floating window"));
     // ↙ already covers "close + dock" while floating, so the redundant
     // × button hides itself in float mode and reappears when docked.
     if (m_closeBtn) m_closeBtn->setVisible(m_closeAllowed && !isFloating);
@@ -159,8 +160,8 @@ void ContainerTitleBar::setCanvasState(bool onCanvas)
     // On the canvas the one-button affordance means "back to the panel".
     // Floating from the canvas is deliberately a two-step (return, then
     // pop out) so there is exactly one reparent path per transition.
-    m_floatBtn->setText(QString::fromUtf8("\xe2\x86\x99"));   // same ↙ as float-mode dock
-    m_floatBtn->setToolTip(QStringLiteral("Return to panel"));
+    m_floatBtn->setText(QCoreApplication::translate("AetherSDR::ContainerTitleBar", "\xe2\x86\x99"));   // same ↙ as float-mode dock
+    m_floatBtn->setToolTip(QCoreApplication::translate("AetherSDR::ContainerTitleBar", "Return to panel"));
     if (m_closeBtn) m_closeBtn->setVisible(m_closeAllowed);
     if (m_pinBtn)   m_pinBtn->setVisible(false);
 }

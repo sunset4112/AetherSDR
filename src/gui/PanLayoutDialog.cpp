@@ -9,6 +9,7 @@
 #include <QRect>
 #include <QSize>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -126,7 +127,7 @@ void PanLayoutDialog::buildUI(int maxPans, const QString& currentLayout)
     auto* vbox = new QVBoxLayout(bodyWidget());
     vbox->setSpacing(8);
 
-    auto* title = new QLabel("Choose panadapter layout:");
+    auto* title = new QLabel(QCoreApplication::translate("AetherSDR::PanLayoutDialog", "Choose panadapter layout:"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(title, "QLabel { color: {{color.text.secondary}}; font-size: 13px; font-weight: bold; }");
     title->setAlignment(Qt::AlignCenter);
     vbox->addWidget(title);
@@ -154,7 +155,7 @@ void PanLayoutDialog::buildUI(int maxPans, const QString& currentLayout)
         btnLayout->setSpacing(2);
         btnLayout->addWidget(thumb, 0, Qt::AlignCenter);
 
-        auto* label = new QLabel(QString("%1 (%2 pan%3)")
+        auto* label = new QLabel(QCoreApplication::translate("AetherSDR::PanLayoutDialog", "%1 (%2 pan%3)")
             .arg(layout.label)
             .arg(layout.panCount)
             .arg(layout.panCount > 1 ? "s" : ""));
@@ -177,7 +178,7 @@ void PanLayoutDialog::buildUI(int maxPans, const QString& currentLayout)
 
     vbox->addLayout(grid);
 
-    auto* cancelBtn = new QPushButton("Cancel");
+    auto* cancelBtn = new QPushButton(QCoreApplication::translate("AetherSDR::PanLayoutDialog", "Cancel"));
     cancelBtn->setFixedWidth(80);
     AetherSDR::ThemeManager::instance().applyStyleSheet(cancelBtn, "QPushButton { background: {{color.background.2}}; border: 1px solid {{color.background.2}}; "
         "border-radius: 3px; color: {{color.text.primary}}; font-size: 11px; padding: 4px; }"

@@ -24,6 +24,7 @@
 #include <QVBoxLayout>
 #include <algorithm>
 #include <cmath>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -53,7 +54,7 @@ StripTubePanel::StripTubePanel(AudioEngine* engine, QWidget* parent)
     : QWidget(parent)
     , m_audio(engine)
 {
-    setWindowTitle("Aetherial Dynamic Tube Pre-Amp");
+    setWindowTitle(QCoreApplication::translate("AetherSDR::StripTubePanel", "Aetherial Dynamic Tube Pre-Amp"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(this, kWindowStyle);
     resize(kDefaultWidth, kDefaultHeight);
 
@@ -121,7 +122,7 @@ StripTubePanel::StripTubePanel(AudioEngine* engine, QWidget* parent)
         });
     }
 
-    toolbar->addWidget(new QLabel("Model:"));
+    toolbar->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::StripTubePanel", "Model:")));
     {
         const auto addModelBtn = [&](const QString& label, int idx) {
             auto* btn = new QPushButton(label);
@@ -144,7 +145,7 @@ StripTubePanel::StripTubePanel(AudioEngine* engine, QWidget* parent)
     // right-hand end of the toolbar, where the gate puts Peek and the
     // compressor its ceiling. The reading sits beside it because a slider
     // cannot say "100 %".
-    toolbar->addWidget(new QLabel("Dry/Wet:"));
+    toolbar->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::StripTubePanel", "Dry/Wet:")));
 
     m_dryWet = new QSlider(Qt::Horizontal);
     m_dryWet->setObjectName(QStringLiteral("tubeDryWetSlider"));
@@ -155,8 +156,7 @@ StripTubePanel::StripTubePanel(AudioEngine* engine, QWidget* parent)
     // so it earns the travel.
     m_dryWet->setFixedWidth(240);
     m_dryWet->setToolTip(
-        "Dry/Wet: how much of the saturated signal is blended back over "
-        "the clean one. 100 % is fully saturated.");
+        QCoreApplication::translate("AetherSDR::StripTubePanel", "Dry/Wet: how much of the saturated signal is blended back over " "the clean one. 100 % is fully saturated."));
     applyPrimarySliderStyle(m_dryWet);
     toolbar->addWidget(m_dryWet);
 

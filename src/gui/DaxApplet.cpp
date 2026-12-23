@@ -19,6 +19,7 @@
 #include <algorithm>
 #include <initializer_list>
 #include <memory>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -81,7 +82,7 @@ void DaxApplet::buildUI()
         auto* row = new QHBoxLayout;
         row->setContentsMargins(4, 1, 4, 1);
         row->setSpacing(4);
-        auto* chLabel = new QLabel(QString("DAX %1:").arg(i + 1));
+        auto* chLabel = new QLabel(QCoreApplication::translate("AetherSDR::DaxApplet", "DAX %1:").arg(i + 1));
         chLabel->setStyleSheet(kDimLabel);
         chLabel->setFixedWidth(40);
         row->addWidget(chLabel);

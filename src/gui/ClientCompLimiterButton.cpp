@@ -4,6 +4,7 @@
 #include <QPaintEvent>
 #include <QRadialGradient>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -30,7 +31,7 @@ ClientCompLimiterButton::ClientCompLimiterButton(QWidget* parent)
 {
     setCheckable(true);
     setFlat(false);
-    setText("LIMIT");
+    setText(QCoreApplication::translate("AetherSDR::ClientCompLimiterButton", "LIMIT"));
     setFixedHeight(22);
     m_activeHold.start();
 }

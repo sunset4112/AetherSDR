@@ -16,6 +16,7 @@
 #include "ShortcutActionMarker.h"
 
 #include <QPointer>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -159,7 +160,7 @@ void PhoneApplet::buildUI()
         row->setContentsMargins(0, 0, 0, 0);
         row->setSpacing(4);
 
-        auto* lbl = new QLabel("AM\nCarrier:");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::PhoneApplet", "AM\nCarrier:"));
         lbl->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
         AetherSDR::ThemeManager::instance().applyStyleSheet(lbl, "QLabel { color: {{color.text.secondary}}; font-size: 11px; } QLabel:disabled { color: {{color.text.disabled}}; }");
         lbl->setFixedWidth(52);
@@ -267,7 +268,7 @@ void PhoneApplet::buildUI()
         row->setContentsMargins(0, 0, 0, 0);
         row->setSpacing(4);
 
-        auto* lbl = new QLabel("Delay:");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::PhoneApplet", "Delay:"));
         lbl->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
         AetherSDR::ThemeManager::instance().applyStyleSheet(lbl, "QLabel { color: {{color.text.secondary}}; font-size: 11px; } QLabel:disabled { color: {{color.text.disabled}}; }");
         lbl->setFixedWidth(52);
@@ -355,7 +356,7 @@ void PhoneApplet::buildUI()
         auto* lowCol = new QVBoxLayout;
         lowCol->setSpacing(1);
 
-        auto* lowLbl = new QLabel("Low Cut");
+        auto* lowLbl = new QLabel(QCoreApplication::translate("AetherSDR::PhoneApplet", "Low Cut"));
         lowLbl->setAlignment(Qt::AlignCenter);
         AetherSDR::ThemeManager::instance().applyStyleSheet(lowLbl, "QLabel { color: {{color.text.secondary}}; font-size: 11px; } QLabel:disabled { color: {{color.text.disabled}}; }");
         lowCol->addWidget(lowLbl);
@@ -452,7 +453,7 @@ void PhoneApplet::buildUI()
         auto* highCol = new QVBoxLayout;
         highCol->setSpacing(1);
 
-        auto* highLbl = new QLabel("High Cut");
+        auto* highLbl = new QLabel(QCoreApplication::translate("AetherSDR::PhoneApplet", "High Cut"));
         highLbl->setAlignment(Qt::AlignCenter);
         AetherSDR::ThemeManager::instance().applyStyleSheet(highLbl, "QLabel { color: {{color.text.secondary}}; font-size: 11px; } QLabel:disabled { color: {{color.text.disabled}}; }");
         highCol->addWidget(highLbl);

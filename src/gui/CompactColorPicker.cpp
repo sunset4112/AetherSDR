@@ -20,6 +20,7 @@
 #include <QVBoxLayout>
 
 #include <algorithm>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -420,7 +421,7 @@ CompactColorPicker::CompactColorPicker(QWidget* parent) : QWidget(parent)
     hexRow->addWidget(m_swatch);
     hexRow->addWidget(new QLabel(QStringLiteral("Hex"), this));
     m_hex = new QLineEdit(this);
-    m_hex->setPlaceholderText(QStringLiteral("#rrggbb"));
+    m_hex->setPlaceholderText(QCoreApplication::translate("AetherSDR::CompactColorPicker", "#rrggbb"));
     m_hex->setMaxLength(9);
     m_hex->setFixedWidth(96);
     hexRow->addWidget(m_hex);
@@ -429,9 +430,7 @@ CompactColorPicker::CompactColorPicker(QWidget* parent) : QWidget(parent)
     m_eyedropper->setIcon(makeEyedropperIcon(palette().color(QPalette::WindowText)));
     m_eyedropper->setIconSize(QSize(14, 14));
     m_eyedropper->setFixedSize(24, 24);
-    m_eyedropper->setToolTip(QStringLiteral(
-        "Pick a colour from anywhere on the screen.\n"
-        "Click to sample.  Esc or right-click cancels."));
+    m_eyedropper->setToolTip(QCoreApplication::translate("AetherSDR::CompactColorPicker", "Pick a colour from anywhere on the screen.\n" "Click to sample.  Esc or right-click cancels."));
     m_eyedropper->setAccessibleName(QStringLiteral("Pick colour from screen"));
     hexRow->addWidget(m_eyedropper);
 

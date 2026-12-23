@@ -18,6 +18,7 @@
 #include <QVBoxLayout>
 
 #include <algorithm>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -131,7 +132,7 @@ CallsignLookupDialog::CallsignLookupDialog(QWidget* parent)
     m_input = new QLineEdit(this);
     m_input->setObjectName(QStringLiteral("callsignLookupInput"));
     m_input->setAccessibleName(QStringLiteral("Callsign to look up"));
-    m_input->setPlaceholderText(QStringLiteral("Enter callsign — e.g. KI6BCJ"));
+    m_input->setPlaceholderText(QCoreApplication::translate("AetherSDR::CallsignLookupDialog", "Enter callsign — e.g. KI6BCJ"));
     m_input->setMaxLength(14);
     // Callsigns are uppercase; retype as the operator enters them.
     connect(m_input, &QLineEdit::textEdited, this, [this](const QString& t) {
@@ -142,7 +143,7 @@ CallsignLookupDialog::CallsignLookupDialog(QWidget* parent)
     connect(m_input, &QLineEdit::returnPressed, this, [this] { startLookup(false); });
     inputRow->addWidget(m_input, 1);
 
-    m_lookupBtn = new QPushButton(QStringLiteral("Lookup"), this);
+    m_lookupBtn = new QPushButton(QCoreApplication::translate("AetherSDR::CallsignLookupDialog", "Lookup"), this);
     m_lookupBtn->setObjectName(QStringLiteral("callsignLookupGo"));
     m_lookupBtn->setAccessibleName(QStringLiteral("Look up callsign"));
     // Drawn as the default; Return in the field looks up through
@@ -151,10 +152,10 @@ CallsignLookupDialog::CallsignLookupDialog(QWidget* parent)
     connect(m_lookupBtn, &QPushButton::clicked, this, [this] { startLookup(false); });
     inputRow->addWidget(m_lookupBtn);
 
-    m_refreshBtn = new QPushButton(QStringLiteral("Refresh"), this);
+    m_refreshBtn = new QPushButton(QCoreApplication::translate("AetherSDR::CallsignLookupDialog", "Refresh"), this);
     m_refreshBtn->setObjectName(QStringLiteral("callsignLookupRefresh"));
     m_refreshBtn->setAccessibleName(QStringLiteral("Refresh from QRZ, bypassing the cache"));
-    m_refreshBtn->setToolTip(QStringLiteral("Fetch fresh data from QRZ.com even if cached"));
+    m_refreshBtn->setToolTip(QCoreApplication::translate("AetherSDR::CallsignLookupDialog", "Fetch fresh data from QRZ.com even if cached"));
     connect(m_refreshBtn, &QPushButton::clicked, this, [this] { startLookup(true); });
     inputRow->addWidget(m_refreshBtn);
 

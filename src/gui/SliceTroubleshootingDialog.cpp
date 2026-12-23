@@ -29,6 +29,7 @@
 #include <QStringList>
 #include <utility>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -415,27 +416,25 @@ SliceTroubleshootingDialog::SliceTroubleshootingDialog(RadioModel* model,
     root->setSpacing(8);
 
     auto* intro = new QLabel(
-        "Capture AetherSDR's current in-memory radio, panadapter, slice, and meter state. "
-        "Use <b>Issue Summary</b> for GitHub reports and <b>JSON</b> for AI-assisted troubleshooting. "
-        "This dialog does not re-query the radio.");
+        QCoreApplication::translate("AetherSDR::SliceTroubleshootingDialog", "Capture AetherSDR's current in-memory radio, panadapter, slice, and meter state. " "Use <b>Issue Summary</b> for GitHub reports and <b>JSON</b> for AI-assisted troubleshooting. " "This dialog does not re-query the radio."));
     intro->setWordWrap(true);
     AetherSDR::ThemeManager::instance().applyStyleSheet(intro, "QLabel { color: {{color.text.primary}}; }");
     root->addWidget(intro);
 
     auto* searchRow = new QHBoxLayout;
     searchRow->setSpacing(8);
-    auto* searchLabel = new QLabel("Find:");
+    auto* searchLabel = new QLabel(QCoreApplication::translate("AetherSDR::SliceTroubleshootingDialog", "Find:"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(searchLabel, "QLabel { color: {{color.text.secondary}}; font-size: 11px; }");
     m_searchEdit = new QLineEdit;
     m_searchEdit->setClearButtonEnabled(true);
-    m_searchEdit->setPlaceholderText("Search snapshot...");
+    m_searchEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::SliceTroubleshootingDialog", "Search snapshot..."));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_searchEdit, "QLineEdit {"
         "  background: {{color.background.0}};"
         "  color: {{color.text.primary}};"
         "  border: 1px solid {{color.background.2}};"
         "  padding: 4px 6px;"
         "}");
-    auto* findNextBtn = new QPushButton("Find Next");
+    auto* findNextBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SliceTroubleshootingDialog", "Find Next"));
     searchRow->addWidget(searchLabel);
     searchRow->addWidget(m_searchEdit, 1);
     searchRow->addWidget(findNextBtn);
@@ -452,7 +451,7 @@ SliceTroubleshootingDialog::SliceTroubleshootingDialog(RadioModel* model,
         "  font-size: 11px;"
         "  border: 1px solid {{color.background.1}};"
         "}");
-    m_tabs->addTab(m_summaryView, "Issue Summary");
+    m_tabs->addTab(m_summaryView, QCoreApplication::translate("AetherSDR::SliceTroubleshootingDialog", "Issue Summary"));
 
     m_jsonView = new QPlainTextEdit;
     m_jsonView->setReadOnly(true);
@@ -472,11 +471,11 @@ SliceTroubleshootingDialog::SliceTroubleshootingDialog(RadioModel* model,
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_statusLabel, "QLabel { color: {{color.text.secondary}}; font-size: 11px; }");
     footer->addWidget(m_statusLabel, 1);
 
-    auto* refreshBtn = new QPushButton("Refresh Snapshot");
-    auto* copySummaryBtn = new QPushButton("Copy Summary");
-    auto* copyJsonBtn = new QPushButton("Copy JSON");
-    auto* exportJsonBtn = new QPushButton("Export JSON...");
-    auto* closeBtn = new QPushButton("Close");
+    auto* refreshBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SliceTroubleshootingDialog", "Refresh Snapshot"));
+    auto* copySummaryBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SliceTroubleshootingDialog", "Copy Summary"));
+    auto* copyJsonBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SliceTroubleshootingDialog", "Copy JSON"));
+    auto* exportJsonBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SliceTroubleshootingDialog", "Export JSON..."));
+    auto* closeBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SliceTroubleshootingDialog", "Close"));
 
     footer->addWidget(refreshBtn);
     footer->addWidget(copySummaryBtn);
@@ -562,7 +561,7 @@ void SliceTroubleshootingDialog::exportJson()
 
     const QString path = QFileDialog::getSaveFileName(
         this,
-        "Export Slice Troubleshooting JSON",
+        QCoreApplication::translate("AetherSDR::SliceTroubleshootingDialog", "Export Slice Troubleshooting JSON"),
         defaultPath,
         "JSON Files (*.json)");
 

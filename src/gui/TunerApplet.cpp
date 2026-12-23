@@ -29,6 +29,7 @@
 #include <cmath>
 #include <utility>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 namespace AetherSDR {
 
 namespace {
@@ -362,7 +363,7 @@ void TunerApplet::buildUI()
     auto* btnCol = new QVBoxLayout;
     btnCol->setSpacing(2);
 
-    m_tuneBtn = new QPushButton("TUNE");
+    m_tuneBtn = new QPushButton(QCoreApplication::translate("AetherSDR::TunerApplet", "TUNE"));
     m_tuneBtn->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Expanding);
     applyRailStyle(m_tuneBtn, QString::fromLatin1(kTuneIdleStyle));
     btnCol->addWidget(m_tuneBtn);
@@ -432,7 +433,7 @@ void TunerApplet::buildUI()
                                       QSizePolicy::Minimum, QSizePolicy::Fixed);
     vbox->addSpacerItem(m_bottomStretch);
 
-    m_sourceLabel = new QLabel(QStringLiteral("● OFFLINE"), this);
+    m_sourceLabel = new QLabel(QCoreApplication::translate("AetherSDR::TunerApplet", "● OFFLINE"), this);
     m_sourceLabel->setObjectName(QStringLiteral("tunerConnectionSource"));
     m_sourceLabel->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
     m_sourceLabel->setAccessibleName(tr("TGXL OFFLINE"));
@@ -1604,7 +1605,7 @@ void TunerApplet::updateValueLabels()
         }
         m_readoutClock.restart();
         m_pwrLabel->setText(QStringLiteral("PWR  %1").arg(static_cast<int>(m_fwdPower)));
-        m_swrLabel->setText(QStringLiteral("SWR  %1:1").arg(m_swr, 0, 'f', 1));
+        m_swrLabel->setText(QCoreApplication::translate("AetherSDR::TunerApplet", "SWR  %1:1").arg(m_swr, 0, 'f', 1));
     } else if (m_labelShowing && !m_labelClearTimer->isActive()) {
         // Power dropped — start hold window before blanking
         m_labelClearTimer->start();

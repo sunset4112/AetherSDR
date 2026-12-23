@@ -14,6 +14,7 @@
 #include <QSlider>
 #include <QVBoxLayout>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -60,7 +61,7 @@ StripWaveformPanel::StripWaveformPanel(AudioEngine* engine, QWidget* parent)
         "}"
         "QPushButton:hover { background: {{color.background.tx}}; color: {{color.accent.warning}};"
         "                    border: 1px solid {{color.accent.warning}}; }");
-    m_modeBtn->setToolTip("Cycle waveform view: Scope → Envelope → History");
+    m_modeBtn->setToolTip(QCoreApplication::translate("AetherSDR::StripWaveformPanel", "Cycle waveform view: Scope → Envelope → History"));
     connect(m_modeBtn, &QPushButton::clicked,
             this, &StripWaveformPanel::cycleViewMode);
 

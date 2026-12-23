@@ -8,6 +8,7 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -44,7 +45,7 @@ DxClusterStartupCommandsDialog::DxClusterStartupCommandsDialog(
 
     m_edit = new QPlainTextEdit;
     m_edit->setPlaceholderText(
-        "One cluster command per line — e.g. SET/NAME John");
+        QCoreApplication::translate("AetherSDR::DxClusterStartupCommandsDialog", "One cluster command per line — e.g. SET/NAME John"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_edit, "QPlainTextEdit {"
         "  background: {{color.background.0}};"
         "  color: {{color.text.primary}};"
@@ -60,7 +61,7 @@ DxClusterStartupCommandsDialog::DxClusterStartupCommandsDialog(
     btnRow->setSpacing(8);
     btnRow->addStretch();
 
-    auto* cancelBtn = new QPushButton("Cancel");
+    auto* cancelBtn = new QPushButton(QCoreApplication::translate("AetherSDR::DxClusterStartupCommandsDialog", "Cancel"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(cancelBtn, "QPushButton { background: {{color.background.1}}; color: {{color.text.primary}}; "
         "border: 1px solid {{color.background.2}}; border-radius: 3px;"
         " padding: 6px 16px; font-size: 11px; }"

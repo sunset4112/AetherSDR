@@ -14,6 +14,7 @@
 #include <QJsonObject>
 #include <cmath>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -26,7 +27,7 @@ public:
     {
         setFixedSize(22, 22);
         setCursor(Qt::PointingHandCursor);
-        setToolTip("Reset all bands to 0 dB");
+        setToolTip(QCoreApplication::translate("AetherSDR::EqApplet", "Reset all bands to 0 dB"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(this, "QPushButton { background-color: {{color.background.1}}; border: 1px solid {{color.background.2}}; "
             "border-radius: 3px; }"
             "QPushButton:hover { background-color: {{color.background.1}}; }"
@@ -135,7 +136,7 @@ void EqApplet::buildUI()
         auto* row = new QHBoxLayout;
         row->setSpacing(4);
 
-        m_onBtn = new QPushButton("ON");
+        m_onBtn = new QPushButton(QCoreApplication::translate("AetherSDR::EqApplet", "ON"));
         m_onBtn->setCheckable(true);
         m_onBtn->setFixedSize(36, 22);
         m_onBtn->setAccessibleName("Equalizer enable");

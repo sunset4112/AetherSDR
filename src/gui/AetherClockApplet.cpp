@@ -32,6 +32,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -250,7 +251,7 @@ void refreshPresetUi(QComboBox* combo, QPushButton* tuneBtn, QLabel* note)
     if (tuneBtn) {
         // U+2192 rightwards arrow — a text glyph, not an icon.
         tuneBtn->setText(
-            QStringLiteral("Tune slice → %1").arg(combo->currentText()));
+            QCoreApplication::translate("AetherSDR::AetherClockApplet", "Tune slice → %1").arg(combo->currentText()));
     }
     if (note) {
         const PresetChoice c = currentChoice(combo);
@@ -441,7 +442,7 @@ void AetherClockApplet::buildUi()
     // No-DAX warning directly under the status row: amber, word-wrapped, hidden
     // until a running bound slice is found to have no DAX channel (no audio).
     m_daxWarning = new QLabel(
-        QStringLiteral("Bound slice has no DAX channel — no audio"), this);
+        QCoreApplication::translate("AetherSDR::AetherClockApplet", "Bound slice has no DAX channel — no audio"), this);
     m_daxWarning->setObjectName(QStringLiteral("clockDaxWarning"));
     m_daxWarning->setWordWrap(true);
     m_daxWarning->setStyleSheet(
@@ -469,7 +470,7 @@ void AetherClockApplet::buildUi()
         auto* controlRow = new QHBoxLayout;
         controlRow->setSpacing(3);
 
-        m_startStopButton = new QPushButton(QStringLiteral("Enable"), this);
+        m_startStopButton = new QPushButton(QCoreApplication::translate("AetherSDR::AetherClockApplet", "Enable"), this);
         m_startStopButton->setObjectName(QStringLiteral("clockEnable"));
         m_startStopButton->setAccessibleName(QStringLiteral("AetherClock enable"));
         m_startStopButton->setCheckable(true);
@@ -511,7 +512,7 @@ void AetherClockApplet::buildUi()
         // running; secondary-text themed like the station tag.
         m_boundSliceTag = new QLabel(this);
         m_boundSliceTag->setToolTip(
-            QStringLiteral("Slice the running decoder is bound to"));
+            QCoreApplication::translate("AetherSDR::AetherClockApplet", "Slice the running decoder is bound to"));
         ThemeManager::instance().applyStyleSheet(
             m_boundSliceTag,
             "QLabel { color: {{color.text.secondary}}; font-size: 11px;"
@@ -634,7 +635,7 @@ void AetherClockApplet::buildSettingsDrawer()
     m_debugLog->setLineWrapMode(QTextEdit::NoWrap);
     m_debugLog->setFixedHeight(110);
     m_debugLog->setPlaceholderText(
-        QStringLiteral("AetherClock diagnostics appear here while running."));
+        QCoreApplication::translate("AetherSDR::AetherClockApplet", "AetherClock diagnostics appear here while running."));
     ThemeManager::instance().applyStyleSheet(
         m_debugLog,
         "QTextEdit { background: {{color.background.0}};"
@@ -732,8 +733,8 @@ void AetherClockApplet::setSettingsExpanded(bool expanded)
     m_settingsDrawer->setVisible(expanded);
     if (m_drawerToggle) {
         // U+25BE / U+25B8 triangles — text glyphs, not emoji icons.
-        m_drawerToggle->setText(expanded ? QStringLiteral("▾ Settings")
-                                         : QStringLiteral("▸ Settings"));
+        m_drawerToggle->setText(expanded ? QCoreApplication::translate("AetherSDR::AetherClockApplet", "▾ Settings")
+                                         : QCoreApplication::translate("AetherSDR::AetherClockApplet", "▸ Settings"));
     }
     setMinimumHeight(minimumSizeHint().height());
     updateGeometry();
@@ -749,8 +750,8 @@ void AetherClockApplet::setDebugExpanded(bool expanded)
     m_debugLog->setVisible(expanded);
     if (m_debugToggle) {
         // U+25BE / U+25B8 triangles — text glyphs, not emoji icons.
-        m_debugToggle->setText(expanded ? QStringLiteral("▾ Debug")
-                                        : QStringLiteral("▸ Debug"));
+        m_debugToggle->setText(expanded ? QCoreApplication::translate("AetherSDR::AetherClockApplet", "▾ Debug")
+                                        : QCoreApplication::translate("AetherSDR::AetherClockApplet", "▸ Debug"));
     }
     setMinimumHeight(minimumSizeHint().height());
     updateGeometry();
@@ -848,7 +849,7 @@ void AetherClockApplet::refreshFunnel()
         m_stageCells[0]->setText(
             d.toneSnrDb > 0.0f
                 ? QString::asprintf("Car %.0fdB", double(d.toneSnrDb))
-                : QStringLiteral("Car"));
+                : QCoreApplication::translate("AetherSDR::AetherClockApplet", "Car"));
         m_stageCells[0]->setToolTip(
             QString::asprintf("Stage 1 — carrier: SNR %.1f dB, contrast %.1f, "
                               "detected %s",
@@ -858,7 +859,7 @@ void AetherClockApplet::refreshFunnel()
     if (m_stageCells[1]) {
         m_stageCells[1]->setToolTip(
             std::isnan(d.delayEstMs)
-                ? QStringLiteral("Stage 2 — ticks: timing sync %1")
+                ? QCoreApplication::translate("AetherSDR::AetherClockApplet", "Stage 2 — ticks: timing sync %1")
                       .arg(d.phaseLocked ? QStringLiteral("locked")
                                          : QStringLiteral("searching"))
                 : QString::asprintf(
@@ -869,23 +870,23 @@ void AetherClockApplet::refreshFunnel()
     if (m_stageCells[2]) {
         m_stageCells[2]->setText(
             (d.anchored && m_lastSecondOfFrame >= 0)
-                ? QStringLiteral("Frm :%1")
+                ? QCoreApplication::translate("AetherSDR::AetherClockApplet", "Frm :%1")
                       .arg(m_lastSecondOfFrame, 2, 10, QLatin1Char('0'))
-                : QStringLiteral("Frm"));
+                : QCoreApplication::translate("AetherSDR::AetherClockApplet", "Frm"));
         m_stageCells[2]->setToolTip(
-            QStringLiteral("Stage 3 — frame: %1 (bad-frame streak %2)")
+            QCoreApplication::translate("AetherSDR::AetherClockApplet", "Stage 3 — frame: %1 (bad-frame streak %2)")
                 .arg(d.anchored ? QStringLiteral("anchored")
                                 : QStringLiteral("marker search"))
                 .arg(d.badFrameStreak));
     }
     if (m_stageCells[3]) {
-        m_stageCells[3]->setText(QStringLiteral("Dec %1%").arg(d.classifiedPct));
+        m_stageCells[3]->setText(QCoreApplication::translate("AetherSDR::AetherClockApplet", "Dec %1%").arg(d.classifiedPct));
         m_stageCells[3]->setToolTip(
-            QStringLiteral("Stage 4 — decode: %1% of the last 60 s classified")
+            QCoreApplication::translate("AetherSDR::AetherClockApplet", "Stage 4 — decode: %1% of the last 60 s classified")
                 .arg(d.classifiedPct));
     }
     if (m_stageCells[4]) {
-        m_stageCells[4]->setText(QStringLiteral("Vote %1/%2")
+        m_stageCells[4]->setText(QCoreApplication::translate("AetherSDR::AetherClockApplet", "Vote %1/%2")
                                      .arg(d.framesInWindow)
                                      .arg(d.windowSize > 0 ? d.windowSize : 8));
         m_stageCells[4]->setToolTip(
@@ -1301,7 +1302,7 @@ void AetherClockApplet::refreshTrustAndTime()
             // Lock lost but a past decode exists: show its age, never its
             // quality (that certified a decode that is no longer live).
             m_trustLine->setText(
-                QStringLiteral("q-- · last %1").arg(fmtDecodeAge(ageMs)));
+                QCoreApplication::translate("AetherSDR::AetherClockApplet", "q-- · last %1").arg(fmtDecodeAge(ageMs)));
         } else {
             m_trustLine->setText(QStringLiteral("q--"));
         }
@@ -1350,40 +1351,23 @@ void AetherClockApplet::updateDynamicTooltips()
 void AetherClockApplet::applyStaticTooltips()
 {
     if (m_stationTag)
-        m_stationTag->setToolTip(QStringLiteral(
-            "Detected station (WWV/WWVH auto-tagged by tick band; -- until "
-            "confident)"));
+        m_stationTag->setToolTip(QCoreApplication::translate("AetherSDR::AetherClockApplet", "Detected station (WWV/WWVH auto-tagged by tick band; -- until " "confident)"));
     if (m_trustLine)
-        m_trustLine->setToolTip(QStringLiteral(
-            "Decode quality 0-100 and time since the last decoded frame"));
+        m_trustLine->setToolTip(QCoreApplication::translate("AetherSDR::AetherClockApplet", "Decode quality 0-100 and time since the last decoded frame"));
     if (m_offsetValue)
-        m_offsetValue->setToolTip(QStringLiteral(
-            "decoded − host at the second edge. Positive = this computer's "
-            "clock is behind the broadcast"));
+        m_offsetValue->setToolTip(QCoreApplication::translate("AetherSDR::AetherClockApplet", "decoded − host at the second edge. Positive = this computer's " "clock is behind the broadcast"));
     if (m_scope)
-        m_scope->setToolTip(QStringLiteral(
-            "Received envelope vs expected symbol template; ticks mark detected "
-            "second edges; bar lane = per-second confidence; glyph lane = "
-            "decoded symbols (M = marker)"));
+        m_scope->setToolTip(QCoreApplication::translate("AetherSDR::AetherClockApplet", "Received envelope vs expected symbol template; ticks mark detected " "second edges; bar lane = per-second confidence; glyph lane = " "decoded symbols (M = marker)"));
     if (m_presetCombo)
-        m_presetCombo->setToolTip(QStringLiteral(
-            "Station + carrier preset. Tune applies it to the selected slice; "
-            "changing it while running restarts decoding on the new station"));
+        m_presetCombo->setToolTip(QCoreApplication::translate("AetherSDR::AetherClockApplet", "Station + carrier preset. Tune applies it to the selected slice; " "changing it while running restarts decoding on the new station"));
     if (m_tuneButton)
-        m_tuneButton->setToolTip(QStringLiteral(
-            "Tune the selected slice to the chosen preset — works while "
-            "stopped"));
+        m_tuneButton->setToolTip(QCoreApplication::translate("AetherSDR::AetherClockApplet", "Tune the selected slice to the chosen preset — works while " "stopped"));
     if (m_startStopButton)
-        m_startStopButton->setToolTip(QStringLiteral(
-            "Enable or disable decoding on the selected slice"));
+        m_startStopButton->setToolTip(QCoreApplication::translate("AetherSDR::AetherClockApplet", "Enable or disable decoding on the selected slice"));
     if (m_drawerToggle)
-        m_drawerToggle->setToolTip(QStringLiteral(
-            "Show or hide the station / tune settings"));
+        m_drawerToggle->setToolTip(QCoreApplication::translate("AetherSDR::AetherClockApplet", "Show or hide the station / tune settings"));
     if (m_daxCombo)
-        m_daxCombo->setToolTip(QStringLiteral(
-            "Assign the selected slice's DAX channel (0 = Off) — the audio "
-            "path. Tracks the selected slice; the warning banner flags a "
-            "running bound slice that has no channel"));
+        m_daxCombo->setToolTip(QCoreApplication::translate("AetherSDR::AetherClockApplet", "Assign the selected slice's DAX channel (0 = Off) — the audio " "path. Tracks the selected slice; the warning banner flags a " "running bound slice that has no channel"));
 }
 
 void AetherClockApplet::bindAndWatchBoundSlice()
@@ -1435,7 +1419,7 @@ void AetherClockApplet::refreshTuneWarning()
         return;
     if (tunedAway) {
         m_tuneWarning->setText(
-            QStringLiteral("Slice tuned away from %1 — no signal")
+            QCoreApplication::translate("AetherSDR::AetherClockApplet", "Slice tuned away from %1 — no signal")
                 .arg(m_runningPresetLabel));
     }
     // Same visibility-flip geometry pattern as the DAX banner: only re-run the

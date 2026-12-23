@@ -12,6 +12,7 @@
 #include <QLabel>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -199,9 +200,9 @@ AcomApplet::AcomApplet(QWidget* parent)
     });
     updateTempLabel();
 
-    m_hvLabel = new QLabel("HV  — V", this);
+    m_hvLabel = new QLabel(QCoreApplication::translate("AetherSDR::AcomApplet", "HV  — V"), this);
     m_hvLabel->setStyleSheet(kTelStyle);
-    m_idLabel = new QLabel("Id  — A", this);
+    m_idLabel = new QLabel(QCoreApplication::translate("AetherSDR::AcomApplet", "Id  — A"), this);
     m_idLabel->setStyleSheet(kTelStyle);
     m_bandLabel = new QLabel(this);
     m_bandLabel->setStyleSheet(kTelStyle);
@@ -212,7 +213,7 @@ AcomApplet::AcomApplet(QWidget* parent)
 
     // Compact — sized to sit inline in the info grid rather than the full
     // button row (see the grid comment below for why it moved here).
-    m_clearFaultBtn = new QPushButton("CLEAR", this);
+    m_clearFaultBtn = new QPushButton(QCoreApplication::translate("AetherSDR::AcomApplet", "CLEAR"), this);
     m_clearFaultBtn->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_clearFaultBtn,
         ampClearFaultBtnStyle());
@@ -256,19 +257,19 @@ AcomApplet::AcomApplet(QWidget* parent)
     btnRow->setSpacing(6);
     btnRow->addStretch();
 
-    m_standbyBtn = new QPushButton("STANDBY", this);
+    m_standbyBtn = new QPushButton(QCoreApplication::translate("AetherSDR::AcomApplet", "STANDBY"), this);
     m_standbyBtn->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_standbyBtn, kBtnStyle);
     connect(m_standbyBtn, &QPushButton::clicked, this, [this]() { emit operateToggled(false); });
     btnRow->addWidget(m_standbyBtn);
 
-    m_operateBtn = new QPushButton("OPERATE", this);
+    m_operateBtn = new QPushButton(QCoreApplication::translate("AetherSDR::AcomApplet", "OPERATE"), this);
     m_operateBtn->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_operateBtn, kBtnStyle);
     connect(m_operateBtn, &QPushButton::clicked, this, [this]() { emit operateToggled(true); });
     btnRow->addWidget(m_operateBtn);
 
-    m_offBtn = new QPushButton("OFF", this);
+    m_offBtn = new QPushButton(QCoreApplication::translate("AetherSDR::AcomApplet", "OFF"), this);
     m_offBtn->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_offBtn, kBtnStyle);
     connect(m_offBtn, &QPushButton::clicked, this, &AcomApplet::offClicked);
@@ -432,8 +433,8 @@ void AcomApplet::setConnected(bool connected)
         m_drainAmps = 0.0f;
         m_drainVolts = 0.0f;
         m_diagDirty = false;
-        m_hvLabel->setText("HV  — V");
-        m_idLabel->setText("Id  — A");
+        m_hvLabel->setText(QCoreApplication::translate("AetherSDR::AcomApplet", "HV  — V"));
+        m_idLabel->setText(QCoreApplication::translate("AetherSDR::AcomApplet", "Id  — A"));
         m_hasTemp = false;
         m_tempDirty = false;
         updateTempLabel();
@@ -460,7 +461,7 @@ void AcomApplet::updateValueLabels()
         ? QStringLiteral("REF  %1").arg(static_cast<int>(m_reflectedWatts))
         : QStringLiteral("REF"));
     m_swrLabel->setText(m_fwdWatts >= 1.0f
-        ? QStringLiteral("SWR  %1:1").arg(m_swrVal, 0, 'f', 1)
+        ? QCoreApplication::translate("AetherSDR::AcomApplet", "SWR  %1:1").arg(m_swrVal, 0, 'f', 1)
         : QStringLiteral("SWR"));
 
     if (m_tempDirty) {
@@ -472,12 +473,12 @@ void AcomApplet::updateValueLabels()
         // Text readouts, not gauges — the protocol has no nominal/max
         // current constant to size an axis against (design doc, "Id gauge
         // scale" note).
-        m_idLabel->setText(QStringLiteral("Id  %1A").arg(m_drainAmps, 0, 'f', 1));
-        m_hvLabel->setText(QStringLiteral("HV  %1V").arg(m_drainVolts, 0, 'f', 1));
+        m_idLabel->setText(QCoreApplication::translate("AetherSDR::AcomApplet", "Id  %1A").arg(m_drainAmps, 0, 'f', 1));
+        m_hvLabel->setText(QCoreApplication::translate("AetherSDR::AcomApplet", "HV  %1V").arg(m_drainVolts, 0, 'f', 1));
     }
     if (m_bandDirty) {
         m_bandDirty = false;
-        m_bandLabel->setText(QStringLiteral("BAND  %1").arg(m_pendingBand));
+        m_bandLabel->setText(QCoreApplication::translate("AetherSDR::AcomApplet", "BAND  %1").arg(m_pendingBand));
         m_bandLabel->show();
     }
     if (m_uptimeDirty) {

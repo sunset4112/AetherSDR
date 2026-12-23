@@ -191,17 +191,17 @@ void ShortcutDialog::buildUI()
     auto* selGroup = new QHBoxLayout;
     selGroup->setSpacing(10);
 
-    selGroup->addWidget(new QLabel("Key:"));
-    m_selectedKeyLabel = new QLabel("(none)");
+    selGroup->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::ShortcutDialog", "Key:")));
+    m_selectedKeyLabel = new QLabel(QCoreApplication::translate("AetherSDR::ShortcutDialog", "(none)"));
     m_selectedKeyLabel->setObjectName(QStringLiteral("shortcutKeyLabel"));
     m_selectedKeyLabel->setFixedWidth(80);
     selGroup->addWidget(m_selectedKeyLabel);
     selGroup->addSpacing(8);
 
-    selGroup->addWidget(new QLabel("Action:"));
+    selGroup->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::ShortcutDialog", "Action:")));
     m_actionCombo = new QComboBox;
     m_actionCombo->setMinimumWidth(250);
-    m_actionCombo->addItem("(none)", "");
+    m_actionCombo->addItem(QCoreApplication::translate("AetherSDR::ShortcutDialog", "(none)"), "");
     for (const auto& a : m_mgr->actions())
         m_actionCombo->addItem(QString("[%1] %2").arg(a.category, a.displayName), a.id);
     connect(m_actionCombo, &QComboBox::activated, this, [this](int idx) {
@@ -215,11 +215,11 @@ void ShortcutDialog::buildUI()
     selGroup->addWidget(m_categoryLabel);
     selGroup->addSpacing(8);
 
-    auto* clearBtn = new QPushButton("Clear");
+    auto* clearBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ShortcutDialog", "Clear"));
     connect(clearBtn, &QPushButton::clicked, this, &ShortcutDialog::clearSelected);
     selGroup->addWidget(clearBtn);
 
-    auto* resetBtn = new QPushButton("Reset to Default");
+    auto* resetBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ShortcutDialog", "Reset to Default"));
     connect(resetBtn, &QPushButton::clicked, this, &ShortcutDialog::resetSelected);
     selGroup->addWidget(resetBtn);
 
@@ -229,9 +229,9 @@ void ShortcutDialog::buildUI()
     // ── Action table ────────────────────────────────────────────────────
     auto* filterRow = new QHBoxLayout;
     filterRow->setSpacing(10);
-    filterRow->addWidget(new QLabel("Filter:"));
+    filterRow->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::ShortcutDialog", "Filter:")));
     m_filterEdit = new QLineEdit;
-    m_filterEdit->setPlaceholderText("Search actions...");
+    m_filterEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::ShortcutDialog", "Search actions..."));
     m_filterEdit->setFixedWidth(200);
     connect(m_filterEdit, &QLineEdit::textChanged, this, [this](const QString& text) {
         populateTable(text, m_categoryFilter->currentText());
@@ -239,7 +239,7 @@ void ShortcutDialog::buildUI()
     filterRow->addWidget(m_filterEdit);
     filterRow->addSpacing(8);
 
-    filterRow->addWidget(new QLabel("Category:"));
+    filterRow->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::ShortcutDialog", "Category:")));
     m_categoryFilter = new QComboBox;
     m_categoryFilter->addItem("All");
     for (const auto& cat : ShortcutManager::categories())
@@ -269,7 +269,7 @@ void ShortcutDialog::buildUI()
     // ── Bottom buttons ──────────────────────────────────────────────────
     auto* bottomRow = new QHBoxLayout;
 
-    auto* importBtn = new QPushButton("Import...");
+    auto* importBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ShortcutDialog", "Import..."));
     importBtn->setAutoDefault(false);
     importBtn->setObjectName(QStringLiteral("shortcutImportButton"));
     importBtn->setAccessibleName(QStringLiteral("Import keyboard shortcuts"));
@@ -278,7 +278,7 @@ void ShortcutDialog::buildUI()
     connect(importBtn, &QPushButton::clicked, this, &ShortcutDialog::importShortcuts);
     bottomRow->addWidget(importBtn);
 
-    auto* exportBtn = new QPushButton("Export...");
+    auto* exportBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ShortcutDialog", "Export..."));
     exportBtn->setAutoDefault(false);
     exportBtn->setObjectName(QStringLiteral("shortcutExportButton"));
     exportBtn->setAccessibleName(QStringLiteral("Export keyboard shortcuts"));
@@ -287,7 +287,7 @@ void ShortcutDialog::buildUI()
     connect(exportBtn, &QPushButton::clicked, this, &ShortcutDialog::exportShortcuts);
     bottomRow->addWidget(exportBtn);
 
-    auto* resetAllBtn = new QPushButton("Reset All to Defaults");
+    auto* resetAllBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ShortcutDialog", "Reset All to Defaults"));
     resetAllBtn->setObjectName(QStringLiteral("shortcutResetAllButton"));
     resetAllBtn->setAccessibleName(QStringLiteral("Reset all shortcuts to defaults"));
     connect(resetAllBtn, &QPushButton::clicked, this, [this]() {
@@ -303,7 +303,7 @@ void ShortcutDialog::buildUI()
 
     bottomRow->addStretch();
 
-    auto* closeBtn = new QPushButton("Close");
+    auto* closeBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ShortcutDialog", "Close"));
     closeBtn->setObjectName(QStringLiteral("shortcutCloseButton"));
     connect(closeBtn, &QPushButton::clicked, this, &QDialog::accept);
     bottomRow->addWidget(closeBtn);
@@ -358,7 +358,7 @@ void ShortcutDialog::importShortcuts()
 
     const ShortcutImportResult result = m_mgr->importFromFile(path);
     if (!result.ok()) {
-        showNotice(this, QStringLiteral("Import Keyboard Shortcuts"),
+        showNotice(this, QCoreApplication::translate("AetherSDR::ShortcutDialog", "Import Keyboard Shortcuts"),
                    QStringLiteral("No shortcuts were imported from %1.")
                        .arg(QFileInfo(path).fileName()),
                    {}, result.errors.join(QLatin1Char('\n')));
@@ -386,7 +386,7 @@ void ShortcutDialog::importShortcuts()
         detailLines << result.displacedActions;
     }
     // A canon box has no warning icon, so the text says it.
-    showNotice(this, QStringLiteral("Import Keyboard Shortcuts"),
+    showNotice(this, QCoreApplication::translate("AetherSDR::ShortcutDialog", "Import Keyboard Shortcuts"),
                (informativeLines.isEmpty()
                     ? QStringLiteral("Imported %1 shortcut actions from %2.")
                     : QStringLiteral("Imported %1 shortcut actions from %2, with warnings."))
@@ -417,10 +417,10 @@ void ShortcutDialog::exportShortcuts()
 
     const ShortcutExportResult result = m_mgr->exportToFile(path);
     if (!result.ok()) {
-        showNotice(this, QStringLiteral("Export Keyboard Shortcuts"), result.error);
+        showNotice(this, QCoreApplication::translate("AetherSDR::ShortcutDialog", "Export Keyboard Shortcuts"), result.error);
         return;
     }
-    showNotice(this, QStringLiteral("Export Keyboard Shortcuts"),
+    showNotice(this, QCoreApplication::translate("AetherSDR::ShortcutDialog", "Export Keyboard Shortcuts"),
                QStringLiteral("Exported %1 shortcut actions to %2.")
                    .arg(result.exportedCount)
                    .arg(QFileInfo(path).fileName()));
@@ -484,7 +484,7 @@ void ShortcutDialog::assignAction(const QString& actionId)
         if (const auto* target = m_mgr->action(actionId)) {
             const QString refusal = ShortcutManager::bindingRefusal(*target, seq);
             if (!refusal.isEmpty()) {
-                showNotice(this, QStringLiteral("Cannot Assign Key"),
+                showNotice(this, QCoreApplication::translate("AetherSDR::ShortcutDialog", "Cannot Assign Key"),
                            QStringLiteral("%1 cannot trigger '%2'.")
                                .arg(shortcutKeyText(seq), target->displayName),
                            refusal);
@@ -538,7 +538,7 @@ void ShortcutDialog::updateSelectedKeyInfo()
 {
     Qt::Key key = m_keyboardMap->selectedKey();
     if (key == Qt::Key_unknown) {
-        m_selectedKeyLabel->setText("(none)");
+        m_selectedKeyLabel->setText(QCoreApplication::translate("AetherSDR::ShortcutDialog", "(none)"));
         m_actionCombo->setCurrentIndex(0);
         m_categoryLabel->clear();
         return;
@@ -552,7 +552,7 @@ void ShortcutDialog::updateSelectedKeyInfo()
     // that answers both sides; Clear and Reset act on that one (#7354).
     if (act && isShortcutSidedKey(key) && act->currentKey != seq) {
         m_selectedKeyLabel->setText(
-            QStringLiteral("%1 (plain %2, both sides)")
+            QCoreApplication::translate("AetherSDR::ShortcutDialog", "%1 (plain %2, both sides)")
                 .arg(shortcutKeyText(seq),
                      QKeySequence(shortcutSidedKeyGeneric(key)).toString(QKeySequence::NativeText)));
     }

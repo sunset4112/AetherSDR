@@ -9,6 +9,7 @@
 #include <QPointF>
 #include <algorithm>
 #include <cmath>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -229,7 +230,7 @@ void ClientEqEditorCanvas::contextMenuEvent(QContextMenuEvent* ev)
     QMenu menu(this);
 
     auto* typeLabel = menu.addAction(
-        QString("Band %1 — %2").arg(idx + 1).arg(
+        QCoreApplication::translate("AetherSDR::ClientEqEditorCanvas", "Band %1 — %2").arg(idx + 1).arg(
             bp.type == ClientEq::FilterType::Peak      ? "Peak"
           : bp.type == ClientEq::FilterType::LowShelf  ? "Low Shelf"
           : bp.type == ClientEq::FilterType::HighShelf ? "High Shelf"
@@ -238,11 +239,11 @@ void ClientEqEditorCanvas::contextMenuEvent(QContextMenuEvent* ev)
     typeLabel->setEnabled(false);
     menu.addSeparator();
 
-    auto* peakAct  = menu.addAction("Set type: Peak");
-    auto* lsAct    = menu.addAction("Set type: Low Shelf");
-    auto* hsAct    = menu.addAction("Set type: High Shelf");
-    auto* lpAct    = menu.addAction("Set type: Low Pass");
-    auto* hpAct    = menu.addAction("Set type: High Pass");
+    auto* peakAct  = menu.addAction(QCoreApplication::translate("AetherSDR::ClientEqEditorCanvas", "Set type: Peak"));
+    auto* lsAct    = menu.addAction(QCoreApplication::translate("AetherSDR::ClientEqEditorCanvas", "Set type: Low Shelf"));
+    auto* hsAct    = menu.addAction(QCoreApplication::translate("AetherSDR::ClientEqEditorCanvas", "Set type: High Shelf"));
+    auto* lpAct    = menu.addAction(QCoreApplication::translate("AetherSDR::ClientEqEditorCanvas", "Set type: Low Pass"));
+    auto* hpAct    = menu.addAction(QCoreApplication::translate("AetherSDR::ClientEqEditorCanvas", "Set type: High Pass"));
 
     // Slope submenu — only meaningful for HP / LP bands.
     const bool isSlope = (bp.type == ClientEq::FilterType::LowPass
@@ -251,10 +252,10 @@ void ClientEqEditorCanvas::contextMenuEvent(QContextMenuEvent* ev)
     QList<QAction*> slopeActions;
     if (isSlope) {
         menu.addSeparator();
-        slopeMenu = menu.addMenu(QString("Slope  (%1 dB/oct)")
+        slopeMenu = menu.addMenu(QCoreApplication::translate("AetherSDR::ClientEqEditorCanvas", "Slope  (%1 dB/oct)")
                                      .arg(bp.slopeDbPerOct));
         for (int s : {12, 24, 36, 48}) {
-            auto* a = slopeMenu->addAction(QString("%1 dB/oct").arg(s));
+            auto* a = slopeMenu->addAction(QCoreApplication::translate("AetherSDR::ClientEqEditorCanvas", "%1 dB/oct").arg(s));
             a->setCheckable(true);
             a->setChecked(bp.slopeDbPerOct == s);
             a->setData(s);
@@ -263,8 +264,8 @@ void ClientEqEditorCanvas::contextMenuEvent(QContextMenuEvent* ev)
     }
 
     menu.addSeparator();
-    auto* enAct    = menu.addAction(bp.enabled ? "Bypass band" : "Enable band");
-    auto* resetAct = menu.addAction("Reset to default");
+    auto* enAct    = menu.addAction(bp.enabled ? QCoreApplication::translate("AetherSDR::ClientEqEditorCanvas", "Bypass band") : QCoreApplication::translate("AetherSDR::ClientEqEditorCanvas", "Enable band"));
+    auto* resetAct = menu.addAction(QCoreApplication::translate("AetherSDR::ClientEqEditorCanvas", "Reset to default"));
 
     QAction* chosen = menu.exec(ev->globalPos());
     if (!chosen) return;

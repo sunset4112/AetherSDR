@@ -20,6 +20,7 @@
 #include <QWindow>
 
 #include <algorithm>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -241,7 +242,7 @@ AudioDeviceChangeDialog::AudioDeviceChangeDialog(
     , m_outputDevices(outputDevices)
 {
     theme::setContainer(this, QStringLiteral("dialog/audioDeviceChange"));
-    setWindowTitle(QStringLiteral("Audio Device Detected"));
+    setWindowTitle(QCoreApplication::translate("AetherSDR::AudioDeviceChangeDialog", "Audio Device Detected"));
     setModal(true);
     setWindowModality(Qt::ApplicationModal);
     setWindowFlags(windowFlags() & ~Qt::WindowContextHelpButtonHint);

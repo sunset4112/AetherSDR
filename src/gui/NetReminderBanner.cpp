@@ -8,6 +8,7 @@
 #include <QPaintEvent>
 #include <QPushButton>
 #include <QVBoxLayout>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -48,12 +49,12 @@ NetReminderBanner::NetReminderBanner(QWidget* parent)
 
     auto* btnCol = new QVBoxLayout();
     btnCol->setSpacing(6);
-    auto* tuneBtn = new QPushButton(QStringLiteral("Tune Now"), this);
+    auto* tuneBtn = new QPushButton(QCoreApplication::translate("AetherSDR::NetReminderBanner", "Tune Now"), this);
     tuneBtn->setObjectName("NetReminderTune");
     tuneBtn->setAccessibleName("Tune to this net");
     tuneBtn->setCursor(Qt::PointingHandCursor);
     tuneBtn->setDefault(true);
-    auto* dismissBtn = new QPushButton(QStringLiteral("Dismiss"), this);
+    auto* dismissBtn = new QPushButton(QCoreApplication::translate("AetherSDR::NetReminderBanner", "Dismiss"), this);
     dismissBtn->setAccessibleName("Dismiss reminder");
     dismissBtn->setCursor(Qt::PointingHandCursor);
     btnCol->addWidget(tuneBtn);

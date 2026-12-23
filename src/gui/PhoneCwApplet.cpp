@@ -29,6 +29,7 @@
 #include <QDir>
 #include <QStandardPaths>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -231,9 +232,7 @@ void PhoneCwApplet::setSelectableMicInputs(bool selectable, const QStringList& i
     m_micSourceCombo->setEnabled(selectable);
     m_micSourceCombo->setToolTip(
         selectable ? QString()
-                   : QStringLiteral(
-                         "This radio takes transmit audio from this computer. "
-                         "Its own input selection is made on the radio."));
+                   : QCoreApplication::translate("AetherSDR::PhoneCwApplet", "This radio takes transmit audio from this computer. " "Its own input selection is made on the radio."));
 }
 
 void PhoneCwApplet::setMicLevelMeterState(MicMeterSessionState session,
@@ -401,7 +400,7 @@ void PhoneCwApplet::buildPhonePanel()
         m_micLevelLabel->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
         row->addWidget(m_micLevelLabel);
 
-        m_accBtn = new QPushButton("+ACC");
+        m_accBtn = new QPushButton(QCoreApplication::translate("AetherSDR::PhoneCwApplet", "+ACC"));
         m_accBtn->setCheckable(true);
         m_accBtn->setFixedHeight(22);
         m_accBtn->setFixedWidth(48);
@@ -462,7 +461,7 @@ void PhoneCwApplet::buildPhonePanel()
         labelsRow->setContentsMargins(0, 0, 0, 0);
         m_procLowLabel = new QLabel("NOR");
         m_procMidLabel = new QLabel("DX");
-        m_procHighLabel = new QLabel("DX+");
+        m_procHighLabel = new QLabel(QCoreApplication::translate("AetherSDR::PhoneCwApplet", "DX+"));
         m_procLowLabel->setObjectName("procTickLow");
         m_procMidLabel->setObjectName("procTickMid");
         m_procHighLabel->setObjectName("procTickHigh");
@@ -664,7 +663,7 @@ void PhoneCwApplet::setSpeechProcessorPresentation(const QString& label, int max
     m_procLowLabel->setText(maximum == 2 ? QStringLiteral("NOR") : QStringLiteral("0"));
     m_procMidLabel->setText(maximum == 2 ? QStringLiteral("DX")
                                          : QString::number(maximum / 2));
-    m_procHighLabel->setText(maximum == 2 ? QStringLiteral("DX+")
+    m_procHighLabel->setText(maximum == 2 ? QCoreApplication::translate("AetherSDR::PhoneCwApplet", "DX+")
                                           : QString::number(maximum));
     const QString sliderDescription = maximum == 2
         ? tr("Speech processor level: Normal, DX, or DX+")
@@ -837,7 +836,7 @@ void PhoneCwApplet::buildCwPanel()
         auto* row = new QHBoxLayout;
         row->setSpacing(4);
 
-        auto* lbl = new QLabel("Delay:");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::PhoneCwApplet", "Delay:"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(lbl, "QLabel { color: {{color.text.secondary}}; font-size: 11px; }");
         lbl->setFixedWidth(kLeftColW);
         row->addWidget(lbl);
@@ -882,7 +881,7 @@ void PhoneCwApplet::buildCwPanel()
         auto* row = new QHBoxLayout;
         row->setSpacing(4);
 
-        auto* lbl = new QLabel("Speed:");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::PhoneCwApplet", "Speed:"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(lbl, "QLabel { color: {{color.text.secondary}}; font-size: 11px; }");
         lbl->setFixedWidth(kLeftColW);
         row->addWidget(lbl);
@@ -926,7 +925,7 @@ void PhoneCwApplet::buildCwPanel()
         auto* row = new QHBoxLayout;
         row->setSpacing(4);
 
-        auto* lbl = new QLabel("Pitch:");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::PhoneCwApplet", "Pitch:"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(lbl,
             "QLabel { color: {{color.text.secondary}}; font-size: 11px; }");
         lbl->setFixedWidth(kLeftColW);
@@ -967,7 +966,7 @@ void PhoneCwApplet::buildCwPanel()
         auto* row = new QHBoxLayout;
         row->setSpacing(4);
 
-        m_sidetoneBtn = new QPushButton("Sidetone");
+        m_sidetoneBtn = new QPushButton(QCoreApplication::translate("AetherSDR::PhoneCwApplet", "Sidetone"));
         m_sidetoneBtn->setCheckable(true);
         m_sidetoneBtn->setFixedHeight(22);
         m_sidetoneBtn->setFixedWidth(kLeftColW);
@@ -1056,7 +1055,7 @@ void PhoneCwApplet::buildCwPanel()
         auto* row = new QHBoxLayout;
         row->setSpacing(4);
 
-        m_breakinBtn = new QPushButton("Breakin");
+        m_breakinBtn = new QPushButton(QCoreApplication::translate("AetherSDR::PhoneCwApplet", "Breakin"));
         m_breakinBtn->setCheckable(true);
         m_breakinBtn->setFixedHeight(22);
         m_breakinBtn->setAccessibleName("CW break-in");
@@ -1064,7 +1063,7 @@ void PhoneCwApplet::buildCwPanel()
         m_breakinBtn->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
         row->addWidget(m_breakinBtn, 1);
 
-        m_iambicBtn = new QPushButton("Iambic");
+        m_iambicBtn = new QPushButton(QCoreApplication::translate("AetherSDR::PhoneCwApplet", "Iambic"));
         m_iambicBtn->setCheckable(true);
         m_iambicBtn->setFixedHeight(22);
         m_iambicBtn->setAccessibleName("Iambic keyer");
@@ -1075,7 +1074,7 @@ void PhoneCwApplet::buildCwPanel()
         // Opt-in: re-send the set break-in delay after every CW speed change so
         // SmartSDR's speed-linked QSK-floor walk can't drop an inline amp into
         // hot-switching (#5288). Off by default; persisted client-side.
-        m_holdDelayBtn = new QPushButton("Hold Delay");
+        m_holdDelayBtn = new QPushButton(QCoreApplication::translate("AetherSDR::PhoneCwApplet", "Hold Delay"));
         m_holdDelayBtn->setCheckable(true);
         m_holdDelayBtn->setFixedHeight(22);
         m_holdDelayBtn->setAccessibleName("Hold break-in delay");
@@ -1152,8 +1151,7 @@ void PhoneCwApplet::buildCwPanel()
         m_apfBtn->setAccessibleName("CW audio peaking filter");
         m_apfBtn->setAccessibleDescription(
             "Toggle the CW audio peaking filter on the active slice");
-        m_apfBtn->setToolTip("CW audio peaking filter — narrows the audio "
-                             "passband around the CW pitch frequency to improve S/N.");
+        m_apfBtn->setToolTip(QCoreApplication::translate("AetherSDR::PhoneCwApplet", "CW audio peaking filter — narrows the audio " "passband around the CW pitch frequency to improve S/N."));
         row->addWidget(m_apfBtn);
 
         row->addSpacing(kGap);
@@ -1164,8 +1162,7 @@ void PhoneCwApplet::buildCwPanel()
         m_apfSlider->setValue(50);
         m_apfSlider->setAccessibleName("APF bandwidth");
         m_apfSlider->setAccessibleDescription("CW audio peaking filter bandwidth");
-        m_apfSlider->setToolTip("Adjusts APF bandwidth. Higher values narrow the "
-                                "peak for better CW selectivity. Enabled when APF is on.");
+        m_apfSlider->setToolTip(QCoreApplication::translate("AetherSDR::PhoneCwApplet", "Adjusts APF bandwidth. Higher values narrow the " "peak for better CW selectivity. Enabled when APF is on."));
         applyPrimarySliderStyle(m_apfSlider);
         row->addWidget(m_apfSlider, 1);
 

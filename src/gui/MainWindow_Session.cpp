@@ -1396,17 +1396,17 @@ void MainWindow::updateExperimentalRadioSupport(bool connected, bool identityWai
         auto* box = new FramelessMessageBox(this);
         box->setAttribute(Qt::WA_DeleteOnClose);
         box->setIcon(QMessageBox::Information);
-        box->setWindowTitle(QStringLiteral("Experimental radio support"));
+        box->setWindowTitle(QCoreApplication::translate("AetherSDR::MainWindow", "Experimental radio support"));
         box->setText(experimentalRadioNoticeText(
             noticeDescriptor.displayName, m_radioModel.backendCapabilities().canTransmit));
         box->setStandardButtons(QMessageBox::Ok);
         box->setDefaultButton(QMessageBox::Ok);
         if (QAbstractButton* continueButton = box->button(QMessageBox::Ok)) {
-            continueButton->setText(QStringLiteral("Continue"));
+            continueButton->setText(QCoreApplication::translate("AetherSDR::MainWindow", "Continue"));
         }
 
         auto* suppress = new QCheckBox(
-            QStringLiteral("Don't show again for %1 radios")
+            QCoreApplication::translate("AetherSDR::MainWindow", "Don't show again for %1 radios")
                 .arg(noticeDescriptor.displayName),
             box);
         suppress->setAccessibleName(
@@ -1447,13 +1447,13 @@ void MainWindow::updateExperimentalRadioSupport(bool connected, bool identityWai
         // Changing modality recreates the native NSWindow on macOS. Re-apply
         // the project chrome afterwards or Cocoa restores a blank traffic-light
         // title bar and rounded window corners above our custom title strip.
-        box->setWindowTitle(QStringLiteral("Experimental radio support"));
+        box->setWindowTitle(QCoreApplication::translate("AetherSDR::MainWindow", "Experimental radio support"));
         box->setFramelessMode(
             AppSettings::instance().value("FramelessWindow", "True").toString()
             == QLatin1String("True"));
         // setWindowFlags() inside setFramelessMode() clears the native title on
         // macOS, so restore it last for the custom title bar's showEvent read.
-        box->setWindowTitle(QStringLiteral("Experimental radio support"));
+        box->setWindowTitle(QCoreApplication::translate("AetherSDR::MainWindow", "Experimental radio support"));
         box->show();
         box->raise();
         box->activateWindow();
@@ -1820,7 +1820,7 @@ void MainWindow::wireRadioModel()
     connect(&m_radioModel, &RadioModel::panadapterLimitReached,
             this, [this](int limit, const QString& model) {
         statusBar()->showMessage(
-            QString("%1 supports a maximum of %2 panadapters")
+            QCoreApplication::translate("AetherSDR::MainWindow", "%1 supports a maximum of %2 panadapters")
                 .arg(model).arg(limit), 4000);
     });
     // Same shape as the commandDropped notice above: RadioModel's qCWarning
@@ -1840,7 +1840,7 @@ void MainWindow::wireRadioModel()
     connect(&m_radioModel, &RadioModel::sliceCreateFailed,
             this, [this](int limit, const QString& model) {
         statusBar()->showMessage(
-            QString("%1 supports a maximum of %2 slices across all connected clients")
+            QCoreApplication::translate("AetherSDR::MainWindow", "%1 supports a maximum of %2 slices across all connected clients")
                 .arg(model).arg(limit), 4000);
     });
     connect(&m_radioModel, &RadioModel::radioMessageReceived,
@@ -3792,9 +3792,7 @@ bool MainWindow::startAutomationBridge(const QString& sockName)
             // the operator looks; the server already logged errorString().
             if (!forced) {
                 statusBar()->showMessage(
-                    QStringLiteral("Agent automation bridge could not bind its "
-                                   "socket (see the log) — the Radio Setup toggle "
-                                   "is now off."),
+                    QCoreApplication::translate("AetherSDR::MainWindow", "Agent automation bridge could not bind its " "socket (see the log) — the Radio Setup toggle " "is now off."),
                     15000);
             }
             emit automationBridgeStartResult(false);

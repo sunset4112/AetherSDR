@@ -17,6 +17,7 @@
 #include <QStandardPaths>
 #include <QUrl>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -103,7 +104,7 @@ void ShackSwitchApplet::buildUI()
     vbox->setSpacing(4);
 
     // ── Status row ───────────────────────────────────────────────────────────
-    m_statusLabel = new QLabel("Not connected");
+    m_statusLabel = new QLabel(QCoreApplication::translate("AetherSDR::ShackSwitchApplet", "Not connected"));
     m_statusLabel->setObjectName(QStringLiteral("ssConnectionStatus"));
     m_statusLabel->setStyleSheet(kStatusStyle);
     vbox->addWidget(m_statusLabel);
@@ -122,7 +123,7 @@ void ShackSwitchApplet::buildUI()
         hl->setContentsMargins(6, 4, 6, 4);
         hl->setSpacing(6);
 
-        auto* hdr = new QLabel("INPUT A");
+        auto* hdr = new QLabel(QCoreApplication::translate("AetherSDR::ShackSwitchApplet", "INPUT A"));
         hdr->setStyleSheet(
             "QLabel { color: #00d8ef; font-size: 10px; font-weight: bold; "
             "letter-spacing: 0.08em; min-width: 54px; }");
@@ -150,7 +151,7 @@ void ShackSwitchApplet::buildUI()
         hl->setContentsMargins(6, 4, 6, 4);
         hl->setSpacing(6);
 
-        auto* hdr = new QLabel("INPUT B");
+        auto* hdr = new QLabel(QCoreApplication::translate("AetherSDR::ShackSwitchApplet", "INPUT B"));
         hdr->setStyleSheet(
             "QLabel { color: #f97316; font-size: 10px; font-weight: bold; "
             "letter-spacing: 0.08em; min-width: 54px; }");
@@ -216,13 +217,13 @@ void ShackSwitchApplet::buildUI()
 
     // ── Dummy load selector ──────────────────────────────────────────────────
     {
-        m_dummyLoadBtn = new QPushButton("Dummy Load: None");
+        m_dummyLoadBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ShackSwitchApplet", "Dummy Load: None"));
         m_dummyLoadBtn->setStyleSheet(kDummyLoadBtnStyle);
         m_dummyLoadBtn->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
         connect(m_dummyLoadBtn, &QPushButton::clicked, this, [this]() {
             auto* menu = new QMenu(this);
 
-            auto* noneAct = menu->addAction("None");
+            auto* noneAct = menu->addAction(QCoreApplication::translate("AetherSDR::ShackSwitchApplet", "None"));
             noneAct->setCheckable(true);
             noneAct->setChecked(m_dummyLoadAntId < 0);
             connect(noneAct, &QAction::triggered, this, [this]() {
@@ -257,7 +258,7 @@ void ShackSwitchApplet::buildUI()
         auto* hl = new QHBoxLayout;
         hl->setContentsMargins(0, 0, 0, 0);
         hl->addStretch();
-        auto* btn = new QPushButton("Settings ⚙");
+        auto* btn = new QPushButton(QCoreApplication::translate("AetherSDR::ShackSwitchApplet", "Settings ⚙"));
         btn->setStyleSheet(kSettingsBtnStyle);
         connect(btn, &QPushButton::clicked, this, [this]() {
             auto& settings = AppSettings::instance();
@@ -336,7 +337,7 @@ void ShackSwitchApplet::setModel(AntennaGeniusModel* model)
         m_blinkState       = false;
         m_connectedText.clear();
         ++m_refusalGeneration;
-        m_statusLabel->setText("Not connected");
+        m_statusLabel->setText(QCoreApplication::translate("AetherSDR::ShackSwitchApplet", "Not connected"));
         m_inputABandLabel->setText("—");
         m_inputAAntLabel->setText("—");
         m_inputBBandLabel->setText("—");
@@ -601,7 +602,7 @@ void ShackSwitchApplet::updateDummyLoadBtn()
 {
     if (!m_dummyLoadBtn) return;
     if (m_dummyLoadAntId < 0) {
-        m_dummyLoadBtn->setText("Dummy Load: None");
+        m_dummyLoadBtn->setText(QCoreApplication::translate("AetherSDR::ShackSwitchApplet", "Dummy Load: None"));
         m_dummyLoadBtn->setStyleSheet(kDummyLoadBtnStyle);
     } else {
         QString name = (m_model && m_dummyLoadAntId > 0)

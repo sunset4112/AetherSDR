@@ -60,6 +60,7 @@
 #include <QSignalBlocker>
 #include <QTimer>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -598,17 +599,17 @@ DxClusterDialog::DxClusterDialog(DxClusterClient* clusterClient, DxClusterClient
     });
 
     connect(clusterClient, &DxClusterClient::connected, this, [this] {
-        m_statusLabel->setText(QString("Connected to %1:%2").arg(m_client->host()).arg(m_client->port()));
+        m_statusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Connected to %1:%2").arg(m_client->host()).arg(m_client->port()));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_statusLabel, "QLabel { color: {{color.accent}}; font-size: 11px; }");
-        m_connectBtn->setText("Disconnect");
+        m_connectBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disconnect"));
         m_cmdEdit->setEnabled(true);
         m_sendBtn->setEnabled(true);
         m_console->appendPlainText("--- Connected ---");
     });
     connect(clusterClient, &DxClusterClient::disconnected, this, [this] {
-        m_statusLabel->setText("Disconnected");
+        m_statusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disconnected"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_statusLabel, "QLabel { color: {{color.text.label}}; font-size: 11px; }");
-        m_connectBtn->setText("Connect");
+        m_connectBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Connect"));
         m_cmdEdit->setEnabled(false);
         m_sendBtn->setEnabled(false);
         m_console->appendPlainText("--- Disconnected ---");
@@ -642,17 +643,17 @@ DxClusterDialog::DxClusterDialog(DxClusterClient* clusterClient, DxClusterClient
     });
 
     connect(rbnClient, &DxClusterClient::connected, this, [this] {
-        m_rbnStatusLabel->setText(QString("Connected to %1:%2").arg(m_rbnClient->host()).arg(m_rbnClient->port()));
+        m_rbnStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Connected to %1:%2").arg(m_rbnClient->host()).arg(m_rbnClient->port()));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_rbnStatusLabel, "QLabel { color: {{color.accent}}; font-size: 11px; }");
-        m_rbnConnectBtn->setText("Disconnect");
+        m_rbnConnectBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disconnect"));
         m_rbnCmdEdit->setEnabled(true);
         m_rbnSendBtn->setEnabled(true);
         m_rbnConsole->appendPlainText("--- Connected ---");
     });
     connect(rbnClient, &DxClusterClient::disconnected, this, [this] {
-        m_rbnStatusLabel->setText("Disconnected");
+        m_rbnStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disconnected"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_rbnStatusLabel, "QLabel { color: {{color.text.label}}; font-size: 11px; }");
-        m_rbnConnectBtn->setText("Connect");
+        m_rbnConnectBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Connect"));
         m_rbnCmdEdit->setEnabled(false);
         m_rbnSendBtn->setEnabled(false);
         m_rbnConsole->appendPlainText("--- Disconnected ---");
@@ -727,15 +728,15 @@ DxClusterDialog::DxClusterDialog(DxClusterClient* clusterClient, DxClusterClient
     });
 
     connect(wsjtxClient, &WsjtxClient::listening, this, [this] {
-        m_wsjtxStatusLabel->setText(QString("Listening on port %1").arg(m_wsjtxPortSpin->value()));
+        m_wsjtxStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Listening on port %1").arg(m_wsjtxPortSpin->value()));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_wsjtxStatusLabel, "QLabel { color: {{color.accent}}; font-size: 11px; }");
-        m_wsjtxStartBtn->setText("Stop");
+        m_wsjtxStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stop"));
         m_wsjtxConsole->appendPlainText("--- Listening ---");
     });
     connect(wsjtxClient, &WsjtxClient::stopped, this, [this] {
-        m_wsjtxStatusLabel->setText("Stopped");
+        m_wsjtxStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stopped"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_wsjtxStatusLabel, "QLabel { color: {{color.text.label}}; font-size: 11px; }");
-        m_wsjtxStartBtn->setText("Start");
+        m_wsjtxStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Start"));
         m_wsjtxConsole->appendPlainText("--- Stopped ---");
     });
 
@@ -757,22 +758,22 @@ DxClusterDialog::DxClusterDialog(DxClusterClient* clusterClient, DxClusterClient
     });
 
     connect(potaClient, &PotaClient::started, this, [this] {
-        m_potaStatusLabel->setText("Polling...");
+        m_potaStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Polling..."));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_potaStatusLabel, "QLabel { color: {{color.accent}}; font-size: 11px; }");
-        m_potaStartBtn->setText("Stop");
+        m_potaStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stop"));
         m_potaConsole->appendPlainText("--- Polling started ---");
     });
     connect(potaClient, &PotaClient::stopped, this, [this] {
-        m_potaStatusLabel->setText("Stopped");
+        m_potaStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stopped"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_potaStatusLabel, "QLabel { color: {{color.text.label}}; font-size: 11px; }");
-        m_potaStartBtn->setText("Start");
+        m_potaStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Start"));
         m_potaConsole->appendPlainText("--- Stopped ---");
     });
     connect(potaClient, &PotaClient::pollError, this, [this](const QString& err) {
         m_potaConsole->appendPlainText("--- Error: " + err + " ---");
     });
     connect(potaClient, &PotaClient::pollComplete, this, [this](int total, int newCount) {
-        m_potaStatusLabel->setText(QString("Polling... (%1 active, %2 new)").arg(total).arg(newCount));
+        m_potaStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Polling... (%1 active, %2 new)").arg(total).arg(newCount));
     });
 
     // POTA log loaded in deferred loadLogFiles() (#748)
@@ -826,21 +827,21 @@ DxClusterDialog::DxClusterDialog(DxClusterClient* clusterClient, DxClusterClient
     });
 
     connect(n1mmSpotClient, &N1MMSpotClient::listening, this, [this] {
-        m_n1mmStatusLabel->setText(QString("Listening on port %1").arg(m_n1mmSpotClient->port()));
+        m_n1mmStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Listening on port %1").arg(m_n1mmSpotClient->port()));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_n1mmStatusLabel, "QLabel { color: {{color.accent}}; font-size: 11px; }");
-        m_n1mmStartBtn->setText("Stop");
+        m_n1mmStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stop"));
         m_n1mmConsole->appendPlainText("--- Listening ---");
     });
     connect(n1mmSpotClient, &N1MMSpotClient::stopped, this, [this] {
-        m_n1mmStatusLabel->setText("Stopped");
+        m_n1mmStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stopped"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_n1mmStatusLabel, "QLabel { color: {{color.text.label}}; font-size: 11px; }");
-        m_n1mmStartBtn->setText("Start");
+        m_n1mmStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Start"));
         m_n1mmConsole->appendPlainText("--- Stopped ---");
     });
     connect(n1mmSpotClient, &N1MMSpotClient::bindFailed, this, [this](const QString& err) {
-        m_n1mmStatusLabel->setText("Bind failed");
+        m_n1mmStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Bind failed"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_n1mmStatusLabel, "QLabel { color: {{color.accent.danger}}; font-size: 11px; }");
-        m_n1mmStartBtn->setText("Start");
+        m_n1mmStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Start"));
         m_n1mmConsole->appendPlainText(
             QString("--- Bind failed on port %1: %2 ---").arg(m_n1mmSpotClient->port()).arg(err));
     });
@@ -860,15 +861,15 @@ DxClusterDialog::DxClusterDialog(DxClusterClient* clusterClient, DxClusterClient
         m_spotBatch.append(spot);
     });
     connect(freedvClient, &FreeDvClient::started, this, [this] {
-        m_freedvStatusLabel->setText("Connecting...");
+        m_freedvStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Connecting..."));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_freedvStatusLabel, "QLabel { color: {{color.accent}}; font-size: 11px; }");
-        m_freedvStartBtn->setText("Stop");
+        m_freedvStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stop"));
         m_freedvConsole->appendPlainText("--- Connecting ---");
     });
     connect(freedvClient, &FreeDvClient::stopped, this, [this] {
-        m_freedvStatusLabel->setText("Stopped");
+        m_freedvStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stopped"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_freedvStatusLabel, "QLabel { color: {{color.text.label}}; font-size: 11px; }");
-        m_freedvStartBtn->setText("Start");
+        m_freedvStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Start"));
         m_freedvConsole->appendPlainText("--- Stopped ---");
     });
     connect(freedvClient, &FreeDvClient::connectionError, this, [this](const QString& err) {
@@ -878,7 +879,7 @@ DxClusterDialog::DxClusterDialog(DxClusterClient* clusterClient, DxClusterClient
     // Update status when FreeDV connects via Socket.IO
     connect(freedvClient, &FreeDvClient::rawLineReceived, this, [this](const QString& line) {
         if (line.startsWith("Connected to")) {
-            m_freedvStatusLabel->setText("Connected");
+            m_freedvStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Connected"));
             AetherSDR::ThemeManager::instance().applyStyleSheet(m_freedvStatusLabel, "QLabel { color: {{color.accent.success}}; font-size: 11px; }");
         }
     });
@@ -923,11 +924,10 @@ QPushButton* DxClusterDialog::makeConsoleClearButton(QPlainTextEdit* console,
                                                      const QString* logPath,
                                                      const QString& objectName)
 {
-    auto* btn = new QPushButton("Clear");
+    auto* btn = new QPushButton(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Clear"));
     btn->setObjectName(objectName);
     btn->setFixedWidth(60);
-    btn->setToolTip("Clear this console and delete its stored log so it stays\n"
-                    "empty after you reopen SpotHub.");
+    btn->setToolTip(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Clear this console and delete its stored log so it stays\n" "empty after you reopen SpotHub."));
     connect(btn, &QPushButton::clicked, this, [this, console, logPath] {
         if (console)
             console->clear();
@@ -1003,16 +1003,13 @@ QPushButton* DxClusterDialog::makeHideUnverifiedButton(const QString& feed)
     // Read by DxClusterClient on every '?' spot, so it applies to the next
     // spot without a reconnect. Spots already listed are left alone.
     const bool on = GoClusterSettings::hideUnverified(feed);
-    auto* btn = new QPushButton(on ? "Hide Unverified: ON" : "Hide Unverified: OFF");
+    auto* btn = new QPushButton(on ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Hide Unverified: ON") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Hide Unverified: OFF"));
     btn->setCheckable(true);
     btn->setChecked(on);
     btn->setToolTip(
-        "GoCluster nodes only: hide new spots whose callsign GoCluster tags '?'\n"
-        "(little supporting evidence — often a busted call). Applies to spots\n"
-        "that arrive after you switch it on; spots already listed stay.\n"
-        "Other cluster servers send no confidence tag and are unaffected.");
+        QCoreApplication::translate("AetherSDR::DxClusterDialog", "GoCluster nodes only: hide new spots whose callsign GoCluster tags '?'\n" "(little supporting evidence — often a busted call). Applies to spots\n" "that arrive after you switch it on; spots already listed stay.\n" "Other cluster servers send no confidence tag and are unaffected."));
     connect(btn, &QPushButton::toggled, this, [btn, feed](bool checked) {
-        btn->setText(checked ? "Hide Unverified: ON" : "Hide Unverified: OFF");
+        btn->setText(checked ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Hide Unverified: ON") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Hide Unverified: OFF"));
         GoClusterSettings::setHideUnverified(feed, checked);
     });
     return btn;
@@ -1027,7 +1024,7 @@ void DxClusterDialog::buildClusterTab(QTabWidget* tabs)
     auto& s = AppSettings::instance();
 
     // ── Connection settings ─────────────────────────────────────────────
-    auto* connGroup = new QGroupBox("Connection");
+    auto* connGroup = new QGroupBox(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Connection"));
     auto* connLayout = new QVBoxLayout(connGroup);
     connLayout->setSpacing(4);
 
@@ -1035,22 +1032,22 @@ void DxClusterDialog::buildClusterTab(QTabWidget* tabs)
     grid->setColumnStretch(1, 1);
     int row = 0;
 
-    grid->addWidget(new QLabel("Server:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Server:")), row, 0);
     m_hostEdit = new QLineEdit(s.value("DxClusterHost", "dxc.nc7j.com").toString());
     m_hostEdit->setPlaceholderText("dxc.nc7j.com");
     grid->addWidget(m_hostEdit, row, 1);
     row++;
 
-    grid->addWidget(new QLabel("Port:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Port:")), row, 0);
     m_portSpin = new QSpinBox;
     m_portSpin->setRange(1, 65535);
     m_portSpin->setValue(s.value("DxClusterPort", 7300).toInt());
     grid->addWidget(m_portSpin, row, 1);
     row++;
 
-    grid->addWidget(new QLabel("Callsign:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Callsign:")), row, 0);
     m_callEdit = new QLineEdit(s.value("DxClusterCallsign").toString());
-    m_callEdit->setPlaceholderText("your callsign");
+    m_callEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "your callsign"));
     grid->addWidget(m_callEdit, row, 1);
     row++;
 
@@ -1059,11 +1056,11 @@ void DxClusterDialog::buildClusterTab(QTabWidget* tabs)
     // Button row
     auto* btnRow = new QHBoxLayout;
     m_autoConnectBtn = new QPushButton(
-        s.value("DxClusterAutoConnect", "False").toString() == "True" ? "Auto-Connect: ON" : "Auto-Connect: OFF");
+        s.value("DxClusterAutoConnect", "False").toString() == "True" ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Connect: ON") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Connect: OFF"));
     m_autoConnectBtn->setCheckable(true);
     m_autoConnectBtn->setChecked(s.value("DxClusterAutoConnect", "False").toString() == "True");
     connect(m_autoConnectBtn, &QPushButton::toggled, this, [this](bool on) {
-        m_autoConnectBtn->setText(on ? "Auto-Connect: ON" : "Auto-Connect: OFF");
+        m_autoConnectBtn->setText(on ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Connect: ON") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Connect: OFF"));
         auto& s = AppSettings::instance();
         s.setValue("DxClusterAutoConnect", on ? "True" : "False");
         s.save();
@@ -1073,10 +1070,9 @@ void DxClusterDialog::buildClusterTab(QTabWidget* tabs)
     // Startup-commands editor: writes "DxClusterStartupCommands" which
     // DxClusterClient::sendStartupCommands() replays after every login
     // (#2683).
-    auto* startupBtn = new QPushButton("Startup Commands…");
+    auto* startupBtn = new QPushButton(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Startup Commands…"));
     startupBtn->setToolTip(
-        "Edit cluster commands sent automatically after every login.\n"
-        "One command per line — e.g. SET/NAME, SET/QTH, ACCEPT/SPOT.");
+        QCoreApplication::translate("AetherSDR::DxClusterDialog", "Edit cluster commands sent automatically after every login.\n" "One command per line — e.g. SET/NAME, SET/QTH, ACCEPT/SPOT."));
     connect(startupBtn, &QPushButton::clicked, this, [this] {
         DxClusterStartupCommandsDialog::edit(
             "DX Cluster Startup Commands",
@@ -1087,12 +1083,12 @@ void DxClusterDialog::buildClusterTab(QTabWidget* tabs)
     btnRow->addWidget(makeHideUnverifiedButton(GoClusterSettings::kFeedCluster));
     btnRow->addStretch();
 
-    m_statusLabel = new QLabel("Disconnected");
+    m_statusLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disconnected"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_statusLabel, "QLabel { color: {{color.text.label}}; font-size: 11px; }");
     btnRow->addWidget(m_statusLabel);
     btnRow->addStretch();
 
-    m_connectBtn = new QPushButton(m_client->isConnected() ? "Disconnect" : "Connect");
+    m_connectBtn = new QPushButton(m_client->isConnected() ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disconnect") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Connect"));
     m_connectBtn->setFixedWidth(100);
     m_connectBtn->setProperty("spotHubPrimary", true);
     connect(m_connectBtn, &QPushButton::clicked, this, [this] {
@@ -1104,7 +1100,7 @@ void DxClusterDialog::buildClusterTab(QTabWidget* tabs)
         QString call = m_callEdit->text().trimmed().toUpper();
         quint16 port = static_cast<quint16>(m_portSpin->value());
         if (host.isEmpty() || call.isEmpty()) {
-            m_statusLabel->setText("Server and callsign are required");
+            m_statusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Server and callsign are required"));
             AetherSDR::ThemeManager::instance().applyStyleSheet(m_statusLabel, "QLabel { color: {{color.accent.danger}}; font-size: 11px; }");
             return;
         }
@@ -1122,12 +1118,12 @@ void DxClusterDialog::buildClusterTab(QTabWidget* tabs)
 
     // ── Console output ──────────────────────────────────────────────────
     auto* consoleRow = new QHBoxLayout;
-    auto* consoleLabel = new QLabel("Cluster Console");
+    auto* consoleLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Cluster Console"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(consoleLabel, "QLabel { color: {{color.accent}}; font-weight: bold; }");
     consoleRow->addWidget(consoleLabel);
     consoleRow->addStretch();
 
-    auto* dxcColorLabel = new QLabel("Spot Color:");
+    auto* dxcColorLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Spot Color:"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(dxcColorLabel, "QLabel { color: {{color.text.label}}; font-size: 12px; }");
     consoleRow->addWidget(dxcColorLabel);
 
@@ -1160,7 +1156,7 @@ void DxClusterDialog::buildClusterTab(QTabWidget* tabs)
     // Command input row
     auto* cmdRow = new QHBoxLayout;
     m_cmdEdit = new QLineEdit;
-    m_cmdEdit->setPlaceholderText("Type a cluster command (e.g. sh/dx 20, set/filter, bye)");
+    m_cmdEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Type a cluster command (e.g. sh/dx 20, set/filter, bye)"));
     m_cmdEdit->setEnabled(m_client->isConnected());
     connect(m_cmdEdit, &QLineEdit::returnPressed, this, [this] {
         QString cmd = m_cmdEdit->text().trimmed();
@@ -1169,7 +1165,7 @@ void DxClusterDialog::buildClusterTab(QTabWidget* tabs)
         m_console->appendPlainText("> " + cmd);
         m_cmdEdit->clear();
     });
-    m_sendBtn = new QPushButton("Send");
+    m_sendBtn = new QPushButton(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Send"));
     m_sendBtn->setFixedWidth(60);
     m_sendBtn->setEnabled(m_client->isConnected());
     connect(m_sendBtn, &QPushButton::clicked, this, [this] {
@@ -1180,7 +1176,7 @@ void DxClusterDialog::buildClusterTab(QTabWidget* tabs)
     cmdRow->addWidget(makeConsoleClearButton(m_console, &m_clusterLogPath, "clusterClearBtn"));
     layout->addLayout(cmdRow);
 
-    tabs->addTab(page, "Cluster");
+    tabs->addTab(page, QCoreApplication::translate("AetherSDR::DxClusterDialog", "Cluster"));
 }
 
 void DxClusterDialog::buildRbnTab(QTabWidget* tabs)
@@ -1195,7 +1191,7 @@ void DxClusterDialog::buildRbnTab(QTabWidget* tabs)
         defaultCall = s.value("DxClusterCallsign").toString();
 
     // ── Connection settings ─────────────────────────────────────────────
-    auto* connGroup = new QGroupBox("RBN Connection");
+    auto* connGroup = new QGroupBox(QCoreApplication::translate("AetherSDR::DxClusterDialog", "RBN Connection"));
     auto* connLayout = new QVBoxLayout(connGroup);
     connLayout->setSpacing(4);
 
@@ -1203,32 +1199,32 @@ void DxClusterDialog::buildRbnTab(QTabWidget* tabs)
     grid->setColumnStretch(1, 1);
     int row = 0;
 
-    grid->addWidget(new QLabel("Server:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Server:")), row, 0);
     m_rbnHostEdit = new QLineEdit(s.value("RbnHost", "telnet.reversebeacon.net").toString());
     m_rbnHostEdit->setPlaceholderText("telnet.reversebeacon.net");
     grid->addWidget(m_rbnHostEdit, row, 1);
     row++;
 
-    grid->addWidget(new QLabel("Port:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Port:")), row, 0);
     m_rbnPortSpin = new QSpinBox;
     m_rbnPortSpin->setRange(1, 65535);
     m_rbnPortSpin->setValue(s.value("RbnPort", 7000).toInt());
     grid->addWidget(m_rbnPortSpin, row, 1);
     row++;
 
-    grid->addWidget(new QLabel("Callsign:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Callsign:")), row, 0);
     m_rbnCallEdit = new QLineEdit(defaultCall);
-    m_rbnCallEdit->setPlaceholderText("your callsign");
+    m_rbnCallEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "your callsign"));
     grid->addWidget(m_rbnCallEdit, row, 1);
     row++;
 
     // Rate limit
-    grid->addWidget(new QLabel("Rate Limit:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Rate Limit:")), row, 0);
     auto* rateRow = new QHBoxLayout;
     auto* rateSpin = new QSpinBox;
     rateSpin->setRange(1, 100);
     rateSpin->setValue(s.value("RbnRateLimit", 10).toInt());
-    rateSpin->setSuffix(" spots/sec");
+    rateSpin->setSuffix(QCoreApplication::translate("AetherSDR::DxClusterDialog", " spots/sec"));
     connect(rateSpin, &QSpinBox::valueChanged, this, [](int v) {
         auto& s = AppSettings::instance();
         s.setValue("RbnRateLimit", v);
@@ -1244,11 +1240,11 @@ void DxClusterDialog::buildRbnTab(QTabWidget* tabs)
     // Button row
     auto* btnRow = new QHBoxLayout;
     m_rbnAutoConnectBtn = new QPushButton(
-        s.value("RbnAutoConnect", "False").toString() == "True" ? "Auto-Connect: ON" : "Auto-Connect: OFF");
+        s.value("RbnAutoConnect", "False").toString() == "True" ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Connect: ON") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Connect: OFF"));
     m_rbnAutoConnectBtn->setCheckable(true);
     m_rbnAutoConnectBtn->setChecked(s.value("RbnAutoConnect", "False").toString() == "True");
     connect(m_rbnAutoConnectBtn, &QPushButton::toggled, this, [this](bool on) {
-        m_rbnAutoConnectBtn->setText(on ? "Auto-Connect: ON" : "Auto-Connect: OFF");
+        m_rbnAutoConnectBtn->setText(on ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Connect: ON") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Connect: OFF"));
         auto& s = AppSettings::instance();
         s.setValue("RbnAutoConnect", on ? "True" : "False");
         s.save();
@@ -1258,10 +1254,9 @@ void DxClusterDialog::buildRbnTab(QTabWidget* tabs)
     // Startup-commands editor (RBN instance — independent AppSettings key
     // from the DX-cluster tab, see MainWindow setStartupCommandsKey wiring
     // for the corresponding backend hook).
-    auto* rbnStartupBtn = new QPushButton("Startup Commands…");
+    auto* rbnStartupBtn = new QPushButton(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Startup Commands…"));
     rbnStartupBtn->setToolTip(
-        "Edit RBN cluster commands sent automatically after every login.\n"
-        "One command per line — e.g. SET/NAME, SET/QTH, ACCEPT/SPOT.");
+        QCoreApplication::translate("AetherSDR::DxClusterDialog", "Edit RBN cluster commands sent automatically after every login.\n" "One command per line — e.g. SET/NAME, SET/QTH, ACCEPT/SPOT."));
     connect(rbnStartupBtn, &QPushButton::clicked, this, [this] {
         DxClusterStartupCommandsDialog::edit(
             "RBN Startup Commands",
@@ -1271,12 +1266,12 @@ void DxClusterDialog::buildRbnTab(QTabWidget* tabs)
     btnRow->addWidget(makeHideUnverifiedButton(GoClusterSettings::kFeedRbn));
     btnRow->addStretch();
 
-    m_rbnStatusLabel = new QLabel("Disconnected");
+    m_rbnStatusLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disconnected"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_rbnStatusLabel, "QLabel { color: {{color.text.label}}; font-size: 11px; }");
     btnRow->addWidget(m_rbnStatusLabel);
     btnRow->addStretch();
 
-    m_rbnConnectBtn = new QPushButton(m_rbnClient->isConnected() ? "Disconnect" : "Connect");
+    m_rbnConnectBtn = new QPushButton(m_rbnClient->isConnected() ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disconnect") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Connect"));
     m_rbnConnectBtn->setFixedWidth(100);
     m_rbnConnectBtn->setProperty("spotHubPrimary", true);
     connect(m_rbnConnectBtn, &QPushButton::clicked, this, [this] {
@@ -1288,7 +1283,7 @@ void DxClusterDialog::buildRbnTab(QTabWidget* tabs)
         QString call = m_rbnCallEdit->text().trimmed().toUpper();
         quint16 port = static_cast<quint16>(m_rbnPortSpin->value());
         if (host.isEmpty() || call.isEmpty()) {
-            m_rbnStatusLabel->setText("Server and callsign are required");
+            m_rbnStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Server and callsign are required"));
             AetherSDR::ThemeManager::instance().applyStyleSheet(m_rbnStatusLabel, "QLabel { color: {{color.accent.danger}}; font-size: 11px; }");
             return;
         }
@@ -1306,12 +1301,12 @@ void DxClusterDialog::buildRbnTab(QTabWidget* tabs)
 
     // ── Console output ──────────────────────────────────────────────────
     auto* rbnConsoleRow = new QHBoxLayout;
-    auto* rbnConsoleLabel = new QLabel("RBN Console");
+    auto* rbnConsoleLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "RBN Console"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(rbnConsoleLabel, "QLabel { color: {{color.accent}}; font-weight: bold; }");
     rbnConsoleRow->addWidget(rbnConsoleLabel);
     rbnConsoleRow->addStretch();
 
-    auto* rbnColorLabel = new QLabel("Spot Color:");
+    auto* rbnColorLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Spot Color:"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(rbnColorLabel, "QLabel { color: {{color.text.label}}; font-size: 12px; }");
     rbnConsoleRow->addWidget(rbnColorLabel);
 
@@ -1344,7 +1339,7 @@ void DxClusterDialog::buildRbnTab(QTabWidget* tabs)
     // Command input row
     auto* cmdRow = new QHBoxLayout;
     m_rbnCmdEdit = new QLineEdit;
-    m_rbnCmdEdit->setPlaceholderText("Type an RBN command (e.g. set/skimmer, set/ft8, bye)");
+    m_rbnCmdEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Type an RBN command (e.g. set/skimmer, set/ft8, bye)"));
     m_rbnCmdEdit->setEnabled(m_rbnClient->isConnected());
     connect(m_rbnCmdEdit, &QLineEdit::returnPressed, this, [this] {
         QString cmd = m_rbnCmdEdit->text().trimmed();
@@ -1353,7 +1348,7 @@ void DxClusterDialog::buildRbnTab(QTabWidget* tabs)
         m_rbnConsole->appendPlainText("> " + cmd);
         m_rbnCmdEdit->clear();
     });
-    m_rbnSendBtn = new QPushButton("Send");
+    m_rbnSendBtn = new QPushButton(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Send"));
     m_rbnSendBtn->setFixedWidth(60);
     m_rbnSendBtn->setEnabled(m_rbnClient->isConnected());
     connect(m_rbnSendBtn, &QPushButton::clicked, this, [this] {
@@ -1376,7 +1371,7 @@ void DxClusterDialog::buildWsjtxTab(QTabWidget* tabs)
     auto& s = AppSettings::instance();
 
     // ── Connection settings ─────────────────────────────────────────────
-    auto* connGroup = new QGroupBox("WSJT-X Listener Address");
+    auto* connGroup = new QGroupBox(QCoreApplication::translate("AetherSDR::DxClusterDialog", "WSJT-X Listener Address"));
     auto* connLayout = new QVBoxLayout(connGroup);
     connLayout->setSpacing(4);
 
@@ -1384,13 +1379,13 @@ void DxClusterDialog::buildWsjtxTab(QTabWidget* tabs)
     grid->setColumnStretch(1, 1);
     int row = 0;
 
-    grid->addWidget(new QLabel("Address:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Address:")), row, 0);
     m_wsjtxAddrEdit = new QLineEdit(s.value("WsjtxAddress", "224.0.0.1").toString());
-    m_wsjtxAddrEdit->setPlaceholderText("224.0.0.1 (multicast) or 0.0.0.0 (any)");
+    m_wsjtxAddrEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "224.0.0.1 (multicast) or 0.0.0.0 (any)"));
     grid->addWidget(m_wsjtxAddrEdit, row, 1);
     row++;
 
-    grid->addWidget(new QLabel("Port:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Port:")), row, 0);
     m_wsjtxPortSpin = new QSpinBox;
     m_wsjtxPortSpin->setRange(1, 65535);
     m_wsjtxPortSpin->setValue(s.value("WsjtxPort", 2237).toInt());
@@ -1402,11 +1397,11 @@ void DxClusterDialog::buildWsjtxTab(QTabWidget* tabs)
     // Button row
     auto* btnRow = new QHBoxLayout;
     m_wsjtxAutoStartBtn = new QPushButton(
-        s.value("WsjtxAutoStart", "False").toString() == "True" ? "Auto-Start: ON" : "Auto-Start: OFF");
+        s.value("WsjtxAutoStart", "False").toString() == "True" ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Start: ON") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Start: OFF"));
     m_wsjtxAutoStartBtn->setCheckable(true);
     m_wsjtxAutoStartBtn->setChecked(s.value("WsjtxAutoStart", "False").toString() == "True");
     connect(m_wsjtxAutoStartBtn, &QPushButton::toggled, this, [this](bool on) {
-        m_wsjtxAutoStartBtn->setText(on ? "Auto-Start: ON" : "Auto-Start: OFF");
+        m_wsjtxAutoStartBtn->setText(on ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Start: ON") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Start: OFF"));
         auto& s = AppSettings::instance();
         s.setValue("WsjtxAutoStart", on ? "True" : "False");
         s.save();
@@ -1414,12 +1409,12 @@ void DxClusterDialog::buildWsjtxTab(QTabWidget* tabs)
     btnRow->addWidget(m_wsjtxAutoStartBtn);
     btnRow->addStretch();
 
-    m_wsjtxStatusLabel = new QLabel("Stopped");
+    m_wsjtxStatusLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stopped"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_wsjtxStatusLabel, "QLabel { color: {{color.text.label}}; font-size: 11px; }");
     btnRow->addWidget(m_wsjtxStatusLabel);
     btnRow->addStretch();
 
-    m_wsjtxStartBtn = new QPushButton(m_wsjtxClient->isListening() ? "Stop" : "Start");
+    m_wsjtxStartBtn = new QPushButton(m_wsjtxClient->isListening() ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stop") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Start"));
     m_wsjtxStartBtn->setFixedWidth(100);
     m_wsjtxStartBtn->setProperty("spotHubPrimary", true);
     connect(m_wsjtxStartBtn, &QPushButton::clicked, this, [this] {
@@ -1445,7 +1440,7 @@ void DxClusterDialog::buildWsjtxTab(QTabWidget* tabs)
     // ── Spot filters with color pickers ────────────────────────────────
     auto* filterRow = new QHBoxLayout;
     filterRow->setSpacing(6);
-    auto* filterLabel = new QLabel("Spot Filter:");
+    auto* filterLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Spot Filter:"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(filterLabel, "QLabel { color: {{color.text.label}}; font-size: 14px; }");
     filterRow->addWidget(filterLabel);
 
@@ -1462,7 +1457,7 @@ void DxClusterDialog::buildWsjtxTab(QTabWidget* tabs)
     // messages) running. Lets an operator use the overlay on its own
     // without decode-spot clutter. Default on: existing installs keep
     // today's behavior unless this new box is unchecked.
-    m_wsjtxPostSpots = new QCheckBox("Post decoded stations as spots");
+    m_wsjtxPostSpots = new QCheckBox(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Post decoded stations as spots"));
     m_wsjtxPostSpots->setChecked(wsjtxOverlayPostSpots());
     ThemeManager::instance().applyStyleSheet(m_wsjtxPostSpots, "QCheckBox { color: {{color.text.primary}}; }");
     connect(m_wsjtxPostSpots, &QCheckBox::toggled, this, [](bool on) {
@@ -1510,7 +1505,7 @@ void DxClusterDialog::buildWsjtxTab(QTabWidget* tabs)
     });
     filterRow->addWidget(m_wsjtxColorPOTA);
 
-    m_wsjtxFilterPOTA = new QCheckBox("CQ POTA");
+    m_wsjtxFilterPOTA = new QCheckBox(QCoreApplication::translate("AetherSDR::DxClusterDialog", "CQ POTA"));
     m_wsjtxFilterPOTA->setChecked(s.value("WsjtxFilterPOTA", "True").toString() == "True");
     connect(m_wsjtxFilterPOTA, &QCheckBox::toggled, this, [this](bool on) {
         if (on) m_wsjtxFilterCQ->setChecked(false);
@@ -1535,7 +1530,7 @@ void DxClusterDialog::buildWsjtxTab(QTabWidget* tabs)
     });
     filterRow->addWidget(m_wsjtxColorCallingMe);
 
-    m_wsjtxFilterCallingMe = new QCheckBox("Calling Me");
+    m_wsjtxFilterCallingMe = new QCheckBox(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Calling Me"));
     m_wsjtxFilterCallingMe->setChecked(s.value("WsjtxFilterCallingMe", "True").toString() == "True");
     connect(m_wsjtxFilterCallingMe, &QCheckBox::toggled, this, [](bool on) {
         auto& s = AppSettings::instance();
@@ -1558,7 +1553,7 @@ void DxClusterDialog::buildWsjtxTab(QTabWidget* tabs)
         }
     });
     filterRow->addWidget(m_wsjtxColorDefault);
-    auto* defaultLabel = new QLabel("Default");
+    auto* defaultLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Default"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(defaultLabel, "QLabel { color: {{color.text.secondary}}; font-size: 14px; }");
     filterRow->addWidget(defaultLabel);
 
@@ -1575,12 +1570,12 @@ void DxClusterDialog::buildWsjtxTab(QTabWidget* tabs)
     // ── Console output ──────────────────────────────────────────────────
     // Decodes label + spot lifetime slider
     auto* decodeRow = new QHBoxLayout;
-    auto* consoleLabel = new QLabel("WSJT-X Decodes");
+    auto* consoleLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "WSJT-X Decodes"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(consoleLabel, "QLabel { color: {{color.accent}}; font-weight: bold; }");
     decodeRow->addWidget(consoleLabel);
     decodeRow->addStretch();
 
-    auto* lifeLabel = new QLabel("Spot Life:");
+    auto* lifeLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Spot Life:"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(lifeLabel, "QLabel { color: {{color.text.label}}; font-size: 12px; }");
     decodeRow->addWidget(lifeLabel);
 
@@ -1626,7 +1621,7 @@ void DxClusterDialog::buildSpotCollectorTab(QTabWidget* tabs)
     auto* layout = new QVBoxLayout(page);
     layout->setSpacing(8);
 
-    auto* group = new QGroupBox("DXLab SpotCollector", page);
+    auto* group = new QGroupBox(QCoreApplication::translate("AetherSDR::DxClusterDialog", "DXLab SpotCollector"), page);
     auto* groupLayout = new QVBoxLayout(group);
     groupLayout->setSpacing(6);
 
@@ -1636,31 +1631,7 @@ void DxClusterDialog::buildSpotCollectorTab(QTabWidget* tabs)
     guide->setObjectName(QStringLiteral("spotCollectorGuide"));
     auto setGuideText = [guide] {
         auto& tm = AetherSDR::ThemeManager::instance();
-        guide->setText(QStringLiteral(
-            "<p>SpotCollector doesn't provide a UDP spot broadcast for AetherSDR to receive. "
-            "For FlexRadio radios, its companion "
-            "program, <b>DXLab Commander</b>, puts SpotCollector's spots on the radio's "
-            "panadapter, and AetherSDR shows them automatically. There's nothing to start "
-            "on this tab.</p>"
-            "<p><b>Set up Commander</b></p>"
-            "<ol>"
-            "<li>In Commander, select your FlexRadio Signature radio and connect Commander to "
-            "it over the network. Commander must be able to reach the radio on TCP port 4992.</li>"
-            "<li>In Commander's <b>Configuration</b> window, on the <b>Bandspread</b> tab, check "
-            "<b>Display calls on panadaptor</b>.</li>"
-            "<li>Click <b>Bandspread</b> in Commander's main window once to open its "
-            "Bandspread window. You can then minimize or close that window.</li>"
-            "<li>Keep SpotCollector running and connected to its spot sources.</li>"
-            "</ol>"
-            "<p>To see Commander's colors, turn <b>Override Colors</b> and "
-            "<b>Override Background</b> off on this window's <b>Display</b> tab. A red callsign "
-            "is one you need for an award you track, and the background shows LoTW and eQSL "
-            "participation.</p>"
-            "<p>Clicking a spot sends it to the radio as a spot trigger, the same as clicking "
-            "it in SmartSDR, so the click settings on Commander's <b>Bandspread</b> tab "
-            "apply.</p>"
-            "<p><a href='https://dxlabsuite.com/dxlabwiki/FlexSignatureDisplayCallsigns' "
-            "style='color:%1;'>DXLab's guide to showing callsigns on the panadaptor</a></p>")
+        guide->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "<p>SpotCollector doesn't provide a UDP spot broadcast for AetherSDR to receive. " "For FlexRadio radios, its companion " "program, <b>DXLab Commander</b>, puts SpotCollector's spots on the radio's " "panadapter, and AetherSDR shows them automatically. There's nothing to start " "on this tab.</p>" "<p><b>Set up Commander</b></p>" "<ol>" "<li>In Commander, select your FlexRadio Signature radio and connect Commander to " "it over the network. Commander must be able to reach the radio on TCP port 4992.</li>" "<li>In Commander's <b>Configuration</b> window, on the <b>Bandspread</b> tab, check " "<b>Display calls on panadaptor</b>.</li>" "<li>Click <b>Bandspread</b> in Commander's main window once to open its " "Bandspread window. You can then minimize or close that window.</li>" "<li>Keep SpotCollector running and connected to its spot sources.</li>" "</ol>" "<p>To see Commander's colors, turn <b>Override Colors</b> and " "<b>Override Background</b> off on this window's <b>Display</b> tab. A red callsign " "is one you need for an award you track, and the background shows LoTW and eQSL " "participation.</p>" "<p>Clicking a spot sends it to the radio as a spot trigger, the same as clicking " "it in SmartSDR, so the click settings on Commander's <b>Bandspread</b> tab " "apply.</p>" "<p><a href='https://dxlabsuite.com/dxlabwiki/FlexSignatureDisplayCallsigns' " "style='color:%1;'>DXLab's guide to showing callsigns on the panadaptor</a></p>")
             .arg(tm.color(guide, QStringLiteral("color.accent")).name()));
     };
     setGuideText();
@@ -1677,7 +1648,7 @@ void DxClusterDialog::buildSpotCollectorTab(QTabWidget* tabs)
     layout->addWidget(group);
     layout->addStretch();
 
-    tabs->addTab(page, "SpotCollector");
+    tabs->addTab(page, QCoreApplication::translate("AetherSDR::DxClusterDialog", "SpotCollector"));
 }
 
 void DxClusterDialog::buildPotaTab(QTabWidget* tabs)
@@ -1689,7 +1660,7 @@ void DxClusterDialog::buildPotaTab(QTabWidget* tabs)
     auto& s = AppSettings::instance();
 
     // ── Settings ────────────────────────────────────────────────────────
-    auto* connGroup = new QGroupBox("POTA Spot Feed");
+    auto* connGroup = new QGroupBox(QCoreApplication::translate("AetherSDR::DxClusterDialog", "POTA Spot Feed"));
     auto* connLayout = new QVBoxLayout(connGroup);
     connLayout->setSpacing(4);
 
@@ -1697,17 +1668,17 @@ void DxClusterDialog::buildPotaTab(QTabWidget* tabs)
     grid->setColumnStretch(1, 1);
     int row = 0;
 
-    grid->addWidget(new QLabel("Server:"), row, 0);
-    auto* serverLabel = new QLabel("api.pota.app (HTTP polling)");
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Server:")), row, 0);
+    auto* serverLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "api.pota.app (HTTP polling)"));
     ThemeManager::instance().applyStyleSheet(serverLabel, "QLabel { color: {{color.canon.muted}}; }");
     grid->addWidget(serverLabel, row, 1);
     row++;
 
-    grid->addWidget(new QLabel("Poll Interval:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Poll Interval:")), row, 0);
     m_potaIntervalSpin = new QSpinBox;
     m_potaIntervalSpin->setRange(15, 300);
     m_potaIntervalSpin->setValue(s.value("PotaPollInterval", 60).toInt());
-    m_potaIntervalSpin->setSuffix(" sec");
+    m_potaIntervalSpin->setSuffix(QCoreApplication::translate("AetherSDR::DxClusterDialog", " sec"));
     connect(m_potaIntervalSpin, &QSpinBox::valueChanged, this, [](int v) {
         auto& s = AppSettings::instance();
         s.setValue("PotaPollInterval", v);
@@ -1721,11 +1692,11 @@ void DxClusterDialog::buildPotaTab(QTabWidget* tabs)
     // Button row
     auto* btnRow = new QHBoxLayout;
     m_potaAutoStartBtn = new QPushButton(
-        s.value("PotaAutoStart", "False").toString() == "True" ? "Auto-Start: ON" : "Auto-Start: OFF");
+        s.value("PotaAutoStart", "False").toString() == "True" ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Start: ON") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Start: OFF"));
     m_potaAutoStartBtn->setCheckable(true);
     m_potaAutoStartBtn->setChecked(s.value("PotaAutoStart", "False").toString() == "True");
     connect(m_potaAutoStartBtn, &QPushButton::toggled, this, [this](bool on) {
-        m_potaAutoStartBtn->setText(on ? "Auto-Start: ON" : "Auto-Start: OFF");
+        m_potaAutoStartBtn->setText(on ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Start: ON") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Start: OFF"));
         auto& s = AppSettings::instance();
         s.setValue("PotaAutoStart", on ? "True" : "False");
         s.save();
@@ -1733,12 +1704,12 @@ void DxClusterDialog::buildPotaTab(QTabWidget* tabs)
     btnRow->addWidget(m_potaAutoStartBtn);
     btnRow->addStretch();
 
-    m_potaStatusLabel = new QLabel("Stopped");
+    m_potaStatusLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stopped"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_potaStatusLabel, "QLabel { color: {{color.text.label}}; font-size: 11px; }");
     btnRow->addWidget(m_potaStatusLabel);
     btnRow->addStretch();
 
-    m_potaStartBtn = new QPushButton(m_potaClient->isPolling() ? "Stop" : "Start");
+    m_potaStartBtn = new QPushButton(m_potaClient->isPolling() ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stop") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Start"));
     m_potaStartBtn->setFixedWidth(100);
     m_potaStartBtn->setProperty("spotHubPrimary", true);
     connect(m_potaStartBtn, &QPushButton::clicked, this, [this] {
@@ -1759,12 +1730,12 @@ void DxClusterDialog::buildPotaTab(QTabWidget* tabs)
 
     // ── Console output ──────────────────────────────────────────────────
     auto* consoleRow = new QHBoxLayout;
-    auto* consoleLabel = new QLabel("POTA Activations");
+    auto* consoleLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "POTA Activations"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(consoleLabel, "QLabel { color: {{color.accent}}; font-weight: bold; }");
     consoleRow->addWidget(consoleLabel);
     consoleRow->addStretch();
 
-    auto* spotColorLabel = new QLabel("Spot Color:");
+    auto* spotColorLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Spot Color:"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(spotColorLabel, "QLabel { color: {{color.text.label}}; font-size: 12px; }");
     consoleRow->addWidget(spotColorLabel);
 
@@ -2119,20 +2090,20 @@ void DxClusterDialog::updateEibiTimestamps()
     if (lastMod.isValid()) {
         m_eibiCacheTimeLabel->setText(lastMod.toString("yyyy-MM-dd HH:mm") + " UTC");
     } else {
-        m_eibiCacheTimeLabel->setText("Not cached");
+        m_eibiCacheTimeLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Not cached"));
     }
 
     if (nextFetch.isValid()) {
         const qint64 secsLeft = QDateTime::currentDateTimeUtc().secsTo(nextFetch);
         if (secsLeft <= 0) {
-            m_eibiNextFetchLabel->setText("Due now");
+            m_eibiNextFetchLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Due now"));
         } else {
             const qint64 days = secsLeft / 86400;
             const qint64 hours = (secsLeft % 86400) / 3600;
             m_eibiNextFetchLabel->setText(QString("%1 (%2d %3h)").arg(nextFetch.toString("yyyy-MM-dd HH:mm UTC")).arg(days).arg(hours));
         }
     } else {
-        m_eibiNextFetchLabel->setText("On start");
+        m_eibiNextFetchLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "On start"));
     }
 }
 
@@ -2145,7 +2116,7 @@ void DxClusterDialog::buildEiBiTab(QTabWidget* tabs)
     auto& s = AppSettings::instance();
 
     // ── Settings ────────────────────────────────────────────────────────
-    auto* connGroup = new QGroupBox("EiBi Shortwave Broadcast Feed");
+    auto* connGroup = new QGroupBox(QCoreApplication::translate("AetherSDR::DxClusterDialog", "EiBi Shortwave Broadcast Feed"));
     auto* connLayout = new QVBoxLayout(connGroup);
     connLayout->setSpacing(4);
 
@@ -2153,20 +2124,20 @@ void DxClusterDialog::buildEiBiTab(QTabWidget* tabs)
     grid->setColumnStretch(1, 1);
     int row = 0;
 
-    grid->addWidget(new QLabel("Server:"), row, 0);
-    auto* serverLabel = new QLabel("www.eibispace.de/dx/eibi.txt (HTTP 7-day cache)");
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Server:")), row, 0);
+    auto* serverLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "www.eibispace.de/dx/eibi.txt (HTTP 7-day cache)"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(serverLabel, "QLabel { color: {{color.text.label}}; }");
     grid->addWidget(serverLabel, row, 1);
     row++;
 
-    grid->addWidget(new QLabel("Cache File:"), row, 0);
-    m_eibiCacheTimeLabel = new QLabel("Checking...");
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Cache File:")), row, 0);
+    m_eibiCacheTimeLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Checking..."));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_eibiCacheTimeLabel, "QLabel { color: {{color.text.label}}; }");
     grid->addWidget(m_eibiCacheTimeLabel, row, 1);
     row++;
 
-    grid->addWidget(new QLabel("Next Auto-Fetch:"), row, 0);
-    m_eibiNextFetchLabel = new QLabel("Checking...");
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Next Auto-Fetch:")), row, 0);
+    m_eibiNextFetchLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Checking..."));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_eibiNextFetchLabel, "QLabel { color: {{color.text.label}}; }");
     grid->addWidget(m_eibiNextFetchLabel, row, 1);
     row++;
@@ -2176,7 +2147,7 @@ void DxClusterDialog::buildEiBiTab(QTabWidget* tabs)
     // Button row
     auto* btnRow = new QHBoxLayout;
     const bool autoStartOn = s.value("EiBiAutoStart", s.value("EiBiSpotsEnabled", "False")).toString() == "True";
-    m_eibiAutoStartBtn = new QPushButton(autoStartOn ? "Auto-Start: ON" : "Auto-Start: OFF");
+    m_eibiAutoStartBtn = new QPushButton(autoStartOn ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Start: ON") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Start: OFF"));
     m_eibiAutoStartBtn->setCheckable(true);
     m_eibiAutoStartBtn->setChecked(autoStartOn);
     connect(m_eibiAutoStartBtn, &QPushButton::toggled, this, [](bool on) {
@@ -2189,32 +2160,32 @@ void DxClusterDialog::buildEiBiTab(QTabWidget* tabs)
     btnRow->addStretch();
 
     const bool isEnabled = m_eibiClient && m_eibiClient->isEnabled();
-    m_eibiStatusLabel = new QLabel(isEnabled ? "Active" : "Stopped");
+    m_eibiStatusLabel = new QLabel(isEnabled ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Active") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stopped"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_eibiStatusLabel, "QLabel { color: {{color.text.label}}; font-size: 11px; }");
     btnRow->addWidget(m_eibiStatusLabel);
     btnRow->addStretch();
 
-    m_eibiUpdateBtn = new QPushButton("Update Now");
+    m_eibiUpdateBtn = new QPushButton(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Update Now"));
     m_eibiUpdateBtn->setFixedWidth(100);
     connect(m_eibiUpdateBtn, &QPushButton::clicked, this, [this] {
-        m_eibiStatusLabel->setText("Downloading schedule...");
-        m_eibiStartBtn->setText("Stop");
+        m_eibiStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Downloading schedule..."));
+        m_eibiStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stop"));
         emit eibiUpdateNowRequested();
     });
     btnRow->addWidget(m_eibiUpdateBtn);
 
-    m_eibiStartBtn = new QPushButton(isEnabled ? "Stop" : "Start");
+    m_eibiStartBtn = new QPushButton(isEnabled ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stop") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Start"));
     m_eibiStartBtn->setFixedWidth(100);
     m_eibiStartBtn->setProperty("spotHubPrimary", true);
     connect(m_eibiStartBtn, &QPushButton::clicked, this, [this] {
         const bool active = m_eibiClient && m_eibiClient->isEnabled();
         if (active) {
-            m_eibiStartBtn->setText("Start");
-            m_eibiStatusLabel->setText("Stopped");
+            m_eibiStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Start"));
+            m_eibiStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stopped"));
             emit eibiStopRequested();
         } else {
-            m_eibiStartBtn->setText("Stop");
-            m_eibiStatusLabel->setText("Loading schedule...");
+            m_eibiStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stop"));
+            m_eibiStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Loading schedule..."));
             emit eibiStartRequested();
         }
     });
@@ -2225,12 +2196,12 @@ void DxClusterDialog::buildEiBiTab(QTabWidget* tabs)
 
     // ── Console output ──────────────────────────────────────────────────
     auto* consoleRow = new QHBoxLayout;
-    auto* consoleLabel = new QLabel("EiBi Schedules & Broadcasts");
+    auto* consoleLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "EiBi Schedules & Broadcasts"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(consoleLabel, "QLabel { color: {{color.accent}}; font-weight: bold; }");
     consoleRow->addWidget(consoleLabel);
     consoleRow->addStretch();
 
-    auto* spotColorLabel = new QLabel("Spot Color:");
+    auto* spotColorLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Spot Color:"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(spotColorLabel, "QLabel { color: {{color.text.label}}; font-size: 12px; }");
     consoleRow->addWidget(spotColorLabel);
 
@@ -2266,14 +2237,14 @@ void DxClusterDialog::buildEiBiTab(QTabWidget* tabs)
         connect(m_eibiClient, &EibiClient::spotsUpdated, this, [this](const QVector<DxSpot>& spots) {
             const bool active = m_eibiClient && m_eibiClient->isEnabled();
             if (active && !spots.isEmpty()) {
-                m_eibiStatusLabel->setText(QString("Active (%1 spots)").arg(spots.size()));
-                m_eibiStartBtn->setText("Stop");
+                m_eibiStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Active (%1 spots)").arg(spots.size()));
+                m_eibiStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stop"));
             } else if (active && spots.isEmpty()) {
-                m_eibiStatusLabel->setText("Active (0 spots)");
-                m_eibiStartBtn->setText("Stop");
+                m_eibiStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Active (0 spots)"));
+                m_eibiStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stop"));
             } else {
-                m_eibiStatusLabel->setText("Stopped");
-                m_eibiStartBtn->setText("Start");
+                m_eibiStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stopped"));
+                m_eibiStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Start"));
             }
             updateEibiTimestamps();
             const QString timeStr = QDateTime::currentDateTimeUtc().toString("hh:mm:ss") + " UTC";
@@ -2284,8 +2255,8 @@ void DxClusterDialog::buildEiBiTab(QTabWidget* tabs)
             }
         });
         connect(m_eibiClient, &EibiClient::fetchFailed, this, [this](const QString& err) {
-            m_eibiStatusLabel->setText("Fetch failed");
-            m_eibiStartBtn->setText("Start");
+            m_eibiStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Fetch failed"));
+            m_eibiStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Start"));
             m_eibiConsole->appendPlainText(QString("[ERROR] EiBi schedule download failed: %1").arg(err));
             updateEibiTimestamps();
         });
@@ -2310,14 +2281,14 @@ void DxClusterDialog::buildN1mmTab(QTabWidget* tabs)
     auto& s = AppSettings::instance();
 
     // ── Connection settings ─────────────────────────────────────────────
-    auto* connGroup = new QGroupBox("N1MM/DXLog UDP Listener");
+    auto* connGroup = new QGroupBox(QCoreApplication::translate("AetherSDR::DxClusterDialog", "N1MM/DXLog UDP Listener"));
     auto* connLayout = new QVBoxLayout(connGroup);
     connLayout->setSpacing(4);
 
     auto* grid = new QGridLayout;
     grid->setColumnStretch(1, 1);
 
-    grid->addWidget(new QLabel("UDP Port:"), 0, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "UDP Port:")), 0, 0);
     m_n1mmPortSpin = new QSpinBox;
     m_n1mmPortSpin->setRange(1, 65535);
     m_n1mmPortSpin->setValue(s.value("N1MMSpotPort", 12060).toInt());
@@ -2327,11 +2298,11 @@ void DxClusterDialog::buildN1mmTab(QTabWidget* tabs)
     // sits on a frequency for hours), so this is minutes rather than the
     // seconds-scale slider the WSJT-X tab uses. 0 = never expire; the logger's
     // own "delete" is then the only thing that clears a spot.
-    grid->addWidget(new QLabel("Spot Lifetime:"), 1, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Spot Lifetime:")), 1, 0);
     m_n1mmLifetimeSpin = new QSpinBox;
     m_n1mmLifetimeSpin->setRange(0, 1440);
     m_n1mmLifetimeSpin->setValue(s.value("N1MMSpotLifetimeSec", 10800).toInt() / 60);
-    m_n1mmLifetimeSpin->setSuffix(" min");
+    m_n1mmLifetimeSpin->setSuffix(QCoreApplication::translate("AetherSDR::DxClusterDialog", " min"));
     m_n1mmLifetimeSpin->setSpecialValueText("Never expire");
     connect(m_n1mmLifetimeSpin, &QSpinBox::valueChanged, this, [](int minutes) {
         auto& s = AppSettings::instance();
@@ -2343,12 +2314,7 @@ void DxClusterDialog::buildN1mmTab(QTabWidget* tabs)
     connLayout->addLayout(grid);
 
     auto* helpLabel = new QLabel(
-        "Receives contest bandmap spots from N1MM+ or DXLog via the SmartSDR-CAT\n"
-        "compatible N1MMSpot UDP broadcast (default port 12060 — the same port\n"
-        "SmartSDR CAT uses, so existing logger configurations work unchanged).\n"
-        "In N1MM+: Config -> Configure Ports... -> Broadcast Data -> check\n"
-        "\"Spots\", set this address/port as an additional destination.\n"
-        "(\"Contacts\" broadcasts logged QSOs, not bandmap spots, and is ignored here.)");
+        QCoreApplication::translate("AetherSDR::DxClusterDialog", "Receives contest bandmap spots from N1MM+ or DXLog via the SmartSDR-CAT\n" "compatible N1MMSpot UDP broadcast (default port 12060 — the same port\n" "SmartSDR CAT uses, so existing logger configurations work unchanged).\n" "In N1MM+: Config -> Configure Ports... -> Broadcast Data -> check\n" "\"Spots\", set this address/port as an additional destination.\n" "(\"Contacts\" broadcasts logged QSOs, not bandmap spots, and is ignored here.)"));
     helpLabel->setWordWrap(true);
     AetherSDR::ThemeManager::instance().applyStyleSheet(helpLabel, "QLabel { color: {{color.text.secondary}}; font-size: 11px; }");
     connLayout->addWidget(helpLabel);
@@ -2356,11 +2322,11 @@ void DxClusterDialog::buildN1mmTab(QTabWidget* tabs)
     // Button row
     auto* btnRow = new QHBoxLayout;
     m_n1mmAutoStartBtn = new QPushButton(
-        s.value("N1MMSpotAutoStart", "False").toString() == "True" ? "Auto-Start: ON" : "Auto-Start: OFF");
+        s.value("N1MMSpotAutoStart", "False").toString() == "True" ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Start: ON") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Start: OFF"));
     m_n1mmAutoStartBtn->setCheckable(true);
     m_n1mmAutoStartBtn->setChecked(s.value("N1MMSpotAutoStart", "False").toString() == "True");
     connect(m_n1mmAutoStartBtn, &QPushButton::toggled, this, [this](bool on) {
-        m_n1mmAutoStartBtn->setText(on ? "Auto-Start: ON" : "Auto-Start: OFF");
+        m_n1mmAutoStartBtn->setText(on ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Start: ON") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Start: OFF"));
         auto& s = AppSettings::instance();
         s.setValue("N1MMSpotAutoStart", on ? "True" : "False");
         s.save();
@@ -2368,12 +2334,12 @@ void DxClusterDialog::buildN1mmTab(QTabWidget* tabs)
     btnRow->addWidget(m_n1mmAutoStartBtn);
     btnRow->addStretch();
 
-    m_n1mmStatusLabel = new QLabel("Stopped");
+    m_n1mmStatusLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stopped"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_n1mmStatusLabel, "QLabel { color: {{color.text.label}}; font-size: 11px; }");
     btnRow->addWidget(m_n1mmStatusLabel);
     btnRow->addStretch();
 
-    m_n1mmStartBtn = new QPushButton(m_n1mmSpotClient->isListening() ? "Stop" : "Start");
+    m_n1mmStartBtn = new QPushButton(m_n1mmSpotClient->isListening() ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stop") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Start"));
     m_n1mmStartBtn->setFixedWidth(100);
     m_n1mmStartBtn->setProperty("spotHubPrimary", true);
     connect(m_n1mmStartBtn, &QPushButton::clicked, this, [this] {
@@ -2395,7 +2361,7 @@ void DxClusterDialog::buildN1mmTab(QTabWidget* tabs)
     // ── Contest status colors ───────────────────────────────────────────
     // One swatch per N1MM status flag, matching the SmartSDR habits contest
     // operators already know (needed/mult stands out, dupes fade back).
-    auto* colorGroup = new QGroupBox("Contest Status Colors");
+    auto* colorGroup = new QGroupBox(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Contest Status Colors"));
     auto* colorGrid = new QGridLayout(colorGroup);
     colorGrid->setSpacing(6);
 
@@ -2444,7 +2410,7 @@ void DxClusterDialog::buildN1mmTab(QTabWidget* tabs)
     layout->addWidget(colorGroup);
 
     // ── Console output ──────────────────────────────────────────────────
-    auto* consoleLabel = new QLabel("N1MM Spots");
+    auto* consoleLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "N1MM Spots"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(consoleLabel, "QLabel { color: {{color.accent}}; font-weight: bold; }");
     layout->addWidget(consoleLabel);
 
@@ -2460,9 +2426,9 @@ void DxClusterDialog::buildN1mmTab(QTabWidget* tabs)
 
     // Update status if already listening
     if (m_n1mmSpotClient->isListening()) {
-        m_n1mmStatusLabel->setText(QString("Listening on port %1").arg(m_n1mmSpotClient->port()));
+        m_n1mmStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Listening on port %1").arg(m_n1mmSpotClient->port()));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_n1mmStatusLabel, "QLabel { color: {{color.accent}}; font-size: 11px; }");
-        m_n1mmStartBtn->setText("Stop");
+        m_n1mmStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stop"));
     }
 
     tabs->addTab(page, "N1MM");
@@ -2478,7 +2444,7 @@ void DxClusterDialog::buildFreeDvTab(QTabWidget* tabs)
     auto& s = AppSettings::instance();
 
     // ── Settings ────────────────────────────────────────────────────────
-    auto* connGroup = new QGroupBox("FreeDV QSO Reporter");
+    auto* connGroup = new QGroupBox(QCoreApplication::translate("AetherSDR::DxClusterDialog", "FreeDV QSO Reporter"));
     auto* connLayout = new QVBoxLayout(connGroup);
     connLayout->setSpacing(4);
 
@@ -2486,8 +2452,8 @@ void DxClusterDialog::buildFreeDvTab(QTabWidget* tabs)
     grid->setColumnStretch(1, 1);
     int row = 0;
 
-    grid->addWidget(new QLabel("Server:"), row, 0);
-    auto* serverLabel = new QLabel("qso.freedv.org (WebSocket)");
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Server:")), row, 0);
+    auto* serverLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "qso.freedv.org (WebSocket)"));
     ThemeManager::instance().applyStyleSheet(serverLabel, "QLabel { color: {{color.canon.muted}}; }");
     grid->addWidget(serverLabel, row, 1);
     row++;
@@ -2497,11 +2463,11 @@ void DxClusterDialog::buildFreeDvTab(QTabWidget* tabs)
     // Button row
     auto* btnRow = new QHBoxLayout;
     m_freedvAutoStartBtn = new QPushButton(
-        s.value("FreeDvAutoStart", "False").toString() == "True" ? "Auto-Start: ON" : "Auto-Start: OFF");
+        s.value("FreeDvAutoStart", "False").toString() == "True" ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Start: ON") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Start: OFF"));
     m_freedvAutoStartBtn->setCheckable(true);
     m_freedvAutoStartBtn->setChecked(s.value("FreeDvAutoStart", "False").toString() == "True");
     connect(m_freedvAutoStartBtn, &QPushButton::toggled, this, [this](bool on) {
-        m_freedvAutoStartBtn->setText(on ? "Auto-Start: ON" : "Auto-Start: OFF");
+        m_freedvAutoStartBtn->setText(on ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Start: ON") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto-Start: OFF"));
         auto& s = AppSettings::instance();
         s.setValue("FreeDvAutoStart", on ? "True" : "False");
         s.save();
@@ -2509,12 +2475,12 @@ void DxClusterDialog::buildFreeDvTab(QTabWidget* tabs)
     btnRow->addWidget(m_freedvAutoStartBtn);
     btnRow->addStretch();
 
-    m_freedvStatusLabel = new QLabel("Stopped");
+    m_freedvStatusLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stopped"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_freedvStatusLabel, "QLabel { color: {{color.text.label}}; font-size: 11px; }");
     btnRow->addWidget(m_freedvStatusLabel);
     btnRow->addStretch();
 
-    m_freedvStartBtn = new QPushButton(m_freedvClient->isConnected() ? "Stop" : "Start");
+    m_freedvStartBtn = new QPushButton(m_freedvClient->isConnected() ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stop") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Start"));
     m_freedvStartBtn->setFixedWidth(100);
     m_freedvStartBtn->setProperty("spotHubPrimary", true);
     connect(m_freedvStartBtn, &QPushButton::clicked, this, [this] {
@@ -2530,7 +2496,7 @@ void DxClusterDialog::buildFreeDvTab(QTabWidget* tabs)
     layout->addWidget(connGroup);
 
     // ── Station Reporting ────────────────────────────────────────────────
-    auto* reportGroup = new QGroupBox("Station Reporting");
+    auto* reportGroup = new QGroupBox(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Station Reporting"));
     auto* reportLayout = new QGridLayout(reportGroup);
     reportLayout->setSpacing(6);
     reportLayout->setColumnStretch(1, 1);
@@ -2538,7 +2504,7 @@ void DxClusterDialog::buildFreeDvTab(QTabWidget* tabs)
 
     // Enable checkbox spans all columns so it sits reliably inside the grid,
     // not above it (avoids group-box title margin clipping on dark themes).
-    m_fdvReportCheck = new QCheckBox("Enable FreeDV Reporter reporting when RADE is active");
+    m_fdvReportCheck = new QCheckBox(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Enable FreeDV Reporter reporting when RADE is active"));
     m_fdvReportCheck->setChecked(s.value("FreeDvAutoReport", "False").toString() == "True");
     connect(m_fdvReportCheck, &QCheckBox::toggled, this, [this](bool on) {
         if (on) {
@@ -2570,11 +2536,8 @@ void DxClusterDialog::buildFreeDvTab(QTabWidget* tabs)
                 ScopedChildWidget<QMessageBox> warningOwner(this);
                 QMessageBox& warning = *warningOwner.get();
                 warning.setIcon(QMessageBox::Warning);
-                warning.setWindowTitle("FreeDV Reporter");
-                warning.setText("Please set both a callsign and a grid square before "
-                                "enabling reporter broadcasting.\n\n"
-                                "Reporter broadcasts to a public, community-shared map; "
-                                "blank or placeholder values would pollute it.");
+                warning.setWindowTitle(QCoreApplication::translate("AetherSDR::DxClusterDialog", "FreeDV Reporter"));
+                warning.setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Please set both a callsign and a grid square before " "enabling reporter broadcasting.\n\n" "Reporter broadcasts to a public, community-shared map; " "blank or placeholder values would pollute it."));
                 warning.setStandardButtons(QMessageBox::Ok);
                 warning.exec();
                 if (!self || !reportCheck || self->m_fdvReportCheck != reportCheck.data()
@@ -2595,7 +2558,7 @@ void DxClusterDialog::buildFreeDvTab(QTabWidget* tabs)
     frow++;
 
     // Callsign row — all radio models have a callsign field
-    reportLayout->addWidget(new QLabel("Callsign:"), frow, 0);
+    reportLayout->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Callsign:")), frow, 0);
     m_fdvCallsignEdit = new QLineEdit;
     m_fdvCallsignEdit->setPlaceholderText("N0CALL");
     m_fdvCallsignEdit->setMaxLength(10);
@@ -2616,7 +2579,7 @@ void DxClusterDialog::buildFreeDvTab(QTabWidget* tabs)
     });
     reportLayout->addWidget(m_fdvCallsignEdit, frow, 1);
 
-    m_fdvUseRadioCallsignCheck = new QCheckBox("Use radio");
+    m_fdvUseRadioCallsignCheck = new QCheckBox(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Use radio"));
     m_fdvUseRadioCallsignCheck->setChecked(
         s.value("FreeDvUseRadioCallsign", "True").toString() == "True");
     connect(m_fdvUseRadioCallsignCheck, &QCheckBox::toggled, this, [this](bool on) {
@@ -2636,7 +2599,7 @@ void DxClusterDialog::buildFreeDvTab(QTabWidget* tabs)
     frow++;
 
     // Grid Square row
-    reportLayout->addWidget(new QLabel("Grid Square:"), frow, 0);
+    reportLayout->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Grid Square:")), frow, 0);
     m_fdvGridEdit = new QLineEdit;
     m_fdvGridEdit->setPlaceholderText("AA00");
     m_fdvGridEdit->setMaxLength(6);
@@ -2652,7 +2615,7 @@ void DxClusterDialog::buildFreeDvTab(QTabWidget* tabs)
 
     // GPS checkbox — only on FLEX-8000 class and Aurora, which have GPS hardware
     if (m_radioModel->hasGpsHardware()) {
-        m_fdvUseGpsCheck = new QCheckBox("Use GPS");
+        m_fdvUseGpsCheck = new QCheckBox(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Use GPS"));
         bool useGps = s.value("FreeDvUseGpsGrid", "True").toString() == "True";
         m_fdvUseGpsCheck->setChecked(useGps);
         m_fdvGridEdit->setReadOnly(useGps);
@@ -2678,9 +2641,9 @@ void DxClusterDialog::buildFreeDvTab(QTabWidget* tabs)
     frow++;
 
     // Station Message row
-    reportLayout->addWidget(new QLabel("Station Msg:"), frow, 0);
+    reportLayout->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Station Msg:")), frow, 0);
     m_fdvMessageEdit = new QLineEdit;
-    m_fdvMessageEdit->setPlaceholderText("Optional message shown on reporter map");
+    m_fdvMessageEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Optional message shown on reporter map"));
     // Same cap as the FreeDV Reporter panel's field, so the bound is real at
     // both entry points — otherwise a long message set here would sail past
     // it, and the panel's reloadMessage() would then silently truncate what
@@ -2709,12 +2672,12 @@ void DxClusterDialog::buildFreeDvTab(QTabWidget* tabs)
 
     // ── Console output ──────────────────────────────────────────────────
     auto* consoleRow = new QHBoxLayout;
-    auto* consoleLabel = new QLabel("FreeDV Spots");
+    auto* consoleLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "FreeDV Spots"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(consoleLabel, "QLabel { color: {{color.accent}}; font-weight: bold; }");
     consoleRow->addWidget(consoleLabel);
     consoleRow->addStretch();
 
-    auto* spotColorLabel = new QLabel("Spot Color:");
+    auto* spotColorLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Spot Color:"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(spotColorLabel, "QLabel { color: {{color.text.label}}; font-size: 12px; }");
     consoleRow->addWidget(spotColorLabel);
 
@@ -2762,7 +2725,7 @@ void DxClusterDialog::buildSpotListTab(QTabWidget* tabs)
     // Band filter checkboxes: wraps to additional rows instead of being
     // compressed unreadable when SpotHub is narrow (#4157).
     auto* filterRow = new FlowLayout(0, 8, 4);
-    auto* filterLabel = new QLabel("Bands:");
+    auto* filterLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Bands:"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(filterLabel, "QLabel { color: {{color.text.label}}; font-size: 13px; }");
     filterRow->addWidget(filterLabel);
 
@@ -2881,7 +2844,7 @@ void DxClusterDialog::buildSpotListTab(QTabWidget* tabs)
 
     // Bottom bar: spot count + clear
     auto* bottomRow = new QHBoxLayout;
-    m_spotCountLabel = new QLabel("0 spots");
+    m_spotCountLabel = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "0 spots"));
     m_spotCountLabel->setObjectName("spotListCountLabel");
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_spotCountLabel, "QLabel { color: {{color.text.label}}; font-size: 11px; }");
     // Keep the counter correct no matter which path mutates the model: live
@@ -2889,7 +2852,7 @@ void DxClusterDialog::buildSpotListTab(QTabWidget* tabs)
     // (which resets the model without touching this label). (#2022)
     auto updateCount = [this] {
         if (m_spotCountLabel)
-            m_spotCountLabel->setText(QString("%1 spots%2").arg(m_spotModel->rowCount())
+            m_spotCountLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "%1 spots%2").arg(m_spotModel->rowCount())
                                        .arg(m_spotListFrozen ? " (frozen)" : ""));
     };
     connect(m_spotModel, &QAbstractTableModel::rowsInserted, this, updateCount);
@@ -2902,14 +2865,11 @@ void DxClusterDialog::buildSpotListTab(QTabWidget* tabs)
     // arriving in the background (#4145). Unfreezing flushes whatever
     // buffered in m_spotBatch immediately rather than waiting for the
     // next 1 Hz tick.
-    auto* freezeBtn = new QPushButton("Freeze");
+    auto* freezeBtn = new QPushButton(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Freeze"));
     freezeBtn->setObjectName("spotListFreezeBtn");
     freezeBtn->setCheckable(true);
     freezeBtn->setFixedWidth(60);
-    freezeBtn->setToolTip("Pause the spot list so new spots stop shifting\n"
-                          "rows while you're clicking one. Spots keep\n"
-                          "arriving in the background and appear once\n"
-                          "unfrozen.");
+    freezeBtn->setToolTip(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Pause the spot list so new spots stop shifting\n" "rows while you're clicking one. Spots keep\n" "arriving in the background and appear once\n" "unfrozen."));
     connect(freezeBtn, &QPushButton::toggled, this, [this, updateCount](bool on) {
         m_spotListFrozen = on;
         updateCount();
@@ -2918,12 +2878,10 @@ void DxClusterDialog::buildSpotListTab(QTabWidget* tabs)
     });
     bottomRow->addWidget(freezeBtn);
 
-    auto* clearBtn = new QPushButton("Clear");
+    auto* clearBtn = new QPushButton(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Clear"));
     clearBtn->setObjectName("spotListClearBtn");
     clearBtn->setFixedWidth(60);
-    clearBtn->setToolTip("Clear the spot list and delete the stored cluster/RBN\n"
-                         "spot logs so the list stays empty after you reopen\n"
-                         "SpotHub. Does not send a command to the radio.");
+    clearBtn->setToolTip(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Clear the spot list and delete the stored cluster/RBN\n" "spot logs so the list stays empty after you reopen\n" "SpotHub. Does not send a command to the radio."));
     connect(clearBtn, &QPushButton::clicked, this, [this] {
         m_spotModel->clear();
         truncateLogFile(m_clusterLogPath);
@@ -2932,7 +2890,7 @@ void DxClusterDialog::buildSpotListTab(QTabWidget* tabs)
     bottomRow->addWidget(clearBtn);
     layout->addLayout(bottomRow);
 
-    tabs->addTab(page, "Spot List");
+    tabs->addTab(page, QCoreApplication::translate("AetherSDR::DxClusterDialog", "Spot List"));
 }
 
 void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
@@ -3002,34 +2960,34 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
         auto* toggleRow = new QHBoxLayout;
         toggleRow->setSpacing(4);
 
-        auto* spotsToggle = makeToggle("Spots", spotsEnabled);
+        auto* spotsToggle = makeToggle(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Spots"), spotsEnabled);
         connect(spotsToggle, &QPushButton::toggled, this, [save](bool on) {
             save("IsSpotsEnabled", on ? "True" : "False");
         });
         toggleRow->addWidget(spotsToggle);
 
-        auto* passiveToggle = makeToggle("Passive", passiveSpots,
+        auto* passiveToggle = makeToggle(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Passive"), passiveSpots,
             "Receive and render radio spots without sending spot add commands to the radio.");
         connect(passiveToggle, &QPushButton::toggled, this, [save](bool on) {
             save(SpotCommandPolicy::kPassiveSpotsModeKey, on ? "True" : "False");
         });
         toggleRow->addWidget(passiveToggle);
 
-        auto* memoriesToggle = makeToggle("Memories", memoriesEnabled,
+        auto* memoriesToggle = makeToggle(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Memories"), memoriesEnabled,
             "Show radio memory channels as a spot-like feed on the panadapter.");
         connect(memoriesToggle, &QPushButton::toggled, this, [save](bool on) {
             save("IsMemorySpotsEnabled", on ? "True" : "False");
         });
         toggleRow->addWidget(memoriesToggle);
 
-        auto* kiwiDxToggle = makeToggle("Kiwi DX", kiwiDxSpots,
+        auto* kiwiDxToggle = makeToggle(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Kiwi DX"), kiwiDxSpots,
             "Overlay KiwiSDR Community DX database spots (beacons, utilities, time signals) on the band plan strip.");
         connect(kiwiDxToggle, &QPushButton::toggled, this, [save](bool on) {
             save("ShowKiwiDxSpots", on ? "True" : "False");
         });
         toggleRow->addWidget(kiwiDxToggle);
 
-        auto* autoModeToggle = makeToggle("Auto", autoMode,
+        auto* autoModeToggle = makeToggle(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto"), autoMode,
             "Automatically switch slice mode when clicking a spot\n"
             "that includes mode information (e.g. CW, FT8, RTTY)");
         connect(autoModeToggle, &QPushButton::toggled, this, [save](bool on) {
@@ -3041,7 +2999,7 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
         // View-menu QAction; MainWindow listens to the signal below and
         // calls setChecked on the QAction, which re-fires the existing
         // toggled handler that owns the live apply + persistence logic.
-        auto* signalsToggle = makeToggle("Signals", sHistorySignals,
+        auto* signalsToggle = makeToggle(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Signals"), sHistorySignals,
             "Gold markers for detected voice-width signals on the panadapter.\n"
             "Same toggle as View → Signal History Markers.");
         connect(signalsToggle, &QPushButton::toggled, this,
@@ -3059,15 +3017,12 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
         // Clear-all action — non-checkable, but uses the same chrome as
         // the toggles so the row reads as one cluster.  Wipes DX spots,
         // memories feed, and S-History / QRM marker state in one click.
-        auto* clearAllBtn = new QPushButton("Clear All");
+        auto* clearAllBtn = new QPushButton(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Clear All"));
         clearAllBtn->setObjectName("displayClearAllBtn");
         clearAllBtn->setFixedWidth(90);
         clearAllBtn->setFixedHeight(26);
         clearAllBtn->setToolTip(
-            "Clear all DX cluster, RBN, WSJT-X, memory feed, signal history,\n"
-            "and QRM history markers from the spectrum, empty every console,\n"
-            "delete the stored source logs, and send a clear command to the\n"
-            "radio. The spot list stays empty after you reopen SpotHub.");
+            QCoreApplication::translate("AetherSDR::DxClusterDialog", "Clear all DX cluster, RBN, WSJT-X, memory feed, signal history,\n" "and QRM history markers from the spectrum, empty every console,\n" "delete the stored source logs, and send a clear command to the\n" "radio. The spot list stays empty after you reopen SpotHub."));
         connect(clearAllBtn, &QPushButton::clicked, this, [this] {
             SpotRequest request;
             request.action = SpotAction::Clear;
@@ -3102,7 +3057,7 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
     }
 
     // ── Levels slider ───────────────────────────────────────────────────
-    grid->addWidget(new QLabel("Levels:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Levels:")), row, 0);
     auto* levelsRow = new QHBoxLayout;
     auto* levelsSlider = new GuardedSlider(Qt::Horizontal);
     levelsSlider->setRange(1, 15);
@@ -3119,7 +3074,7 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
     grid->addLayout(levelsRow, row++, 1);
 
     // ── Position slider ─────────────────────────────────────────────────
-    grid->addWidget(new QLabel("Position:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Position:")), row, 0);
     auto* posRow = new QHBoxLayout;
     auto* posSlider = new GuardedSlider(Qt::Horizontal);
     posSlider->setRange(0, 100);
@@ -3136,7 +3091,7 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
     grid->addLayout(posRow, row++, 1);
 
     // ── Font Size slider ────────────────────────────────────────────────
-    grid->addWidget(new QLabel("Font Size:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Font Size:")), row, 0);
     auto* fontRow = new QHBoxLayout;
     auto* fontSlider = new GuardedSlider(Qt::Horizontal);
     fontSlider->setRange(8, 32);
@@ -3153,7 +3108,7 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
     grid->addLayout(fontRow, row++, 1);
 
     // ── Spot Lifetime slider (non-linear: seconds → minutes → hours) ──
-    grid->addWidget(new QLabel("Spot Lifetime:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Spot Lifetime:")), row, 0);
     auto* lifeRow = new QHBoxLayout;
 
     static QVector<int> lifeSteps;
@@ -3190,14 +3145,14 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
     grid->addLayout(lifeRow, row++, 1);
 
     // ── Override Colors + color picker ──────────────────────────────────
-    grid->addWidget(new QLabel("Override Colors:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Override Colors:")), row, 0);
     auto* colorRow = new QHBoxLayout;
-    auto* overrideToggle = new QPushButton(overrideColors ? "Enabled" : "Disabled");
+    auto* overrideToggle = new QPushButton(overrideColors ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Enabled") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disabled"));
     overrideToggle->setCheckable(true);
     overrideToggle->setChecked(overrideColors);
     overrideToggle->setFixedWidth(80);
     connect(overrideToggle, &QPushButton::toggled, this, [save, overrideToggle](bool on) {
-        overrideToggle->setText(on ? "Enabled" : "Disabled");
+        overrideToggle->setText(on ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Enabled") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disabled"));
         save("IsSpotsOverrideColorsEnabled", on ? "True" : "False");
     });
     colorRow->addWidget(overrideToggle);
@@ -3220,16 +3175,16 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
     // ── Override Background + Auto + color picker ───────────────────────
     grid->addWidget(new QLabel("Override Background:"), row, 0);
     auto* bgRow = new QHBoxLayout;
-    auto* bgEnabledBtn = new QPushButton(overrideBg ? "Enabled" : "Disabled");
+    auto* bgEnabledBtn = new QPushButton(overrideBg ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Enabled") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disabled"));
     bgEnabledBtn->setCheckable(true);
     bgEnabledBtn->setChecked(overrideBg);
     bgEnabledBtn->setFixedWidth(76);
-    auto* bgAutoBtn = new QPushButton("Auto");
+    auto* bgAutoBtn = new QPushButton(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Auto"));
     bgAutoBtn->setCheckable(true);
     bgAutoBtn->setChecked(overrideBgAuto);
     bgAutoBtn->setFixedWidth(50);
     connect(bgEnabledBtn, &QPushButton::toggled, this, [save, bgEnabledBtn](bool on) {
-        bgEnabledBtn->setText(on ? "Enabled" : "Disabled");
+        bgEnabledBtn->setText(on ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Enabled") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disabled"));
         save("IsSpotsOverrideBackgroundColorsEnabled", on ? "True" : "False");
     });
     connect(bgAutoBtn, &QPushButton::toggled, this, [save](bool on) {
@@ -3254,7 +3209,7 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
     grid->addLayout(bgRow, row++, 1);
 
     // ── Background Opacity slider ───────────────────────────────────────
-    grid->addWidget(new QLabel("Background Opacity:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Background Opacity:")), row, 0);
     auto* opacRow = new QHBoxLayout;
     auto* opacSlider = new GuardedSlider(Qt::Horizontal);
     opacSlider->setRange(0, 100);
@@ -3271,20 +3226,20 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
     grid->addLayout(opacRow, row++, 1);
 
     // ── Spot Lines ──────────────────────────────────────────────────────
-    grid->addWidget(new QLabel("Spot Lines:"), row, 0);
-    auto* spotLinesBtn = new QPushButton(spotLines ? "Enabled" : "Disabled");
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Spot Lines:")), row, 0);
+    auto* spotLinesBtn = new QPushButton(spotLines ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Enabled") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disabled"));
     spotLinesBtn->setCheckable(true);
     spotLinesBtn->setChecked(spotLines);
     spotLinesBtn->setFixedWidth(80);
-    spotLinesBtn->setToolTip("Show vertical lines from the spectrum up to each spot label.\nDisable during contests to reduce clutter.");
+    spotLinesBtn->setToolTip(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Show vertical lines from the spectrum up to each spot label.\nDisable during contests to reduce clutter."));
     connect(spotLinesBtn, &QPushButton::toggled, this, [save, spotLinesBtn](bool on) {
-        spotLinesBtn->setText(on ? "Enabled" : "Disabled");
+        spotLinesBtn->setText(on ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Enabled") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disabled"));
         save("IsSpotsLinesEnabled", on ? "True" : "False");
     });
     grid->addWidget(spotLinesBtn, row++, 1, Qt::AlignLeft);
 
     // ── Total Spots ─────────────────────────────────────────────────────
-    grid->addWidget(new QLabel("Total Spots:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Total Spots:")), row, 0);
     m_totalSpotsLabel = new QLabel("0");
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_totalSpotsLabel, "QLabel { color: {{color.text.primary}}; font-weight: bold; }");
     grid->addWidget(m_totalSpotsLabel, row++, 1);
@@ -3304,7 +3259,7 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
 
     // ── DXCC Coloring section (#330) — left column ──────────────────────
     {
-        auto* dxccTitle = new QLabel("DXCC Coloring");
+        auto* dxccTitle = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "DXCC Coloring"));
         dxccTitle->setAlignment(Qt::AlignCenter);
         AetherSDR::ThemeManager::instance().applyStyleSheet(dxccTitle, "QLabel { font-size: 13px; font-weight: bold; color: {{color.canon.cyan}}; "
             "border-top: 1px solid {{color.background.2}}; padding-top: 8px; margin-top: 6px; }");
@@ -3315,38 +3270,38 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
         int drow = 0;
 
         bool dxccEnabled = m_dxccProvider ? m_dxccProvider->isEnabled() : false;
-        auto* dxccToggle = new QPushButton(dxccEnabled ? "Enabled" : "Disabled");
+        auto* dxccToggle = new QPushButton(dxccEnabled ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Enabled") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disabled"));
         dxccToggle->setCheckable(true);
         dxccToggle->setChecked(dxccEnabled);
         dxccToggle->setFixedWidth(80);
         connect(dxccToggle, &QPushButton::toggled, this, [this, save, dxccToggle](bool on) {
-            dxccToggle->setText(on ? "Enabled" : "Disabled");
+            dxccToggle->setText(on ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Enabled") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disabled"));
             save("IsDxccColoringEnabled", on ? "True" : "False");
             if (m_dxccProvider) m_dxccProvider->setEnabled(on);
         });
-        dxccGrid->addWidget(new QLabel("DXCC Colors:"), drow, 0);
+        dxccGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "DXCC Colors:")), drow, 0);
         dxccGrid->addWidget(dxccToggle, drow++, 1, Qt::AlignLeft);
 
         // ADIF file picker
         const QString savedAdif = AppSettings::instance().value("DxccAdifFilePath", "").toString();
-        auto* adifPathLabel = new QLabel(savedAdif.isEmpty() ? "(none)" : QFileInfo(savedAdif).fileName());
+        auto* adifPathLabel = new QLabel(savedAdif.isEmpty() ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "(none)") : QFileInfo(savedAdif).fileName());
         ThemeManager::instance().applyStyleSheet(adifPathLabel, "QLabel { color: {{color.canon.muted}}; font-size: 11px; }");
         adifPathLabel->setMaximumWidth(200);
-        auto* browseBtn = new QPushButton("Browse\xe2\x80\xa6");
+        auto* browseBtn = new QPushButton(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Browse\xe2\x80\xa6"));
         browseBtn->setFixedWidth(80);
         auto* adifRow = new QHBoxLayout;
         adifRow->addWidget(adifPathLabel);
         adifRow->addWidget(browseBtn);
         adifRow->addStretch();
-        dxccGrid->addWidget(new QLabel("Log File (ADIF):"), drow, 0);
+        dxccGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Log File (ADIF):")), drow, 0);
         dxccGrid->addLayout(adifRow, drow++, 1);
 
         // Stats label
         m_dxccStatsLabel = new QLabel(m_dxccProvider && m_dxccProvider->qsoCount() > 0
-            ? QString("%1 QSOs / %2 entities").arg(m_dxccProvider->qsoCount()).arg(m_dxccProvider->entityCount())
-            : "(no log loaded)");
+            ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "%1 QSOs / %2 entities").arg(m_dxccProvider->qsoCount()).arg(m_dxccProvider->entityCount())
+            : QCoreApplication::translate("AetherSDR::DxClusterDialog", "(no log loaded)"));
         ThemeManager::instance().applyStyleSheet(m_dxccStatsLabel, "QLabel { color: {{color.accent.success}}; font-size: 11px; }");
-        dxccGrid->addWidget(new QLabel("Imported:"), drow, 0);
+        dxccGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Imported:")), drow, 0);
         dxccGrid->addWidget(m_dxccStatsLabel, drow++, 1);
 
         // Colour swatches
@@ -3382,7 +3337,7 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
             swatchRow->addLayout(col);
         }
         swatchRow->addStretch();
-        dxccGrid->addWidget(new QLabel("Colors:"), drow, 0);
+        dxccGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Colors:")), drow, 0);
         dxccGrid->addLayout(swatchRow, drow++, 1);
 
         leftCol->addLayout(dxccGrid);
@@ -3394,7 +3349,7 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
             const QPointer<DxClusterDialog> self(this);
             const QPointer<QLabel> pathLabel(adifPathLabel);
             const QString path = QFileDialog::getOpenFileName(
-                this, "Select ADIF Log File", QDir::homePath(),
+                this, QCoreApplication::translate("AetherSDR::DxClusterDialog", "Select ADIF Log File"), QDir::homePath(),
                 "ADIF Log Files (*.adi *.adif);;All Files (*)");
             if (!self || !pathLabel || path.isEmpty()) {
                 return;
@@ -3412,13 +3367,13 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
             connect(m_dxccProvider, &DxccColorProvider::importStarted,
                     this, [this]() {
                 if (m_dxccStatsLabel)
-                    m_dxccStatsLabel->setText("Updating\xe2\x80\xa6");
+                    m_dxccStatsLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Updating\xe2\x80\xa6"));
             });
             connect(m_dxccProvider, &DxccColorProvider::importFinished,
                     this, [this](int qsos, int entities) {
                 if (m_dxccStatsLabel)
                     m_dxccStatsLabel->setText(
-                        QString("%1 QSOs / %2 entities").arg(qsos).arg(entities));
+                        QCoreApplication::translate("AetherSDR::DxClusterDialog", "%1 QSOs / %2 entities").arg(qsos).arg(entities));
             });
         }
     }
@@ -3427,7 +3382,7 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
     // The [Signals] / [QRM] toggles in the top row gate marker visibility;
     // these controls tune the classification/expiry timings.
     {
-        auto* shTitle = new QLabel("Signal History");
+        auto* shTitle = new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Signal History"));
         shTitle->setAlignment(Qt::AlignCenter);
         AetherSDR::ThemeManager::instance().applyStyleSheet(shTitle, "QLabel { font-size: 13px; font-weight: bold; color: {{color.canon.cyan}}; "
             "border-top: 1px solid {{color.background.2}}; padding-top: 8px; margin-top: 6px; }");
@@ -3441,14 +3396,13 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
         // (replaces the historical 60 s constant in MainWindow::expireSHistoryMarkers).
         const int lifetimeS = AppSettings::instance()
             .value("SHistoryLifetimeS", 60).toInt();
-        shGrid->addWidget(new QLabel("Marker Lifetime:"), shr, 0);
+        shGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Marker Lifetime:")), shr, 0);
         auto* lifeRow = new QHBoxLayout;
         auto* lifeSlider = new GuardedSlider(Qt::Horizontal);
         lifeSlider->setRange(15, 300);
         lifeSlider->setValue(std::clamp(lifetimeS, 15, 300));
         lifeSlider->setToolTip(
-            "How long an inactive S-History marker persists before being\n"
-            "removed.  Default 60 s.");
+            QCoreApplication::translate("AetherSDR::DxClusterDialog", "How long an inactive S-History marker persists before being\n" "removed.  Default 60 s."));
         auto* lifeValue = new QLabel(QString("%1 s").arg(lifeSlider->value()));
         lifeValue->setFixedWidth(48);
         lifeValue->setAlignment(Qt::AlignRight);
@@ -3464,14 +3418,13 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
         // classified as QRM.  Voice-width signals use a separate longer gate.
         const int qrmGateS = AppSettings::instance()
             .value("SHistoryQrmGateS", 6).toInt();
-        shGrid->addWidget(new QLabel("QRM Gate:"), shr, 0);
+        shGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "QRM Gate:")), shr, 0);
         auto* qrmRow = new QHBoxLayout;
         auto* qrmSlider = new GuardedSlider(Qt::Horizontal);
         qrmSlider->setRange(3, 30);
         qrmSlider->setValue(std::clamp(qrmGateS, 3, 30));
         qrmSlider->setToolTip(
-            "How long a narrow carrier or wideband signal must persist\n"
-            "before being classified as QRM.  Default 6 s.");
+            QCoreApplication::translate("AetherSDR::DxClusterDialog", "How long a narrow carrier or wideband signal must persist\n" "before being classified as QRM.  Default 6 s."));
         auto* qrmValue = new QLabel(QString("%1 s").arg(qrmSlider->value()));
         qrmValue->setFixedWidth(48);
         qrmValue->setAlignment(Qt::AlignRight);
@@ -3519,7 +3472,7 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
             shSwatchRow->addLayout(col);
         }
         shSwatchRow->addStretch();
-        shGrid->addWidget(new QLabel("Colors:"), shr, 0);
+        shGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Colors:")), shr, 0);
         shGrid->addLayout(shSwatchRow, shr++, 1);
 
         // Snap-to-step toggle — rounds SHistory click-to-tune to the
@@ -3528,33 +3481,29 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
         // the carrier).
         const bool snapEnabled = AppSettings::instance()
             .value("SHistorySnapToStep", "False").toString() == "True";
-        auto* snapToggle = new QPushButton(snapEnabled ? "Enabled" : "Disabled");
+        auto* snapToggle = new QPushButton(snapEnabled ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Enabled") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disabled"));
         snapToggle->setCheckable(true);
         snapToggle->setChecked(snapEnabled);
         snapToggle->setFixedWidth(80);
         snapToggle->setToolTip(
-            "Round SHistory click-to-tune to the nearest multiple of the\n"
-            "active slice's step size.  Hides the small carrier offset that\n"
-            "comes from detecting voice on the panadapter.");
+            QCoreApplication::translate("AetherSDR::DxClusterDialog", "Round SHistory click-to-tune to the nearest multiple of the\n" "active slice's step size.  Hides the small carrier offset that\n" "comes from detecting voice on the panadapter."));
         connect(snapToggle, &QPushButton::toggled, this, [save, snapToggle](bool on) {
-            snapToggle->setText(on ? "Enabled" : "Disabled");
+            snapToggle->setText(on ? QCoreApplication::translate("AetherSDR::DxClusterDialog", "Enabled") : QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disabled"));
             save("SHistorySnapToStep", on ? "True" : "False");
         });
-        shGrid->addWidget(new QLabel("Snap to Step:"), shr, 0);
+        shGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Snap to Step:")), shr, 0);
         shGrid->addWidget(snapToggle, shr++, 1, Qt::AlignLeft);
 
         // Smart Spot Filter — Opacity (0–100, where 100 = fully invisible).
         const int ssOpacity = AppSettings::instance()
             .value("SmartSpotFilterOpacity", 80).toInt();
-        shGrid->addWidget(new QLabel("Filter Opacity:"), shr, 0);
+        shGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Filter Opacity:")), shr, 0);
         auto* ssOpRow = new QHBoxLayout;
         auto* ssOpSlider = new GuardedSlider(Qt::Horizontal);
         ssOpSlider->setRange(0, 100);
         ssOpSlider->setValue(std::clamp(ssOpacity, 0, 100));
         ssOpSlider->setToolTip(
-            "Opacity applied to DX spots that have no matching S-History\n"
-            "voice detection.  0 = fully visible, 100 = fully invisible.\n"
-            "Default 80 (20% opacity).");
+            QCoreApplication::translate("AetherSDR::DxClusterDialog", "Opacity applied to DX spots that have no matching S-History\n" "voice detection.  0 = fully visible, 100 = fully invisible.\n" "Default 80 (20% opacity)."));
         auto* ssOpValue = new QLabel(QString("%1%").arg(ssOpSlider->value()));
         ssOpValue->setFixedWidth(40);
         ssOpValue->setAlignment(Qt::AlignRight);
@@ -3570,15 +3519,13 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
         // Smart Spot Filter — Delay before hiding (0–120 s).
         const int ssDelay = AppSettings::instance()
             .value("SmartSpotFilterDelayS", 30).toInt();
-        shGrid->addWidget(new QLabel("Filter Delay:"), shr, 0);
+        shGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Filter Delay:")), shr, 0);
         auto* ssDelRow = new QHBoxLayout;
         auto* ssDelSlider = new GuardedSlider(Qt::Horizontal);
         ssDelSlider->setRange(0, 120);
         ssDelSlider->setValue(std::clamp(ssDelay, 0, 120));
         ssDelSlider->setToolTip(
-            "How long to wait after Smart Spot Filtering is enabled\n"
-            "before dimming unmatched spots.  Gives S-History time to\n"
-            "populate.  Default 30 s.");
+            QCoreApplication::translate("AetherSDR::DxClusterDialog", "How long to wait after Smart Spot Filtering is enabled\n" "before dimming unmatched spots.  Gives S-History time to\n" "populate.  Default 30 s."));
         auto* ssDelValue = new QLabel(QString("%1 s").arg(ssDelSlider->value()));
         ssDelValue->setFixedWidth(40);
         ssDelValue->setAlignment(Qt::AlignRight);
@@ -3596,7 +3543,7 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
         // value back to the 1 kHz default without dragging.
         const int ssMatch = AppSettings::instance()
             .value("SmartSpotFilterMatchHz", 1000).toInt();
-        shGrid->addWidget(new QLabel("Filter Match Window:"), shr, 0);
+        shGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Filter Match Window:")), shr, 0);
         auto* ssMatchRow = new QHBoxLayout;
         auto* ssMatchSlider = new ResetOnDoubleClickSlider(Qt::Horizontal);
         ssMatchSlider->setRange(100, 5000);
@@ -3605,14 +3552,7 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
         ssMatchSlider->setValue(std::clamp(ssMatch, 100, 5000));
         ssMatchSlider->setResetValue(1000);
         ssMatchSlider->setToolTip(
-            "± frequency window around each S-History voice detection\n"
-            "that counts as a match with a DX-cluster spot.\n"
-            "Tight (100–500 Hz): fewer false confirms on crowded phone\n"
-            "  bands where spots are stacked close.\n"
-            "Default (1000 Hz): SSB voice / typical cluster spot precision.\n"
-            "Loose (2000–5000 Hz): tolerates cluster ops who spot the QRG\n"
-            "  they tuned through rather than the precise carrier.\n"
-            "Double-click to reset to 1000 Hz.");
+            QCoreApplication::translate("AetherSDR::DxClusterDialog", "± frequency window around each S-History voice detection\n" "that counts as a match with a DX-cluster spot.\n" "Tight (100–500 Hz): fewer false confirms on crowded phone\n" "  bands where spots are stacked close.\n" "Default (1000 Hz): SSB voice / typical cluster spot precision.\n" "Loose (2000–5000 Hz): tolerates cluster ops who spot the QRG\n" "  they tuned through rather than the precise carrier.\n" "Double-click to reset to 1000 Hz."));
         auto* ssMatchValue = new QLabel(QString("± %1 Hz").arg(ssMatchSlider->value()));
         ssMatchValue->setFixedWidth(60);
         ssMatchValue->setAlignment(Qt::AlignRight);
@@ -3635,7 +3575,7 @@ void DxClusterDialog::buildDisplayTab(QTabWidget* tabs)
 
     layout->addStretch();
 
-    tabs->addTab(page, "Display");
+    tabs->addTab(page, QCoreApplication::translate("AetherSDR::DxClusterDialog", "Display"));
 }
 
 void DxClusterDialog::setTotalSpots(int count)
@@ -3706,51 +3646,51 @@ void DxClusterDialog::updateStatus()
 {
     // Cluster status
     if (m_client->isConnected()) {
-        m_statusLabel->setText(QString("Connected to %1:%2").arg(m_client->host()).arg(m_client->port()));
+        m_statusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Connected to %1:%2").arg(m_client->host()).arg(m_client->port()));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_statusLabel, "QLabel { color: {{color.accent}}; font-size: 11px; }");
-        m_connectBtn->setText("Disconnect");
+        m_connectBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disconnect"));
         m_cmdEdit->setEnabled(true);
         m_sendBtn->setEnabled(true);
     } else {
-        m_statusLabel->setText("Disconnected");
+        m_statusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disconnected"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_statusLabel, "QLabel { color: {{color.text.label}}; font-size: 11px; }");
-        m_connectBtn->setText("Connect");
+        m_connectBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Connect"));
         m_cmdEdit->setEnabled(false);
         m_sendBtn->setEnabled(false);
     }
     // RBN status
     if (m_rbnClient->isConnected()) {
-        m_rbnStatusLabel->setText(QString("Connected to %1:%2").arg(m_rbnClient->host()).arg(m_rbnClient->port()));
+        m_rbnStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Connected to %1:%2").arg(m_rbnClient->host()).arg(m_rbnClient->port()));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_rbnStatusLabel, "QLabel { color: {{color.accent}}; font-size: 11px; }");
-        m_rbnConnectBtn->setText("Disconnect");
+        m_rbnConnectBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disconnect"));
         m_rbnCmdEdit->setEnabled(true);
         m_rbnSendBtn->setEnabled(true);
     } else {
-        m_rbnStatusLabel->setText("Disconnected");
+        m_rbnStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Disconnected"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_rbnStatusLabel, "QLabel { color: {{color.text.label}}; font-size: 11px; }");
-        m_rbnConnectBtn->setText("Connect");
+        m_rbnConnectBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Connect"));
         m_rbnCmdEdit->setEnabled(false);
         m_rbnSendBtn->setEnabled(false);
     }
     // WSJT-X status
     if (m_wsjtxClient->isListening()) {
-        m_wsjtxStatusLabel->setText(QString("Listening on port %1").arg(m_wsjtxPortSpin->value()));
+        m_wsjtxStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Listening on port %1").arg(m_wsjtxPortSpin->value()));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_wsjtxStatusLabel, "QLabel { color: {{color.accent}}; font-size: 11px; }");
-        m_wsjtxStartBtn->setText("Stop");
+        m_wsjtxStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stop"));
     } else {
-        m_wsjtxStatusLabel->setText("Stopped");
+        m_wsjtxStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stopped"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_wsjtxStatusLabel, "QLabel { color: {{color.text.label}}; font-size: 11px; }");
-        m_wsjtxStartBtn->setText("Start");
+        m_wsjtxStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Start"));
     }
     // POTA status
     if (m_potaClient->isPolling()) {
-        m_potaStatusLabel->setText("Polling...");
+        m_potaStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Polling..."));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_potaStatusLabel, "QLabel { color: {{color.accent}}; font-size: 11px; }");
-        m_potaStartBtn->setText("Stop");
+        m_potaStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stop"));
     } else {
-        m_potaStatusLabel->setText("Stopped");
+        m_potaStatusLabel->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Stopped"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_potaStatusLabel, "QLabel { color: {{color.text.label}}; font-size: 11px; }");
-        m_potaStartBtn->setText("Start");
+        m_potaStartBtn->setText(QCoreApplication::translate("AetherSDR::DxClusterDialog", "Start"));
     }
 }
 

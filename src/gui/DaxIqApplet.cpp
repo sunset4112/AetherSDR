@@ -22,6 +22,7 @@
 #include <algorithm>
 #include <cmath>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -75,7 +76,7 @@ void DaxIqApplet::buildUI()
         row->setSpacing(4);
         row->setContentsMargins(4, 1, 4, 1);
 
-        auto* label = new QLabel(QString("IQ %1:").arg(i + 1));
+        auto* label = new QLabel(QCoreApplication::translate("AetherSDR::DaxIqApplet", "IQ %1:").arg(i + 1));
         label->setStyleSheet(kDimLabel);
         label->setFixedWidth(28);
         row->addWidget(label);
@@ -125,7 +126,7 @@ void DaxIqApplet::buildUI()
             "QProgressBar::chunk { background: {{color.accent}}; }");
         row->addWidget(m_iqMeter[i], 1);
 
-        m_iqEnable[i] = new QPushButton("Off");
+        m_iqEnable[i] = new QPushButton(QCoreApplication::translate("AetherSDR::DaxIqApplet", "Off"));
         m_iqEnable[i]->setFixedWidth(36);
         m_iqEnable[i]->setObjectName(QStringLiteral("daxIqEnable%1").arg(i + 1));
         m_iqEnable[i]->setAccessibleName(tr("IQ %1 stream").arg(i + 1));
@@ -134,11 +135,11 @@ void DaxIqApplet::buildUI()
             if (!m_model || m_model->daxIqModel().supportedSampleRates().isEmpty()) {
                 return;
             }
-            bool wasOn = m_iqEnable[i]->text() == "On";
+            bool wasOn = m_iqEnable[i]->text() == QCoreApplication::translate("AetherSDR::DaxIqApplet", "On");
             auto& ss = AppSettings::instance();
             if (wasOn) {
                 emit iqDisableRequested(i + 1);
-                m_iqEnable[i]->setText("Off");
+                m_iqEnable[i]->setText(QCoreApplication::translate("AetherSDR::DaxIqApplet", "Off"));
                 ThemeManager::instance().applyStyleSheet(m_iqEnable[i], kIqBtnOff);
                 m_iqMeter[i]->setValue(0);
                 ss.setValue(QStringLiteral("DaxIqEnabled%1").arg(i + 1), "False");
@@ -148,7 +149,7 @@ void DaxIqApplet::buildUI()
                 // freshly-created stream instead of lost to the radio's 48k default.
                 emit iqRateChanged(i + 1, m_iqRateCombo[i]->currentData().toInt());
                 emit iqEnableRequested(i + 1);
-                m_iqEnable[i]->setText("On");
+                m_iqEnable[i]->setText(QCoreApplication::translate("AetherSDR::DaxIqApplet", "On"));
                 ThemeManager::instance().applyStyleSheet(m_iqEnable[i], kIqBtnOn);
                 ss.setValue(QStringLiteral("DaxIqEnabled%1").arg(i + 1), "True");
             }
@@ -180,7 +181,7 @@ void DaxIqApplet::setRadioModel(RadioModel* model)
             m_iqRateCombo[i]->setEnabled(false);
             m_iqEnable[i]->setEnabled(false);
             m_iqEnable[i]->setAccessibleDescription(tr("Connect a supported radio model to use DAX IQ."));
-            m_iqEnable[i]->setText("Off");
+            m_iqEnable[i]->setText(QCoreApplication::translate("AetherSDR::DaxIqApplet", "Off"));
             m_iqMeter[i]->setValue(0);
         }
         return;
@@ -220,7 +221,7 @@ void DaxIqApplet::setRadioModel(RadioModel* model)
                 continue;
             }
             if (!connected) {
-                m_iqEnable[i]->setText("Off");
+                m_iqEnable[i]->setText(QCoreApplication::translate("AetherSDR::DaxIqApplet", "Off"));
                 ThemeManager::instance().applyStyleSheet(m_iqEnable[i], kIqBtnOff);
                 if (m_iqMeter[i]) {
                     m_iqMeter[i]->setValue(0);
@@ -228,7 +229,7 @@ void DaxIqApplet::setRadioModel(RadioModel* model)
                 continue;
             }
             // Reset to Off; stream requests follow after session setup settles.
-            m_iqEnable[i]->setText("Off");
+            m_iqEnable[i]->setText(QCoreApplication::translate("AetherSDR::DaxIqApplet", "Off"));
             ThemeManager::instance().applyStyleSheet(m_iqEnable[i], kIqBtnOff);
             if (m_iqMeter[i]) {
                 m_iqMeter[i]->setValue(0);
@@ -264,7 +265,7 @@ void DaxIqApplet::syncStreamState(int ch)
     }
     int idx = ch - 1;
     const bool exists = m_model && m_model->daxIqModel().stream(ch).exists;
-    m_iqEnable[idx]->setText(exists ? "On" : "Off");
+    m_iqEnable[idx]->setText(exists ? QCoreApplication::translate("AetherSDR::DaxIqApplet", "On") : QCoreApplication::translate("AetherSDR::DaxIqApplet", "Off"));
     ThemeManager::instance().applyStyleSheet(m_iqEnable[idx], exists ? kIqBtnOn : kIqBtnOff);
     // Zero the meter whenever the channel is not actively bound to a pan: it
     // may be Off (exists==false) OR enabled-but-unbound (pan==0x0, e.g. the
@@ -399,7 +400,7 @@ void DaxIqApplet::setDaxIqLevel(int channel, float rms)
         m_iqMeterDb[i] = -70.0f; m_iqMeter[i]->setValue(0); return;
     }
     const auto& st = m_model->daxIqModel().stream(channel);
-    const bool live = m_iqEnable[i]->text() == QStringLiteral("On")
+    const bool live = m_iqEnable[i]->text() == QCoreApplication::translate("AetherSDR::DaxIqApplet", "On")
                       && st.exists && !st.panId.isEmpty()
                       && st.panId != QStringLiteral("0x0") && st.panId != QStringLiteral("0");
     if (!live) {

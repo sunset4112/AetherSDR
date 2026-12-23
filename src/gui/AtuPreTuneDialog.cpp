@@ -32,6 +32,7 @@
 #include <cmath>
 #include <utility>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -360,12 +361,12 @@ void AtuPreTuneDialog::buildConfigPage()
 
     {
         auto* row = new QHBoxLayout;
-        auto* lbl = new QLabel("Mode:", m_configPage);
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "Mode:"), m_configPage);
         AetherSDR::ThemeManager::instance().applyStyleSheet(lbl, "color: {{color.text.secondary}}; font-size: 11px;");
         row->addWidget(lbl);
         m_modeCombo = new QComboBox(m_configPage);
-        m_modeCombo->addItem("Step (confirm each point)", static_cast<int>(Mode::Step));
-        m_modeCombo->addItem("Auto (run unattended)",     static_cast<int>(Mode::Auto));
+        m_modeCombo->addItem(QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "Step (confirm each point)"), static_cast<int>(Mode::Step));
+        m_modeCombo->addItem(QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "Auto (run unattended)"),     static_cast<int>(Mode::Auto));
         row->addWidget(m_modeCombo, 1);
         layout->addLayout(row);
     }
@@ -376,7 +377,7 @@ void AtuPreTuneDialog::buildConfigPage()
     {
         auto* row = new QHBoxLayout(m_licenseClassRow);
         row->setContentsMargins(0, 0, 0, 0);
-        auto* lbl = new QLabel("License class:", m_licenseClassRow);
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "License class:"), m_licenseClassRow);
         AetherSDR::ThemeManager::instance().applyStyleSheet(lbl, "color: {{color.text.secondary}}; font-size: 11px;");
         row->addWidget(lbl);
         m_licenseClassCombo = new QComboBox(m_licenseClassRow);
@@ -397,8 +398,8 @@ void AtuPreTuneDialog::buildConfigPage()
 
     auto* btnRow = new QHBoxLayout;
     btnRow->addStretch(1);
-    m_cancelBtn = new QPushButton("Cancel", m_configPage);
-    m_startBtn  = new QPushButton("START", m_configPage);
+    m_cancelBtn = new QPushButton(QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "Cancel"), m_configPage);
+    m_startBtn  = new QPushButton(QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "START"), m_configPage);
     markTxKeying(m_startBtn);   // starts the ATU pre-tune sweep → keys TX (#3646)
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_startBtn, "QPushButton { background: #006030; border: 1px solid #008040; "
         "color: {{color.text.primary}}; padding: 4px 12px; font-weight: bold; }"
@@ -436,17 +437,17 @@ void AtuPreTuneDialog::buildSweepPage()
     layout->addWidget(m_sweepResult, 1);
 
     auto* row = new QHBoxLayout;
-    m_tuneBtn  = new QPushButton("Tune this frequency", m_sweepPage);
+    m_tuneBtn  = new QPushButton(QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "Tune this frequency"), m_sweepPage);
     markTxKeying(m_tuneBtn);   // tunes the current point → keys TX (#3646)
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_tuneBtn, "QPushButton { background: #006030; border: 1px solid #008040; "
         "color: {{color.text.primary}}; padding: 4px 12px; font-weight: bold; }"
         "QPushButton:hover { background: #007038; }"
         "QPushButton:disabled { background: #1a2a1a; color: #556070; }");
-    m_skipBtn  = new QPushButton("Skip", m_sweepPage);
-    m_continueAfterFailBtn = new QPushButton("Continue", m_sweepPage);
+    m_skipBtn  = new QPushButton(QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "Skip"), m_sweepPage);
+    m_continueAfterFailBtn = new QPushButton(QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "Continue"), m_sweepPage);
     markTxKeying(m_continueAfterFailBtn);   // resumes tuning after a failed point → keys TX (#3646)
     m_continueAfterFailBtn->setVisible(false);
-    m_abortBtn = new QPushButton("ABORT", m_sweepPage);
+    m_abortBtn = new QPushButton(QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "ABORT"), m_sweepPage);
     setAbortButtonAbortMode();
     row->addWidget(m_tuneBtn);
     row->addWidget(m_skipBtn);
@@ -482,7 +483,7 @@ void AtuPreTuneDialog::populateLicenseClassRow()
     // Always-present "no filter" entry — safety floor: if we can't prove
     // the operator's class authorizes a segment, leave them unfiltered and
     // let the disclaimer + TX interlock backstop. (#2649 #8)
-    m_licenseClassCombo->addItem("All classes (no filter)", QString());
+    m_licenseClassCombo->addItem(QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "All classes (no filter)"), QString());
 
     const auto classes = m_bandPlan->licenseClasses();
     for (auto it = classes.begin(); it != classes.end(); ++it) {
@@ -520,7 +521,7 @@ void AtuPreTuneDialog::populateBands()
 
     QString planName = m_bandPlan ? m_bandPlan->activePlanName() : QString();
     m_planNameLabel->setText(
-        QString("Using band plan: <b>%1</b> &mdash; change in View &gt; Band Plan")
+        QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "Using band plan: <b>%1</b> &mdash; change in View &gt; Band Plan")
         .arg(planName.isEmpty() ? "(none)" : planName));
 
     if (!m_bandPlan) return;
@@ -621,7 +622,7 @@ void AtuPreTuneDialog::startSweep(const std::shared_ptr<TxController>& controlle
     }
     m_txSliceId = m_radio->activeTxSliceNum();
     if (m_txSliceId < 0) {
-        m_sweepStatus->setText("No active TX slice — cannot start sweep.");
+        m_sweepStatus->setText(QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "No active TX slice — cannot start sweep."));
         m_sweepProgress->clear();
         m_sweepResult->clear();
         m_tuneBtn->setVisible(false);
@@ -674,7 +675,7 @@ void AtuPreTuneDialog::startSweep(const std::shared_ptr<TxController>& controlle
         });
     }
     if (m_points.isEmpty()) {
-        m_sweepStatus->setText("No bands selected — nothing to do.");
+        m_sweepStatus->setText(QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "No bands selected — nothing to do."));
         m_pages->setCurrentWidget(m_sweepPage);
         m_tuneBtn->setVisible(false);
         m_skipBtn->setVisible(false);
@@ -800,13 +801,13 @@ void AtuPreTuneDialog::beginNextPoint()
 
     const double freqKhz = p.freqMhz * 1000.0;
     m_sweepStatus->setText(
-        QString("Ready to tune: %1 kHz (%2, point %3/%4)")
+        QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "Ready to tune: %1 kHz (%2, point %3/%4)")
             .arg(freqKhz, 0, 'f', 1)
             .arg(p.bandName)
             .arg(p.indexInBand)
             .arg(p.totalInBand));
     m_sweepProgress->setText(
-        QString("Overall: %1 / %2  (%3 ok, %4 skipped, %5 failed)")
+        QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "Overall: %1 / %2  (%3 ok, %4 skipped, %5 failed)")
             .arg(m_currentIndex + 1).arg(m_points.size())
             .arg(m_successCount).arg(m_skipCount).arg(m_failCount));
     m_sweepResult->clear();
@@ -836,7 +837,7 @@ void AtuPreTuneDialog::requestTuneNow()
         return;
     }
     m_pointInput = m_programInput.derive();
-    m_sweepResult->setText("Tuning...");
+    m_sweepResult->setText(QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "Tuning..."));
     // Slice is already on target (set in beginNextPoint). Wait 300 ms for
     // the slice to settle before issuing atu start. (#2624)
     m_settleTimer->start();
@@ -871,7 +872,7 @@ void AtuPreTuneDialog::onPerPointTimeout()
     m_failCount++;
     m_consecutiveFailBypass = 0;
     m_sweepResult->setText(
-        QString("No ATU status within %1 s — ATU may be stuck. Aborting.")
+        QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "No ATU status within %1 s — ATU may be stuck. Aborting.")
             .arg(kPerPointTimeoutMs / 1000));
     QApplication::beep();  // terminal-fail cue for operators not watching (#2649 #7)
     finishSweep(" Aborted: per-point timeout.");
@@ -977,9 +978,9 @@ void AtuPreTuneDialog::onAtuStateChanged()
                 ? m_points.at(m_currentIndex + 1).bandName
                 : QString();
             m_sweepResult->setText(nextBand.isEmpty()
-                ? QString("Band %1 aborted after %2 consecutive fails.")
+                ? QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "Band %1 aborted after %2 consecutive fails.")
                       .arg(bandName).arg(kMaxConsecutiveFailBypass)
-                : QString("Band %1 aborted after %2 consecutive fails — continuing on %3.")
+                : QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "Band %1 aborted after %2 consecutive fails — continuing on %3.")
                       .arg(bandName).arg(kMaxConsecutiveFailBypass).arg(nextBand));
             m_consecutiveFailBypass = 0;
             beginNextPoint();
@@ -1018,7 +1019,7 @@ void AtuPreTuneDialog::setStepControlsEnabled(bool enabled)
 void AtuPreTuneDialog::setAbortButtonAbortMode()
 {
     if (!m_abortBtn) return;
-    m_abortBtn->setText("ABORT");
+    m_abortBtn->setText(QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "ABORT"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_abortBtn, "QPushButton { background: #802020; border: 1px solid {{color.accent.danger}}; "
         "color: {{color.text.primary}}; padding: 4px 12px; font-weight: bold; }"
         "QPushButton:hover { background: #903030; }");
@@ -1027,7 +1028,7 @@ void AtuPreTuneDialog::setAbortButtonAbortMode()
 void AtuPreTuneDialog::setAbortButtonCloseMode()
 {
     if (!m_abortBtn) return;
-    m_abortBtn->setText("Close");
+    m_abortBtn->setText(QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "Close"));
     m_abortBtn->setStyleSheet(QString());
 }
 
@@ -1042,9 +1043,9 @@ void AtuPreTuneDialog::finishSweep(const QString& summaryExtra)
     m_continueAfterFailBtn->setVisible(false);
     setAbortButtonCloseMode();
 
-    m_sweepStatus->setText("Sweep complete.");
+    m_sweepStatus->setText(QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "Sweep complete."));
     m_sweepResult->setText(
-        QString("%1 points tuned successfully, %2 skipped, %3 failed.%4")
+        QCoreApplication::translate("AetherSDR::AtuPreTuneDialog", "%1 points tuned successfully, %2 skipped, %3 failed.%4")
             .arg(m_successCount).arg(m_skipCount).arg(m_failCount)
             .arg(summaryExtra));
     m_sweepProgress->clear();

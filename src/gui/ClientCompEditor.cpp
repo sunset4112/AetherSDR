@@ -21,6 +21,7 @@
 #include <QTimer>
 #include <QVBoxLayout>
 #include <cmath>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -67,7 +68,7 @@ ClientCompEditor::ClientCompEditor(AudioEngine* engine, QWidget* parent)
     : QWidget(parent, Qt::Window | Qt::FramelessWindowHint)
     , m_audio(engine)
 {
-    setWindowTitle("Aetherial Compressor");
+    setWindowTitle(QCoreApplication::translate("AetherSDR::ClientCompEditor", "Aetherial Compressor"));
     setStyleSheet(kWindowStyle);
     resize(kDefaultWidth, kDefaultHeight);
 
@@ -206,8 +207,7 @@ ClientCompEditor::ClientCompEditor(AudioEngine* engine, QWidget* parent)
 
             m_limiterEnable = new ClientCompLimiterButton;
             m_limiterEnable->setToolTip(
-                "Brickwall peak limiter on the compressor output.\n"
-                "Button glows red when the limiter is actively clamping.");
+                QCoreApplication::translate("AetherSDR::ClientCompEditor", "Brickwall peak limiter on the compressor output.\n" "Button glows red when the limiter is actively clamping."));
             col->addWidget(m_limiterEnable);
 
             m_ceiling = new ClientCompKnob;

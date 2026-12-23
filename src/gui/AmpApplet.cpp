@@ -22,6 +22,7 @@
 #include <QSpacerItem>
 #include "core/ThemeManager.h"
 #include "MeterSmoother.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -421,7 +422,7 @@ void AmpApplet::buildUI()
     m_vddLabel = new QLabel(this);
     m_vddLabel->setObjectName(QStringLiteral("ampDrainVoltage"));
     updateVoltsLabel();
-    m_sourceLabel = new QLabel("● OFFLINE", this);
+    m_sourceLabel = new QLabel(QCoreApplication::translate("AetherSDR::AmpApplet", "● OFFLINE"), this);
     m_sourceLabel->setObjectName(QStringLiteral("ampConnectionSource"));
     m_sourceLabel->setAccessibleName(tr("PGXL OFFLINE"));
     m_sourceLabel->setAccessibleDescription(tr("No PGXL connection is available."));
@@ -454,7 +455,7 @@ void AmpApplet::buildUI()
         m_fanCombo->addItem(fanModeLabel(mode), mode);
     // No selection until the amplifier reports a mode. Set with signals blocked:
     // a selection change sends a fan-mode command, and this is not one.
-    m_fanCombo->setPlaceholderText(QStringLiteral("Fan: —"));
+    m_fanCombo->setPlaceholderText(QCoreApplication::translate("AetherSDR::AmpApplet", "Fan: —"));
     {
         QSignalBlocker blocker(m_fanCombo);
         m_fanCombo->setCurrentIndex(-1);
@@ -469,7 +470,7 @@ void AmpApplet::buildUI()
     m_fanCombo->view()->setTextElideMode(Qt::ElideNone);
     m_fanCombo->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
     m_fanCombo->setFocusPolicy(Qt::TabFocus);
-    m_fanCombo->setToolTip("Fan Speed\nSelect STANDARD / CONTEST / BROADCAST");
+    m_fanCombo->setToolTip(QCoreApplication::translate("AetherSDR::AmpApplet", "Fan Speed\nSelect STANDARD / CONTEST / BROADCAST"));
     m_fanCombo->setAccessibleName(tr("Fan speed: %1").arg(m_fanMode));
     m_fanCombo->setAccessibleDescription(tr("Selects STANDARD, CONTEST, or BROADCAST fan mode"));
     m_fanCombo->hide();
@@ -478,7 +479,7 @@ void AmpApplet::buildUI()
         applyFanControls();
         emit fanModeChanged(m_fanMode);
     });
-    m_meffaBtn = new QPushButton(QStringLiteral("MEffA"), this);
+    m_meffaBtn = new QPushButton(QCoreApplication::translate("AetherSDR::AmpApplet", "MEffA"), this);
     m_meffaBtn->setObjectName(QStringLiteral("ampMeffaButton"));
     m_meffaBtn->setFocusPolicy(Qt::TabFocus);
     m_meffaBtn->setCursor(Qt::PointingHandCursor);
@@ -496,7 +497,7 @@ void AmpApplet::buildUI()
     btnRow->addWidget(m_meffaBtn, 1);
     btnRow->addWidget(m_fanCombo, 1);
 
-    m_operateBtn = new QPushButton("OPERATE");
+    m_operateBtn = new QPushButton(QCoreApplication::translate("AetherSDR::AmpApplet", "OPERATE"));
     m_operateBtn->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
     m_operateBtn->setFixedHeight(kRailControlHeight);
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_operateBtn, kBtnStyle);
@@ -1426,7 +1427,7 @@ void AmpApplet::updateValueLabels()
 
     // SWR: only show value when power is present (SWR is unmeasurable at idle)
     if (m_fwdWatts >= 5.0f)
-        m_swrLabel->setText(QStringLiteral("SWR  %1:1").arg(m_swrVal, 0, 'f', 1));
+        m_swrLabel->setText(QCoreApplication::translate("AetherSDR::AmpApplet", "SWR  %1:1").arg(m_swrVal, 0, 'f', 1));
     else
         m_swrLabel->setText("SWR");
 

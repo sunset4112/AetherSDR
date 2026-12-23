@@ -25,6 +25,7 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 #include <QWindow>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -71,7 +72,7 @@ CanonWindow::CanonWindow(const QString& title, QWidget* parent, Kind kind)
 
     auto& tm = ThemeManager::instance();
     m_close = makeCanonCloseButton(this);
-    m_close->setToolTip(QStringLiteral("Close (Esc)"));
+    m_close->setToolTip(QCoreApplication::translate("AetherSDR::CanonWindow", "Close (Esc)"));
     connect(m_close, &QToolButton::clicked, this, &QDialog::close);
 
     // QDialog handles Escape itself; a caption-less window gets no Close
@@ -351,7 +352,7 @@ QToolButton* makeCanonCloseButton(QWidget* parent)
 {
     auto* close = new QToolButton(parent);
     close->setAccessibleName(QStringLiteral("Close"));
-    close->setToolTip(QStringLiteral("Close"));
+    close->setToolTip(QCoreApplication::translate("AetherSDR::CanonWindow", "Close"));
     close->setFixedSize(kCloseSize, kCloseSize);
     close->setCursor(Qt::PointingHandCursor);
     ThemeManager::instance().applyStyleSheet(close,

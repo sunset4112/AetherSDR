@@ -30,6 +30,7 @@
 #include <QStandardPaths>
 #include <QTabWidget>
 #include <QVBoxLayout>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -160,8 +161,8 @@ ProfileImportExportDialog::ProfileImportExportDialog(RadioModel* model, QWidget*
 
     m_transfer = new ProfileTransfer(model, this);
     m_tabs = new QTabWidget(this);
-    m_tabs->addTab(buildExportPage(), QStringLiteral("Export"));
-    m_tabs->addTab(buildImportPage(), QStringLiteral("Import"));
+    m_tabs->addTab(buildExportPage(), QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Export"));
+    m_tabs->addTab(buildImportPage(), QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Import"));
     root->addWidget(m_tabs, 1);
 
     m_statusLabel = new QLabel(this);
@@ -178,7 +179,7 @@ ProfileImportExportDialog::ProfileImportExportDialog(RadioModel* model, QWidget*
 
     auto* buttonRow = new QHBoxLayout;
     buttonRow->addStretch();
-    m_cancelButton = new QPushButton(QStringLiteral("Cancel"), this);
+    m_cancelButton = new QPushButton(QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Cancel"), this);
     m_cancelButton->setObjectName(QStringLiteral("profileIoCancel"));
     m_cancelButton->setAccessibleName(QStringLiteral("Cancel transfer"));
     m_cancelButton->setEnabled(false);
@@ -316,26 +317,26 @@ QWidget* ProfileImportExportDialog::buildExportPage()
     root->setSpacing(10);
 
     auto* intro = new QLabel(
-        QStringLiteral("Export is radio-driven: AetherSDR tells the radio which categories you selected, then saves the .ssdr_cfg backup package the radio creates. The package is not edited locally."),
+        QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Export is radio-driven: AetherSDR tells the radio which categories you selected, then saves the .ssdr_cfg backup package the radio creates. The package is not edited locally."),
         page);
     intro->setObjectName(QStringLiteral("profileIoIntro"));
     intro->setWordWrap(true);
     root->addWidget(intro);
 
-    auto* options = new QGroupBox(QStringLiteral("Radio Database Categories"), page);
+    auto* options = new QGroupBox(QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Radio Database Categories"), page);
     auto* grid = new QGridLayout(options);
     grid->setColumnStretch(0, 1);
     grid->setColumnStretch(1, 1);
 
-    m_selectAllExport = new QCheckBox(QStringLiteral("Select All"), options);
-    m_globalProfiles = new QCheckBox(QStringLiteral("Global Profiles"), options);
-    m_txProfiles = new QCheckBox(QStringLiteral("TX Profiles"), options);
-    m_micProfiles = new QCheckBox(QStringLiteral("MIC Profiles"), options);
-    m_memories = new QCheckBox(QStringLiteral("Memories"), options);
-    m_preferences = new QCheckBox(QStringLiteral("Preferences"), options);
+    m_selectAllExport = new QCheckBox(QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Select All"), options);
+    m_globalProfiles = new QCheckBox(QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Global Profiles"), options);
+    m_txProfiles = new QCheckBox(QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "TX Profiles"), options);
+    m_micProfiles = new QCheckBox(QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "MIC Profiles"), options);
+    m_memories = new QCheckBox(QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Memories"), options);
+    m_preferences = new QCheckBox(QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Preferences"), options);
     m_tnf = new QCheckBox(QStringLiteral("TNF"), options);
     m_xvtr = new QCheckBox(QStringLiteral("XVTR"), options);
-    m_usbCables = new QCheckBox(QStringLiteral("USB Cables"), options);
+    m_usbCables = new QCheckBox(QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "USB Cables"), options);
 
     m_globalProfiles->setChecked(true);
     m_txProfiles->setChecked(true);
@@ -352,12 +353,12 @@ QWidget* ProfileImportExportDialog::buildExportPage()
     grid->addWidget(m_usbCables, 4, 1);
     root->addWidget(options);
 
-    auto* fileGroup = new QGroupBox(QStringLiteral("Destination"), page);
+    auto* fileGroup = new QGroupBox(QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Destination"), page);
     auto* fileRow = new QHBoxLayout(fileGroup);
     m_exportPath = new QLineEdit(defaultExportPath(), fileGroup);
     m_exportPath->setObjectName(QStringLiteral("profileIoExportPath"));
     m_exportPath->setAccessibleName(QStringLiteral("Export destination path"));
-    auto* browse = new QPushButton(QStringLiteral("Browse..."), fileGroup);
+    auto* browse = new QPushButton(QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Browse..."), fileGroup);
     browse->setAccessibleName(QStringLiteral("Browse for export destination"));
     fileRow->addWidget(m_exportPath, 1);
     fileRow->addWidget(browse);
@@ -365,7 +366,7 @@ QWidget* ProfileImportExportDialog::buildExportPage()
 
     auto* actionRow = new QHBoxLayout;
     actionRow->addStretch();
-    m_exportButton = new QPushButton(QStringLiteral("Export"), page);
+    m_exportButton = new QPushButton(QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Export"), page);
     actionRow->addWidget(m_exportButton);
     root->addLayout(actionRow);
     root->addStretch();
@@ -401,18 +402,18 @@ QWidget* ProfileImportExportDialog::buildImportPage()
     root->setSpacing(10);
 
     auto* intro = new QLabel(
-        QStringLiteral("Import is radio-driven too: AetherSDR uploads the .ssdr_cfg package, then the radio unpacks it and applies the database contents."),
+        QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Import is radio-driven too: AetherSDR uploads the .ssdr_cfg package, then the radio unpacks it and applies the database contents."),
         page);
     intro->setObjectName(QStringLiteral("profileIoIntro"));
     intro->setWordWrap(true);
     root->addWidget(intro);
 
-    auto* fileGroup = new QGroupBox(QStringLiteral("Configuration Package"), page);
+    auto* fileGroup = new QGroupBox(QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Configuration Package"), page);
     auto* fileRow = new QHBoxLayout(fileGroup);
     m_importPath = new QLineEdit(fileGroup);
     m_importPath->setObjectName(QStringLiteral("profileIoImportPath"));
     m_importPath->setAccessibleName(QStringLiteral("Import package path"));
-    auto* browse = new QPushButton(QStringLiteral("Browse..."), fileGroup);
+    auto* browse = new QPushButton(QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Browse..."), fileGroup);
     browse->setAccessibleName(QStringLiteral("Browse for import package"));
     fileRow->addWidget(m_importPath, 1);
     fileRow->addWidget(browse);
@@ -420,7 +421,7 @@ QWidget* ProfileImportExportDialog::buildImportPage()
 
     auto* actionRow = new QHBoxLayout;
     actionRow->addStretch();
-    m_importButton = new QPushButton(QStringLiteral("Import"), page);
+    m_importButton = new QPushButton(QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Import"), page);
     actionRow->addWidget(m_importButton);
     root->addLayout(actionRow);
     root->addStretch();
@@ -540,7 +541,7 @@ void ProfileImportExportDialog::chooseExportPath()
     if (initial.trimmed().isEmpty())
         initial = defaultExportPath();
     const QString path = QFileDialog::getSaveFileName(
-        this, QStringLiteral("Export Profile Backup"),
+        this, QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Export Profile Backup"),
         initial, QStringLiteral("Profile Backup (*.ssdr_cfg)"));
     if (!self || !exportPath || self->m_exportPath != exportPath.data() || path.isEmpty()) {
         return;
@@ -555,7 +556,7 @@ void ProfileImportExportDialog::chooseImportPath()
     const QPointer<ProfileImportExportDialog> self(this);
     const QPointer<QLineEdit> importPath(m_importPath);
     const QString path = QFileDialog::getOpenFileName(
-        this, QStringLiteral("Import Profile Backup"),
+        this, QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Import Profile Backup"),
         profileTransferDirectory(), QStringLiteral("Profile Backup (*.ssdr_cfg)"));
     if (!self || !importPath || self->m_importPath != importPath.data() || path.isEmpty()) {
         return;

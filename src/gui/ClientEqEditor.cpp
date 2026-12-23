@@ -26,6 +26,7 @@
 #include <QVBoxLayout>
 #include <vector>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -64,7 +65,7 @@ ClientEqEditor::ClientEqEditor(AudioEngine* engine, QWidget* parent)
     : QWidget(parent, Qt::Window | Qt::FramelessWindowHint)
     , m_audio(engine)
 {
-    setWindowTitle("Aetherial Parametric EQ");
+    setWindowTitle(QCoreApplication::translate("AetherSDR::ClientEqEditor", "Aetherial Parametric EQ"));
     setStyleSheet(kWindowStyle);
     resize(kDefaultWidth, kDefaultHeight);
 
@@ -88,9 +89,7 @@ ClientEqEditor::ClientEqEditor(AudioEngine* engine, QWidget* parent)
         auto* row = new QHBoxLayout;
         row->setSpacing(8);
         auto* hint = new QLabel(
-            "Drag peak/shelf = freq + gain · "
-            "drag HP/LP = freq + Q · Shift + drag for Q · "
-            "click icon to cycle type");
+            QCoreApplication::translate("AetherSDR::ClientEqEditor", "Drag peak/shelf = freq + gain · " "drag HP/LP = freq + Q · Shift + drag for Q · " "click icon to cycle type"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(hint, "QLabel { color: {{color.background.3}}; font-size: 10px; }");
         row->addWidget(hint, 1);
 
@@ -108,13 +107,7 @@ ClientEqEditor::ClientEqEditor(AudioEngine* engine, QWidget* parent)
             refCombo->addItem(id, id);
         refCombo->setFixedHeight(24);
         refCombo->setToolTip(
-            "Overlay a reference target curve on the EQ canvas (amber).\n"
-            "• AT&T 1959 — Bell Labs intelligibility target, +5 dB @ 2.5 kHz\n"
-            "• Heil DX — aggressive presence boost for SSB contests\n"
-            "• Astatic D-104 — classic lollipop mic, sharp peak @ 3 kHz\n"
-            "• Shure 444 — broadcast-style desk mic, gentler boost\n"
-            "• Heil HC-5 — modern dynamic SSB element\n"
-            "Used as a visual target while you adjust EQ bands.");
+            QCoreApplication::translate("AetherSDR::ClientEqEditor", "Overlay a reference target curve on the EQ canvas (amber).\n" "• AT&T 1959 — Bell Labs intelligibility target, +5 dB @ 2.5 kHz\n" "• Heil DX — aggressive presence boost for SSB contests\n" "• Astatic D-104 — classic lollipop mic, sharp peak @ 3 kHz\n" "• Shure 444 — broadcast-style desk mic, gentler boost\n" "• Heil HC-5 — modern dynamic SSB element\n" "Used as a visual target while you adjust EQ bands."));
         AetherSDR::applyComboStyle(refCombo);
 
         const QString savedRef = AppSettings::instance()
@@ -136,21 +129,19 @@ ClientEqEditor::ClientEqEditor(AudioEngine* engine, QWidget* parent)
         // analyzer trace.  Doesn't affect EQ math, just the visual.
         // Persisted globally (single user preference, shared between RX
         // and TX editors).
-        auto* smoothingLbl = new QLabel("Smoothing:");
+        auto* smoothingLbl = new QLabel(QCoreApplication::translate("AetherSDR::ClientEqEditor", "Smoothing:"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(smoothingLbl, "QLabel { color: {{color.text.primary}}; font-size: 11px; font-weight: bold; }");
         row->addWidget(smoothingLbl);
 
         auto* smoothingCombo = new QComboBox;
-        smoothingCombo->addItem("Off (1/96)", 96);
+        smoothingCombo->addItem(QCoreApplication::translate("AetherSDR::ClientEqEditor", "Off (1/96)"), 96);
         smoothingCombo->addItem("1/24",       24);
         smoothingCombo->addItem("1/12",       12);
         smoothingCombo->addItem("1/6",         6);
         smoothingCombo->addItem("1/3",         3);
         smoothingCombo->setFixedHeight(24);
         smoothingCombo->setToolTip(
-            "Fractional-octave smoothing applied to the analyzer trace.\n"
-            "Lower fraction = smoother (1/3 = most, 1/96 = off).\n"
-            "Affects display only — EQ math is unchanged.");
+            QCoreApplication::translate("AetherSDR::ClientEqEditor", "Fractional-octave smoothing applied to the analyzer trace.\n" "Lower fraction = smoother (1/3 = most, 1/96 = off).\n" "Affects display only — EQ math is unchanged."));
         AetherSDR::applyComboStyle(smoothingCombo);
 
         const int savedFraction = AppSettings::instance()
@@ -176,12 +167,11 @@ ClientEqEditor::ClientEqEditor(AudioEngine* engine, QWidget* parent)
         // Peak Hold — when checked, the analyzer's per-bin peak trace
         // stops decaying so the highest level seen at each frequency
         // stays put.  Useful for spotting resonances while tuning.
-        auto* peakHoldBtn = new QPushButton("Peak Hold");
+        auto* peakHoldBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ClientEqEditor", "Peak Hold"));
         peakHoldBtn->setCheckable(true);
         peakHoldBtn->setFixedHeight(24);
         peakHoldBtn->setToolTip(
-            "Freeze the analyzer peak-hold trace at its highest level.\n"
-            "Toggle off to resume normal decay.");
+            QCoreApplication::translate("AetherSDR::ClientEqEditor", "Freeze the analyzer peak-hold trace at its highest level.\n" "Toggle off to resume normal decay."));
         AetherSDR::ThemeManager::instance().applyStyleSheet(peakHoldBtn, "QPushButton {"
             "  background: {{color.background.0}}; color: {{color.text.primary}};"
             "  border: 1px solid {{color.background.1}}; border-radius: 3px;"
@@ -201,21 +191,17 @@ ClientEqEditor::ClientEqEditor(AudioEngine* engine, QWidget* parent)
         // Global filter-family selector — applies to HP/LP cascade math.
         // Shelves and peaks keep their native 2nd-order topology.
         m_familyCombo = new QComboBox;
-        m_familyCombo->addItem("Butterworth",
+        m_familyCombo->addItem(QCoreApplication::translate("AetherSDR::ClientEqEditor", "Butterworth"),
             static_cast<int>(ClientEq::FilterFamily::Butterworth));
-        m_familyCombo->addItem("Chebyshev",
+        m_familyCombo->addItem(QCoreApplication::translate("AetherSDR::ClientEqEditor", "Chebyshev"),
             static_cast<int>(ClientEq::FilterFamily::Chebyshev));
-        m_familyCombo->addItem("Bessel",
+        m_familyCombo->addItem(QCoreApplication::translate("AetherSDR::ClientEqEditor", "Bessel"),
             static_cast<int>(ClientEq::FilterFamily::Bessel));
-        m_familyCombo->addItem("Elliptic",
+        m_familyCombo->addItem(QCoreApplication::translate("AetherSDR::ClientEqEditor", "Elliptic"),
             static_cast<int>(ClientEq::FilterFamily::Elliptic));
         m_familyCombo->setFixedHeight(24);
         m_familyCombo->setToolTip(
-            "Filter family for HP / LP cascade math.\n"
-            "• Butterworth — maximally flat passband\n"
-            "• Chebyshev — steeper transition, 1 dB passband ripple\n"
-            "• Bessel — linear phase, gentler rolloff\n"
-            "• Elliptic — steepest transition, ripple in both bands");
+            QCoreApplication::translate("AetherSDR::ClientEqEditor", "Filter family for HP / LP cascade math.\n" "• Butterworth — maximally flat passband\n" "• Chebyshev — steeper transition, 1 dB passband ripple\n" "• Bessel — linear phase, gentler rolloff\n" "• Elliptic — steepest transition, ripple in both bands"));
         AetherSDR::applyComboStyle(m_familyCombo);
         connect(m_familyCombo, QOverload<int>::of(&QComboBox::currentIndexChanged),
                 this, [this](int idx) {
@@ -232,9 +218,9 @@ ClientEqEditor::ClientEqEditor(AudioEngine* engine, QWidget* parent)
         // restores the default 10-band count, and resets the filter
         // family to Butterworth.  Saves immediately so the wipe
         // survives a restart.
-        auto* resetBtn = new QPushButton("Reset");
+        auto* resetBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ClientEqEditor", "Reset"));
         resetBtn->setFixedHeight(24);
-        resetBtn->setToolTip("Reset all bands to default values");
+        resetBtn->setToolTip(QCoreApplication::translate("AetherSDR::ClientEqEditor", "Reset all bands to default values"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(resetBtn, "QPushButton {"
             "  background: {{color.background.0}}; color: {{color.text.primary}};"
             "  border: 1px solid {{color.background.1}}; border-radius: 3px;"

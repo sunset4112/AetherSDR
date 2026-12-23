@@ -24,6 +24,7 @@
 #include <QTimer>
 #include <QVBoxLayout>
 #include <cmath>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -42,7 +43,7 @@ StripCompPanel::StripCompPanel(AudioEngine* engine, QWidget* parent)
     : QWidget(parent)
     , m_audio(engine)
 {
-    setWindowTitle("Aetherial Compressor");
+    setWindowTitle(QCoreApplication::translate("AetherSDR::StripCompPanel", "Aetherial Compressor"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(this, kWindowStyle);
     resize(kDefaultWidth, kDefaultHeight);
 
@@ -68,17 +69,16 @@ StripCompPanel::StripCompPanel(AudioEngine* engine, QWidget* parent)
     // Limiter switch at the left, its ceiling at the right-hand end: the two
     // halves of one control, so the ceiling reading sits where the operator
     // looks after arming the limiter rather than in the knob row.
-    toolbar->addWidget(new QLabel("Limiter:"));
+    toolbar->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::StripCompPanel", "Limiter:")));
 
     m_limiterEnable = new ClientCompLimiterButton;
     m_limiterEnable->setToolTip(
-        "Brickwall peak limiter on the compressor output.\n"
-        "Button glows red when the limiter is actively clamping.");
+        QCoreApplication::translate("AetherSDR::StripCompPanel", "Brickwall peak limiter on the compressor output.\n" "Button glows red when the limiter is actively clamping."));
     toolbar->addWidget(m_limiterEnable);
 
     toolbar->addStretch(1);
 
-    toolbar->addWidget(new QLabel("Ceiling:"));
+    toolbar->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::StripCompPanel", "Ceiling:")));
 
     // Tenths of a dB so the slider lands on the same values the knob could
     // reach; the reading sits beside it because a slider cannot say "-1.0 dB".
@@ -89,8 +89,7 @@ StripCompPanel::StripCompPanel(AudioEngine* engine, QWidget* parent)
     m_ceiling->setPageStep(10);
     m_ceiling->setFixedWidth(120);
     m_ceiling->setToolTip(
-        "Limiter ceiling: the peak level the brickwall will not let the "
-        "compressor output exceed.");
+        QCoreApplication::translate("AetherSDR::StripCompPanel", "Limiter ceiling: the peak level the brickwall will not let the " "compressor output exceed."));
     applyPrimarySliderStyle(m_ceiling);
     toolbar->addWidget(m_ceiling);
 
@@ -234,9 +233,7 @@ StripCompPanel::StripCompPanel(AudioEngine* engine, QWidget* parent)
         return "+" + QString::number(v, 'f', 1) + " dB";
     });
     m_drive->setToolTip(
-        "Pre-comp drive (#2887). Linear gain before the threshold "
-        "so the compressor engages harder and average power lifts. "
-        "Pair with Phase to keep peaks clean as drive increases.");
+        QCoreApplication::translate("AetherSDR::StripCompPanel", "Pre-comp drive (#2887). Linear gain before the threshold " "so the compressor engages harder and average power lifts. " "Pair with Phase to keep peaks clean as drive increases."));
 
     m_phase = makeKnob("Phase");
     m_phase->setRange(0.0f, 6.0f);
@@ -249,9 +246,7 @@ StripCompPanel::StripCompPanel(AudioEngine* engine, QWidget* parent)
                              : QString::number(stages) + " stg";
     });
     m_phase->setToolTip(
-        "Pre-comp phase rotator (#2887). All-pass cascade that "
-        "symmetrizes asymmetric voice peaks before compression. "
-        "0 = off, 4 = broadcast default.");
+        QCoreApplication::translate("AetherSDR::StripCompPanel", "Pre-comp phase rotator (#2887). All-pass cascade that " "symmetrizes asymmetric voice peaks before compression. " "0 = off, 4 = broadcast default."));
 
     root->addLayout(toolbar);
     root->addLayout(body, 1);

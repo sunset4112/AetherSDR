@@ -77,7 +77,7 @@ void MainWindow::clearSwrSweepPlot()
         if (auto* sw = applet ? applet->spectrumWidget() : nullptr)
             sw->clearSwrSweepPoints();
     }
-    statusBar()->showMessage(QStringLiteral("SWR sweep plot cleared"), 2500);
+    statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "SWR sweep plot cleared"), 2500);
 }
 
 // Export the most recent completed sweep to a CSV (Frequency (Hz),SWR). The
@@ -89,12 +89,12 @@ void MainWindow::saveSwrSweepCsv()
 {
     if (m_swrSweep.running) {
         statusBar()->showMessage(
-            QStringLiteral("Wait for the SWR sweep to finish before saving."), 2500);
+            QCoreApplication::translate("AetherSDR::MainWindow", "Wait for the SWR sweep to finish before saving."), 2500);
         return;
     }
     if (m_swrSweep.samples.isEmpty()) {
         statusBar()->showMessage(
-            QStringLiteral("No SWR sweep data to save — run a sweep first."), 2500);
+            QCoreApplication::translate("AetherSDR::MainWindow", "No SWR sweep data to save — run a sweep first."), 2500);
         return;
     }
 
@@ -116,7 +116,7 @@ void MainWindow::saveSwrSweepCsv()
         dir.isEmpty() ? suggestedName : QDir(dir).filePath(suggestedName);
 
     const QString path = QFileDialog::getSaveFileName(
-        this, QStringLiteral("Save SWR Sweep CSV"), suggestedPath,
+        this, QCoreApplication::translate("AetherSDR::MainWindow", "Save SWR Sweep CSV"), suggestedPath,
         QStringLiteral("CSV files (*.csv);;All files (*)"));
     if (path.isEmpty())
         return;  // user cancelled
@@ -124,8 +124,8 @@ void MainWindow::saveSwrSweepCsv()
     QFile file(path);
     if (!file.open(QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate)) {
         QMessageBox::warning(
-            this, QStringLiteral("Save SWR Sweep CSV"),
-            QStringLiteral("Could not open file for writing:\n%1").arg(path));
+            this, QCoreApplication::translate("AetherSDR::MainWindow", "Save SWR Sweep CSV"),
+            QCoreApplication::translate("AetherSDR::MainWindow", "Could not open file for writing:\n%1").arg(path));
         return;
     }
 
@@ -138,7 +138,7 @@ void MainWindow::saveSwrSweepCsv()
     file.close();
 
     statusBar()->showMessage(
-        QStringLiteral("Saved %1 SWR points to %2")
+        QCoreApplication::translate("AetherSDR::MainWindow", "Saved %1 SWR points to %2")
             .arg(m_swrSweep.samples.size())
             .arg(QDir::toNativeSeparators(path)),
         4000);
@@ -177,7 +177,7 @@ void MainWindow::clearSwrSweepForBandChange(int sliceId, const QString& panId,
         if (auto* sw = applet ? applet->spectrumWidget() : nullptr)
             sw->clearSwrSweepPoints();
     }
-    statusBar()->showMessage(QStringLiteral("SWR sweep cleared on band change"), 2500);
+    statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "SWR sweep cleared on band change"), 2500);
 }
 
 void MainWindow::updateSwrSweepOverlay(double currentFreqMhz)

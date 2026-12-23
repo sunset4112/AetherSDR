@@ -12,6 +12,7 @@
 #include <QFrame>
 #include <QLabel>
 #include <QSpacerItem>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -146,7 +147,7 @@ SpeApplet::SpeApplet(QWidget* parent)
     // ── Info grid: temp / V / I, then band / antenna / input·level ─────────
     static const char* kTelStyle = "QLabel { color: {{color.text.primary}}; font-size: 10px; }";
 
-    m_tempLabel = new QLabel("TEMP  —", this);
+    m_tempLabel = new QLabel(QCoreApplication::translate("AetherSDR::SpeApplet", "TEMP  —"), this);
     theme.applyStyleSheet(m_tempLabel, kTelStyle);
     // The amplifier reports temperature in whichever unit its own display is
     // configured for, without indicating which on the wire (spec §5) — so
@@ -212,7 +213,7 @@ SpeApplet::SpeApplet(QWidget* parent)
     // ON is a hardware pulse, not a keystroke — deliberately styled apart
     // and kept enabled while the amp is silent (that is its whole purpose;
     // see updateCommandsEnabled).
-    m_onBtn = new QPushButton("ON", this);
+    m_onBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SpeApplet", "ON"), this);
     m_onBtn->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
     // The family's operate-green (same pair as ACOM's engaged OPERATE) —
     // an "energize" affordance, not a new colour.
@@ -667,7 +668,7 @@ void SpeApplet::applyModePill()
     theme.applyStyleSheet(m_statusPill, pillStyle);
     const bool operateActive = (state == AmpPillState::OperateRx || state == AmpPillState::OperateTx);
     // Short labels — OPERATE/STANDBY clip at default applet width.
-    m_operateBtn->setText(operateActive ? QStringLiteral("STBY") : QStringLiteral("OPER"));
+    m_operateBtn->setText(operateActive ? QCoreApplication::translate("AetherSDR::SpeApplet", "STBY") : QCoreApplication::translate("AetherSDR::SpeApplet", "OPER"));
     theme.applyStyleSheet(m_operateBtn,
         operateActive ? ampOperateActiveBtnStyle() : neutralBtnStyle());
 }
@@ -759,7 +760,7 @@ void SpeApplet::clearTelemetry()
     m_voltLabel->setText("V  — V");
     m_currLabel->setText("I  — A");
     m_tempDirty = false;
-    m_tempLabel->setText("TEMP  —");
+    m_tempLabel->setText(QCoreApplication::translate("AetherSDR::SpeApplet", "TEMP  —"));
     m_operate = false;
     m_transmitting = false;
     m_fwdWatts = 0.0f;
@@ -801,7 +802,7 @@ void SpeApplet::updateValueLabels()
               .arg(m_swrAntVal, 0, 'f', 1)
         : QStringLiteral("SWR"));
     m_swrAtuLabel->setText(m_atuSwrAvailable && m_fwdWatts >= 1.0f
-        ? QStringLiteral("ATU  %1:1").arg(m_swrAtuVal, 0, 'f', 1)
+        ? QCoreApplication::translate("AetherSDR::SpeApplet", "ATU  %1:1").arg(m_swrAtuVal, 0, 'f', 1)
         : QStringLiteral("ATU"));
 
     if (m_tempDirty) {
@@ -817,7 +818,7 @@ void SpeApplet::updateValueLabels()
     }
     if (m_bandDirty) {
         m_bandDirty = false;
-        m_bandLabel->setText(QStringLiteral("BAND  %1").arg(m_pendingBand));
+        m_bandLabel->setText(QCoreApplication::translate("AetherSDR::SpeApplet", "BAND  %1").arg(m_pendingBand));
         m_bandLabel->show();
     }
     if (m_antDirty) {

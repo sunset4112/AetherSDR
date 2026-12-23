@@ -1,4 +1,5 @@
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 #ifdef HAVE_MIDI
 
 #include "MidiMappingDialog.h"
@@ -32,7 +33,6 @@
 #include <QLineEdit>
 #include <QSpinBox>
 #include <QFormLayout>
-#include <QCoreApplication>
 #include <QDateTime>
 #include <QDir>
 #include <QFileDialog>
@@ -181,26 +181,26 @@ MidiMappingDialog::MidiMappingDialog(MidiControlManager* manager, QWidget* paren
 
     // ── Device section ──────────────────────────────────────────────────
     {
-        auto* group = new QGroupBox("MIDI Device");
+        auto* group = new QGroupBox(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "MIDI Device"));
         auto* grid = new QGridLayout(group);
         grid->setSpacing(6);
 
-        grid->addWidget(new QLabel("Port:"), 0, 0);
+        grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Port:")), 0, 0);
         m_portCombo = new QComboBox;
         m_portCombo->setObjectName(QStringLiteral("midiPortCombo"));
         m_portCombo->setMinimumWidth(250);
         grid->addWidget(m_portCombo, 0, 1);
 
-        auto* refreshBtn = new QPushButton("Refresh");
+        auto* refreshBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Refresh"));
         connect(refreshBtn, &QPushButton::clicked, this, &MidiMappingDialog::refreshPortList);
         grid->addWidget(refreshBtn, 0, 2);
 
-        m_connectBtn = new QPushButton("Connect");
+        m_connectBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Connect"));
         m_connectBtn->setObjectName(QStringLiteral("midiConnectButton"));
         connect(m_connectBtn, &QPushButton::clicked, this, [this] {
             if (m_manager->isOpen()) {
                 m_manager->closePort();
-                m_connectBtn->setText("Connect");
+                m_connectBtn->setText(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Connect"));
                 setPortStatus(QStringLiteral("Disconnected"),
                               QStringLiteral("{{color.text.label}}"));
             } else {
@@ -222,7 +222,7 @@ MidiMappingDialog::MidiMappingDialog(MidiControlManager* manager, QWidget* paren
         m_activityLabel->setObjectName(QStringLiteral("midiActivity"));
         grid->addWidget(m_activityLabel, 1, 2, 1, 2);
 
-        auto* autoConnect = new QCheckBox("Auto-connect on startup");
+        auto* autoConnect = new QCheckBox(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Auto-connect on startup"));
         autoConnect->setChecked(MidiSettings::instance().autoConnect());
         connect(autoConnect, &QCheckBox::toggled, this, [this](bool on) {
             MidiSettings::instance().setAutoConnect(on);
@@ -236,7 +236,7 @@ MidiMappingDialog::MidiMappingDialog(MidiControlManager* manager, QWidget* paren
 
     // ── Binding table ───────────────────────────────────────────────────
     {
-        auto* group = new QGroupBox("Parameter Bindings");
+        auto* group = new QGroupBox(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Parameter Bindings"));
         auto* vbox = new QVBoxLayout(group);
 
         m_bindingTable = new QTableWidget;
@@ -294,37 +294,36 @@ MidiMappingDialog::MidiMappingDialog(MidiControlManager* manager, QWidget* paren
         connect(m_categoryCombo, &QComboBox::currentTextChanged, this, populateParams);
         populateParams();
 
-        auto* learnBtn = new QPushButton("Learn");
+        auto* learnBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Learn"));
         learnBtn->setObjectName(QStringLiteral("midiLearnButton"));
-        learnBtn->setToolTip("Add binding: select a parameter, click Learn, then move a knob on your controller");
+        learnBtn->setToolTip(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Add binding: select a parameter, click Learn, then move a knob on your controller"));
         connect(learnBtn, &QPushButton::clicked, this, [this, learnBtn] {
             if (m_manager->isLearning()) {
                 m_manager->cancelLearn();
-                learnBtn->setText("Learn");
+                learnBtn->setText(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Learn"));
                 return;
             }
             QString paramId = m_paramCombo->currentData().toString();
             if (paramId.isEmpty()) return;
             m_manager->startLearn(paramId);
-            learnBtn->setText("Cancel Learn");
+            learnBtn->setText(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Cancel Learn"));
         });
         addRow->addWidget(learnBtn);
 
         connect(m_manager, &MidiControlManager::learnCompleted, this,
                 [this, learnBtn](const QString&, const MidiBinding&) {
-            learnBtn->setText("Learn");
+            learnBtn->setText(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Learn"));
             refreshBindingTable();
             // Save bindings
             saveCurrentBindings();
         });
         connect(m_manager, &MidiControlManager::learnCancelled, this,
-                [learnBtn] { learnBtn->setText("Learn"); });
+                [learnBtn] { learnBtn->setText(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Learn")); });
 
-        auto* manualBtn = new QPushButton("Manual…");
+        auto* manualBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Manual…"));
         manualBtn->setObjectName("midiManualAddButton");
         manualBtn->setAccessibleName("Add MIDI binding manually");
-        manualBtn->setToolTip("Add binding by typing channel, message type and number — "
-                              "for controllers whose messages Learn cannot capture cleanly");
+        manualBtn->setToolTip(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Add binding by typing channel, message type and number — " "for controllers whose messages Learn cannot capture cleanly"));
         connect(manualBtn, &QPushButton::clicked, this, [this] {
             QString paramId = m_paramCombo->currentData().toString();
             if (paramId.isEmpty()) return;
@@ -347,7 +346,7 @@ MidiMappingDialog::MidiMappingDialog(MidiControlManager* manager, QWidget* paren
 
         // Button row
         auto* btnRow = new QHBoxLayout;
-        auto* clearAllBtn = new QPushButton("Clear All");
+        auto* clearAllBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Clear All"));
         clearAllBtn->setObjectName(QStringLiteral("midiClearAllButton"));
         connect(clearAllBtn, &QPushButton::clicked, this, [this] {
             m_manager->clearBindings();
@@ -367,11 +366,11 @@ MidiMappingDialog::MidiMappingDialog(MidiControlManager* manager, QWidget* paren
         m_profileCombo->setAccessibleName(QStringLiteral("MIDI profile name"));
         m_profileCombo->setMinimumWidth(120);
         m_profileCombo->setEditable(true);
-        m_profileCombo->setPlaceholderText("profile name");
-        btnRow->addWidget(new QLabel("Profile:"));
+        m_profileCombo->setPlaceholderText(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "profile name"));
+        btnRow->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Profile:")));
         btnRow->addWidget(m_profileCombo);
 
-        auto* saveProfileBtn = new QPushButton("Save");
+        auto* saveProfileBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Save"));
         saveProfileBtn->setObjectName(QStringLiteral("midiProfileSaveButton"));
         saveProfileBtn->setAccessibleName(QStringLiteral("Save MIDI profile"));
         // No name means no target: show that before the click rather than
@@ -394,9 +393,8 @@ MidiMappingDialog::MidiMappingDialog(MidiControlManager* manager, QWidget* paren
             if (!MidiSettings::isValidProfileName(name)) {
                 // The store refuses these names silently; say why here so the
                 // operator isn't left with a Save that does nothing. (#4975)
-                showNotice(QStringLiteral("Save Profile"),
-                    QStringLiteral("\"%1\" isn't a valid profile name — a name "
-                                   "can't contain / or \\ or start with \".\".")
+                showNotice(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Save Profile"),
+                    QCoreApplication::translate("AetherSDR::MidiMappingDialog", "\"%1\" isn't a valid profile name — a name " "can't contain / or \\ or start with \".\".")
                         .arg(name));
                 return;
             }
@@ -409,32 +407,31 @@ MidiMappingDialog::MidiMappingDialog(MidiControlManager* manager, QWidget* paren
                 // The store refuses an empty set (it would replace the profile
                 // with nothing); say so here so the refusal isn't reported as
                 // an unwritable directory.
-                showNotice(QStringLiteral("Save Profile"),
-                    QStringLiteral("No bindings to save — add a binding first."));
+                showNotice(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Save Profile"),
+                    QCoreApplication::translate("AetherSDR::MidiMappingDialog", "No bindings to save — add a binding first."));
                 return;
             }
             const bool existed = MidiSettings::profileExists(name);
             if (!MidiSettings::instance().saveProfile(name, m_manager->bindings())) {
-                showNotice(QStringLiteral("Save Profile"),
-                    QStringLiteral("Couldn't write profile \"%1\" — check that %2 "
-                                   "is writable.")
+                showNotice(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Save Profile"),
+                    QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Couldn't write profile \"%1\" — check that %2 " "is writable.")
                         .arg(name, QDir::toNativeSeparators(MidiSettings::profileDir())));
                 return;
             }
             refreshProfileList();
-            showNotice(QStringLiteral("Save Profile"),
-                QStringLiteral("%1 profile \"%2\" (%3 binding%4).")
+            showNotice(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Save Profile"),
+                QCoreApplication::translate("AetherSDR::MidiMappingDialog", "%1 profile \"%2\" (%3 binding%4).")
                     .arg(existed ? QStringLiteral("Overwrote") : QStringLiteral("Saved"),
                          name, QString::number(count),
                          count == 1 ? QString() : QStringLiteral("s")));
         });
         btnRow->addWidget(saveProfileBtn);
 
-        auto* loadProfileBtn = new QPushButton("Load");
+        auto* loadProfileBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Load"));
         loadProfileBtn->setObjectName(QStringLiteral("midiProfileLoadButton"));
         loadProfileBtn->setAccessibleName(QStringLiteral("Load MIDI profile"));
         loadProfileBtn->setToolTip(
-            QStringLiteral("Apply the selected profile to the current bindings"));
+            QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Apply the selected profile to the current bindings"));
         connect(loadProfileBtn, &QPushButton::clicked, this, [this] {
             QString name = m_profileCombo->currentText().trimmed();
             if (name.isEmpty()) return;
@@ -442,8 +439,8 @@ MidiMappingDialog::MidiMappingDialog(MidiControlManager* manager, QWidget* paren
             if (bindings.isEmpty()) {
                 // A missing or empty profile silently doing nothing is the
                 // same failure class the importer refuses — say so instead.
-                showNotice(QStringLiteral("Load Profile"),
-                    QStringLiteral("Profile \"%1\" is empty or missing.").arg(name));
+                showNotice(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Load Profile"),
+                    QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Profile \"%1\" is empty or missing.").arg(name));
                 return;
             }
             m_manager->clearBindings();
@@ -458,20 +455,19 @@ MidiMappingDialog::MidiMappingDialog(MidiControlManager* manager, QWidget* paren
         });
         btnRow->addWidget(loadProfileBtn);
 
-        auto* importProfileBtn = new QPushButton("Import...");
+        auto* importProfileBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Import..."));
         importProfileBtn->setObjectName(QStringLiteral("midiProfileImportButton"));
         importProfileBtn->setAccessibleName(QStringLiteral("Import MIDI profile"));
-        importProfileBtn->setToolTip(QStringLiteral(
-            "Import a profile file into the store — AetherSDR profile XML or SmartSDR \".map\""));
+        importProfileBtn->setToolTip(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Import a profile file into the store — AetherSDR profile XML or SmartSDR \".map\""));
         connect(importProfileBtn, &QPushButton::clicked, this,
                 &MidiMappingDialog::importProfileFromFile);
         btnRow->addWidget(importProfileBtn);
 
-        auto* exportProfileBtn = new QPushButton("Export...");
+        auto* exportProfileBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Export..."));
         exportProfileBtn->setObjectName(QStringLiteral("midiProfileExportButton"));
         exportProfileBtn->setAccessibleName(QStringLiteral("Export MIDI profile"));
         exportProfileBtn->setToolTip(
-            QStringLiteral("Export the current bindings as an AetherSDR profile XML"));
+            QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Export the current bindings as an AetherSDR profile XML"));
         connect(exportProfileBtn, &QPushButton::clicked, this,
                 &MidiMappingDialog::exportProfileToFile);
         btnRow->addWidget(exportProfileBtn);
@@ -489,7 +485,7 @@ MidiMappingDialog::MidiMappingDialog(MidiControlManager* manager, QWidget* paren
             [this](int channel, int type, int number, int value) {
         static const char* typeNames[] = {"CC", "Note", "NoteOff", "PBend"};
         const char* tn = (type >= 0 && type <= 3) ? typeNames[type] : "?";
-        m_activityLabel->setText(QString("Ch %1 %2 #%3 = %4")
+        m_activityLabel->setText(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Ch %1 %2 #%3 = %4")
             .arg(channel + 1).arg(tn).arg(number).arg(value));
     });
 
@@ -500,7 +496,7 @@ MidiMappingDialog::MidiMappingDialog(MidiControlManager* manager, QWidget* paren
     updateSaveWarning();
 
     if (m_manager->isOpen()) {
-        m_connectBtn->setText("Disconnect");
+        m_connectBtn->setText(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Disconnect"));
     }
 }
 
@@ -510,7 +506,7 @@ void MidiMappingDialog::importProfileFromFile()
     const QPointer<MidiControlManager> manager(m_manager);
     ScopedChildWidget<QFileDialog> dialogOwner(this);
     QFileDialog& dialog = *dialogOwner.get();
-    dialog.setWindowTitle(QStringLiteral("Import MIDI Profile"));
+    dialog.setWindowTitle(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Import MIDI Profile"));
     dialog.setDirectory(midiTransferDirectory());
     dialog.setNameFilter(QStringLiteral("MIDI profiles (*.xml *.map);;All files (*)"));
     dialog.setAcceptMode(QFileDialog::AcceptOpen);
@@ -529,8 +525,8 @@ void MidiMappingDialog::importProfileFromFile()
 
     const QString fileName = QFileInfo(path).fileName();
     if (!result.ok()) {
-        showNotice(QStringLiteral("Import MIDI Profile"),
-                   QStringLiteral("No bindings were imported from %1.").arg(fileName),
+        showNotice(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Import MIDI Profile"),
+                   QCoreApplication::translate("AetherSDR::MidiMappingDialog", "No bindings were imported from %1.").arg(fileName),
                    QString(), result.errors.join(QLatin1Char('\n')));
         return;
     }
@@ -559,8 +555,8 @@ void MidiMappingDialog::importProfileFromFile()
                QStringLiteral("%1 duplicate row(s) were dropped."));
 
     if (result.importedCount == 0) {
-        showNotice(QStringLiteral("Import MIDI Profile"),
-                   QStringLiteral("No usable bindings in %1.").arg(fileName),
+        showNotice(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Import MIDI Profile"),
+                   QCoreApplication::translate("AetherSDR::MidiMappingDialog", "No usable bindings in %1.").arg(fileName),
                    informativeLines.join(QLatin1Char('\n')),
                    detailLines.join(QLatin1Char('\n')));
         return;
@@ -569,9 +565,8 @@ void MidiMappingDialog::importProfileFromFile()
     refreshProfileList();
     m_profileCombo->setCurrentText(result.profileName);
 
-    showNotice(QStringLiteral("Import MIDI Profile"),
-               QStringLiteral("Imported %1 binding(s) from %2 as profile \"%3\". "
-                              "Click Load to apply it.")
+    showNotice(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Import MIDI Profile"),
+               QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Imported %1 binding(s) from %2 as profile \"%3\". " "Click Load to apply it.")
                    .arg(result.importedCount)
                    .arg(fileName, result.profileName),
                informativeLines.join(QLatin1Char('\n')),
@@ -587,8 +582,8 @@ void MidiMappingDialog::exportProfileToFile()
     }
     const auto bindings = manager->bindings();
     if (bindings.isEmpty()) {
-        showNotice(QStringLiteral("Export MIDI Profile"),
-                                         QStringLiteral("There are no bindings to export."));
+        showNotice(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Export MIDI Profile"),
+                                         QCoreApplication::translate("AetherSDR::MidiMappingDialog", "There are no bindings to export."));
         return;
     }
 
@@ -600,7 +595,7 @@ void MidiMappingDialog::exportProfileToFile()
                                       QCoreApplication::applicationVersion());
     ScopedChildWidget<QFileDialog> dialogOwner(this);
     QFileDialog& dialog = *dialogOwner.get();
-    dialog.setWindowTitle(QStringLiteral("Export MIDI Profile"));
+    dialog.setWindowTitle(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Export MIDI Profile"));
     const QString initialPath = QDir(midiTransferDirectory()).filePath(fileName);
     dialog.setDirectory(QFileInfo(initialPath).absolutePath());
     dialog.selectFile(QFileInfo(initialPath).fileName());
@@ -617,12 +612,12 @@ void MidiMappingDialog::exportProfileToFile()
 
     const MidiExportResult result = MidiSettings::instance().exportProfile(path, bindings);
     if (!result.ok()) {
-        showNotice(QStringLiteral("Export MIDI Profile"),
+        showNotice(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Export MIDI Profile"),
                                      result.error);
         return;
     }
-    showNotice(QStringLiteral("Export MIDI Profile"),
-        QStringLiteral("Exported %1 binding(s) to %2.")
+    showNotice(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Export MIDI Profile"),
+        QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Exported %1 binding(s) to %2.")
             .arg(result.exportedCount)
             .arg(QFileInfo(path).fileName()));
 }
@@ -671,7 +666,7 @@ void MidiMappingDialog::updateSaveWarning()
 
 void MidiMappingDialog::showUnsavedNotice(const QString& consequence)
 {
-    showNotice(QStringLiteral("MIDI Changes Not Saved"), consequence, m_saveWarning->text());
+    showNotice(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "MIDI Changes Not Saved"), consequence, m_saveWarning->text());
 }
 
 void MidiMappingDialog::setPortStatus(const QString& text, const QString& colorToken)
@@ -721,7 +716,7 @@ void MidiMappingDialog::refreshPortList()
         selected = 0;
     }
     if (m_portCombo->count() == 0) {
-        m_portCombo->addItem("No MIDI inputs found", QString());
+        m_portCombo->addItem(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "No MIDI inputs found"), QString());
         selected = 0;
     }
     m_portCombo->setCurrentIndex(selected < 0 ? 0 : selected);
@@ -767,7 +762,7 @@ bool MidiMappingDialog::connectToSelectedPort()
         return false;
     }
 
-    m_connectBtn->setText("Disconnect");
+    m_connectBtn->setText(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Disconnect"));
     setPortStatus("Connected: " + m_manager->currentPortName(),
                   QStringLiteral("{{color.accent.success}}"));
     // Save device preference
@@ -788,7 +783,7 @@ void MidiMappingDialog::showEvent(QShowEvent* event)
     // port on its own (openPortByName) and nothing here listens for
     // portOpened/portClosed. Re-read the manager rather than trusting them.
     const bool open = m_manager->isOpen();
-    m_connectBtn->setText(open ? "Disconnect" : "Connect");
+    m_connectBtn->setText(open ? QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Disconnect") : QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Connect"));
     setPortStatus(open ? "Connected: " + m_manager->currentPortName()
                        : QStringLiteral("Disconnected"),
                   open ? QStringLiteral("{{color.accent.success}}")
@@ -800,12 +795,8 @@ void MidiMappingDialog::showEvent(QShowEvent* event)
     if (!m_savesBlockedNoticeShown && MidiSettings::instance().savesBlocked()) {
         m_savesBlockedNoticeShown = true;
         QTimer::singleShot(0, this, [this] {
-            showNotice(QStringLiteral("MIDI Changes Not Saved"),
-                QStringLiteral("AetherSDR couldn't read midi.settings at startup, so "
-                               "MIDI binding and device preference changes won't be "
-                               "saved this session. The file was left unchanged. "
-                               "Restore read access or a valid backup, then restart "
-                               "AetherSDR."));
+            showNotice(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "MIDI Changes Not Saved"),
+                QCoreApplication::translate("AetherSDR::MidiMappingDialog", "AetherSDR couldn't read midi.settings at startup, so " "MIDI binding and device preference changes won't be " "saved this session. The file was left unchanged. " "Restore read access or a valid backup, then restart " "AetherSDR."));
         });
     }
 }
@@ -845,7 +836,7 @@ void MidiMappingDialog::refreshBindingTable()
 
         // Channel
         m_bindingTable->setItem(i, 2, new QTableWidgetItem(
-            b.channel >= 0 ? QString::number(b.channel + 1) : "Any"));
+            b.channel >= 0 ? QString::number(b.channel + 1) : QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Any")));
 
         // Invert checkbox
         auto* invertCheck = new QCheckBox;
@@ -879,7 +870,7 @@ void MidiMappingDialog::refreshBindingTable()
         auto* editBtn = new QPushButton("✎");
         editBtn->setFixedSize(24, 24);
         AetherSDR::ThemeManager::instance().applyStyleSheet(editBtn, kBtnGlyphStyle);
-        editBtn->setToolTip("Edit this binding's channel, type and number manually");
+        editBtn->setToolTip(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Edit this binding's channel, type and number manually"));
         editBtn->setAccessibleName(QString("Edit binding for %1").arg(paramName));
         connect(editBtn, &QPushButton::clicked, this, [this, paramId = b.paramId] {
             // Deferred: openManualEditor() ends in refreshBindingTable(),
@@ -907,7 +898,7 @@ void MidiMappingDialog::refreshBindingTable()
         delBtn->setFixedSize(24, 24);
         markCanonDestructive(delBtn);
         AetherSDR::ThemeManager::instance().applyStyleSheet(delBtn, kBtnGlyphDestructiveStyle);
-        delBtn->setToolTip("Remove this binding");
+        delBtn->setToolTip(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Remove this binding"));
         delBtn->setAccessibleName(QString("Remove binding for %1").arg(paramName));
         connect(delBtn, &QPushButton::clicked, this, [this, paramId = b.paramId] {
             m_manager->removeBinding(paramId);
@@ -974,54 +965,54 @@ void MidiMappingDialog::openManualEditor(const QString& paramId, const MidiBindi
     form->setSpacing(8);
     editorRoot->addLayout(form);
 
-    auto* bindingFor = new QLabel(QString("Binding for: %1").arg(paramLabel));
+    auto* bindingFor = new QLabel(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Binding for: %1").arg(paramLabel));
     bindingFor->setTextFormat(Qt::PlainText);
     form->addRow(bindingFor);
 
     auto* channelCombo = new QComboBox(&dlg);
     channelCombo->setObjectName("manualChannelCombo");
     channelCombo->setAccessibleName("MIDI channel");
-    channelCombo->addItem("Any", -1);
+    channelCombo->addItem(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Any"), -1);
     for (int ch = 1; ch <= 16; ++ch)
         channelCombo->addItem(QString::number(ch), ch - 1);
     // Default to channel 1, the overwhelmingly common case; "Any" stays one
     // click away. (Learn can only ever produce channel-specific bindings, so
     // this form is the first UI able to reach the supported -1 wildcard.)
     channelCombo->setCurrentIndex(1);
-    form->addRow("Channel:", channelCombo);
+    form->addRow(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Channel:"), channelCombo);
 
     auto* typeCombo = new QComboBox(&dlg);
     typeCombo->setObjectName("manualTypeCombo");
     typeCombo->setAccessibleName("MIDI message type");
-    typeCombo->addItem("Note On", int(MidiBinding::NoteOn));
-    typeCombo->addItem("Control Change (CC)", int(MidiBinding::CC));
-    typeCombo->addItem("Pitch Bend", int(MidiBinding::PitchBend));
+    typeCombo->addItem(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Note On"), int(MidiBinding::NoteOn));
+    typeCombo->addItem(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Control Change (CC)"), int(MidiBinding::CC));
+    typeCombo->addItem(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Pitch Bend"), int(MidiBinding::PitchBend));
     // The menu omits Note Off: Learn never creates NoteOff bindings, and
     // dispatch already routes NoteOff to the matching NoteOn binding for Gate
     // params — offering it would invite dead bindings. An existing NoteOff row
     // (possible in an old settings file) must still display truthfully, though.
     if (existing && existing->msgType == MidiBinding::NoteOff)
-        typeCombo->addItem("Note Off", int(MidiBinding::NoteOff));
-    form->addRow("Type:", typeCombo);
+        typeCombo->addItem(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Note Off"), int(MidiBinding::NoteOff));
+    form->addRow(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Type:"), typeCombo);
 
     auto* numberSpin = new QSpinBox(&dlg);
     numberSpin->setRange(0, 127);
     numberSpin->setObjectName("manualNumberSpin");
     numberSpin->setAccessibleName("Note or CC number");
-    form->addRow("Number:", numberSpin);
+    form->addRow(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Number:"), numberSpin);
 
-    auto* invertCheck = new QCheckBox("Invert value range", &dlg);
+    auto* invertCheck = new QCheckBox(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Invert value range"), &dlg);
     invertCheck->setObjectName("manualInvertCheck");
     form->addRow(QString(), invertCheck);
 
-    auto* relativeCheck = new QCheckBox("Relative (knob sends deltas)", &dlg);
+    auto* relativeCheck = new QCheckBox(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Relative (knob sends deltas)"), &dlg);
     relativeCheck->setObjectName("manualRelativeCheck");
     form->addRow(QString(), relativeCheck);
 
     // Cancel, then OK at the far right, as CanonMessageBox lays out its row.
     auto* buttonRow = new QHBoxLayout;
     buttonRow->addStretch(1);
-    auto* cancelBtn = new QPushButton(QStringLiteral("Cancel"), &dlg);
+    auto* cancelBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Cancel"), &dlg);
     cancelBtn->setObjectName(QStringLiteral("manualCancelButton"));
     cancelBtn->setAutoDefault(false);
     auto* okBtn = new QPushButton(QStringLiteral("OK"), &dlg);

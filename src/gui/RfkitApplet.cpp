@@ -16,6 +16,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -315,7 +316,7 @@ RfkitApplet::RfkitApplet(QWidget* parent)
     // The tuner state leads the line as a read-only indicator, styled like the
     // KPA1500's ATU IN: a status, not a control, so it is a label that cannot
     // be clicked or focused.
-    m_tunerPill = new QLabel(QStringLiteral("ATU —"), this);
+    m_tunerPill = new QLabel(QCoreApplication::translate("AetherSDR::RfkitApplet", "ATU —"), this);
     m_tunerPill->setAccessibleName(tr("Tuner state"));
     m_tunerPill->setAlignment(Qt::AlignCenter);
     m_tunerPill->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
@@ -341,7 +342,7 @@ RfkitApplet::RfkitApplet(QWidget* parent)
     vbox->addWidget(m_faultLabel);
 
     // ── OPERATE / RESET ERR row ──────────────────────────────────────────
-    m_operateBtn = makeSmallButton(QStringLiteral("STANDBY"), this);
+    m_operateBtn = makeSmallButton(QCoreApplication::translate("AetherSDR::RfkitApplet", "STANDBY"), this);
     m_operateBtn->setAccessibleDescription(
         tr("Switches the amplifier between operate and standby. The label shows the current "
            "state, not the action."));
@@ -363,7 +364,7 @@ RfkitApplet::RfkitApplet(QWidget* parent)
     // amplifier's own tuner readback says it is tuning (Principle II), and
     // nothing here keys the radio (Principle VI). The amplifier tunes only
     // while a tune carrier is already being transmitted.
-    m_tuneBtn = makeSmallButton(QStringLiteral("TUNE"), this);
+    m_tuneBtn = makeSmallButton(QCoreApplication::translate("AetherSDR::RfkitApplet", "TUNE"), this);
     m_tuneBtn->setAccessibleName(tr("Tune"));
     const QString tuneHelp = tr("Asks the amplifier to start its automatic tune. The amplifier "
                                 "tunes only while a tune carrier is being transmitted; AetherSDR "
@@ -390,7 +391,7 @@ RfkitApplet::RfkitApplet(QWidget* parent)
         emit tuneRequested();
     });
 
-    m_resetErrorBtn = makeSmallButton(QStringLiteral("RESET"), this);
+    m_resetErrorBtn = makeSmallButton(QCoreApplication::translate("AetherSDR::RfkitApplet", "RESET"), this);
     m_resetErrorBtn->setAccessibleName(tr("Reset amplifier error"));
     m_resetErrorBtn->setToolTip(tr("Reset the amplifier's error state (available only while "
                                    "an error is showing)"));
@@ -607,7 +608,7 @@ void RfkitApplet::refreshTuneButton()
     const bool tuning = m_status.tuner
         && m_status.tuner->mode == Rfkit::TunerMode::AutoTuning;
     const bool ready = m_status.tuner && Rfkit::tuneAllowed(*m_status.tuner);
-    m_tuneBtn->setText(tuning ? QStringLiteral("TUNING") : QStringLiteral("TUNE"));
+    m_tuneBtn->setText(tuning ? QStringLiteral("TUNING") : QCoreApplication::translate("AetherSDR::RfkitApplet", "TUNE"));
     m_tuneBtn->setEnabled(m_connected && ready);
     // The m_connected guard matters here as it does for the OPERATE button: the
     // variant is appended last and would otherwise paint over a disabled button.
@@ -759,7 +760,7 @@ void RfkitApplet::setConnected(bool connected)
         setTunerPill(Rfkit::TunerPill::Unknown);
     }
 
-    m_statusPill->setText(connected ? QStringLiteral("CONNECTED") : QStringLiteral("—"));
+    m_statusPill->setText(connected ? QCoreApplication::translate("AetherSDR::RfkitApplet", "CONNECTED") : QStringLiteral("—"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_statusPill, connected
         ? "QLabel { background: {{color.background.0}}; color: {{color.accent.success}}; "
           "border: 1px solid {{color.accent.success}}; border-radius: 3px; font-size: 9px; "
@@ -803,7 +804,7 @@ void RfkitApplet::updateValueLabels()
         ? QStringLiteral("REF  %1").arg(m_status.power->reflected.value)
         : QStringLiteral("REF"));
     m_swrLabel->setText(fwd >= 1.0f
-        ? QStringLiteral("SWR %1:1").arg(m_status.power->swr.value, 0, 'f', 2)
+        ? QCoreApplication::translate("AetherSDR::RfkitApplet", "SWR %1:1").arg(m_status.power->swr.value, 0, 'f', 2)
         : QStringLiteral("SWR"));
 
     if (!m_valuesDirty) {
@@ -818,21 +819,21 @@ void RfkitApplet::updateValueLabels()
 
     if (havePower) {
         const auto& p = *m_status.power;
-        m_tempLabel->setText(QStringLiteral("TEMP  %1C").arg(static_cast<int>(Rfkit::temperatureCelsius(p.temperature))));
-        m_voltsLabel->setText(QStringLiteral("SUPPLY  %1V").arg(p.voltage.value, 0, 'f', 1));
-        m_currentLabel->setText(QStringLiteral("CURR  %1A").arg(p.current.value, 0, 'f', 1));
+        m_tempLabel->setText(QCoreApplication::translate("AetherSDR::RfkitApplet", "TEMP  %1C").arg(static_cast<int>(Rfkit::temperatureCelsius(p.temperature))));
+        m_voltsLabel->setText(QCoreApplication::translate("AetherSDR::RfkitApplet", "SUPPLY  %1V").arg(p.voltage.value, 0, 'f', 1));
+        m_currentLabel->setText(QCoreApplication::translate("AetherSDR::RfkitApplet", "CURR  %1A").arg(p.current.value, 0, 'f', 1));
     } else {
-        m_tempLabel->setText(QStringLiteral("TEMP  — C"));
-        m_voltsLabel->setText(QStringLiteral("SUPPLY  — V"));
-        m_currentLabel->setText(QStringLiteral("CURR  — A"));
+        m_tempLabel->setText(QCoreApplication::translate("AetherSDR::RfkitApplet", "TEMP  — C"));
+        m_voltsLabel->setText(QCoreApplication::translate("AetherSDR::RfkitApplet", "SUPPLY  — V"));
+        m_currentLabel->setText(QCoreApplication::translate("AetherSDR::RfkitApplet", "CURR  — A"));
     }
 
     if (m_status.data) {
-        m_bandLabel->setText(QStringLiteral("BAND  %1").arg(Rfkit::formatBand(m_status.data->band)));
+        m_bandLabel->setText(QCoreApplication::translate("AetherSDR::RfkitApplet", "BAND  %1").arg(Rfkit::formatBand(m_status.data->band)));
         m_freqLabel->setText(QStringLiteral("FREQ  %1").arg(Rfkit::formatFrequency(m_status.data->frequency)));
     } else {
-        m_bandLabel->setText(QStringLiteral("BAND  —"));
-        m_freqLabel->setText(QStringLiteral("FREQ  —"));
+        m_bandLabel->setText(QCoreApplication::translate("AetherSDR::RfkitApplet", "BAND  —"));
+        m_freqLabel->setText(QCoreApplication::translate("AetherSDR::RfkitApplet", "FREQ  —"));
     }
 
     m_ifaceLabel->setText(QStringLiteral("IF  %1").arg(m_status.interfaceState

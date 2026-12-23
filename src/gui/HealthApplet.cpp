@@ -18,6 +18,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -372,40 +373,40 @@ HealthApplet::HealthApplet(QWidget* parent)
     auto* topRow = new QHBoxLayout;
     topRow->setSpacing(4);
 
-    m_statusLabel = new QLabel(QStringLiteral("IDLE"), body);
+    m_statusLabel = new QLabel(QCoreApplication::translate("AetherSDR::HealthApplet", "IDLE"), body);
     m_statusLabel->setAlignment(Qt::AlignCenter);
     m_statusLabel->setMinimumWidth(58);
-    m_statusLabel->setToolTip(QStringLiteral("Overall antenna health state. Click HLTH to pause or resume the graph."));
+    m_statusLabel->setToolTip(QCoreApplication::translate("AetherSDR::HealthApplet", "Overall antenna health state. Click HLTH to pause or resume the graph."));
     topRow->addWidget(m_statusLabel);
 
-    m_sourceLabel = new QLabel(QStringLiteral("SRC --"), body);
-    m_sourceLabel->setToolTip(QStringLiteral("Current meter source: AMP, TUN, or RAD. HLTH uses the freshest active source."));
+    m_sourceLabel = new QLabel(QCoreApplication::translate("AetherSDR::HealthApplet", "SRC --"), body);
+    m_sourceLabel->setToolTip(QCoreApplication::translate("AetherSDR::HealthApplet", "Current meter source: AMP, TUN, or RAD. HLTH uses the freshest active source."));
     topRow->addWidget(m_sourceLabel);
     topRow->addStretch();
 
     m_scoreLabel = new QLabel(QStringLiteral("--"), body);
     m_scoreLabel->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
     m_scoreLabel->setMinimumWidth(28);
-    m_scoreLabel->setToolTip(QStringLiteral("Health score from 0 to 100 based on SWR, return loss, variance, and power sag."));
+    m_scoreLabel->setToolTip(QCoreApplication::translate("AetherSDR::HealthApplet", "Health score from 0 to 100 based on SWR, return loss, variance, and power sag."));
     topRow->addWidget(m_scoreLabel);
 
     vbox->addLayout(topRow);
 
     m_graph = new HealthGraphWidget(body);
-    m_graph->setToolTip(QStringLiteral("Scrolling SWR, return loss, and power trends centered around moving averages. Incident markers show notable changes."));
+    m_graph->setToolTip(QCoreApplication::translate("AetherSDR::HealthApplet", "Scrolling SWR, return loss, and power trends centered around moving averages. Incident markers show notable changes."));
     vbox->addWidget(m_graph);
 
     auto* valueRow = new QHBoxLayout;
     valueRow->setSpacing(5);
-    m_swrLabel = new QLabel(QStringLiteral("SWR 1.00"), body);
-    m_swrLabel->setToolTip(QStringLiteral("Standing wave ratio from the active RF meter source."));
-    m_returnLossLabel = new QLabel(QStringLiteral("RL --"), body);
-    m_returnLossLabel->setToolTip(QStringLiteral("Return loss in dB calculated from SWR. Higher is better."));
-    m_powerLabel = new QLabel(QStringLiteral("PWR 0 W"), body);
-    m_powerLabel->setToolTip(QStringLiteral("Smoothed forward output power from the active RF meter source."));
-    m_varianceLabel = new QLabel(QStringLiteral("VAR --"), body);
+    m_swrLabel = new QLabel(QCoreApplication::translate("AetherSDR::HealthApplet", "SWR 1.00"), body);
+    m_swrLabel->setToolTip(QCoreApplication::translate("AetherSDR::HealthApplet", "Standing wave ratio from the active RF meter source."));
+    m_returnLossLabel = new QLabel(QCoreApplication::translate("AetherSDR::HealthApplet", "RL --"), body);
+    m_returnLossLabel->setToolTip(QCoreApplication::translate("AetherSDR::HealthApplet", "Return loss in dB calculated from SWR. Higher is better."));
+    m_powerLabel = new QLabel(QCoreApplication::translate("AetherSDR::HealthApplet", "PWR 0 W"), body);
+    m_powerLabel->setToolTip(QCoreApplication::translate("AetherSDR::HealthApplet", "Smoothed forward output power from the active RF meter source."));
+    m_varianceLabel = new QLabel(QCoreApplication::translate("AetherSDR::HealthApplet", "VAR --"), body);
     m_varianceLabel->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
-    m_varianceLabel->setToolTip(QStringLiteral("Recent SWR span. Broad variance can point to grounding or counterpoise problems."));
+    m_varianceLabel->setToolTip(QCoreApplication::translate("AetherSDR::HealthApplet", "Recent SWR span. Broad variance can point to grounding or counterpoise problems."));
     valueRow->addWidget(m_swrLabel);
     valueRow->addWidget(m_returnLossLabel);
     valueRow->addWidget(m_powerLabel);
@@ -418,7 +419,7 @@ HealthApplet::HealthApplet(QWidget* parent)
     setAccessibleName(QStringLiteral("Antenna health"));
     setAccessibleDescription(QStringLiteral("Live antenna health trend for SWR, return loss, and output power"));
     setCursor(Qt::PointingHandCursor);
-    setToolTip(QStringLiteral("Click to pause or resume HLTH graph"));
+    setToolTip(QCoreApplication::translate("AetherSDR::HealthApplet", "Click to pause or resume HLTH graph"));
     body->installEventFilter(this);
     m_graph->installEventFilter(this);
     m_statusLabel->installEventFilter(this);
@@ -866,11 +867,11 @@ void HealthApplet::showPausedState()
     if (!m_statusLabel)
         return;
 
-    m_statusLabel->setText(QStringLiteral("PAUSED"));
+    m_statusLabel->setText(QCoreApplication::translate("AetherSDR::HealthApplet", "PAUSED"));
     applyPillStyle(m_statusLabel, QStringLiteral("color.background.1"),
                    QStringLiteral("color.accent"),
                    QStringLiteral("color.text.primary"));
-    m_scoreLabel->setText(QStringLiteral("II"));
+    m_scoreLabel->setText(QCoreApplication::translate("AetherSDR::HealthApplet", "II"));
     applyLabelStyle(m_scoreLabel, QStringLiteral("color.accent"), 11, true);
 }
 
@@ -950,15 +951,15 @@ void HealthApplet::updateStatusLabels(const AntennaHealthSample& sample,
     m_sourceLabel->setText(QStringLiteral("SRC %1").arg(sourceText(source)));
     m_swrLabel->setText(QStringLiteral("SWR %1").arg(sample.swr, 0, 'f', 2));
     m_returnLossLabel->setText(sample.active
-        ? QStringLiteral("RL %1dB").arg(sample.returnLossDb, 0, 'f', 0)
-        : QStringLiteral("RL --"));
+        ? QCoreApplication::translate("AetherSDR::HealthApplet", "RL %1dB").arg(sample.returnLossDb, 0, 'f', 0)
+        : QCoreApplication::translate("AetherSDR::HealthApplet", "RL --"));
     m_powerLabel->setText(QStringLiteral("PWR %1").arg(formatPower(sample.powerWatts)));
     m_varianceLabel->setText(sample.active
         ? QStringLiteral("VAR %1").arg(m_swrSpan, 0, 'f', 2)
-        : QStringLiteral("VAR --"));
+        : QCoreApplication::translate("AetherSDR::HealthApplet", "VAR --"));
 
     if (!sample.active) {
-        m_statusLabel->setText(QStringLiteral("IDLE"));
+        m_statusLabel->setText(QCoreApplication::translate("AetherSDR::HealthApplet", "IDLE"));
         applyPillStyle(m_statusLabel, QStringLiteral("color.background.0"),
                        QStringLiteral("color.border.strong"),
                        QStringLiteral("color.text.secondary"));

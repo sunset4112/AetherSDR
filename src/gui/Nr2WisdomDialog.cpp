@@ -8,6 +8,7 @@
 #include <QProgressBar>
 #include <QPushButton>
 #include <QTimer>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -94,7 +95,7 @@ Nr2WisdomDialog::Nr2WisdomDialog(QWidget* parent)
     body->setSpacing(10);
     body->addWidget(makeCanonHeader(QString::fromUtf8(kTitle)));
 
-    m_status = new QLabel(QStringLiteral("Optimizing FFT plans for NR2...\n\n%1")
+    m_status = new QLabel(QCoreApplication::translate("AetherSDR::Nr2WisdomDialog", "Optimizing FFT plans for NR2...\n\n%1")
                               .arg(QString::fromUtf8(kClosesWhenDone)),
                           this);
     m_status->setObjectName(QStringLiteral("nr2WisdomStatusLabel"));
@@ -110,19 +111,19 @@ Nr2WisdomDialog::Nr2WisdomDialog(QWidget* parent)
 
     auto* activityRow = new QHBoxLayout;
     activityRow->setContentsMargins(0, 0, 0, 0);
-    m_activity = new QLabel(QStringLiteral("Working"), this);
+    m_activity = new QLabel(QCoreApplication::translate("AetherSDR::Nr2WisdomDialog", "Working"), this);
     m_activity->setObjectName(QStringLiteral("nr2WisdomActivityLabel"));
     m_activity->setAccessibleName(QStringLiteral("FFTW wisdom generation activity"));
     activityRow->addWidget(m_activity);
     activityRow->addStretch();
-    m_elapsed = new QLabel(QStringLiteral("Elapsed: 0:00"), this);
+    m_elapsed = new QLabel(QCoreApplication::translate("AetherSDR::Nr2WisdomDialog", "Elapsed: 0:00"), this);
     m_elapsed->setObjectName(QStringLiteral("nr2WisdomElapsedTimeLabel"));
     m_elapsed->setAccessibleName(QStringLiteral("Elapsed time"));
     activityRow->addWidget(m_elapsed);
     body->addLayout(activityRow);
 
     m_reassurance = new QLabel(
-        QStringLiteral("Still working — FFTW planning can take several minutes on some systems."),
+        QCoreApplication::translate("AetherSDR::Nr2WisdomDialog", "Still working — FFTW planning can take several minutes on some systems."),
         this);
     m_reassurance->setObjectName(QStringLiteral("nr2WisdomReassuranceLabel"));
     m_reassurance->setAccessibleName(QStringLiteral("FFTW wisdom generation reassurance"));
@@ -137,7 +138,7 @@ Nr2WisdomDialog::Nr2WisdomDialog(QWidget* parent)
 
     auto* buttonRow = new QHBoxLayout;
     buttonRow->addStretch();
-    m_cancel = new QPushButton(QStringLiteral("Cancel"), this);
+    m_cancel = new QPushButton(QCoreApplication::translate("AetherSDR::Nr2WisdomDialog", "Cancel"), this);
     m_cancel->setObjectName(QStringLiteral("nr2WisdomCancelButton"));
     m_cancel->setAutoDefault(false);
     m_cancel->setDefault(false);
@@ -182,16 +183,16 @@ void Nr2WisdomDialog::showResult(Outcome outcome)
     m_progress->setValue(outcome == Outcome::Complete ? 100 : 0);
     switch (outcome) {
     case Outcome::Complete:
-        m_activity->setText(QStringLiteral("Complete"));
-        m_status->setText(QStringLiteral("Wisdom generation complete!"));
+        m_activity->setText(QCoreApplication::translate("AetherSDR::Nr2WisdomDialog", "Complete"));
+        m_status->setText(QCoreApplication::translate("AetherSDR::Nr2WisdomDialog", "Wisdom generation complete!"));
         break;
     case Outcome::Canceled:
-        m_activity->setText(QStringLiteral("Stopped"));
-        m_status->setText(QStringLiteral("Wisdom generation canceled. Audio was left unchanged."));
+        m_activity->setText(QCoreApplication::translate("AetherSDR::Nr2WisdomDialog", "Stopped"));
+        m_status->setText(QCoreApplication::translate("AetherSDR::Nr2WisdomDialog", "Wisdom generation canceled. Audio was left unchanged."));
         break;
     case Outcome::Failed:
-        m_activity->setText(QStringLiteral("Stopped"));
-        m_status->setText(QStringLiteral("Wisdom generation failed. Audio was left unchanged."));
+        m_activity->setText(QCoreApplication::translate("AetherSDR::Nr2WisdomDialog", "Stopped"));
+        m_status->setText(QCoreApplication::translate("AetherSDR::Nr2WisdomDialog", "Wisdom generation failed. Audio was left unchanged."));
         break;
     }
     announce(m_status);
@@ -211,9 +212,7 @@ void Nr2WisdomDialog::requestCancel()
     announce(m_reassurance);
     m_cancel->setEnabled(false);
     m_progress->setRange(0, 0);
-    m_status->setText(QStringLiteral(
-        "Canceling FFTW wisdom generation...\n\n"
-        "Audio will continue unchanged. This may take a moment while the current FFT plan finishes."));
+    m_status->setText(QCoreApplication::translate("AetherSDR::Nr2WisdomDialog", "Canceling FFTW wisdom generation...\n\n" "Audio will continue unchanged. This may take a moment while the current FFT plan finishes."));
     emit cancelRequested();
 }
 
@@ -221,7 +220,7 @@ void Nr2WisdomDialog::tickActivity()
 {
     const qint64 elapsedMs = m_elapsedTimer.elapsed();
     const qint64 elapsedSeconds = elapsedMs / 1000;
-    m_elapsed->setText(QStringLiteral("Elapsed: %1:%2")
+    m_elapsed->setText(QCoreApplication::translate("AetherSDR::Nr2WisdomDialog", "Elapsed: %1:%2")
                            .arg(elapsedSeconds / 60)
                            .arg(elapsedSeconds % 60, 2, 10, QLatin1Char('0')));
     const int dotCount = static_cast<int>((elapsedMs / 500) % 4);

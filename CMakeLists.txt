@@ -1505,6 +1505,7 @@ set(GUI_SOURCES
     src/gui/DssRenderer.cpp
     src/gui/FrequencyEntryParser.cpp
     src/gui/SliceColorManager.cpp
+    src/gui/TranslationManager.cpp
     src/gui/SliceLabel.cpp
     src/gui/VfoWidget.cpp
     src/gui/DspAdvancedControls.cpp
@@ -2095,6 +2096,74 @@ endif()
 
 qt_add_resources(RESOURCES resources/resources.qrc resources/radar.qrc)
 
+# ── Qt Linguist translations (zh_CN) ─────────────────────────────────────────
+# Compile resources/i18n/aethersdr_zh_CN.ts -> .qm and embed under :/i18n/ so
+# the binary ships self-contained with Simplified Chinese UI support.
+set(I18N_RESOURCES "")
+set(AETHER_TS_ZH_CN "${CMAKE_CURRENT_SOURCE_DIR}/resources/i18n/aethersdr_zh_CN.ts")
+set(AETHER_PRECOMPILED_QM_ZH_CN "${CMAKE_CURRENT_SOURCE_DIR}/resources/i18n/aethersdr_zh_CN.qm")
+if(EXISTS "${AETHER_TS_ZH_CN}" OR EXISTS "${AETHER_PRECOMPILED_QM_ZH_CN}")
+    find_package(Qt6 QUIET COMPONENTS LinguistTools)
+    if(TARGET Qt6::lrelease)
+        set(AETHER_LRELEASE_EXECUTABLE "$<TARGET_FILE:Qt6::lrelease>")
+    else()
+        find_program(AETHER_LRELEASE_EXECUTABLE
+            NAMES lrelease lrelease6
+            HINTS "${Qt6_DIR}/../../../bin" "${Qt6_DIR}/../../../libexec")
+    endif()
+
+    find_file(AETHER_QTBASE_ZH_CN_QM
+        NAMES qtbase_zh_CN.qm
+        HINTS "${Qt6_DIR}/../../../translations"
+              "/usr/share/qt6/translations"
+              "/usr/share/qt/translations"
+              "${CMAKE_CURRENT_SOURCE_DIR}/resources/i18n")
+
+    set(AETHER_QM_ZH_CN "")
+    if(AETHER_LRELEASE_EXECUTABLE AND EXISTS "${AETHER_TS_ZH_CN}")
+        set(AETHER_I18N_DIR "${CMAKE_CURRENT_BINARY_DIR}/i18n")
+        file(MAKE_DIRECTORY "${AETHER_I18N_DIR}")
+        set(AETHER_QM_ZH_CN "${AETHER_I18N_DIR}/aethersdr_zh_CN.qm")
+        add_custom_command(
+            OUTPUT "${AETHER_QM_ZH_CN}"
+            COMMAND "${AETHER_LRELEASE_EXECUTABLE}" -silent "${AETHER_TS_ZH_CN}" -qm "${AETHER_QM_ZH_CN}"
+            DEPENDS "${AETHER_TS_ZH_CN}"
+            COMMENT "Compiling Simplified Chinese translation catalog (aethersdr_zh_CN.qm)"
+            VERBATIM)
+        add_custom_target(aether_i18n_qm DEPENDS "${AETHER_QM_ZH_CN}")
+        set(AETHER_I18N_SOURCE_NOTE "compiled with lrelease")
+    elseif(EXISTS "${AETHER_PRECOMPILED_QM_ZH_CN}")
+        set(AETHER_I18N_DIR "${CMAKE_CURRENT_BINARY_DIR}/i18n")
+        file(MAKE_DIRECTORY "${AETHER_I18N_DIR}")
+        set(AETHER_QM_ZH_CN "${AETHER_PRECOMPILED_QM_ZH_CN}")
+        set(AETHER_I18N_SOURCE_NOTE "precompiled fallback")
+    endif()
+
+    if(AETHER_QM_ZH_CN)
+        file(TO_CMAKE_PATH "${AETHER_QM_ZH_CN}" AETHER_QM_ZH_CN_QRC_PATH)
+        set(AETHER_I18N_QRC_ENTRIES
+            "        <file alias=\"aethersdr_zh_CN.qm\">${AETHER_QM_ZH_CN_QRC_PATH}</file>\n")
+        if(AETHER_QTBASE_ZH_CN_QM)
+            file(TO_CMAKE_PATH "${AETHER_QTBASE_ZH_CN_QM}" AETHER_QTBASE_ZH_CN_QM_QRC_PATH)
+            string(APPEND AETHER_I18N_QRC_ENTRIES
+                "        <file alias=\"qtbase_zh_CN.qm\">${AETHER_QTBASE_ZH_CN_QM_QRC_PATH}</file>\n")
+            message(STATUS "Qt base zh_CN catalog found: ${AETHER_QTBASE_ZH_CN_QM}")
+        endif()
+
+        set(AETHER_I18N_QRC "${AETHER_I18N_DIR}/translations.qrc")
+        file(WRITE "${AETHER_I18N_QRC}"
+"<RCC>
+    <qresource prefix=\"/i18n\">
+${AETHER_I18N_QRC_ENTRIES}    </qresource>
+</RCC>
+")
+        qt_add_resources(I18N_RESOURCES "${AETHER_I18N_QRC}")
+        message(STATUS "i18n: aethersdr_zh_CN.qm will be built and embedded into :/i18n/ (${AETHER_I18N_SOURCE_NOTE})")
+    else()
+        message(WARNING "i18n: neither lrelease nor precompiled aethersdr_zh_CN.qm found; Chinese translation catalog will not be embedded.")
+    endif()
+endif()
+
 # WDSP 2.00 is an engine-only dependency for raw-IQ radio backends. Its C API,
 # platform shims, and FFTW dependency remain private to aethercore.
 add_subdirectory(third_party/wdsp EXCLUDE_FROM_ALL)
@@ -2153,12 +2222,16 @@ add_executable(AetherSDR
     src/QtPlatformChoice.cpp  # start-up log lines: the Qt platform plugin and any fallback
     ${GUI_SOURCES}
     ${RESOURCES}
+    ${I18N_RESOURCES}
     ${DFNR_RESOURCES}
 )
 target_link_libraries(AetherSDR PRIVATE
     aetherdesktop_support
     aether_qrcodegen   # QrCodeImage: the Remote Access sign-in QR code
 )
+if(TARGET aether_i18n_qm)
+    add_dependencies(AetherSDR aether_i18n_qm)
+endif()
 
 add_executable(aetherd
     src/aetherd/main.cpp

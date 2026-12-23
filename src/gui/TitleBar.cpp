@@ -56,6 +56,7 @@
 #include <utility>
 #include "core/VersionNumber.h"
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -206,7 +207,7 @@ TitleBar::TitleBar(QWidget* parent)
     m_hbox->addWidget(m_brand);
 
     // Hidden until UpdateChecker finds a newer release (RFC #5304).
-    m_updateBadge = new QPushButton(QStringLiteral("UPDATE"), this);
+    m_updateBadge = new QPushButton(QCoreApplication::translate("AetherSDR::TitleBar", "UPDATE"), this);
     m_updateBadge->setObjectName(QStringLiteral("updateAvailableBadge"));
     m_updateBadge->setFlat(true);
     m_updateBadge->setFixedHeight(20);
@@ -244,7 +245,7 @@ TitleBar::TitleBar(QWidget* parent)
         // network/connection events run out of order while the menu is open.
         QMenu* menu = new QMenu(this);
         menu->setAttribute(Qt::WA_DeleteOnClose);
-        QAction* blinkAction = menu->addAction("Blink status indicator");
+        QAction* blinkAction = menu->addAction(QCoreApplication::translate("AetherSDR::TitleBar", "Blink status indicator"));
         blinkAction->setCheckable(true);
         blinkAction->setChecked(m_blinkEnabled);
         connect(blinkAction, &QAction::triggered, this, [this](bool checked) {
@@ -334,7 +335,7 @@ TitleBar::TitleBar(QWidget* parent)
             " border: 1px solid {{color.accent.success}}; border-radius: 3px;"
             " background: transparent; font-size: 11px; font-weight: bold;"
             " padding: 0px 4px; }"));
-    m_txTimerLabel->setToolTip(QStringLiteral("Transmit timer — elapsed key-down time"));
+    m_txTimerLabel->setToolTip(QCoreApplication::translate("AetherSDR::TitleBar", "Transmit timer — elapsed key-down time"));
     m_txTimerLabel->setAccessibleName(QStringLiteral("Transmit timer"));
     m_txTimerLabel->setAccessibleDescription(
         QStringLiteral("Elapsed transmit time while keyed (MOX/PTT/VOX)"));
@@ -446,7 +447,7 @@ TitleBar::TitleBar(QWidget* parent)
     // navigation, where it is the only thing showing where focus sits.
     m_speakerBtn->setFocusPolicy(Qt::TabFocus);
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_speakerBtn, iconBtnStyle);
-    m_speakerBtn->setToolTip("Click to mute/unmute line out");
+    m_speakerBtn->setToolTip(QCoreApplication::translate("AetherSDR::TitleBar", "Click to mute/unmute line out"));
     m_speakerBtn->setAccessibleName("Line out mute");
     m_speakerBtn->setAccessibleDescription("Mute or unmute line out speaker audio");
     applyAudioIcon(m_speakerBtn, AudioIcon::Speaker, false);
@@ -488,7 +489,7 @@ TitleBar::TitleBar(QWidget* parent)
     // Tab-only focus — see the line-out button above.
     m_headphoneBtn->setFocusPolicy(Qt::TabFocus);
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_headphoneBtn, iconBtnStyle);
-    m_headphoneBtn->setToolTip("Click to mute/unmute headphones");
+    m_headphoneBtn->setToolTip(QCoreApplication::translate("AetherSDR::TitleBar", "Click to mute/unmute headphones"));
     m_headphoneBtn->setAccessibleName("Headphone mute");
     m_headphoneBtn->setAccessibleDescription("Mute or unmute headphone audio");
     applyAudioIcon(m_headphoneBtn, AudioIcon::Headphone, false);
@@ -543,7 +544,7 @@ TitleBar::TitleBar(QWidget* parent)
     m_dockLeftLbl->setFixedHeight(24);
     m_dockLeftLbl->setAlignment(Qt::AlignCenter);
     m_dockLeftLbl->setCursor(Qt::PointingHandCursor);
-    m_dockLeftLbl->setToolTip("Dock applet panel to the left of the panadapter");
+    m_dockLeftLbl->setToolTip(QCoreApplication::translate("AetherSDR::TitleBar", "Dock applet panel to the left of the panadapter"));
     m_dockLeftLbl->setAccessibleName(tr("Dock applet panel left"));
     m_dockLeftLbl->setAccessibleDescription(
         tr("Move the applet panel to the left of the panadapter, or hide it "
@@ -559,7 +560,7 @@ TitleBar::TitleBar(QWidget* parent)
     m_dockRightLbl->setFixedHeight(24);
     m_dockRightLbl->setAlignment(Qt::AlignCenter);
     m_dockRightLbl->setCursor(Qt::PointingHandCursor);
-    m_dockRightLbl->setToolTip("Dock applet panel to the right of the panadapter");
+    m_dockRightLbl->setToolTip(QCoreApplication::translate("AetherSDR::TitleBar", "Dock applet panel to the right of the panadapter"));
     m_dockRightLbl->setAccessibleName(tr("Dock applet panel right"));
     m_dockRightLbl->setAccessibleDescription(
         tr("Move the applet panel to the right of the panadapter, or hide it "
@@ -575,7 +576,7 @@ TitleBar::TitleBar(QWidget* parent)
     m_popOutLbl->setFixedHeight(24);
     m_popOutLbl->setAlignment(Qt::AlignCenter);
     m_popOutLbl->setCursor(Qt::PointingHandCursor);
-    m_popOutLbl->setToolTip("Pop the applet panel out into its own window");
+    m_popOutLbl->setToolTip(QCoreApplication::translate("AetherSDR::TitleBar", "Pop the applet panel out into its own window"));
     m_popOutLbl->setAccessibleName(tr("Pop out applet panel"));
     m_popOutLbl->setAccessibleDescription(
         tr("Float the applet panel in its own window, or dock it back into "
@@ -1300,7 +1301,7 @@ void TitleBar::setHeadphoneAvailable(bool available)
     m_hpLabel->setEnabled(available);
     if (available) {
         // The constructor's wording, verbatim.
-        m_headphoneBtn->setToolTip(QStringLiteral("Click to mute/unmute headphones"));
+        m_headphoneBtn->setToolTip(QCoreApplication::translate("AetherSDR::TitleBar", "Click to mute/unmute headphones"));
         m_headphoneBtn->setAccessibleDescription(
             QStringLiteral("Mute or unmute headphone audio"));
         m_hpSlider->setToolTip(QString());
@@ -1350,7 +1351,7 @@ void TitleBar::setExperimentalRadioFamily(const QString& familyName)
     const bool experimental = !trimmed.isEmpty();
     m_experimentalRadioLabel->setToolTip(
         experimental
-            ? QStringLiteral("%1 radio support is experimental").arg(trimmed)
+            ? QCoreApplication::translate("AetherSDR::TitleBar", "%1 radio support is experimental").arg(trimmed)
             : QString());
     m_experimentalRadioLabel->setAccessibleDescription(
         experimental
@@ -1384,7 +1385,7 @@ void TitleBar::refreshUpdateBadge()
     }
     const bool staged = !m_stagedVersion.isEmpty();
     const QString version = staged ? m_stagedVersion : m_updateVersion;
-    m_updateBadge->setText(staged ? QStringLiteral("RESTART TO UPDATE") : QStringLiteral("UPDATE"));
+    m_updateBadge->setText(staged ? QCoreApplication::translate("AetherSDR::TitleBar", "RESTART TO UPDATE") : QCoreApplication::translate("AetherSDR::TitleBar", "UPDATE"));
     m_updateBadge->setAccessibleName(staged ? QStringLiteral("AetherSDR update ready to install")
                                             : QStringLiteral("AetherSDR update available"));
     const QString tip = version.isEmpty() ? QString()
@@ -1493,7 +1494,7 @@ void TitleBar::showFeatureRequestDialog()
             auto latestVer = VersionNumber::parse(latest);
             auto currentVer = VersionNumber::parse(QCoreApplication::applicationVersion());
             if (!latestVer.isNull() && currentVer < latestVer) {
-                auto answer = FramelessMessageBox::warning(this, "Outdated Version",
+                auto answer = FramelessMessageBox::warning(this, QCoreApplication::translate("AetherSDR::TitleBar", "Outdated Version"),
                     outdatedVersionPromptHtml(QCoreApplication::applicationVersion(), latest),
                     QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
                 if (answer != QMessageBox::Yes) return;
@@ -1609,8 +1610,7 @@ void TitleBar::showFeatureRequestDialogImpl()
         connect(btn, &QPushButton::clicked, dlg, [url, statusLabel, prompt] {
             QApplication::clipboard()->setText(prompt);
             QDesktopServices::openUrl(QUrl(url));
-            statusLabel->setText("Prompt copied to clipboard — paste into the AI, "
-                                 "then come back and click Submit Your Idea");
+            statusLabel->setText(QCoreApplication::translate("AetherSDR::TitleBar", "Prompt copied to clipboard — paste into the AI, " "then come back and click Submit Your Idea"));
             statusLabel->show();
         });
         btnRow1->addWidget(btn);
@@ -1622,7 +1622,7 @@ void TitleBar::showFeatureRequestDialogImpl()
     // Submit / Report / Close
     auto* btnRow2 = new QHBoxLayout;
 
-    auto* submitBtn = new QPushButton("Submit Your Idea", dlg);
+    auto* submitBtn = new QPushButton(QCoreApplication::translate("AetherSDR::TitleBar", "Submit Your Idea"), dlg);
     AetherSDR::ThemeManager::instance().applyStyleSheet(submitBtn, "QPushButton { background: {{color.accent}}; color: {{color.background.0}}; font-weight: bold; "
         "border-radius: 4px; padding: 8px 20px; font-size: 13px; }"
         "QPushButton:hover { background: {{color.accent.bright}}; }");
@@ -1633,7 +1633,7 @@ void TitleBar::showFeatureRequestDialogImpl()
     });
     btnRow2->addWidget(submitBtn);
 
-    auto* bugBtn = new QPushButton("Report a Bug", dlg);
+    auto* bugBtn = new QPushButton(QCoreApplication::translate("AetherSDR::TitleBar", "Report a Bug"), dlg);
     AetherSDR::ThemeManager::instance().applyStyleSheet(bugBtn, "QPushButton { background: #cc4040; color: {{color.text.primary}}; font-weight: bold; "
         "border-radius: 4px; padding: 8px 20px; font-size: 13px; }"
         "QPushButton:hover { background: #dd5050; }");
@@ -1644,7 +1644,7 @@ void TitleBar::showFeatureRequestDialogImpl()
     });
     btnRow2->addWidget(bugBtn);
 
-    auto* closeBtn = new QPushButton("Close", dlg);
+    auto* closeBtn = new QPushButton(QCoreApplication::translate("AetherSDR::TitleBar", "Close"), dlg);
     closeBtn->setStyleSheet(btnStyle);
     connect(closeBtn, &QPushButton::clicked, dlg, &QDialog::close);
     btnRow2->addWidget(closeBtn);

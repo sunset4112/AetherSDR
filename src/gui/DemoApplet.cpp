@@ -9,6 +9,7 @@
 #include <QPushButton>
 #include <QSlider>
 #include <QVBoxLayout>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -69,7 +70,7 @@ void DemoApplet::buildUI()
     root->setContentsMargins(8, 8, 8, 8);
     root->setSpacing(6);
 
-    auto* title = new QLabel(QStringLiteral("Demo Noise"), this);
+    auto* title = new QLabel(QCoreApplication::translate("AetherSDR::DemoApplet", "Demo Noise"), this);
     title->setStyleSheet(QStringLiteral("color:#5cf;font-weight:bold;"));
     root->addWidget(title);
 
@@ -161,7 +162,7 @@ void DemoApplet::buildUI()
     // Each button emits demoFaultRequested(<fault>); MainWindow forwards it to
     // backend->invokeExtension("sim", …). Lets the demo show AE degrading safely
     // (frozen scope, dropped slice, forced disconnect) on a click.
-    auto* faultTitle = new QLabel(QStringLiteral("Fault Injection"), this);
+    auto* faultTitle = new QLabel(QCoreApplication::translate("AetherSDR::DemoApplet", "Fault Injection"), this);
     faultTitle->setStyleSheet(QStringLiteral("color:#f96;font-weight:bold;"));
     root->addWidget(faultTitle);
 

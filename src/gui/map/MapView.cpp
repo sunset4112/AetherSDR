@@ -318,7 +318,7 @@ MapView::MapView(QWidget* parent, ViewportMode viewportMode)
 
     // Mandatory attribution per the OSM tile usage policy.
     m_attribution = new QLabel(
-        QStringLiteral("© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors"), this);
+        QCoreApplication::translate("AetherSDR::MapView", "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors"), this);
     m_attribution->setObjectName(QStringLiteral("flatMapAttribution"));
     m_attribution->setOpenExternalLinks(true);
     updateAttributionStyle();

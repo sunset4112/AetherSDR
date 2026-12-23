@@ -38,6 +38,7 @@
 #include <QUrl>
 #include <QVBoxLayout>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 namespace {
@@ -325,7 +326,7 @@ void WhatsNewDialog::buildUI(const QString& lastSeenVersion,
     layout->addWidget(makeCanonHeader(m_isWelcome ? QStringLiteral("Welcome!")
                                                   : QStringLiteral("What's New")));
 
-    auto* eyebrow = new QLabel(QStringLiteral("AETHERSDR V%1").arg(currentVersion));
+    auto* eyebrow = new QLabel(QCoreApplication::translate("AetherSDR::WhatsNewDialog", "AETHERSDR V%1").arg(currentVersion));
     eyebrow->setObjectName(QStringLiteral("whatsNewEyebrow"));
     eyebrow->setTextFormat(Qt::PlainText);
     layout->addWidget(eyebrow);
@@ -371,7 +372,7 @@ void WhatsNewDialog::buildUI(const QString& lastSeenVersion,
     footerLayout->setSpacing(10);
     footerLayout->addStretch(1);
 
-    auto* findBtn = new QPushButton("Find");
+    auto* findBtn = new QPushButton(QCoreApplication::translate("AetherSDR::WhatsNewDialog", "Find"));
     findBtn->setObjectName(QStringLiteral("whatsNewFind"));
     findBtn->setAccessibleName(QStringLiteral("Find in release notes"));
     findBtn->setAutoDefault(false);
@@ -379,7 +380,7 @@ void WhatsNewDialog::buildUI(const QString& lastSeenVersion,
     footerLayout->addWidget(findBtn);
 
     if (showUpgrade) {
-        auto* upgradeBtn = new QPushButton("Upgrade");
+        auto* upgradeBtn = new QPushButton(QCoreApplication::translate("AetherSDR::WhatsNewDialog", "Upgrade"));
         upgradeBtn->setAutoDefault(false);
         connect(upgradeBtn, &QPushButton::clicked, this, [this] {
             QDesktopServices::openUrl(QUrl(AetherSDR::UpdateChecker::kReleasesPageUrl));
@@ -387,7 +388,7 @@ void WhatsNewDialog::buildUI(const QString& lastSeenVersion,
         });
         footerLayout->addWidget(upgradeBtn);
 
-        auto* skipBtn = new QPushButton("Skip this version");
+        auto* skipBtn = new QPushButton(QCoreApplication::translate("AetherSDR::WhatsNewDialog", "Skip this version"));
         skipBtn->setAutoDefault(false);
         connect(skipBtn, &QPushButton::clicked, this, [currentVersion, this] {
             auto& s = AppSettings::instance();
@@ -580,16 +581,16 @@ void WhatsNewDialog::promptFind()
     auto* field = new QLineEdit(m_lastFindText, prompt.bodyWidget());
     field->setObjectName(QStringLiteral("whatsNewFindField"));
     field->setAccessibleName(QStringLiteral("Text to find in the release notes"));
-    field->setPlaceholderText(QStringLiteral("Text to find"));
+    field->setPlaceholderText(QCoreApplication::translate("AetherSDR::WhatsNewDialog", "Text to find"));
     field->setMinimumWidth(280);
     field->selectAll();
     root->addWidget(field);
     auto* buttons = new QHBoxLayout;
     buttons->addStretch(1);
-    auto* cancel = new QPushButton(QStringLiteral("Cancel"), prompt.bodyWidget());
+    auto* cancel = new QPushButton(QCoreApplication::translate("AetherSDR::WhatsNewDialog", "Cancel"), prompt.bodyWidget());
     cancel->setObjectName(QStringLiteral("whatsNewFindCancel"));
     cancel->setAutoDefault(false);
-    auto* find = new QPushButton(QStringLiteral("Find"), prompt.bodyWidget());
+    auto* find = new QPushButton(QCoreApplication::translate("AetherSDR::WhatsNewDialog", "Find"), prompt.bodyWidget());
     find->setObjectName(QStringLiteral("whatsNewFindConfirm"));
     find->setDefault(true);
     connect(cancel, &QPushButton::clicked, &prompt, &QDialog::reject);

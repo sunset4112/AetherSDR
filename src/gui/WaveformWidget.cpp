@@ -24,6 +24,7 @@
 #include <algorithm>
 #include <cmath>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -179,7 +180,7 @@ WaveformWidget::WaveformWidget(Profile profile, QWidget* parent)
         setApi(QRhiWidget::Api::OpenGL);
     }
 #endif
-    setToolTip("Click to pause/resume waveform capture; double-click for WAVE settings");
+    setToolTip(QCoreApplication::translate("AetherSDR::WaveformWidget", "Click to pause/resume waveform capture; double-click for WAVE settings"));
     setObjectName(profile == Profile::Strip ? QStringLiteral("stripWaveformScope")
                                             : QStringLiteral("waveAppletScope"));
     setAccessibleName(profile == Profile::Strip

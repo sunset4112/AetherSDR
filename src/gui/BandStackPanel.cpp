@@ -9,6 +9,7 @@
 #include <QMenu>
 #include <QMap>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -58,10 +59,10 @@ BandStackPanel::BandStackPanel(QWidget* parent)
         "padding: 0px; margin: 0px; }"
         "QPushButton:hover { background: #203040; color: #c8d8e8; }";
 
-    m_clearAllButton = new QPushButton(QString::fromUtf8("\xc3\x97"), this);  // ×
+    m_clearAllButton = new QPushButton(QCoreApplication::translate("AetherSDR::BandStackPanel", "\xc3\x97"), this);  // ×
     m_clearAllButton->setFixedSize(22, 26);
     m_clearAllButton->setStyleSheet(kSmallBtnStyle);
-    m_clearAllButton->setToolTip("Clear all bookmarks");
+    m_clearAllButton->setToolTip(QCoreApplication::translate("AetherSDR::BandStackPanel", "Clear all bookmarks"));
     connect(m_clearAllButton, &QPushButton::clicked,
             this, &BandStackPanel::clearAllRequested);
     bottomRow->addWidget(m_clearAllButton);
@@ -72,26 +73,25 @@ BandStackPanel::BandStackPanel(QWidget* parent)
         "border-radius: 3px; color: {{color.text.secondary}}; font-size: 16px; font-weight: bold; "
         "padding: 0px; margin: 0px; }"
         "QPushButton:hover { background: {{color.background.1}}; color: {{color.text.primary}}; }");
-    m_addButton->setToolTip("Save current frequency as a bookmark");
+    m_addButton->setToolTip(QCoreApplication::translate("AetherSDR::BandStackPanel", "Save current frequency as a bookmark"));
     connect(m_addButton, &QPushButton::clicked, this, &BandStackPanel::addRequested);
     bottomRow->addWidget(m_addButton);
 
-    m_settingsButton = new QPushButton(QString::fromUtf8("\xe2\x9a\x99"), this);  // gear
+    m_settingsButton = new QPushButton(QCoreApplication::translate("AetherSDR::BandStackPanel", "\xe2\x9a\x99"), this);  // gear
     m_settingsButton->setFixedSize(22, 26);
     m_settingsButton->setStyleSheet(kSmallBtnStyle);
     m_settingsButton->setToolTip(
-        "Band stack options.\n"
-        "Pair Auto-save (dwell) with Auto-expiry for a self-pruning rolling history.");
+        QCoreApplication::translate("AetherSDR::BandStackPanel", "Band stack options.\n" "Pair Auto-save (dwell) with Auto-expiry for a self-pruning rolling history."));
     connect(m_settingsButton, &QPushButton::clicked, this, [this]() {
         QMenu menu;
         menu.setStyleSheet(kMenuStyle);
 
-        auto* groupAction = menu.addAction("Group by band");
+        auto* groupAction = menu.addAction(QCoreApplication::translate("AetherSDR::BandStackPanel", "Group by band"));
         groupAction->setCheckable(true);
         groupAction->setChecked(m_grouped);
 
         menu.addSeparator();
-        auto* expiryLabel = menu.addAction("Auto-expiry:");
+        auto* expiryLabel = menu.addAction(QCoreApplication::translate("AetherSDR::BandStackPanel", "Auto-expiry:"));
         expiryLabel->setEnabled(false);
 
         const int expiryOpts[] = {0, 5, 15, 30, 60};
@@ -104,7 +104,7 @@ BandStackPanel::BandStackPanel(QWidget* parent)
         }
 
         menu.addSeparator();
-        auto* dwellLabel = menu.addAction("Auto-save dwell:");
+        auto* dwellLabel = menu.addAction(QCoreApplication::translate("AetherSDR::BandStackPanel", "Auto-save dwell:"));
         dwellLabel->setEnabled(false);
 
         const int dwellOpts[] = {0, 10, 30, 60};
@@ -200,7 +200,7 @@ QLabel* BandStackPanel::createBandHeader(const QString& bandName,
             QMenu menu;
             menu.setStyleSheet(kMenuStyle);
             auto* clearAction = menu.addAction(
-                QString("Clear %1").arg(bandName));
+                QCoreApplication::translate("AetherSDR::BandStackPanel", "Clear %1").arg(bandName));
             if (menu.exec(label->mapToGlobal(QPoint(label->width(), 0)))
                     == clearAction) {
                 emit clearBandRequested(lowMhz, highMhz);
@@ -265,7 +265,7 @@ void BandStackPanel::rebuildLayout()
                 [this, btn, sIdx]() {
             QMenu menu;
             menu.setStyleSheet(kMenuStyle);
-            auto* removeAction = menu.addAction("Remove");
+            auto* removeAction = menu.addAction(QCoreApplication::translate("AetherSDR::BandStackPanel", "Remove"));
             if (menu.exec(btn->mapToGlobal(QPoint(btn->width(), 0)))
                     == removeAction) {
                 emit removeRequested(sIdx);

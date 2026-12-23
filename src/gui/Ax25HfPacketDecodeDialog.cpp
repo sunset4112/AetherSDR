@@ -99,6 +99,7 @@
 #include <algorithm>
 #include <cmath>
 #include <functional>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -912,11 +913,8 @@ private:
     void updateToolTip()
     {
         setToolTip(m_debugEnabled
-            ? QStringLiteral("Packet activity debug is on: raw decode log, AX.25 TX "
-                             "row and diagnostics are shown. Click to turn it off.")
-            : QStringLiteral("Each green heartbeat is a decoded packet; amber bumps "
-                             "are frames that failed the FCS. Click to show the raw "
-                             "decode log, AX.25 TX row and diagnostics."));
+            ? QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Packet activity debug is on: raw decode log, AX.25 TX " "row and diagnostics are shown. Click to turn it off.")
+            : QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Each green heartbeat is a decoded packet; amber bumps " "are frames that failed the FCS. Click to show the raw " "decode log, AX.25 TX row and diagnostics."));
     }
 
     struct PendingSample {
@@ -1095,8 +1093,8 @@ Ax25HfPacketDecodeDialog::Ax25HfPacketDecodeDialog(AudioEngine* audio,
     baudLayout->addWidget(sectionLabel(QStringLiteral("BAUD RATE"), baudCell));
     auto* baudButtons = new QHBoxLayout;
     baudButtons->setSpacing(34);
-    m_hf300Profile = new QRadioButton(QStringLiteral("300 baud"), baudCell);
-    m_vhf1200Profile = new QRadioButton(QStringLiteral("1200 baud"), baudCell);
+    m_hf300Profile = new QRadioButton(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "300 baud"), baudCell);
+    m_vhf1200Profile = new QRadioButton(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "1200 baud"), baudCell);
     baudButtons->addWidget(m_hf300Profile);
     baudButtons->addWidget(m_vhf1200Profile);
     baudButtons->addStretch(1);
@@ -1110,11 +1108,10 @@ Ax25HfPacketDecodeDialog::Ax25HfPacketDecodeDialog(AudioEngine* audio,
     modemLayout->addWidget(sectionLabel(QStringLiteral("MODEM"), modemCell));
     auto* modemChecks = new QHBoxLayout;
     modemChecks->setSpacing(20);
-    m_enableDecode = new QCheckBox(QStringLiteral("Enable Modem"), modemCell);
+    m_enableDecode = new QCheckBox(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Enable Modem"), modemCell);
     modemChecks->addWidget(m_enableDecode);
-    m_modemAutostart = new QCheckBox(QStringLiteral("Autostart at launch"), modemCell);
-    m_modemAutostart->setToolTip(QStringLiteral(
-        "Enable the modem automatically when AetherSDR starts."));
+    m_modemAutostart = new QCheckBox(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Autostart at launch"), modemCell);
+    m_modemAutostart->setToolTip(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Enable the modem automatically when AetherSDR starts."));
     m_modemAutostart->setChecked(AprsSettings::modemAutostart());
     modemChecks->addWidget(m_modemAutostart);
     modemChecks->addStretch(1);
@@ -1122,11 +1119,11 @@ Ax25HfPacketDecodeDialog::Ax25HfPacketDecodeDialog(AudioEngine* audio,
     controls->addWidget(modemCell, 2);
     controls->addStretch(2);
 
-    m_captureButton = new QPushButton(QStringLiteral("Capture 3m"), controlsFrame);
+    m_captureButton = new QPushButton(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Capture 3m"), controlsFrame);
     m_captureButton->setMinimumHeight(42);
     controls->addWidget(m_captureButton);
 
-    m_clearButton = new QPushButton(QStringLiteral("Clear Log"), controlsFrame);
+    m_clearButton = new QPushButton(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Clear Log"), controlsFrame);
     m_clearButton->setMinimumHeight(42);
     controls->addWidget(m_clearButton);
     ax25PageLayout->addWidget(controlsFrame);
@@ -1139,9 +1136,9 @@ Ax25HfPacketDecodeDialog::Ax25HfPacketDecodeDialog(AudioEngine* audio,
     auto* txLabel = sectionLabel(QStringLiteral("TRANSMIT AX.25 UI FRAME"), txFrame);
     txLayout->addWidget(txLabel);
     m_txText = new QLineEdit(txFrame);
-    m_txText->setPlaceholderText(QStringLiteral("hello world  or  N0CALL-1>APRS,WIDE1-1:hello world"));
+    m_txText->setPlaceholderText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "hello world  or  N0CALL-1>APRS,WIDE1-1:hello world"));
     txLayout->addWidget(m_txText, 1);
-    m_txButton = new QPushButton(QStringLiteral("Transmit"), txFrame);
+    m_txButton = new QPushButton(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Transmit"), txFrame);
     markTxKeying(m_txButton);   // transmits an AX.25 packet → keys TX (#3646)
     registerTxKeyingAction(m_txButton, [this](const std::shared_ptr<TxController>& controller,
             const QString& action, const QString&) -> TxKeyingAction::Prepared {
@@ -1198,7 +1195,7 @@ Ax25HfPacketDecodeDialog::Ax25HfPacketDecodeDialog(AudioEngine* audio,
     m_log->setReadOnly(true);
     m_log->document()->setMaximumBlockCount(2000);
     m_log->setLineWrapMode(QTextEdit::NoWrap);
-    m_log->setPlaceholderText(QStringLiteral("Decoded AX.25 UI frames will appear here."));
+    m_log->setPlaceholderText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Decoded AX.25 UI frames will appear here."));
     logLayout->addWidget(m_log);
     root->addWidget(logFrame, 1);
 
@@ -2439,7 +2436,7 @@ void Ax25HfPacketDecodeDialog::startAudioCapture()
     if (m_packetActivity)
         m_packetActivity->reset();
     if (m_captureButton)
-        m_captureButton->setText(QStringLiteral("Cancel Capture"));
+        m_captureButton->setText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Cancel Capture"));
     appendSystemLine(QStringLiteral("Decoder state reset for RX audio capture."));
     if (!guard) { return; }
     appendSystemLine(QStringLiteral(
@@ -2463,7 +2460,7 @@ void Ax25HfPacketDecodeDialog::finishAudioCapture(bool save)
     m_captureTxSequence = 0;
     m_captureActive = false;
     if (m_captureButton)
-        m_captureButton->setText(QStringLiteral("Capture 3m"));
+        m_captureButton->setText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Capture 3m"));
 
     if (!save) {
         appendSystemLine(QStringLiteral(
@@ -3530,8 +3527,7 @@ void Ax25HfPacketDecodeDialog::refreshStatus()
                 .arg(m_attachedSlice->squelchLevel())
             : QStringLiteral("-");
         m_modemStatusValue->setText(status);
-        m_modemStatusValue->setToolTip(QStringLiteral(
-            "%1\nSlice: %2\nSquelch: %3\nFrames: %4\nLast decode: %5\nDecode lanes: %6\nHDLC starts: %7\nHDLC candidates: %8\nAX.25-like candidates: %9\nAccepted: %10\nRejected: %11\nToo short: %12\nBad FCS: %13\nMalformed: %14\nLast reject: %15\nState: %16, bits: %17, ones: %18%\nReceive gate: %19, rms %20 dBFS, floor %21 dBFS, resets %22")
+        m_modemStatusValue->setToolTip(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "%1\nSlice: %2\nSquelch: %3\nFrames: %4\nLast decode: %5\nDecode lanes: %6\nHDLC starts: %7\nHDLC candidates: %8\nAX.25-like candidates: %9\nAccepted: %10\nRejected: %11\nToo short: %12\nBad FCS: %13\nMalformed: %14\nLast reject: %15\nState: %16, bits: %17, ones: %18%\nReceive gate: %19, rms %20 dBFS, floor %21 dBFS, resets %22")
             .arg(ax25DemodDescription(m_shimConfig))
             .arg(m_attachedSliceId >= 0 ? QString::number(m_attachedSliceId) : QStringLiteral("-"))
             .arg(squelchText)
@@ -3570,10 +3566,10 @@ void Ax25HfPacketDecodeDialog::refreshStatus()
     }
     if (m_gainStageValue)
         m_gainStageValue->setText(haveAudio
-            ? QStringLiteral("RMS %1 dBFS / pk %2")
+            ? QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "RMS %1 dBFS / pk %2")
                 .arg(m_lastDiagnostics.rmsDbfs, 0, 'f', 1)
                 .arg(m_lastDiagnostics.peakDbfs, 0, 'f', 1)
-            : QStringLiteral("No audio yet"));
+            : QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "No audio yet"));
     refreshTransmitControls();
 }
 
@@ -3587,17 +3583,17 @@ void Ax25HfPacketDecodeDialog::refreshTransmitControls()
     const bool ready = hasText && !m_txActive && !m_txPendingStream;
     m_txButton->setEnabled(ready);
     if (m_txActive) {
-        m_txButton->setText(QStringLiteral("Transmitting..."));
+        m_txButton->setText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Transmitting..."));
     } else if (m_txPendingStream) {
-        m_txButton->setText(QStringLiteral("Preparing..."));
+        m_txButton->setText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Preparing..."));
     } else {
-        m_txButton->setText(QStringLiteral("Transmit"));
+        m_txButton->setText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Transmit"));
     }
 
     if (m_txText) {
         m_txText->setEnabled(!m_txActive && !m_txPendingStream);
         m_txText->setToolTip(
-            QStringLiteral("Transmit a %1 AX.25 UI frame. Raw text uses %2>APRS; full SRC>DST,path:payload syntax is also accepted.")
+            QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Transmit a %1 AX.25 UI frame. Raw text uses %2>APRS; full SRC>DST,path:payload syntax is also accepted.")
                 .arg(ax25ModemProfileName(m_shimConfig.profile), defaultTransmitSource()));
     }
 }
@@ -3615,8 +3611,8 @@ void Ax25HfPacketDecodeDialog::setDiagnosticsDebugEnabled(bool enabled, bool per
         m_packetActivity->setDebugEnabled(enabled);
     if (m_packetActivityTitle) {
         m_packetActivityTitle->setText(enabled
-            ? QStringLiteral("PACKET ACTIVITY DEBUG")
-            : QStringLiteral("PACKET ACTIVITY"));
+            ? QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "PACKET ACTIVITY DEBUG")
+            : QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "PACKET ACTIVITY"));
     }
     // The raw decode log, raw AX.25 TX row, and the capture/clear-log
     // buttons on the APRS tab are all diagnostics chrome — they follow the
@@ -3833,9 +3829,9 @@ QWidget* Ax25HfPacketDecodeDialog::buildKissTncPage()
     serverLayout->setContentsMargins(0, 0, 20, 0);
     serverLayout->setSpacing(12);
     serverLayout->addWidget(sectionLabel(QStringLiteral("KISS TNC SERVER"), serverCell));
-    m_tncEnable = new QCheckBox(QStringLiteral("Enable TNC"), serverCell);
+    m_tncEnable = new QCheckBox(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Enable TNC"), serverCell);
     serverLayout->addWidget(m_tncEnable);
-    m_tncStartOnStartup = new QCheckBox(QStringLiteral("Start TNC on Startup"), serverCell);
+    m_tncStartOnStartup = new QCheckBox(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Start TNC on Startup"), serverCell);
     serverLayout->addWidget(m_tncStartOnStartup);
     controls->addWidget(serverCell, 2);
 
@@ -3858,12 +3854,7 @@ QWidget* Ax25HfPacketDecodeDialog::buildKissTncPage()
     layout->addWidget(statusFrame);
 
     auto* help = new QLabel(
-        QStringLiteral("Point a KISS-over-TCP client (Xastir, YAAC, APRSdroid, UISS, Dire Wolf "
-                       "clients, terminal/packet programs, …) at this host and TCP port. Decoded "
-                       "frames are pushed to every connected client; frames a client sends are "
-                       "keyed onto the air using the baud profile selected on the AX.25 tab. "
-                       "The modem must be enabled with a slice attached for the TNC to carry "
-                       "traffic — enabling the TNC turns the modem on for you."),
+        QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Point a KISS-over-TCP client (Xastir, YAAC, APRSdroid, UISS, Dire Wolf " "clients, terminal/packet programs, …) at this host and TCP port. Decoded " "frames are pushed to every connected client; frames a client sends are " "keyed onto the air using the baud profile selected on the AX.25 tab. " "The modem must be enabled with a slice attached for the TNC to carry " "traffic — enabling the TNC turns the modem on for you."),
         page);
     help->setObjectName(QStringLiteral("StatusValue"));
     help->setWordWrap(true);
@@ -4172,13 +4163,13 @@ void Ax25HfPacketDecodeDialog::refreshTncStatus()
         return;
     const bool listening = m_kissServer && m_kissServer->isListening();
     if (listening) {
-        m_tncStatusValue->setText(QStringLiteral("Listening on %1  |  %2 client(s)  |  RX %3  TX %4")
+        m_tncStatusValue->setText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Listening on %1  |  %2 client(s)  |  RX %3  TX %4")
             .arg(m_kissServer->port())
             .arg(m_kissServer->clientCount())
             .arg(m_kissRxCount)
             .arg(m_kissTxCount));
     } else {
-        m_tncStatusValue->setText(QStringLiteral("Stopped"));
+        m_tncStatusValue->setText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Stopped"));
     }
     if (m_tncStatusDot) {
         m_tncStatusDot->setFixedSize(12, 12);
@@ -4227,7 +4218,7 @@ QWidget* Ax25HfPacketDecodeDialog::buildTerminalPage()
 
     auto* myCallTag = sectionLabel(QStringLiteral("MYCALL"), header);
     headerRow->addWidget(myCallTag);
-    m_terminalMyCallValue = new QLabel(QStringLiteral("(unset)"), header);
+    m_terminalMyCallValue = new QLabel(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "(unset)"), header);
     m_terminalMyCallValue->setObjectName(QStringLiteral("TerminalMyCallValue"));
     headerRow->addWidget(m_terminalMyCallValue);
 
@@ -4235,7 +4226,7 @@ QWidget* Ax25HfPacketDecodeDialog::buildTerminalPage()
     ThemeManager::instance().applyStyleSheet(sep, QStringLiteral("color: {{color.canon.line}};"));
     headerRow->addWidget(sep);
 
-    m_terminalConnValue = new QLabel(QStringLiteral("DISCONNECTED"), header);
+    m_terminalConnValue = new QLabel(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "DISCONNECTED"), header);
     m_terminalConnValue->setObjectName(QStringLiteral("TerminalConnValue"));
     headerRow->addWidget(m_terminalConnValue);
 
@@ -4245,24 +4236,24 @@ QWidget* Ax25HfPacketDecodeDialog::buildTerminalPage()
     m_terminalTelemetry->setObjectName(QStringLiteral("TerminalTelemetry"));
     headerRow->addWidget(m_terminalTelemetry);
 
-    m_terminalLogPill = new QPushButton(QStringLiteral("LOG OFF"), header);
+    m_terminalLogPill = new QPushButton(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "LOG OFF"), header);
     m_terminalLogPill->setObjectName(QStringLiteral("TerminalPill"));
     m_terminalLogPill->setCheckable(true);
     m_terminalLogPill->setFocusPolicy(Qt::TabFocus);
     m_terminalLogPill->setAccessibleName(QStringLiteral("Session transcript logging"));
     m_terminalLogPill->setAccessibleDescription(
         QStringLiteral("Toggle writing the terminal transcript to a timestamped log file."));
-    m_terminalLogPill->setToolTip(QStringLiteral("Toggle session logging (LOG ON/OFF)"));
+    m_terminalLogPill->setToolTip(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Toggle session logging (LOG ON/OFF)"));
     headerRow->addWidget(m_terminalLogPill);
 
-    m_terminalMonPill = new QPushButton(QStringLiteral("MON OFF"), header);
+    m_terminalMonPill = new QPushButton(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "MON OFF"), header);
     m_terminalMonPill->setObjectName(QStringLiteral("TerminalPill"));
     m_terminalMonPill->setCheckable(true);
     m_terminalMonPill->setFocusPolicy(Qt::TabFocus);
     m_terminalMonPill->setAccessibleName(QStringLiteral("On-air frame monitor"));
     m_terminalMonPill->setAccessibleDescription(
         QStringLiteral("Toggle displaying decoded on-air AX.25 frames while in command mode."));
-    m_terminalMonPill->setToolTip(QStringLiteral("Toggle on-air packet monitor (MON ON/OFF)"));
+    m_terminalMonPill->setToolTip(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Toggle on-air packet monitor (MON ON/OFF)"));
     headerRow->addWidget(m_terminalMonPill);
 
     m_terminalHelpPill = new QPushButton(QStringLiteral("?"), header);
@@ -4271,7 +4262,7 @@ QWidget* Ax25HfPacketDecodeDialog::buildTerminalPage()
     m_terminalHelpPill->setAccessibleName(QStringLiteral("TNC command help"));
     m_terminalHelpPill->setAccessibleDescription(
         QStringLiteral("Print available TNC commands in the terminal."));
-    m_terminalHelpPill->setToolTip(QStringLiteral("Print TNC command reference (HELP)"));
+    m_terminalHelpPill->setToolTip(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Print TNC command reference (HELP)"));
     headerRow->addWidget(m_terminalHelpPill);
 
     cardLayout->addWidget(header);
@@ -4293,13 +4284,13 @@ QWidget* Ax25HfPacketDecodeDialog::buildTerminalPage()
     footerRow->setContentsMargins(12, 4, 12, 4);
     footerRow->setSpacing(12);
 
-    m_terminalFocusHint = new QLabel(QStringLiteral("Click terminal to focus"), footer);
+    m_terminalFocusHint = new QLabel(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Click terminal to focus"), footer);
     m_terminalFocusHint->setObjectName(QStringLiteral("TerminalFooterHint"));
     footerRow->addWidget(m_terminalFocusHint);
     footerRow->addStretch(1);
 
     auto* keysHint = new QLabel(
-        QStringLiteral("Tab: complete  \u00b7  \u2191\u2193: history  \u00b7  Ctrl+C: cmd mode  \u00b7  Ctrl+L: clear"),
+        QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Tab: complete  \u00b7  \u2191\u2193: history  \u00b7  Ctrl+C: cmd mode  \u00b7  Ctrl+L: clear"),
         footer);
     keysHint->setObjectName(QStringLiteral("TerminalFooterHint"));
     footerRow->addWidget(keysHint);
@@ -4548,24 +4539,24 @@ void Ax25HfPacketDecodeDialog::refreshTerminalStatus()
 
     if (m_terminalMyCallValue) {
         m_terminalMyCallValue->setText(
-            m_terminal->hasMyCall() ? m_terminal->myCall() : QStringLiteral("(unset)"));
+            m_terminal->hasMyCall() ? m_terminal->myCall() : QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "(unset)"));
     }
 
     if (m_terminalConnValue) {
         if (connected) {
-            m_terminalConnValue->setText(QStringLiteral("CONNECTED %1").arg(m_terminal->peerCall()));
+            m_terminalConnValue->setText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "CONNECTED %1").arg(m_terminal->peerCall()));
             ThemeManager::instance().applyStyleSheet(m_terminalConnValue,
                 QStringLiteral("color: {{color.canon.aqua}}; font-size: 12px; font-weight: 600;"));
         } else if (connecting) {
-            m_terminalConnValue->setText(QStringLiteral("CONNECTING %1...").arg(m_terminal->peerCall()));
+            m_terminalConnValue->setText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "CONNECTING %1...").arg(m_terminal->peerCall()));
             ThemeManager::instance().applyStyleSheet(m_terminalConnValue,
                 QStringLiteral("color: {{color.accent.warning}}; font-size: 12px; font-weight: 600;"));
         } else if (m_terminal->isConokEnabled()) {
-            m_terminalConnValue->setText(QStringLiteral("LISTENING (CONOK)"));
+            m_terminalConnValue->setText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "LISTENING (CONOK)"));
             ThemeManager::instance().applyStyleSheet(m_terminalConnValue,
                 QStringLiteral("color: {{color.accent.success}}; font-size: 12px; font-weight: 600;"));
         } else {
-            m_terminalConnValue->setText(QStringLiteral("DISCONNECTED"));
+            m_terminalConnValue->setText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "DISCONNECTED"));
             ThemeManager::instance().applyStyleSheet(m_terminalConnValue,
                 QStringLiteral("color: {{color.canon.muted}}; font-size: 12px; font-weight: 600;"));
         }
@@ -4579,29 +4570,29 @@ void Ax25HfPacketDecodeDialog::refreshTerminalStatus()
         const bool logOn = m_terminal->isLogging();
         const QSignalBlocker b(m_terminalLogPill);
         m_terminalLogPill->setChecked(logOn);
-        m_terminalLogPill->setText(logOn ? QStringLiteral("LOG ON") : QStringLiteral("LOG OFF"));
+        m_terminalLogPill->setText(logOn ? QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "LOG ON") : QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "LOG OFF"));
     }
 
     if (m_terminalMonPill) {
         const bool monOn = m_terminal->isMonitorEnabled();
         const QSignalBlocker b(m_terminalMonPill);
         m_terminalMonPill->setChecked(monOn);
-        m_terminalMonPill->setText(monOn ? QStringLiteral("MON ON") : QStringLiteral("MON OFF"));
+        m_terminalMonPill->setText(monOn ? QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "MON ON") : QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "MON OFF"));
     }
 
     if (m_terminalFocusHint) {
         const bool focused = m_terminalWidget && m_terminalWidget->hasFocus();
         if (!focused) {
-            m_terminalFocusHint->setText(QStringLiteral("Click terminal to focus"));
+            m_terminalFocusHint->setText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Click terminal to focus"));
         } else if (converse) {
             const QString cs = m_terminal->charset() == AnsiTerminalBuffer::Charset::Utf8
                 ? QStringLiteral("UTF8")
                 : (m_terminal->charset() == AnsiTerminalBuffer::Charset::Latin1
                        ? QStringLiteral("LATIN1") : QStringLiteral("CP437"));
             m_terminalFocusHint->setText(
-                QStringLiteral("Keyboard focused \u00b7 Converse (80-col %1)").arg(cs));
+                QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Keyboard focused \u00b7 Converse (80-col %1)").arg(cs));
         } else {
-            m_terminalFocusHint->setText(QStringLiteral("Keyboard focused \u00b7 Direct input"));
+            m_terminalFocusHint->setText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Keyboard focused \u00b7 Direct input"));
         }
     }
 
@@ -4828,7 +4819,7 @@ void Ax25HfPacketDecodeDialog::buildAprsUi(QWidget* page, QVBoxLayout* pageLayou
 
     config->addWidget(sectionLabel(QStringLiteral("MY CALLSIGN"), configFrame), 0, 0);
     m_aprsMyCall = new QLineEdit(configFrame);
-    m_aprsMyCall->setPlaceholderText(QStringLiteral("N0CALL-9"));
+    m_aprsMyCall->setPlaceholderText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "N0CALL-9"));
     m_aprsMyCall->setMaximumWidth(140);
     m_aprsMyCall->setText(AprsSettings::myCall());
     config->addWidget(m_aprsMyCall, 1, 0);
@@ -4842,23 +4833,22 @@ void Ax25HfPacketDecodeDialog::buildAprsUi(QWidget* page, QVBoxLayout* pageLayou
     m_aprsPath = new QLineEdit(configFrame);
     m_aprsPath->setMaximumWidth(180);
     m_aprsPath->setText(AprsSettings::path());
-    m_aprsPath->setToolTip(QStringLiteral(
-        "Digipeater path for beacons and messages (comma-separated, e.g. WIDE1-1,WIDE2-1)."));
+    m_aprsPath->setToolTip(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Digipeater path for beacons and messages (comma-separated, e.g. WIDE1-1,WIDE2-1)."));
     config->addWidget(m_aprsPath, 1, 2);
 
     config->addWidget(sectionLabel(QStringLiteral("BEACON"), configFrame), 0, 3, 1, 4);
-    m_aprsBeaconEnable = new QCheckBox(QStringLiteral("Every"), configFrame);
+    m_aprsBeaconEnable = new QCheckBox(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Every"), configFrame);
     config->addWidget(m_aprsBeaconEnable, 1, 3);
     m_aprsBeaconInterval = new QSpinBox(configFrame);
     m_aprsBeaconInterval->setRange(1, 24 * 60);
-    m_aprsBeaconInterval->setSuffix(QStringLiteral(" min"));
+    m_aprsBeaconInterval->setSuffix(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", " min"));
     m_aprsBeaconInterval->setValue(AprsSettings::beaconIntervalMinutes());
     config->addWidget(m_aprsBeaconInterval, 1, 4);
     m_aprsBeaconText = new QLineEdit(configFrame);
-    m_aprsBeaconText->setPlaceholderText(QStringLiteral("Beacon status text"));
+    m_aprsBeaconText->setPlaceholderText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Beacon status text"));
     m_aprsBeaconText->setText(AprsSettings::beaconText());
     config->addWidget(m_aprsBeaconText, 1, 5);
-    m_aprsBeaconNow = new QPushButton(QStringLiteral("Beacon Now"), configFrame);
+    m_aprsBeaconNow = new QPushButton(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Beacon Now"), configFrame);
     markTxKeying(m_aprsBeaconNow);   // transmits an APRS beacon → keys TX (#3646)
     config->addWidget(m_aprsBeaconNow, 1, 6);
     config->setColumnStretch(5, 1);
@@ -4872,10 +4862,10 @@ void Ax25HfPacketDecodeDialog::buildAprsUi(QWidget* page, QVBoxLayout* pageLayou
     posRow->addWidget(m_aprsPositionValue, 1);
     posRow->addWidget(sectionLabel(QStringLiteral("GRID"), configFrame));
     m_aprsManualGrid = new QLineEdit(configFrame);
-    m_aprsManualGrid->setPlaceholderText(QStringLiteral("JN48Qm"));
+    m_aprsManualGrid->setPlaceholderText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "JN48Qm"));
     m_aprsManualGrid->setMaximumWidth(90);
     m_aprsManualGrid->setToolTip(
-        QStringLiteral("Maidenhead grid locator — fills the LAT/LON fields"));
+        QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Maidenhead grid locator — fills the LAT/LON fields"));
     posRow->addWidget(m_aprsManualGrid);
     posRow->addWidget(sectionLabel(QStringLiteral("MANUAL LAT"), configFrame));
     m_aprsManualLat = new QLineEdit(configFrame);
@@ -4914,7 +4904,7 @@ void Ax25HfPacketDecodeDialog::buildAprsUi(QWidget* page, QVBoxLayout* pageLayou
     msgLayout->setSpacing(12);
     msgLayout->addWidget(sectionLabel(QStringLiteral("MESSAGE"), msgFrame));
     m_aprsMsgTo = new QLineEdit(msgFrame);
-    m_aprsMsgTo->setPlaceholderText(QStringLiteral("To (N0CALL-7)"));
+    m_aprsMsgTo->setPlaceholderText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "To (N0CALL-7)"));
     m_aprsMsgTo->setMaximumWidth(150);
     msgLayout->addWidget(m_aprsMsgTo);
 
@@ -4992,8 +4982,7 @@ void Ax25HfPacketDecodeDialog::buildAprsUi(QWidget* page, QVBoxLayout* pageLayou
     m_aprsServiceButton->setObjectName(QStringLiteral("AprsServiceMenuButton"));
     m_aprsServiceButton->setAccessibleName(QStringLiteral("APRS message services"));
     m_aprsServiceButton->setText(QStringLiteral("▾"));
-    m_aprsServiceButton->setToolTip(QStringLiteral(
-        "Address a common APRS service: SMS, email, Winlink, weather, ISS"));
+    m_aprsServiceButton->setToolTip(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Address a common APRS service: SMS, email, Winlink, weather, ISS"));
     m_aprsServiceButton->setMenu(serviceMenu);
     m_aprsServiceButton->setPopupMode(QToolButton::InstantPopup);
     // A human mouse press opens the menu via Qt's built-in InstantPopup path.
@@ -5008,16 +4997,16 @@ void Ax25HfPacketDecodeDialog::buildAprsUi(QWidget* page, QVBoxLayout* pageLayou
 
     m_aprsMsgText = new QLineEdit(msgFrame);
     m_aprsMsgText->setPlaceholderText(
-        QStringLiteral("Message text (sent with ack request, retries until acked)"));
+        QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Message text (sent with ack request, retries until acked)"));
     msgLayout->addWidget(m_aprsMsgText, 1);
-    m_aprsMsgSend = new QPushButton(QStringLiteral("Send APRS Msg"), msgFrame);
+    m_aprsMsgSend = new QPushButton(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Send APRS Msg"), msgFrame);
     markTxKeying(m_aprsMsgSend);   // transmits an APRS message → keys TX (#3646)
     m_aprsMsgSend->setMinimumHeight(42);
     msgLayout->addWidget(m_aprsMsgSend);
     m_aprsEnvelope = new QPushButton(QStringLiteral("✉"), msgFrame);
     m_aprsEnvelope->setObjectName(QStringLiteral("EnvelopeButton"));
     m_aprsEnvelope->setMinimumHeight(42);
-    m_aprsEnvelope->setToolTip(QStringLiteral("View APRS messages"));
+    m_aprsEnvelope->setToolTip(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "View APRS messages"));
     msgLayout->addWidget(m_aprsEnvelope);
     pageLayout->addWidget(msgFrame);
 
@@ -5206,8 +5195,7 @@ void Ax25HfPacketDecodeDialog::refreshAprsPositionLabel()
                  QString::number(lat, 'f', 4),
                  QString::number(lon, 'f', 4)));
     } else {
-        m_aprsPositionValue->setText(QStringLiteral(
-            "none — no GPS lock; enter a manual Lat/Lon to beacon"));
+        m_aprsPositionValue->setText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "none — no GPS lock; enter a manual Lat/Lon to beacon"));
     }
 }
 
@@ -5346,27 +5334,26 @@ void Ax25HfPacketDecodeDialog::handleAprsStationMenu(const QPoint& pos)
             call = callItem->data(Qt::UserRole).toString();
     }
     if (!call.isEmpty()) {
-        menu.addAction(QStringLiteral("Send Message to %1...").arg(call),
+        menu.addAction(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Send Message to %1...").arg(call),
                        this, [this, call] {
             m_aprsMsgTo->setText(call);
             m_aprsMsgText->setFocus();
         });
-        menu.addAction(QStringLiteral("Station Info..."), this, [this, call] {
+        menu.addAction(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Station Info..."), this, [this, call] {
             showAprsStationInfo(call);
         });
-        menu.addAction(QStringLiteral("View on aprs.fi"), this, [call] {
+        menu.addAction(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "View on aprs.fi"), this, [call] {
             QDesktopServices::openUrl(
                 QUrl(QStringLiteral("https://aprs.fi/info/a/%1").arg(call)));
         });
         menu.addSeparator();
     }
     QAction* clearAll =
-        menu.addAction(QStringLiteral("Clear All Stations..."), this, [this] {
+        menu.addAction(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Clear All Stations..."), this, [this] {
         const int count = m_aprsStations->size();
         const auto answer = QMessageBox::question(
-            this, QStringLiteral("Clear APRS Stations"),
-            QStringLiteral("Remove all %1 heard station%2? "
-                           "This also clears the saved roster on disk.")
+            this, QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Clear APRS Stations"),
+            QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Remove all %1 heard station%2? " "This also clears the saved roster on disk.")
                 .arg(count)
                 .arg(count == 1 ? QString() : QStringLiteral("s")));
         if (answer == QMessageBox::Yes)
@@ -5510,8 +5497,8 @@ void Ax25HfPacketDecodeDialog::updateAprsEnvelopeButton()
         ? QStringLiteral("✉ %1").arg(unread)
         : QStringLiteral("✉"));
     m_aprsEnvelope->setToolTip(unread > 0
-        ? QStringLiteral("View APRS messages (%1 unread)").arg(unread)
-        : QStringLiteral("View APRS messages"));
+        ? QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "View APRS messages (%1 unread)").arg(unread)
+        : QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "View APRS messages"));
     m_aprsEnvelope->setProperty("hasUnread", unread > 0);
     m_aprsEnvelope->style()->unpolish(m_aprsEnvelope);
     m_aprsEnvelope->style()->polish(m_aprsEnvelope);
@@ -5535,17 +5522,13 @@ QWidget* Ax25HfPacketDecodeDialog::buildDigiPage()
     grid->setVerticalSpacing(6);
 
     grid->addWidget(sectionLabel(QStringLiteral("FILL-IN"), controlsFrame), 0, 0, 1, 4);
-    m_digiEnable = new QCheckBox(QStringLiteral("Enable WIDE1-1 fill-in"), controlsFrame);
+    m_digiEnable = new QCheckBox(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Enable WIDE1-1 fill-in"), controlsFrame);
     markTxKeying(m_digiEnable);
-    m_digiEnable->setToolTip(QStringLiteral(
-        "Repeat the first unused hop when it is WIDE1-1 (home fill-in). "
-        "Does not answer WIDE2-n — that is a wide-area digi's job."));
+    m_digiEnable->setToolTip(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Repeat the first unused hop when it is WIDE1-1 (home fill-in). " "Does not answer WIDE2-n — that is a wide-area digi's job."));
     m_digiAlsoMyCall = new QCheckBox(QStringLiteral("MYCALL"), controlsFrame);
-    m_digiAlsoMyCall->setToolTip(QStringLiteral(
-        "Also digipeat packets that list this station's call as the next unused hop."));
+    m_digiAlsoMyCall->setToolTip(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Also digipeat packets that list this station's call as the next unused hop."));
     m_digiAlsoRelay = new QCheckBox(QStringLiteral("RELAY"), controlsFrame);
-    m_digiAlsoRelay->setToolTip(QStringLiteral(
-        "Answer the obsolete RELAY alias used by old TNCs."));
+    m_digiAlsoRelay->setToolTip(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Answer the obsolete RELAY alias used by old TNCs."));
     auto* fillRow = new QHBoxLayout;
     fillRow->setSpacing(12);
     fillRow->addWidget(m_digiEnable);
@@ -5555,12 +5538,10 @@ QWidget* Ax25HfPacketDecodeDialog::buildDigiPage()
     grid->addLayout(fillRow, 1, 0, 1, 4);
 
     grid->addWidget(sectionLabel(QStringLiteral("AIR RATE"), controlsFrame), 0, 4, 1, 2);
-    m_digiHf300 = new QRadioButton(QStringLiteral("300 baud"), controlsFrame);
-    m_digiVhf1200 = new QRadioButton(QStringLiteral("1200 baud"), controlsFrame);
-    m_digiHf300->setToolTip(QStringLiteral(
-        "Same modem as the APRS tab: 300 baud HF AFSK. One air interface."));
-    m_digiVhf1200->setToolTip(QStringLiteral(
-        "Same modem as the APRS tab: 1200 baud VHF AFSK. One air interface."));
+    m_digiHf300 = new QRadioButton(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "300 baud"), controlsFrame);
+    m_digiVhf1200 = new QRadioButton(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "1200 baud"), controlsFrame);
+    m_digiHf300->setToolTip(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Same modem as the APRS tab: 300 baud HF AFSK. One air interface."));
+    m_digiVhf1200->setToolTip(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Same modem as the APRS tab: 1200 baud VHF AFSK. One air interface."));
     auto* baudGroup = new QButtonGroup(controlsFrame);
     baudGroup->setExclusive(true);
     baudGroup->addButton(m_digiHf300);
@@ -5575,12 +5556,12 @@ QWidget* Ax25HfPacketDecodeDialog::buildDigiPage()
     grid->addWidget(sectionLabel(QStringLiteral("CALL"), controlsFrame), 2, 0);
     m_digiCall = new QLineEdit(controlsFrame);
     m_digiCall->setAccessibleName(QStringLiteral("Digipeater callsign"));
-    m_digiCall->setPlaceholderText(QStringLiteral("KI6BCJ-7"));
+    m_digiCall->setPlaceholderText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "KI6BCJ-7"));
     grid->addWidget(m_digiCall, 3, 0);
     grid->addWidget(sectionLabel(QStringLiteral("ALIAS"), controlsFrame), 2, 1);
     m_digiAlias = new QLineEdit(controlsFrame);
     m_digiAlias->setAccessibleName(QStringLiteral("Digipeater alias"));
-    m_digiAlias->setPlaceholderText(QStringLiteral("WIDE1-1"));
+    m_digiAlias->setPlaceholderText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "WIDE1-1"));
     grid->addWidget(m_digiAlias, 3, 1);
     grid->addWidget(sectionLabel(QStringLiteral("DUPE (s)"), controlsFrame), 2, 2);
     m_digiDupeSecs = new QSpinBox(controlsFrame);
@@ -5592,19 +5573,17 @@ QWidget* Ax25HfPacketDecodeDialog::buildDigiPage()
     grid->addWidget(sectionLabel(QStringLiteral("BEACON"), controlsFrame), 2, 3, 1, 3);
     auto* beaconRow = new QHBoxLayout;
     beaconRow->setSpacing(8);
-    m_digiBeaconEnable = new QCheckBox(QStringLiteral("Enable"), controlsFrame);
+    m_digiBeaconEnable = new QCheckBox(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Enable"), controlsFrame);
     markTxKeying(m_digiBeaconEnable);
-    m_digiBeaconEnable->setToolTip(QStringLiteral(
-        "Timed fill-in beacon. Armed only while WIDE1-1 fill-in is enabled."));
+    m_digiBeaconEnable->setToolTip(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Timed fill-in beacon. Armed only while WIDE1-1 fill-in is enabled."));
     m_digiBeaconInterval = new QSpinBox(controlsFrame);
     m_digiBeaconInterval->setAccessibleName(QStringLiteral("Digipeater beacon interval"));
     m_digiBeaconInterval->setRange(1, 1440);
-    m_digiBeaconInterval->setSuffix(QStringLiteral(" min"));
+    m_digiBeaconInterval->setSuffix(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", " min"));
     m_digiBeaconInterval->setValue(15);
-    m_digiBeaconNow = new QPushButton(QStringLiteral("Now"), controlsFrame);
+    m_digiBeaconNow = new QPushButton(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Now"), controlsFrame);
     markTxKeying(m_digiBeaconNow);
-    m_digiBeaconNow->setToolTip(QStringLiteral(
-        "Send one beacon now. Gated on fill-in being enabled."));
+    m_digiBeaconNow->setToolTip(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Send one beacon now. Gated on fill-in being enabled."));
     beaconRow->addWidget(m_digiBeaconEnable);
     beaconRow->addWidget(m_digiBeaconInterval);
     beaconRow->addWidget(m_digiBeaconNow);
@@ -5619,12 +5598,12 @@ QWidget* Ax25HfPacketDecodeDialog::buildDigiPage()
     grid->addWidget(sectionLabel(QStringLiteral("PATH"), controlsFrame), 4, 1, 1, 2);
     m_digiBeaconPath = new QLineEdit(controlsFrame);
     m_digiBeaconPath->setAccessibleName(QStringLiteral("Digipeater beacon path"));
-    m_digiBeaconPath->setPlaceholderText(QStringLiteral("WIDE2-1 (empty = direct)"));
+    m_digiBeaconPath->setPlaceholderText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "WIDE2-1 (empty = direct)"));
     grid->addWidget(m_digiBeaconPath, 5, 1, 1, 2);
     grid->addWidget(sectionLabel(QStringLiteral("TEXT"), controlsFrame), 4, 3, 1, 3);
     m_digiBeaconText = new QLineEdit(controlsFrame);
     m_digiBeaconText->setAccessibleName(QStringLiteral("Digipeater beacon text"));
-    m_digiBeaconText->setPlaceholderText(QStringLiteral("AetherDigi online (AX.25)"));
+    m_digiBeaconText->setPlaceholderText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "AetherDigi online (AX.25)"));
     grid->addWidget(m_digiBeaconText, 5, 3, 1, 3);
 
     grid->setColumnStretch(0, 1);
@@ -5646,8 +5625,8 @@ QWidget* Ax25HfPacketDecodeDialog::buildDigiPage()
     m_digiWindow->setAccessibleName(QStringLiteral("Digipeater graph window"));
     m_digiWindow->addItem(QStringLiteral("5 min"), 5);
     m_digiWindow->addItem(QStringLiteral("15 min"), 15);
-    m_digiWindow->addItem(QStringLiteral("1 hour"), 60);
-    m_digiWindow->addItem(QStringLiteral("6 hours"), 360);
+    m_digiWindow->addItem(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "1 hour"), 60);
+    m_digiWindow->addItem(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "6 hours"), 360);
     m_digiWindow->setCurrentIndex(1);
     graphHeader->addWidget(m_digiWindow);
     graphLayout->addLayout(graphHeader);
@@ -5684,7 +5663,7 @@ QWidget* Ax25HfPacketDecodeDialog::buildDigiPage()
     m_digiLog->setReadOnly(true);
     m_digiLog->setMaximumBlockCount(500);
     m_digiLog->setPlaceholderText(
-        QStringLiteral("Heard APRS UI frames and fill-in repeats appear here."));
+        QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Heard APRS UI frames and fill-in repeats appear here."));
     QFont mono = m_digiLog->font();
     mono.setFamily(QStringLiteral("JetBrains Mono"));
     if (mono.family() != QLatin1String("JetBrains Mono"))
@@ -5917,8 +5896,7 @@ void Ax25HfPacketDecodeDialog::refreshDigiStatus()
         state = QStringLiteral("TX pending");
     }
     m_digiStatusValue->setText(
-        QStringLiteral("Fill-in %1  ·  heard %2  repeated %3 (%4%)  skipped %5  "
-                       "unique %6  last fill-in %7  ·  %8  alias %9")
+        QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Fill-in %1  ·  heard %2  repeated %3 (%4%)  skipped %5  " "unique %6  last fill-in %7  ·  %8  alias %9")
             .arg(state,
                  QString::number(s.heard),
                  QString::number(s.repeated),
@@ -5948,9 +5926,9 @@ QWidget* Ax25HfPacketDecodeDialog::buildMailboxPage()
     mboxLayout->setContentsMargins(0, 0, 20, 0);
     mboxLayout->setSpacing(12);
     mboxLayout->addWidget(sectionLabel(QStringLiteral("MAILBOX (PMS)"), mboxCell));
-    m_pmsEnable = new QCheckBox(QStringLiteral("Enable Mailbox (PMS)"), mboxCell);
+    m_pmsEnable = new QCheckBox(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Enable Mailbox (PMS)"), mboxCell);
     mboxLayout->addWidget(m_pmsEnable);
-    m_pmsBeaconEnable = new QCheckBox(QStringLiteral("Send hourly beacon"), mboxCell);
+    m_pmsBeaconEnable = new QCheckBox(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Send hourly beacon"), mboxCell);
     mboxLayout->addWidget(m_pmsBeaconEnable);
     controls->addWidget(mboxCell, 1);
 
@@ -5960,18 +5938,14 @@ QWidget* Ax25HfPacketDecodeDialog::buildMailboxPage()
     callLayout->setSpacing(12);
     callLayout->addWidget(sectionLabel(QStringLiteral("LISTEN CALLSIGN"), callCell));
     m_pmsListenCall = new QLineEdit(callCell);
-    m_pmsListenCall->setPlaceholderText(QStringLiteral("e.g. KI6BCJ-10"));
-    m_pmsListenCall->setToolTip(QStringLiteral(
-        "Full callsign-SSID the mailbox answers on. AX.25 limits a callsign to "
-        "6 characters plus an optional -SSID (0-15)."));
+    m_pmsListenCall->setPlaceholderText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "e.g. KI6BCJ-10"));
+    m_pmsListenCall->setToolTip(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Full callsign-SSID the mailbox answers on. AX.25 limits a callsign to " "6 characters plus an optional -SSID (0-15)."));
     m_pmsListenCall->setMaximumWidth(220);
     callLayout->addWidget(m_pmsListenCall);
     callLayout->addWidget(sectionLabel(QStringLiteral("VANITY ALIAS (OPTIONAL)"), callCell));
     m_pmsAliasCall = new QLineEdit(callCell);
-    m_pmsAliasCall->setPlaceholderText(QStringLiteral("e.g. AETBBS (max 6 chars)"));
-    m_pmsAliasCall->setToolTip(QStringLiteral(
-        "Optional second callsign the mailbox also answers on. AX.25 limits a "
-        "callsign to 6 characters plus an optional -SSID."));
+    m_pmsAliasCall->setPlaceholderText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "e.g. AETBBS (max 6 chars)"));
+    m_pmsAliasCall->setToolTip(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Optional second callsign the mailbox also answers on. AX.25 limits a " "callsign to 6 characters plus an optional -SSID."));
     m_pmsAliasCall->setMaximumWidth(220);
     callLayout->addWidget(m_pmsAliasCall);
     controls->addWidget(callCell, 1);
@@ -5985,12 +5959,12 @@ QWidget* Ax25HfPacketDecodeDialog::buildMailboxPage()
     welcomeLayout->addWidget(sectionLabel(QStringLiteral("WELCOME / PTEXT"), welcomeFrame));
     m_pmsWelcome = new QLineEdit(welcomeFrame);
     m_pmsWelcome->setPlaceholderText(
-        QStringLiteral("Shown to callers after they connect (optional)."));
+        QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Shown to callers after they connect (optional)."));
     welcomeLayout->addWidget(m_pmsWelcome);
     welcomeLayout->addWidget(sectionLabel(QStringLiteral("BEACON TEXT"), welcomeFrame));
     m_pmsBeaconText = new QLineEdit(welcomeFrame);
     m_pmsBeaconText->setPlaceholderText(
-        QStringLiteral("Hourly AX.25 beacon announcing the mailbox is online."));
+        QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "Hourly AX.25 beacon announcing the mailbox is online."));
     welcomeLayout->addWidget(m_pmsBeaconText);
     layout->addWidget(welcomeFrame);
 
@@ -6155,7 +6129,7 @@ void Ax25HfPacketDecodeDialog::refreshPmsStatus()
     if (m_pmsCallersValue) {
         const QStringList callers = m_pms->lastCallers(5);
         m_pmsCallersValue->setText(callers.isEmpty()
-            ? QStringLiteral("(no callers yet)")
+            ? QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "(no callers yet)")
             : callers.join(QStringLiteral("\n")));
     }
 
@@ -6171,8 +6145,7 @@ void Ax25HfPacketDecodeDialog::refreshPmsStatus()
             }
             return QStringLiteral("%1 %2").arg(value, 0, 'f', 1).arg(QLatin1String(units[unit]));
         };
-        m_pmsStatsValue->setText(QStringLiteral(
-            "%1 message(s)  |  %2 caller(s) logged  |  %3 station(s) heard  |  %4 free")
+        m_pmsStatsValue->setText(QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "%1 message(s)  |  %2 caller(s) logged  |  %3 station(s) heard  |  %4 free")
             .arg(m_pms->messageCount())
             .arg(m_pms->callerCount())
             .arg(m_pms->heardSummary(100000).size())

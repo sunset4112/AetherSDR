@@ -5,6 +5,7 @@
 #include "core/MqttAntennaAlias.h"
 #include "core/MqttClient.h"
 
+#include <QCoreApplication>
 #include <QAccessible>
 #include <QGridLayout>
 #include <QHBoxLayout>
@@ -57,7 +58,7 @@ void MqttApplet::buildUI()
     headerRow->addWidget(header);
     headerRow->addStretch();
 
-    auto* settingsBtn = new QPushButton("Settings...");
+    auto* settingsBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MqttApplet", "Settings..."));
     settingsBtn->setFixedHeight(18);
     AetherSDR::ThemeManager::instance().applyStyleSheet(settingsBtn, "QPushButton { background: transparent; color: {{color.text.secondary}}; "
         "border: none; font-size: 9px; padding: 0 4px; }"
@@ -67,19 +68,19 @@ void MqttApplet::buildUI()
 
     connect(settingsBtn, &QPushButton::clicked, this, &MqttApplet::settingsRequested);
 
-    auto* note = new QLabel("Antenna alias topics are subscribed automatically.");
+    auto* note = new QLabel(QCoreApplication::translate("AetherSDR::MqttApplet", "Antenna alias topics are subscribed automatically."));
     note->setWordWrap(true);
     AetherSDR::ThemeManager::instance().applyStyleSheet(note, "QLabel { color: {{color.text.secondary}}; font-size: 10px; background: transparent; }");
     vbox->addWidget(note);
 
     auto* ctrlRow = new QHBoxLayout;
     ctrlRow->setSpacing(4);
-    m_enableBtn = new QPushButton("Off");
+    m_enableBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MqttApplet", "Off"));
     m_enableBtn->setFixedWidth(36);
     m_enableBtn->setStyleSheet(kBtnOff);
     ctrlRow->addWidget(m_enableBtn);
 
-    m_statusLabel = new QLabel("Disconnected");
+    m_statusLabel = new QLabel(QCoreApplication::translate("AetherSDR::MqttApplet", "Disconnected"));
     m_statusLabel->setObjectName(QStringLiteral("mqttConnectionStatus"));
     // Broker error text is unbounded, and an unwrapped QLabel's minimum width
     // is its full single line — which would propagate out and become the whole
@@ -97,7 +98,7 @@ void MqttApplet::buildUI()
     m_plaintextWarning->hide();
     vbox->addWidget(m_plaintextWarning);
 
-    auto* pubLbl = new QLabel("Publish");
+    auto* pubLbl = new QLabel(QCoreApplication::translate("AetherSDR::MqttApplet", "Publish"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(pubLbl, "QLabel { color: {{color.text.secondary}}; font-size: 10px; font-weight: bold; }");
     vbox->addWidget(pubLbl);
 
@@ -116,7 +117,7 @@ void MqttApplet::buildUI()
     vbox->addWidget(m_messageLog);
 
     connect(m_enableBtn, &QPushButton::clicked, this, [this] {
-        const bool wasOn = m_enableBtn->text() == QLatin1String("On");
+        const bool wasOn = m_enableBtn->text() == QCoreApplication::translate("AetherSDR::MqttApplet", "On");
         if (wasOn) {
             saveMqttConnectionEnabled(false);
             m_restoreConnectPending = false;
@@ -145,7 +146,7 @@ void MqttApplet::showEnabled(bool on)
     if (!m_enableBtn) {
         return;
     }
-    m_enableBtn->setText(on ? QStringLiteral("On") : QStringLiteral("Off"));
+    m_enableBtn->setText(on ? QCoreApplication::translate("AetherSDR::MqttApplet", "On") : QCoreApplication::translate("AetherSDR::MqttApplet", "Off"));
     m_enableBtn->setStyleSheet(on ? kBtnOn : kBtnOff);
 }
 

@@ -22,6 +22,7 @@
 #include <algorithm>
 #include <cmath>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -55,8 +56,7 @@ ClientEqOutputFader::ClientEqOutputFader(QWidget* parent) : QWidget(parent)
     setCursor(Qt::ArrowCursor);
     setMouseTracking(false);
     setToolTip(
-        "Output gain (dB). Drag to set, wheel for fine step,\n"
-        "double-click to reset to 0 dB.");
+        QCoreApplication::translate("AetherSDR::ClientEqOutputFader", "Output gain (dB). Drag to set, wheel for fine step,\n" "double-click to reset to 0 dB."));
 
     m_endLabel = new QLabel("OUT");
     m_endLabel->setAlignment(Qt::AlignCenter);
@@ -208,7 +208,7 @@ void ClientEqOutputFader::refreshLevelLabel()
 {
     if (!m_levelLabel || m_gainControl) return;
     m_levelLabel->setText(m_smoothedPeak <= kMeterMinDb + 0.5f
-        ? QStringLiteral("-inf")
+        ? QCoreApplication::translate("AetherSDR::ClientEqOutputFader", "-inf")
         : QStringLiteral("%1 dB").arg(m_smoothedPeak, 0, 'f', 1));
 }
 
@@ -218,7 +218,7 @@ void ClientEqOutputFader::refreshValueLabel()
     const float db = linearToDb(m_gain);
     QSignalBlocker b(m_valueEdit);
     if (db <= kGainMinDb + 0.05f) {
-        m_valueEdit->setText("-inf");
+        m_valueEdit->setText(QCoreApplication::translate("AetherSDR::ClientEqOutputFader", "-inf"));
     } else {
         m_valueEdit->setText(QString::asprintf("%+.1f dB", db));
     }
@@ -257,9 +257,8 @@ void ClientEqOutputFader::setGainControlEnabled(bool enabled)
     }
     setCursor(Qt::ArrowCursor);
     setToolTip(enabled
-        ? QStringLiteral("Output gain (dB). Drag to set, wheel for fine step,\n"
-                         "double-click to reset to 0 dB.")
-        : QStringLiteral("Post-EQ output level."));
+        ? QCoreApplication::translate("AetherSDR::ClientEqOutputFader", "Output gain (dB). Drag to set, wheel for fine step,\n" "double-click to reset to 0 dB.")
+        : QCoreApplication::translate("AetherSDR::ClientEqOutputFader", "Post-EQ output level."));
     rebuildLabelLayout();
     update();
 }

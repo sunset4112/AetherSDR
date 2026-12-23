@@ -322,7 +322,7 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
 
     // Canon header in place of a title bar: the title in ink over a hairline.
     // The right margin keeps it clear of CanonWindow's corner close button.
-    auto* windowTitleLabel = new QLabel(QStringLiteral("Network Diagnostics"), bodyWidget());
+    auto* windowTitleLabel = new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Network Diagnostics"), bodyWidget());
     windowTitleLabel->setObjectName(QStringLiteral("networkDiagnosticsWindowTitle"));
     windowTitleLabel->setAccessibleName(QStringLiteral("Network Diagnostics"));
     windowTitleLabel->setContentsMargins(0, 0, 40, 0);
@@ -333,7 +333,7 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
 
     auto* search = new QLineEdit;
     search->setObjectName(QStringLiteral("networkDiagnosticsSearch"));
-    search->setPlaceholderText(QStringLiteral("Search diagnostics (%1)")
+    search->setPlaceholderText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Search diagnostics (%1)")
         .arg(QKeySequence(QKeySequence::Find).toString(QKeySequence::NativeText)));
     search->setClearButtonEnabled(true);
     search->setMinimumHeight(40);
@@ -369,7 +369,7 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
     pageHeader->addWidget(pageTitle);
     pageHeader->addStretch();
 
-    auto* rangeLabel = new QLabel("Timeframe");
+    auto* rangeLabel = new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Timeframe"));
     rangeLabel->setAccessibleName(QStringLiteral("Chart timeframe"));
     m_rangeCombo = new QComboBox(this);
     m_rangeCombo->setObjectName(QStringLiteral("networkDiagnosticsTimeframe"));
@@ -377,12 +377,12 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
     m_rangeCombo->setAccessibleDescription(
         QStringLiteral("Choose how much recent diagnostic history the charts display."));
     m_rangeCombo->setFixedWidth(132);
-    m_rangeCombo->addItem("1 minute", 60);
-    m_rangeCombo->addItem("5 minutes", 5 * 60);
-    m_rangeCombo->addItem("15 minutes", 15 * 60);
-    m_rangeCombo->addItem("1 hour", 60 * 60);
+    m_rangeCombo->addItem(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "1 minute"), 60);
+    m_rangeCombo->addItem(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "5 minutes"), 5 * 60);
+    m_rangeCombo->addItem(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "15 minutes"), 15 * 60);
+    m_rangeCombo->addItem(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "1 hour"), 60 * 60);
     m_rangeCombo->addItem("1 day", 24 * 60 * 60);
-    m_rangeCombo->addItem("1 week", 7 * 24 * 60 * 60);
+    m_rangeCombo->addItem(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "1 week"), 7 * 24 * 60 * 60);
 
     pageHeader->addWidget(rangeLabel);
     pageHeader->addWidget(m_rangeCombo);
@@ -550,36 +550,36 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
     statusGrid->addWidget(makeNote(
         "Connection path and TCP latency. Use this to confirm the selected route "
         "to the radio is stable."), row++, 0, 1, 2);
-    statusGrid->addWidget(new QLabel("Status:"), row, 0);
+    statusGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Status:")), row, 0);
     m_statusLabel = makeVal();
     statusGrid->addWidget(m_statusLabel, row++, 1);
 
-    statusGrid->addWidget(new QLabel("Target Radio IP:"), row, 0);
+    statusGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Target Radio IP:")), row, 0);
     m_targetIpLabel = makeVal();
     statusGrid->addWidget(m_targetIpLabel, row++, 1);
 
-    statusGrid->addWidget(new QLabel("Selected Source:"), row, 0);
+    statusGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Selected Source:")), row, 0);
     m_sourcePathLabel = makeVal();
     m_sourcePathLabel->setWordWrap(true);
     statusGrid->addWidget(m_sourcePathLabel, row++, 1);
 
-    statusGrid->addWidget(new QLabel("Local TCP:"), row, 0);
+    statusGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Local TCP:")), row, 0);
     m_tcpEndpointLabel = makeVal();
     statusGrid->addWidget(m_tcpEndpointLabel, row++, 1);
 
-    statusGrid->addWidget(new QLabel("Local UDP:"), row, 0);
+    statusGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Local UDP:")), row, 0);
     m_udpEndpointLabel = makeVal();
     statusGrid->addWidget(m_udpEndpointLabel, row++, 1);
 
-    statusGrid->addWidget(new QLabel("First UDP Packet:"), row, 0);
+    statusGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "First UDP Packet:")), row, 0);
     m_udpSeenLabel = makeVal();
     statusGrid->addWidget(m_udpSeenLabel, row++, 1);
 
-    statusGrid->addWidget(new QLabel("Latency (RTT):"), row, 0);
+    statusGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Latency (RTT):")), row, 0);
     m_rttLabel = makeVal();
     statusGrid->addWidget(m_rttLabel, row++, 1);
 
-    statusGrid->addWidget(new QLabel("Max Latency (RTT):"), row, 0);
+    statusGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Max Latency (RTT):")), row, 0);
     m_maxRttLabel = makeVal();
     statusGrid->addWidget(m_maxRttLabel, row++, 1);
 
@@ -597,7 +597,7 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
     rateGrid->addWidget(makeNote(
         "Current receive/transmit bitrates by stream type. Large swings can indicate "
         "bursty delivery even when no packets are lost."), row++, 0, 1, 2);
-    rateGrid->addWidget(new QLabel("Audio:"), row, 0);
+    rateGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Audio:")), row, 0);
     m_audioRateLabel = makeVal();
     rateGrid->addWidget(m_audioRateLabel, row++, 1);
 
@@ -605,11 +605,11 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
     m_fftRateLabel = makeVal();
     rateGrid->addWidget(m_fftRateLabel, row++, 1);
 
-    rateGrid->addWidget(new QLabel("Waterfall:"), row, 0);
+    rateGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Waterfall:")), row, 0);
     m_wfRateLabel = makeVal();
     rateGrid->addWidget(m_wfRateLabel, row++, 1);
 
-    rateGrid->addWidget(new QLabel("Meters:"), row, 0);
+    rateGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Meters:")), row, 0);
     m_meterRateLabel = makeVal();
     rateGrid->addWidget(m_meterRateLabel, row++, 1);
 
@@ -617,11 +617,11 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
     m_daxRateLabel = makeDim();
     rateGrid->addWidget(m_daxRateLabel, row++, 1);
 
-    rateGrid->addWidget(new QLabel("Total RX:"), row, 0);
+    rateGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Total RX:")), row, 0);
     m_rxRateLabel = makeVal();
     rateGrid->addWidget(m_rxRateLabel, row++, 1);
 
-    rateGrid->addWidget(new QLabel("Total TX:"), row, 0);
+    rateGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Total TX:")), row, 0);
     m_txRateLabel = makeDim();
     rateGrid->addWidget(m_txRateLabel, row++, 1);
 
@@ -640,7 +640,7 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
         "Audio, FFT, waterfall and meter loss is resolved after a short reorder wait. "
         "Reordered counts late arrivals separately. DAX still counts arrival-order "
         "breaks. Late counts display fragments discarded after their frame was replaced."), row++, 0, 1, 2);
-    dropGrid->addWidget(new QLabel("Audio:"), row, 0);
+    dropGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Audio:")), row, 0);
     m_audioDropLabel = makeDim();
     dropGrid->addWidget(m_audioDropLabel, row++, 1);
 
@@ -648,11 +648,11 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
     m_fftDropLabel = makeDim();
     dropGrid->addWidget(m_fftDropLabel, row++, 1);
 
-    dropGrid->addWidget(new QLabel("Waterfall:"), row, 0);
+    dropGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Waterfall:")), row, 0);
     m_wfDropLabel = makeDim();
     dropGrid->addWidget(m_wfDropLabel, row++, 1);
 
-    dropGrid->addWidget(new QLabel("Meters:"), row, 0);
+    dropGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Meters:")), row, 0);
     m_meterDropLabel = makeDim();
     dropGrid->addWidget(m_meterDropLabel, row++, 1);
 
@@ -683,7 +683,7 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
         "The Audio Health page shows per-stream rows and timing trends."),
         row++, 0, 1, 2);
 
-    audioGrid->addWidget(new QLabel("Health:"), row, 0);
+    audioGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Health:")), row, 0);
     m_audioStreamHealthLabel = makeVal();
     m_audioStreamHealthLabel->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     m_audioStreamHealthLabel->setWordWrap(true);
@@ -691,17 +691,10 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
     m_audioStreamHealthLabel->setMaximumWidth(QWIDGETSIZE_MAX);
     m_audioStreamHealthLabel->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
     m_audioStreamHealthLabel->setToolTip(
-        "Possible values:\n"
-        "- Healthy: stream is current, near 24 kHz, with no recent packet gaps or repeated late arrivals.\n"
-        "- Measuring RX audio: waiting for enough packets to calculate timing.\n"
-        "- No recent RX audio: the stream exists but packets stopped arriving.\n"
-        "- Audio stream is arriving too slowly: feed rate is low or slow-delivery delay is building.\n"
-        "- Audio packets are repeatedly late: late arrivals are recurring enough to threaten the playback buffer.\n"
-        "- Audio packet gaps detected: VITA sequence numbers indicate missing audio packets.\n"
-        "- Playback buffer ran low recently: local output briefly ran low, but the network stream may still be healthy.");
+        QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Possible values:\n" "- Healthy: stream is current, near 24 kHz, with no recent packet gaps or repeated late arrivals.\n" "- Measuring RX audio: waiting for enough packets to calculate timing.\n" "- No recent RX audio: the stream exists but packets stopped arriving.\n" "- Audio stream is arriving too slowly: feed rate is low or slow-delivery delay is building.\n" "- Audio packets are repeatedly late: late arrivals are recurring enough to threaten the playback buffer.\n" "- Audio packet gaps detected: VITA sequence numbers indicate missing audio packets.\n" "- Playback buffer ran low recently: local output briefly ran low, but the network stream may still be healthy."));
     audioGrid->addWidget(m_audioStreamHealthLabel, row++, 1);
 
-    audioGrid->addWidget(new QLabel("Stream Status:"), row, 0);
+    audioGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Stream Status:")), row, 0);
     m_audioStreamLabel = makeVal();
     m_audioStreamLabel->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     m_audioStreamLabel->setWordWrap(true);
@@ -710,53 +703,53 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
     m_audioStreamLabel->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
     audioGrid->addWidget(m_audioStreamLabel, row++, 1);
 
-    audioGrid->addWidget(new QLabel("Avg Stream Rate:"), row, 0);
+    audioGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Avg Stream Rate:")), row, 0);
     m_audioFeedRateLabel = makeVal();
     audioGrid->addWidget(m_audioFeedRateLabel, row++, 1);
 
-    audioGrid->addWidget(new QLabel("Worst Slow Delivery:"), row, 0);
+    audioGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Worst Slow Delivery:")), row, 0);
     m_audioFeedDeficitLabel = makeVal();
     audioGrid->addWidget(m_audioFeedDeficitLabel, row++, 1);
 
-    audioGrid->addWidget(new QLabel("Late Arrivals:"), row, 0);
+    audioGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Late Arrivals:")), row, 0);
     m_audioLateGapLabel = makeVal();
     audioGrid->addWidget(m_audioLateGapLabel, row++, 1);
 
-    audioGrid->addWidget(new QLabel("Support Details:"), row, 0);
+    audioGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Support Details:")), row, 0);
     m_audioStreamsDetailLabel = new QLabel;
     m_audioStreamsDetailLabel->setWordWrap(true);
     m_audioStreamsDetailLabel->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     m_audioStreamsDetailLabel->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_audioStreamsDetailLabel, "QLabel { color: {{color.canon.muted}}; font-size: 10px; }");
     m_audioStreamsDetailLabel->setToolTip(
-        "The radio normally sends one mixed PC speaker stream. Use the Audio Health page for per-stream timing rows.");
+        QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "The radio normally sends one mixed PC speaker stream. Use the Audio Health page for per-stream timing rows."));
     audioGrid->addWidget(m_audioStreamsDetailLabel, row++, 1);
 
-    audioGrid->addWidget(new QLabel("RX Buffer Now:"), row, 0);
+    audioGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "RX Buffer Now:")), row, 0);
     m_audioBufferLabel = makeVal();
     audioGrid->addWidget(m_audioBufferLabel, row++, 1);
 
-    audioGrid->addWidget(new QLabel("RX Buffer Peak:"), row, 0);
+    audioGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "RX Buffer Peak:")), row, 0);
     m_audioBufferPeakLabel = makeVal();
     audioGrid->addWidget(m_audioBufferPeakLabel, row++, 1);
 
-    audioGrid->addWidget(new QLabel("Playback Underruns:"), row, 0);
+    audioGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Playback Underruns:")), row, 0);
     m_audioUnderrunLabel = makeVal();
     audioGrid->addWidget(m_audioUnderrunLabel, row++, 1);
 
-    audioGrid->addWidget(new QLabel("Underruns (last sec):"), row, 0);
+    audioGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Underruns (last sec):")), row, 0);
     m_audioUnderrunRateLabel = makeVal();
     audioGrid->addWidget(m_audioUnderrunRateLabel, row++, 1);
 
-    audioGrid->addWidget(new QLabel("Audio Arrival Gap:"), row, 0);
+    audioGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Audio Arrival Gap:")), row, 0);
     m_audioPacketGapLabel = makeVal();
     audioGrid->addWidget(m_audioPacketGapLabel, row++, 1);
 
-    audioGrid->addWidget(new QLabel("Max Arrival Gap:"), row, 0);
+    audioGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Max Arrival Gap:")), row, 0);
     m_audioPacketGapMaxLabel = makeVal();
     audioGrid->addWidget(m_audioPacketGapMaxLabel, row++, 1);
 
-    audioGrid->addWidget(new QLabel("Network Jitter:"), row, 0);
+    audioGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Network Jitter:")), row, 0);
     m_audioJitterLabel = makeVal();
     audioGrid->addWidget(m_audioJitterLabel, row++, 1);
 
@@ -780,15 +773,15 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
         "Adaptive throttle reduces panadapter frame rates when latency or loss is detected. "
         "The cap lifts automatically once link quality stabilises."), throttleRow++, 0, 1, 2);
 
-    throttleGrid->addWidget(new QLabel("Current State:"), throttleRow, 0);
+    throttleGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Current State:")), throttleRow, 0);
     m_throttleStateLabel = makeVal();
     throttleGrid->addWidget(m_throttleStateLabel, throttleRow++, 1);
 
-    throttleGrid->addWidget(new QLabel("Pending Lift:"), throttleRow, 0);
+    throttleGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Pending Lift:")), throttleRow, 0);
     m_throttleDwellLabel = makeVal();
     throttleGrid->addWidget(m_throttleDwellLabel, throttleRow++, 1);
 
-    throttleGrid->addWidget(new QLabel("Sessions This Run:"), throttleRow, 0);
+    throttleGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Sessions This Run:")), throttleRow, 0);
     m_throttleSessionLabel = makeVal();
     throttleGrid->addWidget(m_throttleSessionLabel, throttleRow++, 1);
 
@@ -876,8 +869,7 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
     if (auto* audioLayout = qobject_cast<QVBoxLayout*>(audioPage->layout())) {
         audioLayout->setSpacing(8);
         auto* audioNote = new QLabel(
-            "PC speaker audio is normally one radio-mixed stream. If more than one transport stream appears, "
-            "each row below is shown separately; slice letters list the unmuted slices feeding the speaker mix.",
+            QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "PC speaker audio is normally one radio-mixed stream. If more than one transport stream appears, " "each row below is shown separately; slice letters list the unmuted slices feeding the speaker mix."),
             audioPage);
         audioNote->setWordWrap(true);
         AetherSDR::ThemeManager::instance().applyStyleSheet(
@@ -1017,7 +1009,7 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
 #endif
 
     // ── Close button ─────────────────────────────────────────────────────
-    auto* closeBtn = new QPushButton("Close");
+    auto* closeBtn = new QPushButton(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Close"));
     closeBtn->setFixedWidth(80);
     auto* btnRow = new QHBoxLayout;
     btnRow->addStretch();
@@ -1189,17 +1181,13 @@ QWidget* NetworkDiagnosticsDialog::buildFirewallPage()
     layout->setContentsMargins(8, 8, 8, 8);
     layout->setSpacing(10);
 
-    auto* intro = new QLabel(QStringLiteral(
-        "Windows Defender Firewall keeps rules per program. After an update, a dismissed "
-        "firewall prompt can leave a rule that blocks AetherSDR, which stops radio discovery "
-        "and streams. Another security product that manages the firewall can also block "
-        "external services such as QRZ, maps, KiwiSDR and the update check."));
+    auto* intro = new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Windows Defender Firewall keeps rules per program. After an update, a dismissed " "firewall prompt can leave a rule that blocks AetherSDR, which stops radio discovery " "and streams. Another security product that manages the firewall can also block " "external services such as QRZ, maps, KiwiSDR and the update check."));
     intro->setWordWrap(true);
     AetherSDR::ThemeManager::instance().applyStyleSheet(
         intro, "QLabel { color: {{color.canon.muted}}; }");
     layout->addWidget(intro);
 
-    m_firewallSummary = new QLabel(QStringLiteral("Checking Windows Firewall\u2026"));
+    m_firewallSummary = new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Checking Windows Firewall\u2026"));
     m_firewallSummary->setObjectName(QStringLiteral("networkDiagnosticsFirewallSummary"));
     m_firewallSummary->setWordWrap(true);
     m_firewallSummary->setTextInteractionFlags(Qt::TextSelectableByMouse);
@@ -1218,7 +1206,7 @@ QWidget* NetworkDiagnosticsDialog::buildFirewallPage()
     layout->addWidget(m_firewallDetails);
 
     auto* buttons = new QHBoxLayout;
-    m_firewallFixButton = new QPushButton(QStringLiteral("Fix\u2026"));
+    m_firewallFixButton = new QPushButton(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Fix\u2026"));
     m_firewallFixButton->setObjectName(QStringLiteral("networkDiagnosticsFirewallFix"));
     m_firewallFixButton->setAccessibleName(QStringLiteral("Fix Windows Firewall rules"));
     m_firewallFixButton->setAccessibleDescription(QStringLiteral(
@@ -1227,7 +1215,7 @@ QWidget* NetworkDiagnosticsDialog::buildFirewallPage()
         "networks only. Outgoing rules are kept."));
     m_firewallFixButton->setToolTip(m_firewallFixButton->accessibleDescription());
     m_firewallFixButton->setEnabled(false);
-    m_firewallRecheckButton = new QPushButton(QStringLiteral("Check again"));
+    m_firewallRecheckButton = new QPushButton(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Check again"));
     m_firewallRecheckButton->setObjectName(QStringLiteral("networkDiagnosticsFirewallRecheck"));
     m_firewallRecheckButton->setAccessibleName(QStringLiteral("Check Windows Firewall again"));
     buttons->addWidget(m_firewallFixButton);
@@ -1251,7 +1239,7 @@ void NetworkDiagnosticsDialog::inspectFirewall()
     m_firewallBusy = true;
     m_firewallFixButton->setEnabled(false);
     m_firewallRecheckButton->setEnabled(false);
-    m_firewallSummary->setText(QStringLiteral("Checking Windows Firewall\u2026"));
+    m_firewallSummary->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Checking Windows Firewall\u2026"));
     const QString program = QCoreApplication::applicationFilePath();
     auto* watcher = new QFutureWatcher<AetherSDR::WindowsFirewall::Assessment>(this);
     connect(watcher, &QFutureWatcherBase::finished, this, [this, watcher] {
@@ -1261,7 +1249,7 @@ void NetworkDiagnosticsDialog::inspectFirewall()
         const QString fixError = std::exchange(m_firewallFixError, QString());
         m_firewallSummary->setText(fixError.isEmpty()
             ? a.summary
-            : QStringLiteral("Fix did not complete: %1 Now: %2").arg(fixError, a.summary));
+            : QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Fix did not complete: %1 Now: %2").arg(fixError, a.summary));
         m_firewallDetails->setText(a.details.join(QLatin1Char('\n')));
         m_firewallDetails->setVisible(!a.details.isEmpty());
         m_firewallFixButton->setEnabled(a.fixable);
@@ -1280,7 +1268,7 @@ void NetworkDiagnosticsDialog::fixFirewall()
     m_firewallBusy = true;
     m_firewallFixButton->setEnabled(false);
     m_firewallRecheckButton->setEnabled(false);
-    m_firewallSummary->setText(QStringLiteral("Waiting for Windows permission\u2026"));
+    m_firewallSummary->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Waiting for Windows permission\u2026"));
     const QString program = QCoreApplication::applicationFilePath();
     auto* watcher = new QFutureWatcher<QString>(this);
     connect(watcher, &QFutureWatcherBase::finished, this, [this, watcher] {
@@ -1307,17 +1295,12 @@ QWidget* NetworkDiagnosticsDialog::buildTciTab()
     layout->setSpacing(8);
 
     auto* intro = new QLabel(
-        "Applications currently connected to this radio's TCI server. "
-        "TCI has no client-identity handshake, so clients are listed by "
-        "network endpoint (a CTR2 on USB by its device) and the role is "
-        "inferred from the streams each client has subscribed to. You can "
-        "type your own label in the Name column — it is saved locally, "
-        "keyed by IP address or USB device.");
+        QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Applications currently connected to this radio's TCI server. " "TCI has no client-identity handshake, so clients are listed by " "network endpoint (a CTR2 on USB by its device) and the role is " "inferred from the streams each client has subscribed to. You can " "type your own label in the Name column — it is saved locally, " "keyed by IP address or USB device."));
     intro->setWordWrap(true);
     AetherSDR::ThemeManager::instance().applyStyleSheet(intro, "QLabel { color: {{color.canon.muted}}; }");
     layout->addWidget(intro);
 
-    auto* clientsHdr = new QLabel(QStringLiteral("Connected clients"));
+    auto* clientsHdr = new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Connected clients"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(clientsHdr, "QLabel { color: {{color.canon.muted}}; font-weight: bold; "
         "letter-spacing: 0.06em; }");
     layout->addWidget(clientsHdr);
@@ -1383,15 +1366,12 @@ QWidget* NetworkDiagnosticsDialog::buildTciTab()
                 this, &NetworkDiagnosticsDialog::refreshTciClientTable);
 
     // ── Live traffic monitor ──────────────────────────────────────────────
-    auto* monHdr = new QLabel(QStringLiteral("TCI traffic monitor"));
+    auto* monHdr = new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "TCI traffic monitor"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(monHdr, "QLabel { color: {{color.canon.muted}}; font-weight: bold; "
         "letter-spacing: 0.06em; }");
     layout->addWidget(monHdr);
 
-    auto* mHelp = new QLabel(QStringLiteral(
-        "Live TCI traffic (both directions). Pause, then right-click a row "
-        "to suppress all messages of that command — same as the standalone "
-        "TCI Monitor."));
+    auto* mHelp = new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Live TCI traffic (both directions). Pause, then right-click a row " "to suppress all messages of that command — same as the standalone " "TCI Monitor."));
     mHelp->setWordWrap(true);
     AetherSDR::ThemeManager::instance().applyStyleSheet(mHelp, "QLabel { color: {{color.canon.muted}}; }");
     layout->addWidget(mHelp);
@@ -1405,24 +1385,24 @@ QWidget* NetworkDiagnosticsDialog::buildTciTab()
     auto* tools = new QHBoxLayout;
     tools->setSpacing(6);
 
-    m_tciPauseBtn = new QPushButton(QStringLiteral("Pause"));
+    m_tciPauseBtn = new QPushButton(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Pause"));
     m_tciPauseBtn->setCheckable(true);
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_tciPauseBtn, btnStyle);
     connect(m_tciPauseBtn, &QPushButton::toggled, this, [this](bool on) {
         m_tciMonitorPaused = on;
-        m_tciPauseBtn->setText(on ? QStringLiteral("Paused")
-                                  : QStringLiteral("Pause"));
+        m_tciPauseBtn->setText(on ? QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Paused")
+                                  : QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Pause"));
     });
     tools->addWidget(m_tciPauseBtn);
 
-    auto* clearBtn = new QPushButton(QStringLiteral("Clear"));
+    auto* clearBtn = new QPushButton(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Clear"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(clearBtn, btnStyle);
     connect(clearBtn, &QPushButton::clicked, this, [this] {
         if (m_tciLogTable) m_tciLogTable->setRowCount(0);
     });
     tools->addWidget(clearBtn);
 
-    auto* saveBtn = new QPushButton(QStringLiteral("Save log…"));
+    auto* saveBtn = new QPushButton(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Save log…"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(saveBtn, btnStyle);
     connect(saveBtn, &QPushButton::clicked,
             this, &NetworkDiagnosticsDialog::onTciSaveLog);
@@ -1432,7 +1412,7 @@ QWidget* NetworkDiagnosticsDialog::buildTciTab()
     m_tciSuppressLabel = new QLabel;
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_tciSuppressLabel, "QLabel { color: {{color.accent.warning}}; }");
     tools->addWidget(m_tciSuppressLabel);
-    auto* clrSupBtn = new QPushButton(QStringLiteral("Clear suppressions"));
+    auto* clrSupBtn = new QPushButton(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Clear suppressions"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(clrSupBtn, btnStyle);
     connect(clrSupBtn, &QPushButton::clicked, this, [this] {
         m_tciSuppressed.clear();
@@ -1520,9 +1500,8 @@ void NetworkDiagnosticsDialog::refreshTciClientTable()
         nameItem->setData(Qt::UserRole, aliasKey);
         nameItem->setFlags(nameItem->flags() | Qt::ItemIsEditable);
         nameItem->setToolTip(c.localLabel.isEmpty()
-            ? QStringLiteral("Your own label for this client (saved locally, keyed by IP)")
-            : QStringLiteral("Your own label for this client (saved locally, keyed by "
-                             "its USB device)"));
+            ? QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Your own label for this client (saved locally, keyed by IP)")
+            : QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Your own label for this client (saved locally, keyed by " "its USB device)"));
         m_tciClientTable->setItem(r, 0, nameItem);
 
         // Endpoint, plus the owning local process when the OS could name it
@@ -1537,7 +1516,7 @@ void NetworkDiagnosticsDialog::refreshTciClientTable()
         if (!c.processExe.isEmpty()) {
             endpointItem->setToolTip(c.processVersion.isEmpty()
                 ? c.processExe
-                : QStringLiteral("%1 — version %2").arg(c.processExe, c.processVersion));
+                : QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "%1 — version %2").arg(c.processExe, c.processVersion));
         }
         m_tciClientTable->setItem(r, 1, endpointItem);
         m_tciClientTable->setItem(r, 2, readOnly(tciRoleHint(c)));
@@ -1555,8 +1534,8 @@ void NetworkDiagnosticsDialog::refreshTciClientTable()
 
     const int n = list.size();
     m_tciClientSummary->setText(
-        n == 0 ? QStringLiteral("No TCI clients connected")
-               : QStringLiteral("%1 client%2 connected")
+        n == 0 ? QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "No TCI clients connected")
+               : QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "%1 client%2 connected")
                      .arg(n).arg(n == 1 ? QString() : QStringLiteral("s")));
 }
 
@@ -1653,16 +1632,16 @@ void NetworkDiagnosticsDialog::onTciLogContextMenu(const QPoint& pos)
     QAction* removeAct = nullptr;
     if (!selectedRows.isEmpty()) {
         removeAct = menu.addAction(selectedRows.size() == 1
-            ? QStringLiteral("Remove this row")
-            : QStringLiteral("Remove %1 selected rows").arg(selectedRows.size()));
+            ? QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Remove this row")
+            : QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Remove %1 selected rows").arg(selectedRows.size()));
     }
     QAction* suppressAct = nullptr;
     if (!cmdHere.isEmpty())
         suppressAct = menu.addAction(
-            QStringLiteral("Suppress all '%1' messages").arg(cmdHere));
+            QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Suppress all '%1' messages").arg(cmdHere));
     if (!menu.actions().isEmpty())
         menu.addSeparator();
-    QAction* clearAct = menu.addAction(QStringLiteral("Clear log"));
+    QAction* clearAct = menu.addAction(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Clear log"));
 
     QAction* chosen = menu.exec(m_tciLogTable->viewport()->mapToGlobal(pos));
     if (!self || !menuOwner || !table
@@ -1723,7 +1702,7 @@ void NetworkDiagnosticsDialog::refreshTciSuppressLabel()
     QStringList s(m_tciSuppressed.begin(), m_tciSuppressed.end());
     s.sort();
     m_tciSuppressLabel->setText(
-        QStringLiteral("Suppressed: %1").arg(s.join(QStringLiteral(", "))));
+        QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Suppressed: %1").arg(s.join(QStringLiteral(", "))));
 }
 
 void NetworkDiagnosticsDialog::onTciSaveLog()
@@ -1739,7 +1718,7 @@ void NetworkDiagnosticsDialog::onTciSaveLog()
     const QString suggested =
         QStringLiteral("%1/tci-monitor-%2.log").arg(dir, stamp);
     const QString path = QFileDialog::getSaveFileName(
-        this, QStringLiteral("Save TCI log"), suggested,
+        this, QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Save TCI log"), suggested,
         QStringLiteral("Log files (*.log);;All files (*)"));
     if (!self || !table || self->m_tciLogTable != table.data() || path.isEmpty()) {
         return;
@@ -1787,10 +1766,10 @@ QWidget* NetworkDiagnosticsDialog::buildLogsTab()
     filterGrid->setVerticalSpacing(4);
     addDiagnosticsPanelContent(filterGroup, filterGrid);
 
-    auto* allCategories = new QCheckBox("General", filterGroup);
+    auto* allCategories = new QCheckBox(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "General"), filterGroup);
     allCategories->setProperty("logCategory", QStringLiteral("default"));
     allCategories->setChecked(true);
-    allCategories->setToolTip("Uncategorized Qt log output");
+    allCategories->setToolTip(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Uncategorized Qt log output"));
     filterGrid->addWidget(allCategories, 0, 0);
     m_logCategoryCheckboxes.push_back(allCategories);
     m_visibleLogCategories.insert(QStringLiteral("default"));
@@ -1810,7 +1789,7 @@ QWidget* NetworkDiagnosticsDialog::buildLogsTab()
         auto* checkbox = new QCheckBox(category.label, filterGroup);
         checkbox->setProperty("logCategory", category.id);
         checkbox->setChecked(true);
-        checkbox->setToolTip(QString("%1\nCategory: %2").arg(category.description, category.id));
+        checkbox->setToolTip(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "%1\nCategory: %2").arg(category.description, category.id));
         m_logCategoryCheckboxes.push_back(checkbox);
         m_visibleLogCategories.insert(category.id);
         filterGrid->addWidget(checkbox, index / kColumns, index % kColumns);
@@ -1827,8 +1806,8 @@ QWidget* NetworkDiagnosticsDialog::buildLogsTab()
     layout->addWidget(filterGroup);
 
     auto* filterButtonRow = new QHBoxLayout;
-    auto* selectAllBtn = new QPushButton("Select All", page);
-    auto* deselectAllBtn = new QPushButton("Deselect All", page);
+    auto* selectAllBtn = new QPushButton(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Select All"), page);
+    auto* deselectAllBtn = new QPushButton(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Deselect All"), page);
     selectAllBtn->setMinimumHeight(32);
     deselectAllBtn->setMinimumHeight(32);
     connect(selectAllBtn, &QPushButton::clicked, this, [this]() {
@@ -1848,11 +1827,11 @@ QWidget* NetworkDiagnosticsDialog::buildLogsTab()
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_logPathLabel, "QLabel { color: {{color.canon.muted}}; font-size: 11px; }");
     infoRow->addWidget(m_logPathLabel, 1);
 
-    m_logLiveToggle = new QPushButton("Live", page);
+    m_logLiveToggle = new QPushButton(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Live"), page);
     m_logLiveToggle->setCheckable(true);
     m_logLiveToggle->setChecked(true);
     m_logLiveToggle->setFixedWidth(92);
-    m_logLiveToggle->setToolTip("Live follows the newest log output. Turn it off to inspect older lines.");
+    m_logLiveToggle->setToolTip(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Live follows the newest log output. Turn it off to inspect older lines."));
     connect(m_logLiveToggle, &QPushButton::toggled, this, [this](bool live) {
         setLogFollowLive(live);
     });
@@ -1882,7 +1861,7 @@ void NetworkDiagnosticsDialog::initializeLogTail()
 {
     const QString logPath = LogManager::instance().logFilePath();
     if (m_logPathLabel) {
-        m_logPathLabel->setText(QString("Log: %1").arg(
+        m_logPathLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Log: %1").arg(
             QDir::toNativeSeparators(ExternalFilePath::resolve(logPath))));
     }
 
@@ -1911,7 +1890,7 @@ bool NetworkDiagnosticsDialog::reopenLogFile(bool keepExistingLines)
 {
     const QString logPath = LogManager::instance().logFilePath();
     if (m_logPathLabel) {
-        m_logPathLabel->setText(QString("Log: %1").arg(
+        m_logPathLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Log: %1").arg(
             QDir::toNativeSeparators(ExternalFilePath::resolve(logPath))));
     }
 
@@ -2071,10 +2050,10 @@ void NetworkDiagnosticsDialog::setLogFollowLive(bool on)
     if (m_logLiveToggle) {
         const QSignalBlocker blocker(m_logLiveToggle);
         m_logLiveToggle->setChecked(on);
-        m_logLiveToggle->setText(on ? "Live" : "Paused");
+        m_logLiveToggle->setText(on ? QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Live") : QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Paused"));
         m_logLiveToggle->setToolTip(on
-            ? "Live follows the newest log output. Turn it off to inspect older lines."
-            : "Paused. Turn Live back on to jump to the newest log output.");
+            ? QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Live follows the newest log output. Turn it off to inspect older lines.")
+            : QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Paused. Turn Live back on to jump to the newest log output."));
     }
     if (on && m_logViewer) {
         rebuildLogView();
@@ -2936,24 +2915,24 @@ void NetworkDiagnosticsDialog::refresh()
 
         if (sample.digitalVoiceRxValid) {
             m_digitalVoiceWaveformRateLabel->setText(
-                QStringLiteral("%1 ksps")
+                QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "%1 ksps")
                     .arg(sample.digitalVoiceRxSampleRateHz / 1000.0, 0, 'f', 2));
             m_digitalVoiceWaveformGapLabel->setText(
-                QStringLiteral("%1 total  |  %2/s")
+                QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "%1 total  |  %2/s")
                     .arg(metrics.vitaSequenceGapsTotal)
                     .arg(sample.digitalVoiceVitaGapsPerSecond, 0, 'f', 1));
             m_digitalVoiceWaveformSourceLabel->setText(
-                QStringLiteral("%1 total  |  %2/s")
+                QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "%1 total  |  %2/s")
                     .arg(metrics.sourceBlockDeficitsTotal)
                     .arg(sample.digitalVoiceSourceBlocksPerSecond, 0, 'f', 1));
             m_digitalVoiceWaveformTurnaroundLabel->setText(
-                QStringLiteral("%1 us mean  |  %2 us max")
+                QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "%1 us mean  |  %2 us max")
                     .arg(sample.digitalVoiceTurnaroundMeanUs, 0, 'f', 1)
                     .arg(sample.digitalVoiceTurnaroundMaxUs));
             m_digitalVoiceWaveformQueueLabel->setText(
                 QString::number(sample.digitalVoiceQueueMax));
         } else {
-            m_digitalVoiceWaveformRateLabel->setText(QStringLiteral("No recent data"));
+            m_digitalVoiceWaveformRateLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "No recent data"));
             m_digitalVoiceWaveformGapLabel->setText(QStringLiteral("--"));
             m_digitalVoiceWaveformSourceLabel->setText(QStringLiteral("--"));
             m_digitalVoiceWaveformTurnaroundLabel->setText(QStringLiteral("--"));
@@ -2962,13 +2941,12 @@ void NetworkDiagnosticsDialog::refresh()
         if (sample.digitalVoiceTxValid) {
             m_digitalVoiceWaveformTxRateLabel->setText(
                 sample.digitalVoiceTxSampleRateHz > 0.0
-                    ? QStringLiteral("%1 ksps")
+                    ? QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "%1 ksps")
                           .arg(sample.digitalVoiceTxSampleRateHz / 1000.0,
                                0, 'f', 2)
-                    : QStringLiteral("Measuring"));
+                    : QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Measuring"));
             m_digitalVoiceWaveformTxQualityLabel->setText(
-                QStringLiteral("%1 null  |  %2 underflow  |  %3 overflow\n"
-                               "%4 clipped  |  %5 invalid  |  %6 sequence")
+                QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "%1 null  |  %2 underflow  |  %3 overflow\n" "%4 clipped  |  %5 invalid  |  %6 sequence")
                     .arg(sample.digitalVoiceTxNullFrames)
                     .arg(metrics.txAmbeUnderflows)
                     .arg(metrics.txAmbeOverflows)
@@ -2976,8 +2954,7 @@ void NetworkDiagnosticsDialog::refresh()
                     .arg(sample.digitalVoiceTxPcmInvalid)
                     .arg(metrics.txAmbeSequenceErrors));
             m_digitalVoiceWaveformTxTailLabel->setText(
-                QStringLiteral("%1 frames / %2 ms pre-roll\n"
-                               "%3 frames / %4 ms drain  |  %5 timeout  |  %6 dropped")
+                QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "%1 frames / %2 ms pre-roll\n" "%3 frames / %4 ms drain  |  %5 timeout  |  %6 dropped")
                     .arg(metrics.txPreRollFrames)
                     .arg(metrics.txPreRollDelayMs)
                     .arg(metrics.txDrainFrames)
@@ -2985,7 +2962,7 @@ void NetworkDiagnosticsDialog::refresh()
                     .arg(metrics.txDrainTimeouts)
                     .arg(metrics.txDrainDiscardedFrames));
         } else {
-            m_digitalVoiceWaveformTxRateLabel->setText(QStringLiteral("No recent data"));
+            m_digitalVoiceWaveformTxRateLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "No recent data"));
             m_digitalVoiceWaveformTxQualityLabel->setText(QStringLiteral("--"));
             m_digitalVoiceWaveformTxTailLabel->setText(QStringLiteral("--"));
         }
@@ -2994,12 +2971,12 @@ void NetworkDiagnosticsDialog::refresh()
     // Status and RTT
     m_statusLabel->setText(m_model->networkQuality());
     m_targetIpLabel->setText(m_model->targetRadioIp().isEmpty()
-                                 ? "Not connected"
+                                 ? QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Not connected")
                                  : m_model->targetRadioIp());
     m_sourcePathLabel->setText(m_model->selectedSourcePath());
     m_tcpEndpointLabel->setText(m_model->localTcpEndpoint());
     m_udpEndpointLabel->setText(m_model->localUdpEndpoint());
-    m_udpSeenLabel->setText(m_model->firstUdpPacketSeen() ? "Yes" : "No");
+    m_udpSeenLabel->setText(m_model->firstUdpPacketSeen() ? QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Yes") : QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "No"));
 
     // "< 1 ms" is what a zero RTT formats to, so on a transport that has no
     // round trip to time these three would advertise the best latency the app
@@ -3085,14 +3062,14 @@ void NetworkDiagnosticsDialog::refresh()
         const double windowPct = m_model->packetLossPercent();
         m_overviewLossValue->setText(QString("%1%").arg(windowPct, 0, 'f', 2));
         m_droppedLabel->setText(
-            QString("Last %1s gap events: %2 / %3 (%4%)   Total missing / DAX breaks: %5 (%6 received)")
+            QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Last %1s gap events: %2 / %3 (%4%)   Total missing / DAX breaks: %5 (%6 received)")
                 .arg(m_model->packetLossWindowSeconds())
                 .arg(windowDrops)
                 .arg(windowPackets)
                 .arg(windowPct, 0, 'f', 2)
                 .arg(dropped).arg(total));
     } else {
-        m_droppedLabel->setText("No packets received yet");
+        m_droppedLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "No packets received yet"));
         m_overviewLossValue->setText("0.00%");
     }
 
@@ -3131,22 +3108,22 @@ void NetworkDiagnosticsDialog::refresh()
                                                                      sliceLabels));
         updateAudioStreamTable(m_audioStreamsTable, m_model, audioStreams);
     } else {
-        m_audioBufferLabel->setText("Unavailable");
-        m_audioBufferPeakLabel->setText("Unavailable");
-        m_audioUnderrunLabel->setText("Unavailable");
-        m_audioUnderrunRateLabel->setText("Unavailable");
-        m_audioPacketGapLabel->setText("Unavailable");
-        m_audioPacketGapMaxLabel->setText("Unavailable");
-        m_audioJitterLabel->setText("Unavailable");
-        m_audioStreamLabel->setText("Unavailable");
-        m_audioFeedRateLabel->setText("Unavailable");
-        m_audioFeedDeficitLabel->setText("Unavailable");
-        m_audioLateGapLabel->setText("Unavailable");
-        m_audioStreamHealthLabel->setText("Unavailable");
+        m_audioBufferLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Unavailable"));
+        m_audioBufferPeakLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Unavailable"));
+        m_audioUnderrunLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Unavailable"));
+        m_audioUnderrunRateLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Unavailable"));
+        m_audioPacketGapLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Unavailable"));
+        m_audioPacketGapMaxLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Unavailable"));
+        m_audioJitterLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Unavailable"));
+        m_audioStreamLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Unavailable"));
+        m_audioFeedRateLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Unavailable"));
+        m_audioFeedDeficitLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Unavailable"));
+        m_audioLateGapLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Unavailable"));
+        m_audioStreamHealthLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Unavailable"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_audioStreamHealthLabel, "QLabel { color: {{color.canon.muted}}; font-weight: 700; }");
-        m_audioStreamsDetailLabel->setText("Unavailable");
+        m_audioStreamsDetailLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Unavailable"));
         updateAudioStreamTable(m_audioStreamsTable, m_model, {});
-        m_overviewAudioValue->setText("Unavailable");
+        m_overviewAudioValue->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Unavailable"));
     }
 
     // Color the status label
@@ -3181,7 +3158,7 @@ void NetworkDiagnosticsDialog::refresh()
             m_throttleBadge->setVisible(throttleActive);
             if (throttleActive) {
                 m_throttleBadge->setText(
-                    QString("Adaptive throttle: %1 fps cap%2")
+                    QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Adaptive throttle: %1 fps cap%2")
                         .arg(sampledFpsCap)
                         .arg(pendingLift ? QStringLiteral(" (restoring)") : QString{}));
             }
@@ -3194,16 +3171,16 @@ void NetworkDiagnosticsDialog::refresh()
         if (throttleActive || everThrottled) {
             if (m_throttleStateLabel) {
                 if (throttleActive) {
-                    m_throttleStateLabel->setText(QString("%1 fps cap").arg(sampledFpsCap));
+                    m_throttleStateLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "%1 fps cap").arg(sampledFpsCap));
                     m_throttleStateLabel->setStyleSheet(
                         QStringLiteral("QLabel { color: %1; font-weight: 600; }").arg(kThrottleAmber));
                 } else {
-                    m_throttleStateLabel->setText("Inactive");
+                    m_throttleStateLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Inactive"));
                     AetherSDR::ThemeManager::instance().applyStyleSheet(m_throttleStateLabel, "QLabel { color: {{color.canon.inkSoft}}; font-weight: 600; }");
                 }
             }
             if (m_throttleDwellLabel)
-                m_throttleDwellLabel->setText(pendingLift ? "Yes — stabilising" : (throttleActive ? "No" : "--"));
+                m_throttleDwellLabel->setText(pendingLift ? QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Yes — stabilising") : (throttleActive ? "No" : "--"));
             if (m_throttleSessionLabel && m_history)
                 m_throttleSessionLabel->setText(QString::number(m_history->throttleSessionCount()));
         }
@@ -3269,10 +3246,9 @@ void NetworkDiagnosticsDialog::refreshTunnel(const NetworkDiagnosticsSample& sam
     }
     if (!report) {
         const QString dash = QStringLiteral("--");
-        m_tunnelPathLabel->setText(QStringLiteral("No report"));
+        m_tunnelPathLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "No report"));
         m_tunnelPathLabel->setToolTip(
-            QStringLiteral("The radio's remote-access container has stopped answering, "
-                           "or this session no longer runs over the tailnet."));
+            QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "The radio's remote-access container has stopped answering, " "or this session no longer runs over the tailnet."));
         for (QLabel* l : {m_tunnelPathAgeLabel, m_tunnelRttLabel, m_tunnelRatesLabel,
                           m_tunnelRadioBreaksLabel, m_tunnelAddedBreaksLabel,
                           m_tunnelSendFailuresLabel, m_tunnelShimLabel}) {
@@ -3295,11 +3271,10 @@ void NetworkDiagnosticsDialog::refreshTunnel(const NetworkDiagnosticsSample& sam
     }
     m_tunnelPathLabel->setText(path);
     m_tunnelPathLabel->setToolTip(report->path == QLatin1String("relay")
-        ? QStringLiteral("Traffic goes through a Tailscale relay server; a direct path is "
-                         "usually faster. Opening UDP on either side's firewall can help.")
+        ? QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Traffic goes through a Tailscale relay server; a direct path is " "usually faster. Opening UDP on either side's firewall can help.")
         : QString());
     m_tunnelPathAgeLabel->setText(report->pathChanges > 0
-        ? QStringLiteral("%1 (%2 changes)").arg(formatTunnelDuration(report->pathSinceS))
+        ? QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "%1 (%2 changes)").arg(formatTunnelDuration(report->pathSinceS))
               .arg(report->pathChanges)
         : formatTunnelDuration(report->pathSinceS));
     // The shim keeps its last successful ping; past a minute it says nothing
@@ -3309,11 +3284,11 @@ void NetworkDiagnosticsDialog::refreshTunnel(const NetworkDiagnosticsSample& sam
     } else {
         const QString via = report->rttVia.isEmpty() ? QStringLiteral("disco") : report->rttVia;
         m_tunnelRttLabel->setText(report->rttAgeS > 10.0
-            ? QStringLiteral("%1 ms (%2, %3 s ago)").arg(report->rttMs, 0, 'f', 1).arg(via)
+            ? QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "%1 ms (%2, %3 s ago)").arg(report->rttMs, 0, 'f', 1).arg(via)
                   .arg(static_cast<int>(report->rttAgeS))
             : QStringLiteral("%1 ms (%2)").arg(report->rttMs, 0, 'f', 1).arg(via));
     }
-    m_tunnelRatesLabel->setText(QStringLiteral("%1 / %2 kbps")
+    m_tunnelRatesLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "%1 / %2 kbps")
         .arg(report->toClientKbps, 0, 'f', 0).arg(report->fromClientKbps, 0, 'f', 0));
     m_tunnelRadioBreaksLabel->setText(
         QStringLiteral("%1%").arg(sample.tunnelRadioBreakPct, 0, 'f', 2));
@@ -3322,7 +3297,7 @@ void NetworkDiagnosticsDialog::refreshTunnel(const NetworkDiagnosticsSample& sam
     const qint64 failures = m_history->tunnelSendFailures();
     m_tunnelSendFailuresLabel->setText(failures >= 0 ? QString::number(failures)
                                                      : QStringLiteral("--"));
-    m_tunnelShimLabel->setText(QStringLiteral("v%1, %2% CPU, %3 MB, MTU %4")
+    m_tunnelShimLabel->setText(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "v%1, %2% CPU, %3 MB, MTU %4")
         .arg(report->version)
         .arg(report->shimCpuPct, 0, 'f', 1)
         .arg(report->shimRssKb / 1024)

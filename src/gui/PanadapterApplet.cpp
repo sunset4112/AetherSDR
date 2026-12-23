@@ -44,6 +44,7 @@
 
 #include <algorithm>
 #include <array>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -198,7 +199,7 @@ PanadapterApplet::PanadapterApplet(QWidget* parent)
     m_cwGrip->setObjectName("cwResizeGrip");
     m_cwGrip->setFixedHeight(4);
     m_cwGrip->setCursor(Qt::SizeVerCursor);
-    m_cwGrip->setToolTip("Drag to resize the CW decode panel");
+    m_cwGrip->setToolTip(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Drag to resize the CW decode panel"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_cwGrip,
         "QWidget { background: {{color.background.2}}; }");
     m_cwGrip->installEventFilter(this);
@@ -222,7 +223,7 @@ PanadapterApplet::PanadapterApplet(QWidget* parent)
     cwBar->addWidget(m_cwStatsLabel);
 
     // Sensitivity slider — filters low-confidence decodes
-    auto* sensLabel = new QLabel("Sens:");
+    auto* sensLabel = new QLabel(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Sens:"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(sensLabel, "QLabel { color: {{color.text.label}}; font-size: 9px; background: transparent; }");
     cwBar->addWidget(sensLabel);
     m_cwSensSlider = new GuardedSlider(Qt::Horizontal);
@@ -277,7 +278,7 @@ PanadapterApplet::PanadapterApplet(QWidget* parent)
     m_lockPitchBtn = new QPushButton("\xF0\x9F\x94\x92P");  // 🔒P
     m_lockPitchBtn->setCheckable(true);
     m_lockPitchBtn->setFixedSize(28, 16);
-    m_lockPitchBtn->setToolTip("Lock decoder pitch to current frequency");
+    m_lockPitchBtn->setToolTip(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Lock decoder pitch to current frequency"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_lockPitchBtn, "QPushButton { background: {{color.background.1}}; color: {{color.text.label}}; border: 1px solid {{color.background.1}};"
         " border-radius: 2px; font-size: 8px; padding: 0; }"
         "QPushButton:checked { color: {{color.accent}}; border-color: {{color.accent}}; }"
@@ -288,7 +289,7 @@ PanadapterApplet::PanadapterApplet(QWidget* parent)
     m_lockSpeedBtn = new QPushButton("\xF0\x9F\x94\x92S");  // 🔒S
     m_lockSpeedBtn->setCheckable(true);
     m_lockSpeedBtn->setFixedSize(28, 16);
-    m_lockSpeedBtn->setToolTip("Lock decoder speed to current WPM");
+    m_lockSpeedBtn->setToolTip(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Lock decoder speed to current WPM"));
     m_lockSpeedBtn->setStyleSheet(m_lockPitchBtn->styleSheet());
     cwBar->addWidget(m_lockSpeedBtn);
 
@@ -301,7 +302,7 @@ PanadapterApplet::PanadapterApplet(QWidget* parent)
                                          pitch.low, pitch.high, "Pitch", {}, this);
     m_pitchRangeSlider->setMinimumGap(CwDecodeSettings::kPitchMinGap);
     m_pitchRangeSlider->setFixedWidth(195);
-    m_pitchRangeSlider->setToolTip("Decoder pitch search range (Hz)");
+    m_pitchRangeSlider->setToolTip(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Decoder pitch search range (Hz)"));
     m_pitchRangeSlider->installEventFilter(this);
     cwBar->addWidget(m_pitchRangeSlider);
     connect(m_pitchRangeSlider, &RangeSlider::rangeChanged, this, [this](int lo, int hi) {
@@ -314,7 +315,7 @@ PanadapterApplet::PanadapterApplet(QWidget* parent)
                                          CwDecodeSettings::kSpeedSpan.high,
                                          speed.low, speed.high, "WPM", {}, this);
     m_speedRangeSlider->setFixedWidth(195);
-    m_speedRangeSlider->setToolTip("Decoder speed search range (WPM)");
+    m_speedRangeSlider->setToolTip(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Decoder speed search range (WPM)"));
     m_speedRangeSlider->installEventFilter(this);
     cwBar->addWidget(m_speedRangeSlider);
     connect(m_speedRangeSlider, &RangeSlider::rangeChanged, this, [this](int lo, int hi) {
@@ -329,16 +330,16 @@ PanadapterApplet::PanadapterApplet(QWidget* parent)
         " padding: 1px 6px; }"
         "QPushButton:hover { color: #c8d8e8; background: #2a3a4a; }";
 
-    auto* copyAllBtn = new QPushButton("CPY ALL");
-    copyAllBtn->setToolTip("Copy all decoded text to clipboard");
+    auto* copyAllBtn = new QPushButton(QCoreApplication::translate("AetherSDR::PanadapterApplet", "CPY ALL"));
+    copyAllBtn->setToolTip(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Copy all decoded text to clipboard"));
     copyAllBtn->setStyleSheet(cwBtnStyle);
     connect(copyAllBtn, &QPushButton::clicked, this, [this] {
         QGuiApplication::clipboard()->setText(m_cwText->toPlainText());
     });
     cwBar->addWidget(copyAllBtn);
 
-    auto* copyVisBtn = new QPushButton("CPY VIS");
-    copyVisBtn->setToolTip("Copy visible text to clipboard");
+    auto* copyVisBtn = new QPushButton(QCoreApplication::translate("AetherSDR::PanadapterApplet", "CPY VIS"));
+    copyVisBtn->setToolTip(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Copy visible text to clipboard"));
     copyVisBtn->setStyleSheet(cwBtnStyle);
     connect(copyVisBtn, &QPushButton::clicked, this, [this] {
         QRect visibleRect = m_cwText->viewport()->rect();
@@ -352,14 +353,14 @@ PanadapterApplet::PanadapterApplet(QWidget* parent)
     // Font-size controls — adjust and persist the decoded-text size (#3628).
     auto* fontDownBtn = new QPushButton("A-");
     fontDownBtn->setObjectName("cwFontDown");
-    fontDownBtn->setToolTip("Decrease decoded-text font size");
+    fontDownBtn->setToolTip(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Decrease decoded-text font size"));
     fontDownBtn->setStyleSheet(cwBtnStyle);
     connect(fontDownBtn, &QPushButton::clicked, this, [this] { adjustCwFont(-1); });
     cwBar->addWidget(fontDownBtn);
 
     auto* fontUpBtn = new QPushButton("A+");
     fontUpBtn->setObjectName("cwFontUp");
-    fontUpBtn->setToolTip("Increase decoded-text font size");
+    fontUpBtn->setToolTip(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Increase decoded-text font size"));
     fontUpBtn->setStyleSheet(cwBtnStyle);
     connect(fontUpBtn, &QPushButton::clicked, this, [this] { adjustCwFont(+1); });
     cwBar->addWidget(fontUpBtn);
@@ -370,7 +371,7 @@ PanadapterApplet::PanadapterApplet(QWidget* parent)
     cwBar->addWidget(clearBtn);
 
     auto* closeBtn = new QPushButton("\u2715");
-    closeBtn->setToolTip("Close CW decoder");
+    closeBtn->setToolTip(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Close CW decoder"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(closeBtn, "QPushButton { background: {{color.background.1}}; color: {{color.text.secondary}}; border: 1px solid {{color.background.1}};"
         " border-radius: 2px; font-size: 9px; font-weight: bold;"
         " padding: 1px 6px; }"
@@ -449,7 +450,7 @@ PanadapterApplet::PanadapterApplet(QWidget* parent)
         "QComboBox QAbstractItemView { background: #1a2a3a; color: #c8d8e8; selection-background-color: #304050; }";
 
     // Mark frequency
-    auto* markLabel = new QLabel("Mark:");
+    auto* markLabel = new QLabel(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Mark:"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(markLabel,
         "QLabel { color: {{color.text.label}}; font-size: 9px; background: transparent; }");
     rttyBar->addWidget(markLabel);
@@ -458,7 +459,7 @@ PanadapterApplet::PanadapterApplet(QWidget* parent)
     m_rttyMarkCombo->setObjectName(QStringLiteral("rttyMarkCombo"));
     m_rttyMarkCombo->setStyleSheet(comboStyle);
     m_rttyMarkCombo->setFixedWidth(68);
-    m_rttyMarkCombo->setToolTip("Mark (idle) tone. Sets the slice's RTTY mark on the radio.");
+    m_rttyMarkCombo->setToolTip(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Mark (idle) tone. Sets the slice's RTTY mark on the radio."));
     m_rttyMarkCombo->setAccessibleName(QStringLiteral("RTTY decoder mark"));
     for (int hz : kRttyMarkPresetsHz) {
         m_rttyMarkCombo->addItem(QString::number(hz), hz);
@@ -472,7 +473,7 @@ PanadapterApplet::PanadapterApplet(QWidget* parent)
     rttyBar->addWidget(m_rttyMarkCombo);
 
     // Shift
-    auto* shiftLabel = new QLabel("Shift:");
+    auto* shiftLabel = new QLabel(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Shift:"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(shiftLabel,
         "QLabel { color: {{color.text.label}}; font-size: 9px; background: transparent; }");
     rttyBar->addWidget(shiftLabel);
@@ -481,7 +482,7 @@ PanadapterApplet::PanadapterApplet(QWidget* parent)
     m_rttyShiftCombo->setObjectName(QStringLiteral("rttyShiftCombo"));
     m_rttyShiftCombo->setStyleSheet(comboStyle);
     m_rttyShiftCombo->setFixedWidth(52);
-    m_rttyShiftCombo->setToolTip("Mark-to-space shift. Sets the slice's RTTY shift on the radio.");
+    m_rttyShiftCombo->setToolTip(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Mark-to-space shift. Sets the slice's RTTY shift on the radio."));
     m_rttyShiftCombo->setAccessibleName(QStringLiteral("RTTY decoder shift"));
     for (int hz : kRttyShiftPresetsHz) {
         m_rttyShiftCombo->addItem(QString::number(hz), hz);
@@ -495,7 +496,7 @@ PanadapterApplet::PanadapterApplet(QWidget* parent)
     rttyBar->addWidget(m_rttyShiftCombo);
 
     // Baud rate
-    auto* baudLabel = new QLabel("Baud:");
+    auto* baudLabel = new QLabel(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Baud:"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(baudLabel,
         "QLabel { color: {{color.text.label}}; font-size: 9px; background: transparent; }");
     rttyBar->addWidget(baudLabel);
@@ -504,7 +505,7 @@ PanadapterApplet::PanadapterApplet(QWidget* parent)
     m_rttyBaudCombo->setObjectName(QStringLiteral("rttyBaudCombo"));
     m_rttyBaudCombo->setStyleSheet(comboStyle);
     m_rttyBaudCombo->setFixedWidth(52);
-    m_rttyBaudCombo->setToolTip("Symbol rate (baud)");
+    m_rttyBaudCombo->setToolTip(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Symbol rate (baud)"));
     // fldigi standard baud rates (stored as float * 100 to avoid float key issues)
     struct { const char* label; float val; } baudRates[] = {
         {"45.45", 45.45f}, {"50", 50.0f}, {"75", 75.0f}, {"100", 100.0f},
@@ -525,7 +526,7 @@ PanadapterApplet::PanadapterApplet(QWidget* parent)
     m_rttyRevBtn->setObjectName(QStringLiteral("rttyReverseButton"));
     m_rttyRevBtn->setCheckable(true);
     m_rttyRevBtn->setFixedSize(32, 16);
-    m_rttyRevBtn->setToolTip("Reverse polarity: space above mark (LSB / inverted signal)");
+    m_rttyRevBtn->setToolTip(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Reverse polarity: space above mark (LSB / inverted signal)"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_rttyRevBtn,
         "QPushButton { background: {{color.background.1}}; color: {{color.text.label}};"
         " border: 1px solid {{color.background.1}}; border-radius: 2px; font-size: 8px; padding: 0; }"
@@ -541,19 +542,13 @@ PanadapterApplet::PanadapterApplet(QWidget* parent)
 
     // Sensitivity slider — drops low-confidence characters so noise between
     // transmissions is not rendered (#5028).  Mirrors the CW pane's control.
-    auto* rttySensLabel = new QLabel("Sens:");
+    auto* rttySensLabel = new QLabel(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Sens:"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(rttySensLabel, "QLabel { color: {{color.text.label}}; font-size: 9px; background: transparent; }");
     rttyBar->addWidget(rttySensLabel);
     m_rttySensSlider = new GuardedSlider(Qt::Horizontal);
     m_rttySensSlider->setObjectName(QStringLiteral("rttySensSlider"));
     m_rttySensSlider->setAccessibleName(QStringLiteral("RTTY decoder sensitivity"));
-    m_rttySensSlider->setToolTip(QStringLiteral(
-        "Squelch for the decoded text: drops characters the decoder is not confident\n"
-        "about, so noise between transmissions stops filling the pane with gibberish.\n"
-        "0 (default) shows every decoded character — exactly the behavior before this\n"
-        "control existed. Higher values drop more: 23 hides the red letters, 45 the\n"
-        "orange ones too, and 78 keeps only the green ones. Affects display only —\n"
-        "nothing is retuned and no audio changes."));
+    m_rttySensSlider->setToolTip(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Squelch for the decoded text: drops characters the decoder is not confident\n" "about, so noise between transmissions stops filling the pane with gibberish.\n" "0 (default) shows every decoded character — exactly the behavior before this\n" "control existed. Higher values drop more: 23 hides the red letters, 45 the\n" "orange ones too, and 78 keeps only the green ones. Affects display only —\n" "nothing is retuned and no audio changes."));
     m_rttySensSlider->setRange(0, 100);
     const int savedRttySens = RttyDecodeSettings::sensitivity();
     m_rttySensSlider->setValue(savedRttySens);
@@ -579,8 +574,8 @@ PanadapterApplet::PanadapterApplet(QWidget* parent)
         " border-radius: 2px; font-size: 9px; font-weight: bold; padding: 1px 6px; }"
         "QPushButton:hover { color: #c8d8e8; background: #2a3a4a; }";
 
-    auto* rttyCopyAllBtn = new QPushButton("CPY ALL");
-    rttyCopyAllBtn->setToolTip("Copy all decoded text to clipboard");
+    auto* rttyCopyAllBtn = new QPushButton(QCoreApplication::translate("AetherSDR::PanadapterApplet", "CPY ALL"));
+    rttyCopyAllBtn->setToolTip(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Copy all decoded text to clipboard"));
     rttyCopyAllBtn->setStyleSheet(rttBtnStyle);
     connect(rttyCopyAllBtn, &QPushButton::clicked, this, [this] {
         QGuiApplication::clipboard()->setText(m_rttyText->toPlainText());
@@ -593,7 +588,7 @@ PanadapterApplet::PanadapterApplet(QWidget* parent)
     rttyBar->addWidget(clrBtn);
 
     auto* rttyCloseBtn = new QPushButton("✕");
-    rttyCloseBtn->setToolTip("Close RTTY decoder");
+    rttyCloseBtn->setToolTip(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Close RTTY decoder"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(rttyCloseBtn,
         "QPushButton { background: {{color.background.1}}; color: {{color.text.secondary}};"
         " border: 1px solid {{color.background.1}}; border-radius: 2px; font-size: 9px;"
@@ -677,7 +672,7 @@ void PanadapterApplet::setSliceId(int id, const QString& perClientLetter)
 {
     m_titleSliceId = id;
     m_titleLabel->setText(
-        QString("Slice %1").arg(SliceLabel::richText(id, perClientLetter)));
+        QCoreApplication::translate("AetherSDR::PanadapterApplet", "Slice %1").arg(SliceLabel::richText(id, perClientLetter)));
     const QString title =
         QString("Slice %1").arg(SliceLabel::unicodeForm(id, perClientLetter));
     if (title != m_sliceTitle) {
@@ -750,7 +745,7 @@ CopyAssistPanel* PanadapterApplet::copyAssistPanel()
     m_copyAssistGrip->setObjectName("copyAssistResizeGrip");
     m_copyAssistGrip->setFixedHeight(4);
     m_copyAssistGrip->setCursor(Qt::SizeVerCursor);
-    m_copyAssistGrip->setToolTip("Drag to resize the Copy Assist panel");
+    m_copyAssistGrip->setToolTip(QCoreApplication::translate("AetherSDR::PanadapterApplet", "Drag to resize the Copy Assist panel"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_copyAssistGrip,
         "QWidget { background: {{color.background.1}}; }");
     m_copyAssistGrip->installEventFilter(this);

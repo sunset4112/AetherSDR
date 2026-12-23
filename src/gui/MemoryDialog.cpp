@@ -382,15 +382,15 @@ MemoryDialog::MemoryDialog(RadioModel* model, QWidget* parent)
 
     // ── Search + profile filter ──────────────────────────────────────────
     auto* filterRow = new QHBoxLayout;
-    filterRow->addWidget(new QLabel("Search:"));
+    filterRow->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::MemoryDialog", "Search:")));
     m_searchEdit = new QLineEdit;
-    m_searchEdit->setPlaceholderText("Type a memory name and press Enter");
+    m_searchEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::MemoryDialog", "Type a memory name and press Enter"));
     m_searchEdit->setClearButtonEnabled(true);
     m_searchEdit->setAccessibleName(QStringLiteral("Search memories"));
     m_searchEdit->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     m_searchEdit->installEventFilter(this);
     filterRow->addWidget(m_searchEdit, 1);
-    m_filterLabel = new QLabel("Profile:");
+    m_filterLabel = new QLabel(QCoreApplication::translate("AetherSDR::MemoryDialog", "Profile:"));
     filterRow->addWidget(m_filterLabel);
     m_filterCombo = new QComboBox;
     m_filterCombo->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
@@ -485,15 +485,15 @@ MemoryDialog::MemoryDialog(RadioModel* model, QWidget* parent)
 
     // ── Buttons ───────────────────────────────────────────────────────────
     auto* btnRow = new QHBoxLayout;
-    m_importBtn = new QPushButton("Import...");
-    m_exportBtn = new QPushButton("Export...");
-    m_syncBtn = new QPushButton("Sync Memories");
+    m_importBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MemoryDialog", "Import..."));
+    m_exportBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MemoryDialog", "Export..."));
+    m_syncBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MemoryDialog", "Sync Memories"));
     m_syncStatusLabel = new QLabel;
-    m_addBtn = new QPushButton("Add");
-    m_selectionLabel = new QLabel("0 selected");
-    m_selectBtn = new QPushButton("Tune");
-    m_selectAllBtn = new QPushButton("Select All");
-    m_removeBtn = new QPushButton("Remove");
+    m_addBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MemoryDialog", "Add"));
+    m_selectionLabel = new QLabel(QCoreApplication::translate("AetherSDR::MemoryDialog", "0 selected"));
+    m_selectBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MemoryDialog", "Tune"));
+    m_selectAllBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MemoryDialog", "Select All"));
+    m_removeBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MemoryDialog", "Remove"));
     btnRow->addWidget(m_addBtn);
     btnRow->addWidget(m_selectBtn);
     btnRow->addWidget(m_selectAllBtn);
@@ -565,12 +565,12 @@ MemoryDialog::MemoryDialog(RadioModel* model, QWidget* parent)
     connect(model, &RadioModel::memoryRefreshStarted, this, [this](int total) {
         m_syncInProgress = true;
         m_syncBtn->setEnabled(false);
-        m_syncStatusLabel->setText(QStringLiteral("Syncing: 0/%1").arg(total));
+        m_syncStatusLabel->setText(QCoreApplication::translate("AetherSDR::MemoryDialog", "Syncing: 0/%1").arg(total));
     });
     connect(model, &RadioModel::memoryRefreshProgress, this,
             [this](int completed, int total) {
         m_syncStatusLabel->setText(
-            QStringLiteral("Syncing: %1/%2").arg(completed).arg(total));
+            QCoreApplication::translate("AetherSDR::MemoryDialog", "Syncing: %1/%2").arg(completed).arg(total));
     });
     connect(model, &RadioModel::memoryRefreshFinished, this,
             [this](bool success, int completed, int total) {
@@ -1083,7 +1083,7 @@ void MemoryDialog::onExport()
 
     const QString path = QFileDialog::getSaveFileName(
         this,
-        "Export Memories",
+        QCoreApplication::translate("AetherSDR::MemoryDialog", "Export Memories"),
         defaultExportFilePath(),
         "CSV Files (*.csv)");
     if (!self || !modelGuard || self->m_model != modelGuard.data() || path.isEmpty()) {
@@ -1137,7 +1137,7 @@ void MemoryDialog::onImport()
     const bool localStore = m_model->usesLocalMemoryBank();
     const QString path = QFileDialog::getOpenFileName(
         this,
-        "Import Memories",
+        QCoreApplication::translate("AetherSDR::MemoryDialog", "Import Memories"),
         QDir::home().filePath("Documents"),
         "CSV Files (*.csv)");
     if (!self || !modelGuard || self->m_model != modelGuard.data() || path.isEmpty()
@@ -1219,7 +1219,7 @@ void MemoryDialog::startImport(const MemoryCsvParseResult& parsed, const QString
     auto* progressBar = new QProgressBar(progressDialog);
     progressBar->setTextVisible(false);
     progressDialog->setBar(progressBar);
-    progressDialog->setWindowTitle("Import Memories");
+    progressDialog->setWindowTitle(QCoreApplication::translate("AetherSDR::MemoryDialog", "Import Memories"));
     progressDialog->setWindowModality(Qt::WindowModal);
     progressDialog->setMinimumDuration(0);
     progressDialog->setAutoClose(false);
@@ -1271,7 +1271,7 @@ void MemoryDialog::startImport(const MemoryCsvParseResult& parsed, const QString
                 : qRound((double(currentRecord) * 100.0) / double(state->records.size()));
             const QString percentText = QString::number(percent) + QLatin1Char('%');
             progressGuard->setLabelText(
-                QString("Importing %1 of %2 memories (%3)...\n\n%4")
+                QCoreApplication::translate("AetherSDR::MemoryDialog", "Importing %1 of %2 memories (%3)...\n\n%4")
                     .arg(currentRecord)
                     .arg(state->records.size())
                     .arg(percentText)
@@ -1406,7 +1406,7 @@ void MemoryDialog::onRemove()
     auto* progressBar = new QProgressBar(progressDialog);
     progressBar->setTextVisible(false);
     progressDialog->setBar(progressBar);
-    progressDialog->setWindowTitle(indices.size() == 1 ? "Delete Memory" : "Delete Memories");
+    progressDialog->setWindowTitle(indices.size() == 1 ? QCoreApplication::translate("AetherSDR::MemoryDialog", "Delete Memory") : QCoreApplication::translate("AetherSDR::MemoryDialog", "Delete Memories"));
     progressDialog->setWindowModality(Qt::WindowModal);
     progressDialog->setMinimumDuration(0);
     progressDialog->setAutoClose(false);
@@ -1477,7 +1477,7 @@ void MemoryDialog::onRemove()
                 : qRound((double(currentRecord) * 100.0) / double(state->indices.size()));
             const QString percentText = QString::number(percent) + QLatin1Char('%');
             progressGuard->setLabelText(
-                QString("Deleting %1 of %2 memories (%3)...\n\n%4")
+                QCoreApplication::translate("AetherSDR::MemoryDialog", "Deleting %1 of %2 memories (%3)...\n\n%4")
                     .arg(currentRecord)
                     .arg(state->indices.size())
                     .arg(percentText)
@@ -1518,7 +1518,7 @@ void MemoryDialog::rebuildFilterCombo()
     m_filterCombo->clear();
 
     // "All" shows every memory regardless of group
-    m_filterCombo->addItem("All Memories", QString());
+    m_filterCombo->addItem(QCoreApplication::translate("AetherSDR::MemoryDialog", "All Memories"), QString());
 
     QStringList storedGroups;
     for (const MemoryEntry& memory : m_model->memories()) {
@@ -1558,7 +1558,7 @@ void MemoryDialog::updateSelectionActions()
     const int selectedCount = selectedMemoryIndices().size();
     const int visibleCount = m_table ? m_table->rowCount() : 0;
     if (m_selectionLabel) {
-        m_selectionLabel->setText(QString("%1 of %2 selected").arg(selectedCount).arg(visibleCount));
+        m_selectionLabel->setText(QCoreApplication::translate("AetherSDR::MemoryDialog", "%1 of %2 selected").arg(selectedCount).arg(visibleCount));
     }
     if (m_selectBtn) {
         bool recallable = false;
@@ -1585,7 +1585,7 @@ void MemoryDialog::updateSelectionActions()
     }
     if (m_removeBtn) {
         m_removeBtn->setEnabled(m_model->memoriesWritable() && selectedCount > 0);
-        m_removeBtn->setText(selectedCount > 1 ? "Remove Selected" : "Remove");
+        m_removeBtn->setText(selectedCount > 1 ? QCoreApplication::translate("AetherSDR::MemoryDialog", "Remove Selected") : QCoreApplication::translate("AetherSDR::MemoryDialog", "Remove"));
         setButtonReason(m_removeBtn,
                         !m_model->memoriesWritable()
                             ? QStringLiteral("Radio memories are read-only in this version.")

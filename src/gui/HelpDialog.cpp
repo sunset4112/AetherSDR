@@ -19,6 +19,7 @@
 #include <QTextDocument>
 #include <QVBoxLayout>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -130,12 +131,12 @@ void HelpDialog::buildUI(const QString& resourcePath)
     layout->setSpacing(8);
     layout->addWidget(makeCanonHeader(windowTitle()));
 
-    auto* eyebrow = new QLabel("AETHERSDR OFFLINE HELP", bodyWidget());
+    auto* eyebrow = new QLabel(QCoreApplication::translate("AetherSDR::HelpDialog", "AETHERSDR OFFLINE HELP"), bodyWidget());
     eyebrow->setObjectName(QStringLiteral("helpEyebrow"));
     layout->addWidget(eyebrow);
 
     auto* subtitle = new QLabel(
-        "Bundled help is available even when your station computer is offline.",
+        QCoreApplication::translate("AetherSDR::HelpDialog", "Bundled help is available even when your station computer is offline."),
         bodyWidget());
     subtitle->setObjectName(QStringLiteral("helpSubtitle"));
     subtitle->setWordWrap(true);
@@ -147,35 +148,35 @@ void HelpDialog::buildUI(const QString& resourcePath)
     findLayout->setContentsMargins(0, 4, 0, 4);
     findLayout->setSpacing(8);
 
-    auto* findLabel = new QLabel("Find:", findRow);
+    auto* findLabel = new QLabel(QCoreApplication::translate("AetherSDR::HelpDialog", "Find:"), findRow);
     findLayout->addWidget(findLabel);
 
     m_findEdit = new QLineEdit(findRow);
     m_findEdit->setObjectName("helpFindEdit");
-    m_findEdit->setPlaceholderText("Subject or term");
+    m_findEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::HelpDialog", "Subject or term"));
     m_findEdit->setClearButtonEnabled(true);
     m_findEdit->setAccessibleName(QStringLiteral("Find in this guide"));
     findLabel->setBuddy(m_findEdit);
     m_findEdit->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     findLayout->addWidget(m_findEdit, 1);
 
-    m_findPrevButton = new QPushButton("Previous", findRow);
+    m_findPrevButton = new QPushButton(QCoreApplication::translate("AetherSDR::HelpDialog", "Previous"), findRow);
     m_findPrevButton->setObjectName("helpFindPrevButton");
     m_findPrevButton->setCursor(Qt::PointingHandCursor);
     m_findPrevButton->setAutoDefault(false);
     m_findPrevButton->setDefault(false);
     m_findPrevButton->setEnabled(false);
-    m_findPrevButton->setToolTip("Find previous match (Shift+Return)");
+    m_findPrevButton->setToolTip(QCoreApplication::translate("AetherSDR::HelpDialog", "Find previous match (Shift+Return)"));
     m_findPrevButton->setAccessibleDescription("Find previous match (Shift+Return)");
     findLayout->addWidget(m_findPrevButton);
 
-    m_findButton = new QPushButton("Next", findRow);
+    m_findButton = new QPushButton(QCoreApplication::translate("AetherSDR::HelpDialog", "Next"), findRow);
     m_findButton->setObjectName("helpFindButton");
     m_findButton->setCursor(Qt::PointingHandCursor);
     m_findButton->setAutoDefault(false);
     m_findButton->setDefault(false);
     m_findButton->setEnabled(false);
-    m_findButton->setToolTip("Find next match (Return)");
+    m_findButton->setToolTip(QCoreApplication::translate("AetherSDR::HelpDialog", "Find next match (Return)"));
     m_findButton->setAccessibleDescription("Find next match (Return)");
     findLayout->addWidget(m_findButton);
 
@@ -221,7 +222,7 @@ void HelpDialog::buildUI(const QString& resourcePath)
     prevShortcut->setContext(Qt::WidgetShortcut);
 
     auto* hint = new QLabel(
-        "Tip: The Help menu keeps each guide separate so you can reopen just the topic you need.",
+        QCoreApplication::translate("AetherSDR::HelpDialog", "Tip: The Help menu keeps each guide separate so you can reopen just the topic you need."),
         bodyWidget());
     hint->setObjectName(QStringLiteral("helpHint"));
     hint->setWordWrap(true);

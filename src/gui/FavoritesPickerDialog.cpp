@@ -10,6 +10,7 @@
 #include <QPushButton>
 #include <QStyledItemDelegate>
 #include <QVBoxLayout>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -143,10 +144,7 @@ FavoritesPickerDialog::FavoritesPickerDialog(const QList<Entry>& allEntries,
     root->setSpacing(8);
 
     auto* helper = new QLabel(
-        QStringLiteral("Active buttons appear in the bar — the top %1 fill "
-                       "the row, the rest live in the drawer.  Hidden "
-                       "buttons disappear from the bar and their applets "
-                       "are disabled.  Drag or use the arrows to reorder.")
+        QCoreApplication::translate("AetherSDR::FavoritesPickerDialog", "Active buttons appear in the bar — the top %1 fill " "the row, the rest live in the drawer.  Hidden " "buttons disappear from the bar and their applets " "are disabled.  Drag or use the arrows to reorder.")
             .arg(favoriteSplit),
         this);
     helper->setWordWrap(true);
@@ -161,7 +159,7 @@ FavoritesPickerDialog::FavoritesPickerDialog(const QList<Entry>& allEntries,
     // ── Active column ────────────────────────────────────────────────────────
     auto* activeCol = new QVBoxLayout;
     activeCol->setSpacing(2);
-    activeCol->addWidget(new QLabel("Active", this));
+    activeCol->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::FavoritesPickerDialog", "Active"), this));
     m_activeList = new QListWidget(this);
     m_activeList->setSelectionMode(QAbstractItemView::SingleSelection);
     m_activeList->setDragDropMode(QAbstractItemView::DragDrop);
@@ -178,14 +176,14 @@ FavoritesPickerDialog::FavoritesPickerDialog(const QList<Entry>& allEntries,
     auto* btnCol = new QVBoxLayout;
     btnCol->setSpacing(4);
     btnCol->addStretch(1);
-    m_upBtn     = new QPushButton(QString::fromUtf8("\xe2\x86\x91"), this);   // ↑
-    m_downBtn   = new QPushButton(QString::fromUtf8("\xe2\x86\x93"), this);   // ↓
-    m_removeBtn = new QPushButton(QString::fromUtf8("\xe2\x86\x92"), this);   // →
-    m_addBtn    = new QPushButton(QString::fromUtf8("\xe2\x86\x90"), this);   // ←
-    m_upBtn->setToolTip("Move selected button up");
-    m_downBtn->setToolTip("Move selected button down");
-    m_removeBtn->setToolTip("Hide selected button (disables its applet)");
-    m_addBtn->setToolTip("Show selected button in the bar");
+    m_upBtn     = new QPushButton(QCoreApplication::translate("AetherSDR::FavoritesPickerDialog", "\xe2\x86\x91"), this);   // ↑
+    m_downBtn   = new QPushButton(QCoreApplication::translate("AetherSDR::FavoritesPickerDialog", "\xe2\x86\x93"), this);   // ↓
+    m_removeBtn = new QPushButton(QCoreApplication::translate("AetherSDR::FavoritesPickerDialog", "\xe2\x86\x92"), this);   // →
+    m_addBtn    = new QPushButton(QCoreApplication::translate("AetherSDR::FavoritesPickerDialog", "\xe2\x86\x90"), this);   // ←
+    m_upBtn->setToolTip(QCoreApplication::translate("AetherSDR::FavoritesPickerDialog", "Move selected button up"));
+    m_downBtn->setToolTip(QCoreApplication::translate("AetherSDR::FavoritesPickerDialog", "Move selected button down"));
+    m_removeBtn->setToolTip(QCoreApplication::translate("AetherSDR::FavoritesPickerDialog", "Hide selected button (disables its applet)"));
+    m_addBtn->setToolTip(QCoreApplication::translate("AetherSDR::FavoritesPickerDialog", "Show selected button in the bar"));
     for (auto* b : {m_upBtn, m_downBtn, m_removeBtn, m_addBtn}) {
         ThemeManager::instance().applyStyleSheet(b, kArrowButtonTemplate);
         b->setFixedWidth(34);
@@ -197,7 +195,7 @@ FavoritesPickerDialog::FavoritesPickerDialog(const QList<Entry>& allEntries,
     // ── Hidden column ────────────────────────────────────────────────────────
     auto* hiddenCol = new QVBoxLayout;
     hiddenCol->setSpacing(2);
-    hiddenCol->addWidget(new QLabel("Hidden", this));
+    hiddenCol->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::FavoritesPickerDialog", "Hidden"), this));
     m_hiddenList = new QListWidget(this);
     m_hiddenList->setSelectionMode(QAbstractItemView::SingleSelection);
     m_hiddenList->setDragDropMode(QAbstractItemView::DragDrop);

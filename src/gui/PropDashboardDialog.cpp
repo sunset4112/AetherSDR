@@ -456,7 +456,7 @@ PropDashboardDialog::PropDashboardDialog(PropForecastClient* client, QWidget* pa
     };
 
     {
-        auto* group = new QGroupBox("Current Conditions");
+        auto* group = new QGroupBox(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Current Conditions"));
         applyThemed(group, kGroupStyle);
         auto* v = new QVBoxLayout(group);
         v->setContentsMargins(12, 18, 12, 12);
@@ -483,7 +483,7 @@ PropDashboardDialog::PropDashboardDialog(PropForecastClient* client, QWidget* pa
             m_metricValueLabels[i]->setObjectName("metricValue");
             m_metricValueLabels[i]->setAlignment(Qt::AlignCenter);
 
-            m_metricDetailLabels[i] = new QLabel("Awaiting data");
+            m_metricDetailLabels[i] = new QLabel(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Awaiting data"));
             m_metricDetailLabels[i]->setObjectName("metricDetail");
             m_metricDetailLabels[i]->setAlignment(Qt::AlignCenter);
             m_metricDetailLabels[i]->setWordWrap(true);
@@ -500,7 +500,7 @@ PropDashboardDialog::PropDashboardDialog(PropForecastClient* client, QWidget* pa
             cards->addWidget(card, 1);
         }
 
-        auto* hint = new QLabel("Hover any card for a quick plain-language explanation.");
+        auto* hint = new QLabel(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Hover any card for a quick plain-language explanation."));
         applyThemed(hint, kMutedStyle);
 
         v->addLayout(cards);
@@ -512,7 +512,7 @@ PropDashboardDialog::PropDashboardDialog(PropForecastClient* client, QWidget* pa
     row1->setSpacing(10);
 
     {
-        auto* group = new QGroupBox("3-Day Forecast");
+        auto* group = new QGroupBox(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "3-Day Forecast"));
         applyThemed(group, kGroupStyle);
         auto* g = new QGridLayout(group);
         g->setContentsMargins(12, 18, 12, 12);
@@ -547,7 +547,7 @@ PropDashboardDialog::PropDashboardDialog(PropForecastClient* client, QWidget* pa
         }
 
         int row = 9;
-        auto* maxLbl = new QLabel("Max Kp");
+        auto* maxLbl = new QLabel(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Max Kp"));
         applyThemed(maxLbl, kHeaderLabelStyle);
         g->addWidget(maxLbl, row, 0);
         for (int d = 0; d < 3; ++d) {
@@ -591,7 +591,7 @@ PropDashboardDialog::PropDashboardDialog(PropForecastClient* client, QWidget* pa
         ++row;
         m_rationale = new QLabel;
         m_rationale->setWordWrap(true);
-        m_rationale->setText("Forecast rationale will appear when NOAA publishes the current discussion.");
+        m_rationale->setText(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Forecast rationale will appear when NOAA publishes the current discussion."));
         m_rationale->setObjectName(QStringLiteral("forecastRationale"));
         applyThemed(m_rationale, QStringLiteral("QLabel {"
             " color: {{color.text.secondary}};"
@@ -607,7 +607,7 @@ PropDashboardDialog::PropDashboardDialog(PropForecastClient* client, QWidget* pa
     }
 
     {
-        auto* group = new QGroupBox("Solar And Lunar");
+        auto* group = new QGroupBox(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Solar And Lunar"));
         applyThemed(group, kGroupStyle);
         auto* v = new QVBoxLayout(group);
         v->setContentsMargins(12, 18, 12, 12);
@@ -633,7 +633,7 @@ PropDashboardDialog::PropDashboardDialog(PropForecastClient* client, QWidget* pa
         connect(m_solarImage, &QPushButton::clicked, this, &PropDashboardDialog::cycleSolarImage);
         solarCol->addWidget(m_solarImage, 0, Qt::AlignCenter);
 
-        m_solarTypeLabel = new QLabel("Corona (193\xc3\x85)");
+        m_solarTypeLabel = new QLabel(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Corona (193\xc3\x85)"));
         m_solarTypeLabel->setObjectName(QStringLiteral("solarTypeLabel"));
         m_solarTypeLabel->setAlignment(Qt::AlignCenter);
         applyThemed(m_solarTypeLabel, kMutedStyle);
@@ -681,9 +681,9 @@ PropDashboardDialog::PropDashboardDialog(PropForecastClient* client, QWidget* pa
         learnLayout->setContentsMargins(10, 10, 10, 10);
         learnLayout->setSpacing(8);
 
-        auto* learnTitle = new QLabel("What To Look For");
+        auto* learnTitle = new QLabel(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "What To Look For"));
         applyThemed(learnTitle, kLearnTitleStyle);
-        auto* learnHint = new QLabel("Click the solar image to cycle wavelengths and build intuition from different solar views.");
+        auto* learnHint = new QLabel(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Click the solar image to cycle wavelengths and build intuition from different solar views."));
         learnHint->setWordWrap(true);
         applyThemed(learnHint, kMutedStyle);
         learnLayout->addWidget(learnTitle);
@@ -704,7 +704,7 @@ PropDashboardDialog::PropDashboardDialog(PropForecastClient* client, QWidget* pa
             applyMark(badge, MarkShape::Badge, QString::fromLatin1(noteTokens[i]),
                       QStringLiteral("color.text.primary"));
 
-            m_learningNoteLabels[i] = new QLabel("Loading...");
+            m_learningNoteLabels[i] = new QLabel(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Loading..."));
             m_learningNoteLabels[i]->setWordWrap(true);
             applyThemed(m_learningNoteLabels[i], kLearnBodyStyle);
 
@@ -726,7 +726,7 @@ PropDashboardDialog::PropDashboardDialog(PropForecastClient* client, QWidget* pa
     row2->setSpacing(10);
 
     {
-        auto* group = new QGroupBox("HF Band Conditions");
+        auto* group = new QGroupBox(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "HF Band Conditions"));
         applyThemed(group, kGroupStyle);
         auto* g = new QGridLayout(group);
         g->setContentsMargins(12, 18, 12, 12);
@@ -735,12 +735,12 @@ PropDashboardDialog::PropDashboardDialog(PropForecastClient* client, QWidget* pa
 
         static const char* bandNames[] = {"80m-40m", "30m-20m", "17m-15m", "12m-10m"};
 
-        auto* dayHdr = new QLabel("Day");
+        auto* dayHdr = new QLabel(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Day"));
         dayHdr->setAlignment(Qt::AlignCenter);
         applyThemed(dayHdr, kHeaderLabelStyle);
         g->addWidget(dayHdr, 0, 1);
 
-        auto* nightHdr = new QLabel("Night");
+        auto* nightHdr = new QLabel(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Night"));
         nightHdr->setAlignment(Qt::AlignCenter);
         applyThemed(nightHdr, kHeaderLabelStyle);
         g->addWidget(nightHdr, 0, 2);
@@ -774,7 +774,7 @@ PropDashboardDialog::PropDashboardDialog(PropForecastClient* client, QWidget* pa
     }
 
     {
-        auto* group = new QGroupBox("VHF Conditions");
+        auto* group = new QGroupBox(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "VHF Conditions"));
         applyThemed(group, kGroupStyle);
         auto* v = new QVBoxLayout(group);
         v->setContentsMargins(12, 18, 12, 12);
@@ -790,19 +790,19 @@ PropDashboardDialog::PropDashboardDialog(PropForecastClient* client, QWidget* pa
         m_auroraLabel = makePillValue();
         g->addWidget(m_auroraLabel, 0, 1);
 
-        auto* esNaLbl = new QLabel("E-Skip NA");
+        auto* esNaLbl = new QLabel(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "E-Skip NA"));
         applyThemed(esNaLbl, kLabelStyle);
         g->addWidget(esNaLbl, 1, 0);
         m_esNaLabel = makePillValue();
         g->addWidget(m_esNaLabel, 1, 1);
 
-        auto* esEuLbl = new QLabel("E-Skip EU");
+        auto* esEuLbl = new QLabel(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "E-Skip EU"));
         applyThemed(esEuLbl, kLabelStyle);
         g->addWidget(esEuLbl, 2, 0);
         m_esEuLabel = makePillValue();
         g->addWidget(m_esEuLabel, 2, 1);
 
-        auto* note = new QLabel("Open usually means auroral or sporadic-E enhancement is more likely than usual.");
+        auto* note = new QLabel(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Open usually means auroral or sporadic-E enhancement is more likely than usual."));
         note->setWordWrap(true);
         applyThemed(note, kMutedStyle);
 
@@ -812,9 +812,9 @@ PropDashboardDialog::PropDashboardDialog(PropForecastClient* client, QWidget* pa
         learnLayout->setContentsMargins(10, 10, 10, 10);
         learnLayout->setSpacing(8);
 
-        auto* learnTitle = new QLabel("What These Mean");
+        auto* learnTitle = new QLabel(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "What These Mean"));
         applyThemed(learnTitle, kLearnTitleStyle);
-        auto* learnHint = new QLabel("Aurora and sporadic-E are two very different reasons VHF can travel much farther than usual.");
+        auto* learnHint = new QLabel(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Aurora and sporadic-E are two very different reasons VHF can travel much farther than usual."));
         learnHint->setWordWrap(true);
         applyThemed(learnHint, kMutedStyle);
         learnLayout->addWidget(learnTitle);
@@ -835,7 +835,7 @@ PropDashboardDialog::PropDashboardDialog(PropForecastClient* client, QWidget* pa
             applyMark(badge, MarkShape::Badge, QString::fromLatin1(vhfTokens[i]),
                       QStringLiteral("color.text.primary"));
 
-            m_vhfNoteLabels[i] = new QLabel("Loading...");
+            m_vhfNoteLabels[i] = new QLabel(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Loading..."));
             m_vhfNoteLabels[i]->setWordWrap(true);
             applyThemed(m_vhfNoteLabels[i], kLearnBodyStyle);
 
@@ -1057,7 +1057,7 @@ void PropDashboardDialog::onDetailUpdated(const PropForecastDetail& det)
             rat += det.blackoutRationale;
         }
         m_rationale->setText(rat.isEmpty()
-            ? QStringLiteral("Forecast rationale will appear when NOAA publishes the current discussion.")
+            ? QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Forecast rationale will appear when NOAA publishes the current discussion.")
             : rat);
     }
 

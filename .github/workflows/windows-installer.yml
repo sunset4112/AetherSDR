@@ -331,6 +331,15 @@ jobs:
           }
           Select-String -Path configure.log -Pattern 'GPU spectrum rendering enabled'
 
+      - name: Assert Simplified Chinese translation catalog embedded
+        run: |
+          if (-not (Select-String -Path configure.log -Pattern 'i18n: aethersdr_zh_CN\.qm will be' -Quiet)) {
+            Write-Host "ERROR: aethersdr_zh_CN.qm was not configured for embedding."
+            Select-String -Path configure.log -Pattern 'i18n:|zh_CN|lrelease'
+            exit 1
+          }
+          Select-String -Path configure.log -Pattern 'i18n: aethersdr_zh_CN\.qm will be|Qt base zh_CN catalog found'
+
       # Same shape as the GPU-spectrum guard above, and for the same reason:
       # the WIN32 PortAudio detection is soft-optional, so a missing or
       # half-restored third_party/portaudio makes CMake skip the callback sink

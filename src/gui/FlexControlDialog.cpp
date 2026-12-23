@@ -43,6 +43,7 @@
 #include <cstdlib>
 #include <functional>
 #include <utility>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -1058,23 +1059,23 @@ FlexControlDialog::FlexControlDialog(QWidget* parent)
     // Controllers Radio Setup page (#4940). Guarded the same as that page
     // itself (RadioSetupDialog.cpp) — without HAVE_SERIALPORT the page
     // doesn't exist, so the button would navigate nowhere.
-    m_settingsButton = new QPushButton(QStringLiteral("Settings…"), header);
+    m_settingsButton = new QPushButton(QCoreApplication::translate("AetherSDR::FlexControlDialog", "Settings…"), header);
     m_settingsButton->setObjectName(QStringLiteral("OptionButton"));
     m_settingsButton->setCursor(Qt::PointingHandCursor);
     m_settingsButton->setToolTip(
-        QStringLiteral("Open the FlexControl Tuning Knob configuration page."));
+        QCoreApplication::translate("AetherSDR::FlexControlDialog", "Open the FlexControl Tuning Knob configuration page."));
     connect(m_settingsButton, &QPushButton::clicked, this, [this] {
         emit configureRequested();
     });
     headerLayout->addWidget(m_settingsButton, 0, Qt::AlignVCenter);
 #endif
 
-    m_compactButton = new QPushButton(QStringLiteral("Compact"), header);
+    m_compactButton = new QPushButton(QCoreApplication::translate("AetherSDR::FlexControlDialog", "Compact"), header);
     m_compactButton->setObjectName(QStringLiteral("OptionButton"));
     m_compactButton->setCheckable(true);
     m_compactButton->setCursor(Qt::PointingHandCursor);
     m_compactButton->setToolTip(
-        QStringLiteral("Hide configuration controls for a smaller AetherControl window."));
+        QCoreApplication::translate("AetherSDR::FlexControlDialog", "Hide configuration controls for a smaller AetherControl window."));
     m_compactButton->setChecked(AppSettings::instance()
         .value("FlexControlCompactMode", "False").toString() == "True");
     connect(m_compactButton, &QPushButton::toggled, this, [this](bool on) {
@@ -1123,13 +1124,13 @@ FlexControlDialog::FlexControlDialog(QWidget* parent)
         return QString::fromLatin1(defaults[buttonIndex][actionIndex]);
     };
 
-    m_singleTapHeader = new QLabel(QStringLiteral("Single Tap"), device);
+    m_singleTapHeader = new QLabel(QCoreApplication::translate("AetherSDR::FlexControlDialog", "Single Tap"), device);
     m_singleTapHeader->setObjectName(QStringLiteral("SectionLabel"));
     m_singleTapHeader->setAlignment(Qt::AlignCenter);
     auxGrid->addWidget(m_singleTapHeader, 2, 0, 1, 3);
     m_compactHiddenWidgets.append(m_singleTapHeader);
 
-    m_doubleTapHeader = new QLabel(QStringLiteral("Double Tap"), device);
+    m_doubleTapHeader = new QLabel(QCoreApplication::translate("AetherSDR::FlexControlDialog", "Double Tap"), device);
     m_doubleTapHeader->setObjectName(QStringLiteral("SectionLabel"));
     m_doubleTapHeader->setAlignment(Qt::AlignCenter);
     auxGrid->addWidget(m_doubleTapHeader, 4, 0, 1, 3);
@@ -1154,7 +1155,7 @@ FlexControlDialog::FlexControlDialog(QWidget* parent)
 
         auto* auxButton = new FlexControlButton(QStringLiteral("Aux%1").arg(i + 1), device);
         auxButton->setToolTip(
-            QStringLiteral("Select the Aux%1 FlexControl function. Double-click for supported secondary actions.").arg(i + 1));
+            QCoreApplication::translate("AetherSDR::FlexControlDialog", "Select the Aux%1 FlexControl function. Double-click for supported secondary actions.").arg(i + 1));
         auxButton->setActionCallback([this, i](int gesture) {
             activateAuxButton(i, gesture);
         });
@@ -1231,14 +1232,14 @@ FlexControlDialog::FlexControlDialog(QWidget* parent)
     auto* pushButton = new FlexControlButton(QStringLiteral("PUSH"), knobPanel);
     pushButton->setObjectName(QStringLiteral("PushButton"));
     pushButton->setMinimumHeight(40);
-    pushButton->setToolTip(QStringLiteral("Run the configured FlexControl knob-button action."));
+    pushButton->setToolTip(QCoreApplication::translate("AetherSDR::FlexControlDialog", "Run the configured FlexControl knob-button action."));
     pushButton->setActionCallback([this](int gesture) {
         emit virtualButtonPressed(4, gesture);
     });
     m_pushButton = pushButton;
     knobLayout->addWidget(pushButton);
 
-    m_pushHintLabel = new QLabel(QStringLiteral("Push returns the wheel to Tune Slice when Aux is active."),
+    m_pushHintLabel = new QLabel(QCoreApplication::translate("AetherSDR::FlexControlDialog", "Push returns the wheel to Tune Slice when Aux is active."),
                                  knobPanel);
     m_pushHintLabel->setObjectName(QStringLiteral("PushHint"));
     m_pushHintLabel->setAlignment(Qt::AlignCenter);
@@ -1252,9 +1253,9 @@ FlexControlDialog::FlexControlDialog(QWidget* parent)
     auto* pushActionsLayout = new QHBoxLayout(m_pushActionsFrame);
     pushActionsLayout->setContentsMargins(10, 8, 10, 8);
     pushActionsLayout->setSpacing(8);
-    auto* pushSingleLabel = new QLabel(QStringLiteral("Single Tap"), m_pushActionsFrame);
+    auto* pushSingleLabel = new QLabel(QCoreApplication::translate("AetherSDR::FlexControlDialog", "Single Tap"), m_pushActionsFrame);
     pushSingleLabel->setObjectName(QStringLiteral("SectionLabel"));
-    auto* pushDoubleLabel = new QLabel(QStringLiteral("Double Tap"), m_pushActionsFrame);
+    auto* pushDoubleLabel = new QLabel(QCoreApplication::translate("AetherSDR::FlexControlDialog", "Double Tap"), m_pushActionsFrame);
     pushDoubleLabel->setObjectName(QStringLiteral("SectionLabel"));
     m_pushSingleCombo = makeActionCombo(m_pushActionsFrame);
     m_pushDoubleCombo = makeActionCombo(m_pushActionsFrame);
@@ -1294,7 +1295,7 @@ FlexControlDialog::FlexControlDialog(QWidget* parent)
     deviceLayout->addWidget(knobPanel);
     root->addWidget(device);
 
-    m_captureHint = new QLabel(QStringLiteral("Double-click the knob to capture circular tuning."));
+    m_captureHint = new QLabel(QCoreApplication::translate("AetherSDR::FlexControlDialog", "Double-click the knob to capture circular tuning."));
     m_captureHint->setObjectName(QStringLiteral("CaptureHint"));
     m_captureHint->setProperty("armed", false);
     root->addWidget(m_captureHint);
@@ -1329,15 +1330,15 @@ FlexControlDialog::FlexControlDialog(QWidget* parent)
     buttonLayout->setContentsMargins(0, 0, 0, 0);
     buttonLayout->setSpacing(6);
 
-    auto* wheelTightnessLabel = new QLabel(QStringLiteral("Wheel Tightness"));
+    auto* wheelTightnessLabel = new QLabel(QCoreApplication::translate("AetherSDR::FlexControlDialog", "Wheel Tightness"));
     wheelTightnessLabel->setObjectName(QStringLiteral("SliderTitle"));
     wheelTightnessLabel->setAlignment(Qt::AlignHCenter);
     wheelTightnessLabel->setToolTip(spinTooltip);
-    auto* tightLabel = new QLabel(QStringLiteral("Tight"));
+    auto* tightLabel = new QLabel(QCoreApplication::translate("AetherSDR::FlexControlDialog", "Tight"));
     tightLabel->setObjectName(QStringLiteral("SectionLabel"));
     tightLabel->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
     tightLabel->setMinimumWidth(36);
-    auto* looseLabel = new QLabel(QStringLiteral("Loose"));
+    auto* looseLabel = new QLabel(QCoreApplication::translate("AetherSDR::FlexControlDialog", "Loose"));
     looseLabel->setObjectName(QStringLiteral("SectionLabel"));
     looseLabel->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     looseLabel->setMinimumWidth(36);
@@ -1357,15 +1358,15 @@ FlexControlDialog::FlexControlDialog(QWidget* parent)
     const QString sensitivityTooltip = QStringLiteral(
         "Adjusts how much captured mouse/trackpad movement turns the virtual tuning wheel. "
         "It does not affect the physical FlexControl device.");
-    auto* mouseSensitivityLabel = new QLabel(QStringLiteral("Mouse Sensitivity"));
+    auto* mouseSensitivityLabel = new QLabel(QCoreApplication::translate("AetherSDR::FlexControlDialog", "Mouse Sensitivity"));
     mouseSensitivityLabel->setObjectName(QStringLiteral("SliderTitle"));
     mouseSensitivityLabel->setAlignment(Qt::AlignHCenter);
     mouseSensitivityLabel->setToolTip(sensitivityTooltip);
-    auto* lessSensitiveLabel = new QLabel(QStringLiteral("Less"));
+    auto* lessSensitiveLabel = new QLabel(QCoreApplication::translate("AetherSDR::FlexControlDialog", "Less"));
     lessSensitiveLabel->setObjectName(QStringLiteral("SectionLabel"));
     lessSensitiveLabel->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
     lessSensitiveLabel->setMinimumWidth(36);
-    auto* moreSensitiveLabel = new QLabel(QStringLiteral("More"));
+    auto* moreSensitiveLabel = new QLabel(QCoreApplication::translate("AetherSDR::FlexControlDialog", "More"));
     moreSensitiveLabel->setObjectName(QStringLiteral("SectionLabel"));
     moreSensitiveLabel->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     moreSensitiveLabel->setMinimumWidth(36);
@@ -1383,23 +1384,22 @@ FlexControlDialog::FlexControlDialog(QWidget* parent)
         }
         saveVirtualWheelSensitivity(value);
     });
-    m_externalSpinButton = new QPushButton(QStringLiteral("Auto Spin"), controlStrip);
+    m_externalSpinButton = new QPushButton(QCoreApplication::translate("AetherSDR::FlexControlDialog", "Auto Spin"), controlStrip);
     m_externalSpinButton->setObjectName(QStringLiteral("OptionButton"));
     m_externalSpinButton->setCheckable(true);
     m_externalSpinButton->setCursor(Qt::PointingHandCursor);
-    m_externalSpinButton->setToolTip(QStringLiteral(
-        "Animate the virtual wheel when the selected slice frequency changes externally."));
+    m_externalSpinButton->setToolTip(QCoreApplication::translate("AetherSDR::FlexControlDialog", "Animate the virtual wheel when the selected slice frequency changes externally."));
     connect(m_externalSpinButton, &QPushButton::toggled, this, [this](bool on) {
         auto& settings = AppSettings::instance();
         settings.setValue("FlexControlVirtualExternalSpin", on ? "True" : "False");
         settings.save();
         updateOptionButtons();
     });
-    m_reverseButton = new QPushButton(QStringLiteral("Reverse"), controlStrip);
+    m_reverseButton = new QPushButton(QCoreApplication::translate("AetherSDR::FlexControlDialog", "Reverse"), controlStrip);
     m_reverseButton->setObjectName(QStringLiteral("OptionButton"));
     m_reverseButton->setCheckable(true);
     m_reverseButton->setCursor(Qt::PointingHandCursor);
-    m_reverseButton->setToolTip(QStringLiteral("Reverse the virtual and physical FlexControl tuning direction."));
+    m_reverseButton->setToolTip(QCoreApplication::translate("AetherSDR::FlexControlDialog", "Reverse the virtual and physical FlexControl tuning direction."));
     connect(m_reverseButton, &QPushButton::toggled, this, [this](bool on) {
         auto& settings = AppSettings::instance();
         settings.setValue("FlexControlInvertDir", on ? "True" : "False");
@@ -1584,13 +1584,10 @@ void FlexControlDialog::refreshButtonActions()
         const QString doubleAction = settings
             .value("FlexControlBtn4Action1", QStringLiteral("StepDown")).toString();
         m_pushButton->setText(QStringLiteral("PUSH"));
-        m_pushButton->setToolTip(QStringLiteral("Single tap: %1\nDouble tap: %2")
+        m_pushButton->setToolTip(QCoreApplication::translate("AetherSDR::FlexControlDialog", "Single tap: %1\nDouble tap: %2")
             .arg(labelForActionId(tapAction), labelForActionId(doubleAction)));
         if (m_pushHintLabel) {
-            m_pushHintLabel->setToolTip(QStringLiteral(
-                "A single tap runs the configured single-tap action. When an Aux wheel mode is "
-                "selected and that action is Step Up, None or the same wheel mode, it returns the "
-                "wheel to Tune Slice instead."));
+            m_pushHintLabel->setToolTip(QCoreApplication::translate("AetherSDR::FlexControlDialog", "A single tap runs the configured single-tap action. When an Aux wheel mode is " "selected and that action is Step Up, None or the same wheel mode, it returns the " "wheel to Tune Slice instead."));
         }
         if (m_pushSingleCombo) {
             const int index = m_pushSingleCombo->findData(tapAction);
@@ -1628,17 +1625,17 @@ void FlexControlDialog::setPhysicalReady(bool ready, const QString& port)
     const QString displayPort = port.isEmpty()
         ? AppSettings::instance().value("FlexControlPort").toString()
         : port;
-    m_physicalButton->setText(ready ? QStringLiteral("Connected")
-                                    : QStringLiteral("Detect"));
+    m_physicalButton->setText(ready ? QCoreApplication::translate("AetherSDR::FlexControlDialog", "Connected")
+                                    : QCoreApplication::translate("AetherSDR::FlexControlDialog", "Detect"));
     m_physicalButton->setProperty("connected", ready);
     if (ready && !displayPort.isEmpty()) {
         m_physicalButton->setToolTip(
-            QStringLiteral("Physical FlexControl is connected on %1. Click to disconnect.")
+            QCoreApplication::translate("AetherSDR::FlexControlDialog", "Physical FlexControl is connected on %1. Click to disconnect.")
                 .arg(displayPort));
     } else {
         m_physicalButton->setToolTip(ready
-            ? QStringLiteral("Physical FlexControl is connected. Click to disconnect.")
-            : QStringLiteral("Detect and connect a physical FlexControl device."));
+            ? QCoreApplication::translate("AetherSDR::FlexControlDialog", "Physical FlexControl is connected. Click to disconnect.")
+            : QCoreApplication::translate("AetherSDR::FlexControlDialog", "Detect and connect a physical FlexControl device."));
     }
     repolish(m_physicalButton);
 }
@@ -2047,7 +2044,7 @@ void FlexControlDialog::updateSliceReadout()
 {
     if (!m_slice) {
         if (m_sliceLabel)
-            m_sliceLabel->setText(QStringLiteral("None"));
+            m_sliceLabel->setText(QCoreApplication::translate("AetherSDR::FlexControlDialog", "None"));
         if (m_frequencyLabel)
             m_frequencyLabel->setText(QStringLiteral("-"));
         return;
@@ -2065,9 +2062,8 @@ void FlexControlDialog::setCaptureHintActive(bool active)
     if (!m_captureHint)
         return;
     m_captureHint->setText(active
-        ? QStringLiteral("Mouse locked to FlexControl. Double-click the knob to release "
-                         "(or press ESC).")
-        : QStringLiteral("Double-click the knob to capture circular tuning."));
+        ? QCoreApplication::translate("AetherSDR::FlexControlDialog", "Mouse locked to FlexControl. Double-click the knob to release " "(or press ESC).")
+        : QCoreApplication::translate("AetherSDR::FlexControlDialog", "Double-click the knob to capture circular tuning."));
     m_captureHint->setProperty("armed", active);
     if (m_releaseShortcut)
         m_releaseShortcut->setEnabled(active);

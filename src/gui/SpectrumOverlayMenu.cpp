@@ -55,6 +55,7 @@
 #include <QPointer>
 
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -445,13 +446,13 @@ SpectrumOverlayMenu::SpectrumOverlayMenu(QWidget* parent)
 
     // Menu button tooltips
     if (m_menuBtns.size() >= 7) {
-        m_menuBtns[kBtnAddRx]->setToolTip("Add a new receive slice on this panadapter.");
-        m_menuBtns[kBtnAddTnf]->setToolTip("Add a tracking notch filter at the current frequency.");
-        m_menuBtns[kBtnBand]->setToolTip("Open band selector.");
-        m_menuBtns[kBtnAnt]->setToolTip("Open antenna and RF gain controls.");
-        m_menuBtns[kBtnDisplay]->setToolTip("Open panadapter and waterfall display settings.");
-        m_menuBtns[kBtnMemoryBrowse]->setToolTip("Browse saved memories for quick recall.");
-        m_menuBtns[kBtnDax]->setToolTip("Open DAX audio routing channel selector.");
+        m_menuBtns[kBtnAddRx]->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Add a new receive slice on this panadapter."));
+        m_menuBtns[kBtnAddTnf]->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Add a tracking notch filter at the current frequency."));
+        m_menuBtns[kBtnBand]->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Open band selector."));
+        m_menuBtns[kBtnAnt]->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Open antenna and RF gain controls."));
+        m_menuBtns[kBtnDisplay]->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Open panadapter and waterfall display settings."));
+        m_menuBtns[kBtnMemoryBrowse]->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Browse saved memories for quick recall."));
+        m_menuBtns[kBtnDax]->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Open DAX audio routing channel selector."));
     }
 
     buildBandPanel();
@@ -599,7 +600,7 @@ void SpectrumOverlayMenu::buildAntPanel()
     // RX ANT row
     auto* antRow = new QHBoxLayout;
     antRow->setSpacing(4);
-    auto* antLabel = new QLabel("RX ANT:");
+    auto* antLabel = new QLabel(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "RX ANT:"));
     antLabel->setStyleSheet(kLabelStyle);
     antLabel->setFixedWidth(kLabelW);
     antRow->addWidget(antLabel);
@@ -716,16 +717,16 @@ void SpectrumOverlayMenu::buildAntPanel()
     auto* loopRow = new QHBoxLayout(m_loopRow);
     loopRow->setContentsMargins(0, 0, 0, 0);
     loopRow->setSpacing(4);
-    auto* loopLabel = new QLabel("Loop:");
+    auto* loopLabel = new QLabel(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Loop:"));
     loopLabel->setStyleSheet(kLabelStyle);
     loopLabel->setFixedWidth(kLabelW);
     loopRow->addWidget(loopLabel);
-    m_loopABtn = new QPushButton("LoopA");
+    m_loopABtn = new QPushButton(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "LoopA"));
     m_loopABtn->setCheckable(true);
     m_loopABtn->setMinimumHeight(22);
     m_loopABtn->setStyleSheet(loopBtnStyle);
     loopRow->addWidget(m_loopABtn, 1);
-    m_loopBBtn = new QPushButton("LoopB");
+    m_loopBBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "LoopB"));
     m_loopBBtn->setCheckable(true);
     m_loopBBtn->setMinimumHeight(22);
     m_loopBBtn->setStyleSheet(loopBtnStyle);
@@ -766,7 +767,7 @@ void SpectrumOverlayMenu::buildAntPanel()
     // RF Gain row
     auto* gainRow = new QHBoxLayout;
     gainRow->setSpacing(4);
-    auto* gainLabel = new QLabel("RF Gain:");
+    auto* gainLabel = new QLabel(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "RF Gain:"));
     gainLabel->setStyleSheet(kLabelStyle);
     gainLabel->setFixedWidth(kLabelW);
     gainRow->addWidget(gainLabel);
@@ -779,8 +780,7 @@ void SpectrumOverlayMenu::buildAntPanel()
     m_rfGainSlider->setTickInterval(8);
     m_rfGainSlider->setTickPosition(QSlider::TicksBelow);
     applyPrimarySliderStyle(m_rfGainSlider);
-    m_rfGainSlider->setToolTip("RF Gain: −8 to +32 dB (8 dB steps)\n"
-                               "Step size is determined by radio hardware.");
+    m_rfGainSlider->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "RF Gain: −8 to +32 dB (8 dB steps)\n" "Step size is determined by radio hardware."));
     gainRow->addWidget(m_rfGainSlider, 1);
     m_rfGainLabel = new QLabel("0 dB");
     m_rfGainLabel->setStyleSheet(kLabelStyle);
@@ -790,7 +790,7 @@ void SpectrumOverlayMenu::buildAntPanel()
     // Automatic receive gain, beside the slider it drives: when ticked the slider
     // becomes the ceiling and shows the effective gain read-only (see
     // applyAutoRfGainToSlider). Hidden until a backend offers IAutoRfGainControl.
-    m_autoRfGainCheck = new QCheckBox(QStringLiteral("Auto"));
+    m_autoRfGainCheck = new QCheckBox(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Auto"));
     m_autoRfGainCheck->setObjectName(QStringLiteral("antennaAutoRfGainCheck"));
     m_autoRfGainCheck->setAccessibleName(QStringLiteral("Automatic RF gain"));
     // NO STYLESHEET HERE, deliberately. kLabelStyle selects `QLabel`, and a
@@ -885,7 +885,7 @@ void SpectrumOverlayMenu::buildAntPanel()
         label->setStyleSheet(kLabelStyle);
         label->setFixedWidth(kLabelW);
         row->addWidget(label);
-        auto* btn = new QPushButton(QStringLiteral("OFF"));
+        auto* btn = new QPushButton(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "OFF"));
         btn->setObjectName(objectName);
         btn->setAccessibleName(a11yName);
         btn->setCheckable(true);
@@ -968,18 +968,18 @@ void SpectrumOverlayMenu::buildAntPanel()
         "QPushButton:disabled { color: #706858; border-color: #403828; }";
     auto* sweepRow = new QHBoxLayout;
     sweepRow->setSpacing(4);
-    m_swrStartBtn = new QPushButton("Start Sweep");
+    m_swrStartBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Start Sweep"));
     markTxKeying(m_swrStartBtn);   // runs the sweep → keys TX (#3646)
     m_swrStartBtn->setMinimumHeight(22);
     m_swrStartBtn->setStyleSheet(sweepBtnStyle);
-    m_swrClearBtn = new QPushButton("Clear Sweep");
+    m_swrClearBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Clear Sweep"));
     m_swrClearBtn->setMinimumHeight(22);
     m_swrClearBtn->setStyleSheet(sweepBtnStyle);
     sweepRow->addWidget(m_swrStartBtn, 1);
     sweepRow->addWidget(m_swrClearBtn, 1);
     vbox->addLayout(sweepRow);
 
-    m_swrSaveBtn = new QPushButton("Save CSV");
+    m_swrSaveBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Save CSV"));
     m_swrSaveBtn->setMinimumHeight(22);
     m_swrSaveBtn->setStyleSheet(sweepBtnStyle);
     vbox->addWidget(m_swrSaveBtn);
@@ -989,7 +989,7 @@ void SpectrumOverlayMenu::buildAntPanel()
     // can confine it to their licence sub-band or a slice of interest. The
     // values are clamped to the in-region band edges receiver-side, so this can
     // only ever narrow the sweep. (#2241)
-    m_swrRangeCheck = new QCheckBox("Limit range");
+    m_swrRangeCheck = new QCheckBox(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Limit range"));
     m_swrRangeCheck->setStyleSheet(
         "QCheckBox { color: #ffd070; font-size: 10px; font-weight: bold; }");
     vbox->addWidget(m_swrRangeCheck);
@@ -1012,7 +1012,7 @@ void SpectrumOverlayMenu::buildAntPanel()
         return spin;
     };
     const QString freqRangeLabelStyle = "QLabel { color: #b0a080; font-size: 10px; }";
-    auto* fromLabel = new QLabel("From");
+    auto* fromLabel = new QLabel(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "From"));
     fromLabel->setStyleSheet(freqRangeLabelStyle);
     auto* toLabel = new QLabel("To");
     toLabel->setStyleSheet(freqRangeLabelStyle);
@@ -1074,17 +1074,17 @@ void SpectrumOverlayMenu::buildAntPanel()
     });
 
     // ANT panel tooltips
-    m_rxAntCmb->setToolTip("Select the receive antenna port for this panadapter.");
-    m_loopABtn->setToolTip("Toggle the LoopA receive loop/preselector path for this panadapter.");
-    m_loopBBtn->setToolTip("Toggle the LoopB receive loop/preselector path for this panadapter.");
-    m_rfGainSlider->setToolTip("Adjusts receiver IF gain. Lower values reduce strong-signal overload.");
+    m_rxAntCmb->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Select the receive antenna port for this panadapter."));
+    m_loopABtn->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Toggle the LoopA receive loop/preselector path for this panadapter."));
+    m_loopBBtn->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Toggle the LoopB receive loop/preselector path for this panadapter."));
+    m_rfGainSlider->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Adjusts receiver IF gain. Lower values reduce strong-signal overload."));
     setWnbAvailability(true, true);
-    m_swrStartBtn->setToolTip("Run a low-power tune sweep across the current TX band and plot SWR on the panadapter.");
-    m_swrClearBtn->setToolTip("Clear the displayed SWR sweep trace.");
-    m_swrSaveBtn->setToolTip("Export the most recent SWR sweep (frequency + SWR) to a CSV file.");
-    m_swrRangeCheck->setToolTip("Limit the sweep to a manual frequency range instead of the whole band. Clamped to your in-region band edges.");
-    m_swrLowSpin->setToolTip("Sweep start frequency (clamped to the band).");
-    m_swrHighSpin->setToolTip("Sweep stop frequency (clamped to the band).");
+    m_swrStartBtn->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Run a low-power tune sweep across the current TX band and plot SWR on the panadapter."));
+    m_swrClearBtn->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Clear the displayed SWR sweep trace."));
+    m_swrSaveBtn->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Export the most recent SWR sweep (frequency + SWR) to a CSV file."));
+    m_swrRangeCheck->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Limit the sweep to a manual frequency range instead of the whole band. Clamped to your in-region band edges."));
+    m_swrLowSpin->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Sweep start frequency (clamped to the band)."));
+    m_swrHighSpin->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Sweep stop frequency (clamped to the band)."));
 
     m_antPanel->setFixedWidth(180);
     updateLoopButtonVisibility();
@@ -1544,7 +1544,7 @@ void SpectrumOverlayMenu::buildDaxPanel()
 
     auto* iqRow = new QHBoxLayout;
     iqRow->setSpacing(4);
-    auto* iqLbl = new QLabel("IQ Ch");
+    auto* iqLbl = new QLabel(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "IQ Ch"));
     iqLbl->setStyleSheet(kLabelStyle);
     iqRow->addWidget(iqLbl);
     m_daxIqCmb = new GuardedComboBox;
@@ -1955,9 +1955,9 @@ void SpectrumOverlayMenu::buildDisplayPanel()
             toggleLayout->addWidget(btn);
         };
 
-        makeToggle("Heat Map", m_heatMapBtn);
-        makeToggle("Grid", m_showGridBtn, true);
-        makeToggle("Wt Avg", m_weightedAvgBtn);
+        makeToggle(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Heat Map"), m_heatMapBtn);
+        makeToggle(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Grid"), m_showGridBtn, true);
+        makeToggle(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Wt Avg"), m_weightedAvgBtn);
         m_heatMapBtn->setObjectName("displayHeatMapBtn");
         m_showGridBtn->setObjectName("displayShowGridBtn");
         m_weightedAvgBtn->setObjectName("displayWeightedAvgBtn");
@@ -2096,7 +2096,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
 
     // Line Width
     {
-        auto* lbl = new QLabel("FFT Line:");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "FFT Line:"));
         lbl->setStyleSheet(labelStyle);
         grid->addWidget(lbl, row, 0);
 
@@ -2106,7 +2106,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
         m_lineColorBtn->setObjectName("displayFftLineColorBtn");
         m_lineColorBtn->setFixedSize(18, 18);
         m_lineColorBtn->setStyleSheet(colorPickerBtnStyle(m_lineColor.name()));
-        m_lineColorBtn->setToolTip("Choose trace line color");
+        m_lineColorBtn->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Choose trace line color"));
         grid->addWidget(m_lineColorBtn, row, 1);
 
         auto* lineWidthSlider = new GuardedSlider(Qt::Horizontal);
@@ -2133,7 +2133,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
 
         connect(m_lineWidthSlider, &QSlider::valueChanged, this, [this](int v) {
             float w = v * 0.5f;
-            m_lineWidthLabel->setText(v == 0 ? "Off" : QString::number(w, 'f', 1));
+            m_lineWidthLabel->setText(v == 0 ? QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Off") : QString::number(w, 'f', 1));
             emit fftLineWidthChanged(w);
         });
         connect(m_lineColorBtn, &QPushButton::clicked, this, [this] {
@@ -2149,7 +2149,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
 
     // Fill: color picker button + slider
     {
-        auto* lbl = new QLabel("FFT Fill:");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "FFT Fill:"));
         lbl->setStyleSheet(labelStyle);
         grid->addWidget(lbl, row, 0);
 
@@ -2157,7 +2157,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
         m_fillColorBtn->setObjectName("displayFftFillColorBtn");
         m_fillColorBtn->setFixedSize(18, 18);
         m_fillColorBtn->setStyleSheet(colorPickerBtnStyle(m_fillColor.name()));
-        m_fillColorBtn->setToolTip("Choose fill color");
+        m_fillColorBtn->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Choose fill color"));
         grid->addWidget(m_fillColorBtn, row, 1);
 
         m_fillSlider = new GuardedSlider(Qt::Horizontal);
@@ -2231,9 +2231,9 @@ void SpectrumOverlayMenu::buildDisplayPanel()
                    m_wfBlankerBtn, "Off");
     m_wfBlankerThreshSlider->setObjectName("displayWfBlankerThreshSlider");
     m_wfBlankerBtn->setObjectName("displayWfBlankerBtn");
-    m_wfBlankerBtn->setToolTip("Suppress impulse noise stripes in waterfall");
+    m_wfBlankerBtn->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Suppress impulse noise stripes in waterfall"));
     connect(m_wfBlankerBtn, &QPushButton::toggled, this, [this](bool on) {
-        m_wfBlankerBtn->setText(on ? "On" : "Off");
+        m_wfBlankerBtn->setText(on ? QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "On") : QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Off"));
         emit wfBlankerEnabledChanged(on);
     });
     connect(m_wfBlankerThreshSlider, &QSlider::valueChanged, this, [this](int v) {
@@ -2311,7 +2311,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
 
     // Rate
     {
-        auto* lbl = new QLabel("WtrFall Rate:");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "WtrFall Rate:"));
         lbl->setStyleSheet(labelStyle);
         grid->addWidget(lbl, row, 0);
 
@@ -2358,7 +2358,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
         lbl->setStyleSheet(labelStyle);
         grid->addWidget(lbl, row, 0);
 
-        auto* bgBtn = new QPushButton("Choose...");
+        auto* bgBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Choose..."));
         bgBtn->setObjectName("displayBgChooseBtn");
         bgBtn->setFixedHeight(18);
         bgBtn->setStyleSheet(btnStyle);
@@ -2367,21 +2367,21 @@ void SpectrumOverlayMenu::buildDisplayPanel()
         });
         grid->addWidget(bgBtn, row, 1);
 
-        auto* clearBtn = new QPushButton("Clear");
+        auto* clearBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Clear"));
         clearBtn->setObjectName("displayBgClearBtn");
         clearBtn->setFixedHeight(18);
         clearBtn->setStyleSheet(btnStyle);
-        clearBtn->setToolTip("Revert to the default logo background.");
+        clearBtn->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Revert to the default logo background."));
         connect(clearBtn, &QPushButton::clicked, this, [this] {
             emit backgroundImageCleared();
         });
         grid->addWidget(clearBtn, row, 2);
 
-        auto* offBtn = new QPushButton("Off");
+        auto* offBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Off"));
         offBtn->setObjectName("displayBgOffBtn");
         offBtn->setFixedHeight(18);
         offBtn->setStyleSheet(btnStyle);
-        offBtn->setToolTip("Turn the background off entirely (no image, just the fill colour).");
+        offBtn->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Turn the background off entirely (no image, just the fill colour)."));
         connect(offBtn, &QPushButton::clicked, this, [this] {
             emit backgroundImageDisabled();
         });
@@ -2391,7 +2391,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
 
     // BG Opacity
     {
-        auto* lbl = new QLabel("BG Opacity:");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "BG Opacity:"));
         lbl->setStyleSheet(labelStyle);
         grid->addWidget(lbl, row, 0);
         m_bgOpacitySlider = new GuardedSlider(Qt::Horizontal);
@@ -2414,14 +2414,14 @@ void SpectrumOverlayMenu::buildDisplayPanel()
 
     // ── Color row: fill-colour swatch on its own row below the buttons ──────
     {
-        auto* lbl = new QLabel("Color:");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Color:"));
         lbl->setStyleSheet(labelStyle);
         grid->addWidget(lbl, row, 0);
 
         m_bgFillColorBtn = new QPushButton;
         m_bgFillColorBtn->setObjectName("displayBgFillColorBtn");
         m_bgFillColorBtn->setFixedSize(18, 18);
-        m_bgFillColorBtn->setToolTip("Solid fill colour painted beneath the background image");
+        m_bgFillColorBtn->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Solid fill colour painted beneath the background image"));
         // Initial styling — overridden by syncExtraDisplaySettings once the
         // SpectrumWidget reports its loaded m_bgFillColor.
         m_bgFillColorBtn->setStyleSheet(
@@ -2447,14 +2447,14 @@ void SpectrumOverlayMenu::buildDisplayPanel()
 
     // ── Freq Grid Spacing dropdown (#1390) ──────────────────────────────
     {
-        auto* lbl = new QLabel("Grid:");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Grid:"));
         lbl->setStyleSheet(labelStyle);
         grid->addWidget(lbl, row, 0);
         m_freqGridSpacingCmb = new QComboBox;
         m_freqGridSpacingCmb->setObjectName("displayGridSpacingCombo");
         m_freqGridSpacingCmb->setFixedHeight(18);
         applyComboStyle(m_freqGridSpacingCmb);
-        m_freqGridSpacingCmb->addItem("Auto", 0);
+        m_freqGridSpacingCmb->addItem(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Auto"), 0);
         for (int khz : {1, 2, 5, 10, 25, 50, 100})
             m_freqGridSpacingCmb->addItem(QString("%1 kHz").arg(khz), khz);
         grid->addWidget(m_freqGridSpacingCmb, row, 1, 1, 3);
@@ -2467,7 +2467,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
 
     // ── Freq scale text size dropdown (#3501) ───────────────────────────
     {
-        auto* lbl = new QLabel("Scale text:");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Scale text:"));
         lbl->setStyleSheet(labelStyle);
         grid->addWidget(lbl, row, 0);
         m_freqScaleFontCmb = new QComboBox;
@@ -2486,7 +2486,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
 
     // ── Scheme dropdown ───────────────────────────────────────────────────
     {
-        auto* lbl = new QLabel("Scheme:");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Scheme:"));
         lbl->setStyleSheet(labelStyle);
         grid->addWidget(lbl, row, 0);
         m_colorSchemeCmb = new QComboBox;
@@ -2501,11 +2501,11 @@ void SpectrumOverlayMenu::buildDisplayPanel()
         ++row;
     }
 
-    makeHeader("3D VIEW");
+    makeHeader(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "3D VIEW"));
 
     // ── Spectrum render mode (2D waterfall vs 3DSS) ───────────────────────
     {
-        auto* lbl = new QLabel("Spectrum:");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Spectrum:"));
         lbl->setStyleSheet(labelStyle);
         grid->addWidget(lbl, row, 0);
         m_renderModeCmb = new QComboBox;
@@ -2515,8 +2515,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
         m_renderModeCmb->addItem("2D Waterfall");       // SpectrumRenderMode::Mode2D
         m_renderModeCmb->addItem("3D Stacked Trace");   // SpectrumRenderMode::Mode3D
         m_renderModeCmb->setToolTip(
-            "2D: FFT trace + waterfall.\n"
-            "3D: perspective stacked-trace spectrum stream.");
+            QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "2D: FFT trace + waterfall.\n" "3D: perspective stacked-trace spectrum stream."));
         grid->addWidget(m_renderModeCmb, row, 1, 1, 3);
         connect(m_renderModeCmb, QOverload<int>::of(&QComboBox::currentIndexChanged),
                 this, [this](int idx) { emit spectrumRenderModeChanged(idx); });
@@ -2536,9 +2535,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
     if (m_dssGainSlider) {
         m_dssGainSlider->setObjectName("dssGainSlider");
         m_dssGainSlider->setToolTip(
-            "3D surface colour gain: how far down the signal range the colormap "
-            "reaches.\nHigher = colour down toward the noise floor; lower = "
-            "colour only on the strongest signals.");
+            QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "3D surface colour gain: how far down the signal range the colormap " "reaches.\nHigher = colour down toward the noise floor; lower = " "colour only on the strongest signals."));
     }
     connect(m_dssGainSlider, &QSlider::valueChanged, this, [this](int v) {
         if (m_dssGainLabel) m_dssGainLabel->setText(QString::number(v));
@@ -2570,7 +2567,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
         emit dssRowSpanChanged(v);
     });
 
-    makeHeader("SYSTEM");
+    makeHeader(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "SYSTEM"));
 
     // ── Render GPU (multi-GPU systems only) ───────────────────────────────
     // First control under SYSTEM: the graphics adapter can't be switched under
@@ -2617,12 +2614,11 @@ void SpectrumOverlayMenu::buildDisplayPanel()
             }
         }
         m_gpuCombo->setToolTip(
-            "Render GPU for the spectrum/waterfall. Takes effect on the next "
-            "launch — the graphics adapter can't be switched while running.");
+            QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Render GPU for the spectrum/waterfall. Takes effect on the next " "launch — the graphics adapter can't be switched while running."));
         grid->addWidget(m_gpuCombo, row, 1, 1, 3);
         ++row;
 
-        auto* gpuNote = new QLabel("Restart to apply");
+        auto* gpuNote = new QLabel(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Restart to apply"));
         gpuNote->setStyleSheet("QLabel { color: #6a7a8a; font-size: 9px; border: none; }");
         gpuNote->setVisible(false);
         grid->addWidget(gpuNote, row, 1, 1, 3);
@@ -2646,12 +2642,10 @@ void SpectrumOverlayMenu::buildDisplayPanel()
     // would add nothing but a place for the two to drift apart — and the
     // hardcoded-colour ratchet counts call sites, not colours.
     {
-        m_cloneToAllPansBtn = new QPushButton("Clone to all Pans");
+        m_cloneToAllPansBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Clone to all Pans"));
         m_cloneToAllPansBtn->setObjectName("displayCloneToAllPansBtn");
         m_cloneToAllPansBtn->setToolTip(
-            "Copy every Display setting on this panadapter — trace, waterfall, "
-            "background, appearance and 3D view — onto all other open "
-            "panadapters.");
+            QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Copy every Display setting on this panadapter — trace, waterfall, " "background, appearance and 3D view — onto all other open " "panadapters."));
         m_cloneToAllPansBtn->setAccessibleName(tr("Clone display settings to all panadapters"));
         m_cloneToAllPansBtn->setAccessibleDescription(
             tr("Applies this panadapter's Display panel settings to every other "
@@ -2660,9 +2654,9 @@ void SpectrumOverlayMenu::buildDisplayPanel()
             emit displaySettingsCloneRequested();
         });
 
-        auto* resetBtn = new QPushButton("Reset to Defaults");
+        auto* resetBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Reset to Defaults"));
         resetBtn->setObjectName("displayResetBtn");
-        resetBtn->setToolTip("Reset all display settings to their default values");
+        resetBtn->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Reset all display settings to their default values"));
         connect(resetBtn, &QPushButton::clicked, this, [this] {
             emit displaySettingsReset();
         });
@@ -2676,21 +2670,21 @@ void SpectrumOverlayMenu::buildDisplayPanel()
 
     // Display panel tooltips
     setFftAverageDescriptions({}, {});
-    m_fpsSlider->setToolTip("FFT refresh rate in frames per second.");
-    m_fillSlider->setToolTip("Opacity of the spectrum fill area below the trace.");
-    if (m_heatMapBtn) m_heatMapBtn->setToolTip("Colors the spectrum trace by signal strength instead of a single color.");
-    if (m_showGridBtn) m_showGridBtn->setToolTip("Show or hide the frequency and dB grid lines on the panadapter.");
-    m_gainSlider->setToolTip("Waterfall color gain. Higher values brighten weak signals.");
-    m_blackSlider->setToolTip("Waterfall black level. Decrease to darken the noise floor.");
-    if (m_autoBlackBtn) m_autoBlackBtn->setToolTip("Automatically adjusts the waterfall black level to match the current noise floor.");
-    m_rateSlider->setToolTip("Waterfall rate. 1% = slowest; 100% = fastest.");
-    if (m_wfBlankerThreshSlider) m_wfBlankerThreshSlider->setToolTip("Waterfall noise blanking threshold. Higher values blank less.");
-    if (m_freqGridSpacingCmb) m_freqGridSpacingCmb->setToolTip("Frequency grid line spacing. Auto adapts to the current span.");
-    if (m_freqScaleFontCmb) m_freqScaleFontCmb->setToolTip("Text size of the frequency scale labels. The scale strip grows to fit larger sizes.");
-    if (m_colorSchemeCmb) m_colorSchemeCmb->setToolTip("Selects the waterfall color palette.");
-    if (m_bgOpacitySlider) m_bgOpacitySlider->setToolTip("Opacity of the background image overlay.");
-    if (m_floorEnableBtn) m_floorEnableBtn->setToolTip("Shows a noise floor reference line on the spectrum display.");
-    if (m_floorSlider) m_floorSlider->setToolTip("Vertical position of the noise floor reference line (% from top).");
+    m_fpsSlider->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "FFT refresh rate in frames per second."));
+    m_fillSlider->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Opacity of the spectrum fill area below the trace."));
+    if (m_heatMapBtn) m_heatMapBtn->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Colors the spectrum trace by signal strength instead of a single color."));
+    if (m_showGridBtn) m_showGridBtn->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Show or hide the frequency and dB grid lines on the panadapter."));
+    m_gainSlider->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Waterfall color gain. Higher values brighten weak signals."));
+    m_blackSlider->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Waterfall black level. Decrease to darken the noise floor."));
+    if (m_autoBlackBtn) m_autoBlackBtn->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Automatically adjusts the waterfall black level to match the current noise floor."));
+    m_rateSlider->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Waterfall rate. 1% = slowest; 100% = fastest."));
+    if (m_wfBlankerThreshSlider) m_wfBlankerThreshSlider->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Waterfall noise blanking threshold. Higher values blank less."));
+    if (m_freqGridSpacingCmb) m_freqGridSpacingCmb->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Frequency grid line spacing. Auto adapts to the current span."));
+    if (m_freqScaleFontCmb) m_freqScaleFontCmb->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Text size of the frequency scale labels. The scale strip grows to fit larger sizes."));
+    if (m_colorSchemeCmb) m_colorSchemeCmb->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Selects the waterfall color palette."));
+    if (m_bgOpacitySlider) m_bgOpacitySlider->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Opacity of the background image overlay."));
+    if (m_floorEnableBtn) m_floorEnableBtn->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Shows a noise floor reference line on the spectrum display."));
+    if (m_floorSlider) m_floorSlider->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Vertical position of the noise floor reference line (% from top)."));
 
     // No adjustSize() here: toggleDisplayPanel() sizes the panel from the
     // scroll content's hint (clamped to the parent) on every show.
@@ -2750,19 +2744,10 @@ void SpectrumOverlayMenu::applyAutoBlackMode(int mode, bool emitSignals)
         m_autoBlackBtn->setChecked(autoOn);   // highlight in either Auto mode
         // SW = client-side (software) estimate, HW = radio's (hardware) level —
         // short labels that fit the compact button.
-        m_autoBlackBtn->setText(mode == 0 ? "Off" : mode == 1 ? "SW" : "HW");
+        m_autoBlackBtn->setText(mode == 0 ? QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Off") : mode == 1 ? "SW" : "HW");
         m_autoBlackBtn->setToolTip(m_radioSideAutoBlackAvailable
-            ? QStringLiteral(
-                "Waterfall auto-black (click to cycle):\n"
-                "Off = manual black level\n"
-                "SW = client-side noise-floor estimate (software)\n"
-                "HW = radio's per-tile auto-black level (hardware)")
-            : QStringLiteral(
-                "Waterfall auto-black (click to cycle):\n"
-                "Off = manual black level\n"
-                "SW = client-side noise-floor estimate (software)\n"
-                "This radio computes no black level of its own, so there is no "
-                "hardware option."));
+            ? QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Waterfall auto-black (click to cycle):\n" "Off = manual black level\n" "SW = client-side noise-floor estimate (software)\n" "HW = radio's per-tile auto-black level (hardware)")
+            : QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Waterfall auto-black (click to cycle):\n" "Off = manual black level\n" "SW = client-side noise-floor estimate (software)\n" "This radio computes no black level of its own, so there is no " "hardware option."));
         // Kept in step with the tooltip so the two cannot disagree about whether
         // HW exists.
         m_autoBlackBtn->setAccessibleDescription(m_radioSideAutoBlackAvailable
@@ -2778,8 +2763,8 @@ void SpectrumOverlayMenu::applyAutoBlackMode(int mode, bool emitSignals)
         m_blackSlider->setValue(v);
         if (m_blackLabel) m_blackLabel->setText(QString::number(v));
         m_blackSlider->setToolTip(autoOn
-            ? "Auto-black target offset. 50 = at noise floor; lower = darker, higher = lighter."
-            : "Waterfall black level. Decrease to darken the noise floor.");
+            ? QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Auto-black target offset. 50 = at noise floor; lower = darker, higher = lighter.")
+            : QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Waterfall black level. Decrease to darken the noise floor."));
         m_blackSlider->setAccessibleName(autoOn
             ? tr("Waterfall auto-black offset")
             : tr("Waterfall black level"));
@@ -2876,7 +2861,7 @@ void SpectrumOverlayMenu::syncDisplaySettings(int avg, int fps, int fillPct,
         QSignalBlocker blw(m_lineWidthSlider);
         int sliderVal = std::clamp(static_cast<int>(lineWidth / 0.5f), 0, 10);
         m_lineWidthSlider->setValue(sliderVal);
-        m_lineWidthLabel->setText(sliderVal == 0 ? "Off" : QString::number(sliderVal * 0.5f, 'f', 1));
+        m_lineWidthLabel->setText(sliderVal == 0 ? QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Off") : QString::number(sliderVal * 0.5f, 'f', 1));
     }
     if (m_colorSchemeCmb) {
         QSignalBlocker bc(m_colorSchemeCmb);
@@ -2919,17 +2904,8 @@ void SpectrumOverlayMenu::setDssRowSpanSupported(bool supported)
         m_dssRowSpanTitle->setEnabled(supported);
     }
     m_dssRowSpanSlider->setToolTip(supported
-        ? QStringLiteral(
-              "3D surface width: how far the nearest traces overhang the plot "
-              "edges,\nusing spectrum the radio sends from outside the "
-              "panadapter.\nHigher = the empty wedges beside the surface close "
-              "from the front;\n0 = the classic narrowing trapezoid. Limited "
-              "by how much\noffscreen spectrum the source actually provides.")
-        : QStringLiteral(
-              "Unavailable: the 3D view is on the CPU fallback, which always "
-              "draws\nthe narrowing trapezoid. The GPU mesh path this control "
-              "drives\nneeds float (RGBA16F) textures, which this system's "
-              "graphics\ndriver does not report."));
+        ? QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "3D surface width: how far the nearest traces overhang the plot " "edges,\nusing spectrum the radio sends from outside the " "panadapter.\nHigher = the empty wedges beside the surface close " "from the front;\n0 = the classic narrowing trapezoid. Limited " "by how much\noffscreen spectrum the source actually provides.")
+        : QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Unavailable: the 3D view is on the CPU fallback, which always " "draws\nthe narrowing trapezoid. The GPU mesh path this control " "drives\nneeds float (RGBA16F) textures, which this system's " "graphics\ndriver does not report."));
 }
 
 void SpectrumOverlayMenu::setKiwiWaterfallControlMode(bool kiwiMode)
@@ -2953,19 +2929,19 @@ void SpectrumOverlayMenu::setKiwiWaterfallControlMode(bool kiwiMode)
     }
     if (m_gainTitleLabel) {
         m_gainTitleLabel->setText(kiwiMode
-            ? QStringLiteral("WF Ceiling:")
-            : QStringLiteral("WtrFall Gain:"));
+            ? QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "WF Ceiling:")
+            : QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "WtrFall Gain:"));
     }
     if (m_blackTitleLabel) {
         m_blackTitleLabel->setText(kiwiMode
-            ? QStringLiteral("WF Floor:")
-            : QStringLiteral("Black Level:"));
+            ? QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "WF Floor:")
+            : QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Black Level:"));
     }
     if (m_gainSlider) {
         m_gainSlider->setRange(kiwiMode ? -259 : 0, kiwiMode ? 30 : 100);
         m_gainSlider->setToolTip(kiwiMode
-            ? "KiwiSDR waterfall ceiling dBm. Auto sets this from the row's 98th percentile plus 30 dB."
-            : "Waterfall color gain.");
+            ? QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "KiwiSDR waterfall ceiling dBm. Auto sets this from the row's 98th percentile plus 30 dB.")
+            : QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Waterfall color gain."));
         m_gainSlider->setAccessibleName(kiwiMode
             ? tr("KiwiSDR waterfall ceiling")
             : tr("Waterfall color gain"));
@@ -2976,7 +2952,7 @@ void SpectrumOverlayMenu::setKiwiWaterfallControlMode(bool kiwiMode)
     if (m_blackSlider) {
         m_blackSlider->setRange(kiwiMode ? -260 : 0, kiwiMode ? 29 : 100);
         m_blackSlider->setToolTip(kiwiMode
-            ? "KiwiSDR waterfall floor dBm. Auto sets this from the median row level minus 10 dB."
+            ? QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "KiwiSDR waterfall floor dBm. Auto sets this from the median row level minus 10 dB.")
             : (m_autoBlackBtn && m_autoBlackBtn->isChecked()
                    ? "Auto-black target offset. 50 = at noise floor; lower = darker, higher = lighter."
                    : "Waterfall black level. Decrease to darken the noise floor."));
@@ -3003,8 +2979,8 @@ void SpectrumOverlayMenu::setKiwiWaterfallControlMode(bool kiwiMode)
                                kiwiMode ? kKiwiSdrWaterfallRateMax
                                         : WF_RATE_SLIDER_MAX);
         m_rateSlider->setToolTip(kiwiMode
-            ? "KiwiSDR waterfall rate. Auto follows the Flex waterfall rate."
-            : "Waterfall rate.");
+            ? QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "KiwiSDR waterfall rate. Auto follows the Flex waterfall rate.")
+            : QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Waterfall rate."));
         m_rateSlider->setAccessibleName(kiwiMode
             ? tr("KiwiSDR waterfall rate")
             : tr("Waterfall rate"));
@@ -3014,8 +2990,8 @@ void SpectrumOverlayMenu::setKiwiWaterfallControlMode(bool kiwiMode)
     }
     if (m_autoBlackBtn) {
         m_autoBlackBtn->setToolTip(kiwiMode
-            ? "Apply the KiwiSDR automatic waterfall floor and ceiling scale."
-            : "Use the measured noise floor for waterfall black level.");
+            ? QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Apply the KiwiSDR automatic waterfall floor and ceiling scale.")
+            : QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Use the measured noise floor for waterfall black level."));
         // The non-Kiwi wording tracks the capability gate, like the tooltip:
         // announcing a hardware position a screen-reader user cannot reach is
         // worse than not mentioning it. (#4606)
@@ -3029,7 +3005,7 @@ void SpectrumOverlayMenu::setKiwiWaterfallControlMode(bool kiwiMode)
                      "computes no black level of its own.")));
         if (kiwiMode) {
             m_autoBlackBtn->setCheckable(true);
-            m_autoBlackBtn->setText("Auto");
+            m_autoBlackBtn->setText(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Auto"));
         } else {
             applyAutoBlackMode(m_autoBlackMode, /*emitSignals=*/false);
         }
@@ -3171,7 +3147,7 @@ void SpectrumOverlayMenu::syncExtraDisplaySettings(bool blankerOn, float blanker
     if (m_wfBlankerBtn) {
         QSignalBlocker b(m_wfBlankerBtn);
         m_wfBlankerBtn->setChecked(blankerOn);
-        m_wfBlankerBtn->setText(blankerOn ? "On" : "Off");
+        m_wfBlankerBtn->setText(blankerOn ? QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "On") : QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Off"));
     }
     if (m_wfBlankerThreshSlider) {
         QSignalBlocker b(m_wfBlankerThreshSlider);
@@ -3252,11 +3228,7 @@ void SpectrumOverlayMenu::applyAutoRfGainToSlider(bool autoOn)
         tr("Read-only while automatic RF gain is on. Shows what the radio is "
            "running: your setting minus whatever the automatic loop is holding "
            "down. Untick Auto to change it."));
-    m_rfGainSlider->setToolTip(QStringLiteral(
-        "RF Gain — read-only while Auto is on.\n"
-        "This shows what the radio is running: your setting minus "
-        "whatever Auto is holding down.\n"
-        "Untick Auto to change it."));
+    m_rfGainSlider->setToolTip(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "RF Gain — read-only while Auto is on.\n" "This shows what the radio is running: your setting minus " "whatever Auto is holding down.\n" "Untick Auto to change it."));
 }
 
 // Both channels describe the range the backend published (setRfGainRange), so a
@@ -3272,8 +3244,7 @@ void SpectrumOverlayMenu::applyRfGainRangeText()
         tr("RF gain, %1 to %2 %3, in steps of %4.")
             .arg(low).arg(high).arg(unitWord).arg(step));
     m_rfGainSlider->setToolTip(
-        QString("RF Gain: %1%2 to %3%4%2 (%5%2 steps)\n"
-                "Range and step are reported by the radio.")
+        QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "RF Gain: %1%2 to %3%4%2 (%5%2 steps)\n" "Range and step are reported by the radio.")
             .arg(low).arg(unitWord).arg(high > 0 ? "+" : "").arg(high).arg(step));
 }
 
@@ -3497,7 +3468,7 @@ void SpectrumOverlayMenu::refreshFrontEndButtons()
         // convention the backend publishes its label list in.
         QSignalBlocker b(btn);
         btn->setChecked(step > 0);
-        btn->setToolTip(!available ? unavailable : QStringLiteral("Receive %1 — %2.\nClick to step through: %3")
+        btn->setToolTip(!available ? unavailable : QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Receive %1 — %2.\nClick to step through: %3")
                             .arg(what, position, labels.join(" / ")));
     };
 
@@ -3644,8 +3615,8 @@ void SpectrumOverlayMenu::updateLoopButtonVisibility()
         m_loopABtn->setVisible(showLoopA);
         m_loopABtn->setEnabled(showLoopA && canSelectLoop);
         m_loopABtn->setToolTip(canSelectLoop
-            ? QStringLiteral("Toggle the LoopA receive loop/preselector path for this panadapter.")
-            : QStringLiteral("LoopA requires RX ANT set to ANT1 or ANT2."));
+            ? QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Toggle the LoopA receive loop/preselector path for this panadapter.")
+            : QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "LoopA requires RX ANT set to ANT1 or ANT2."));
     }
     if (m_loopBBtn) {
         if (!showLoopB) {
@@ -3655,8 +3626,8 @@ void SpectrumOverlayMenu::updateLoopButtonVisibility()
         m_loopBBtn->setVisible(showLoopB);
         m_loopBBtn->setEnabled(showLoopB && canSelectLoop);
         m_loopBBtn->setToolTip(canSelectLoop
-            ? QStringLiteral("Toggle the LoopB receive loop/preselector path for this panadapter.")
-            : QStringLiteral("LoopB requires RX ANT set to ANT1 or ANT2."));
+            ? QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Toggle the LoopB receive loop/preselector path for this panadapter.")
+            : QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "LoopB requires RX ANT set to ANT1 or ANT2."));
     }
     if (m_loopRow)
         m_loopRow->setVisible(showLoopA || showLoopB);

@@ -26,6 +26,7 @@
 #include <algorithm>
 #include <cmath>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -692,13 +693,13 @@ void StripChainWidget::contextMenuEvent(QContextMenuEvent* ev)
 
     QMenu menu(this);
     auto* header = menu.addAction(
-        QString("Stage — %1").arg(stageLabel(stage)));
+        QCoreApplication::translate("AetherSDR::StripChainWidget", "Stage — %1").arg(stageLabel(stage)));
     header->setEnabled(false);
     menu.addSeparator();
 
     const bool bypassed = isStageBypassed(stage);
-    auto* bypassAct = menu.addAction(bypassed ? "Enable" : "Bypass");
-    auto* editAct   = menu.addAction("Edit…");
+    auto* bypassAct = menu.addAction(bypassed ? QCoreApplication::translate("AetherSDR::StripChainWidget", "Enable") : QCoreApplication::translate("AetherSDR::StripChainWidget", "Bypass"));
+    auto* editAct   = menu.addAction(QCoreApplication::translate("AetherSDR::StripChainWidget", "Edit…"));
 
     QAction* chosen = menu.exec(ev->globalPos());
     if (!chosen) return;

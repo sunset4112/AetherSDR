@@ -7,6 +7,7 @@
 
 #include <QCloseEvent>
 #include <QVBoxLayout>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -59,7 +60,7 @@ void PanFloatingWindow::refreshWindowTitle()
     const QString name =
         PanSliceTitle::displayName(m_applet->sliceTitle(), m_applet->panId());
     setWindowTitle(name.isEmpty() ? QStringLiteral("AetherSDR")
-                                  : QString("AetherSDR — %1").arg(name));
+                                  : QCoreApplication::translate("AetherSDR::PanFloatingWindow", "AetherSDR — %1").arg(name));
 }
 
 QString PanFloatingWindow::panId() const

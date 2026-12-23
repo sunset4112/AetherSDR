@@ -18,6 +18,7 @@
 
 #include <algorithm>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -218,11 +219,11 @@ void WaveApplet::buildSettingsDrawer()
         applyComboStyle(m_viewCombo);
         m_viewCombo->setFixedHeight(20);
         m_viewCombo->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
-        m_viewCombo->setToolTip("Choose the WAVE visualization");
-        m_viewCombo->addItem("Scope", QStringLiteral("Graph"));
-        m_viewCombo->addItem("Envelope", QStringLiteral("Envelope"));
-        m_viewCombo->addItem("History", QStringLiteral("History"));
-        m_viewCombo->addItem("Bands", QStringLiteral("Bands"));
+        m_viewCombo->setToolTip(QCoreApplication::translate("AetherSDR::WaveApplet", "Choose the WAVE visualization"));
+        m_viewCombo->addItem(QCoreApplication::translate("AetherSDR::WaveApplet", "Scope"), QStringLiteral("Graph"));
+        m_viewCombo->addItem(QCoreApplication::translate("AetherSDR::WaveApplet", "Envelope"), QStringLiteral("Envelope"));
+        m_viewCombo->addItem(QCoreApplication::translate("AetherSDR::WaveApplet", "History"), QStringLiteral("History"));
+        m_viewCombo->addItem(QCoreApplication::translate("AetherSDR::WaveApplet", "Bands"), QStringLiteral("Bands"));
         row->addWidget(m_viewCombo, 1);
 
         connect(m_viewCombo, qOverload<int>(&QComboBox::currentIndexChanged),
@@ -325,8 +326,7 @@ void WaveApplet::buildSettingsDrawer()
         m_windowSlider->setTickPosition(QSlider::NoTicks);
         applyPrimarySliderStyle(m_windowSlider);
         m_windowSlider->setToolTip(
-            "Time window. Steps: 240 ms, 480 ms, 1 s, then 1-second "
-            "increments to 10 s.");
+            QCoreApplication::translate("AetherSDR::WaveApplet", "Time window. Steps: 240 ms, 480 ms, 1 s, then 1-second " "increments to 10 s."));
         row->addWidget(m_windowSlider, 1);
 
         m_windowValue = new QLabel(m_settingsDrawer);

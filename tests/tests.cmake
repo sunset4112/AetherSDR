@@ -14175,6 +14175,7 @@ set(AETHER_SETTINGS_CONSUMERS
     automation_sensitive_grab_command_test
     mqtt_applet_lazy_keychain_test
     mqtt_client_no_tls_test
+    translation_manager_test
 )
 foreach(_settings_consumer IN LISTS AETHER_SETTINGS_CONSUMERS)
     if(TARGET ${_settings_consumer})
@@ -14938,3 +14939,21 @@ target_include_directories(capped_download_retry_policy_test PRIVATE src)
 target_link_libraries(capped_download_retry_policy_test PRIVATE Qt6::Core Qt6::Network Qt6::Test)
 set_target_properties(capped_download_retry_policy_test PROPERTIES AUTOMOC ON)
 add_test(NAME capped_download_retry_policy_test COMMAND capped_download_retry_policy_test)
+
+# UI language resolution, embedded zh_CN catalog loading, and live translator switching.
+add_executable(translation_manager_test
+    tests/translation_manager_test.cpp
+    src/gui/TranslationManager.cpp
+    $<TARGET_OBJECTS:aether_test_settings>
+    $<TARGET_OBJECTS:aether_test_async_log_writer>
+    ${I18N_RESOURCES}
+)
+target_include_directories(translation_manager_test PRIVATE src)
+target_link_libraries(translation_manager_test PRIVATE Qt6::Gui Qt6::Test aether_sqlite3)
+set_target_properties(translation_manager_test PROPERTIES AUTOMOC ON)
+add_test(NAME translation_manager_test COMMAND translation_manager_test)
+set_tests_properties(translation_manager_test PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+if(TARGET aether_i18n_qm)
+    add_dependencies(translation_manager_test aether_i18n_qm)
+endif()

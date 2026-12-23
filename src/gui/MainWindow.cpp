@@ -248,6 +248,7 @@
 #include <QPushButton>
 #include <QShortcut>
 #include <QScrollArea>
+#include <QCoreApplication>
 #include <QSizeGrip>
 #include <QStatusBar>
 #include <QFrame>
@@ -715,7 +716,7 @@ bool MainWindow::sendWanRadioClientDisconnects(const QString& serial,
 {
     if (!m_smartLink.isConnected()) {
         m_connPanel->setStatusText("SmartLink is not connected");
-        statusBar()->showMessage("SmartLink is not connected.", 4000);
+        statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "SmartLink is not connected."), 4000);
         return false;
     }
 
@@ -771,7 +772,7 @@ void MainWindow::disconnectWanRadioClients(const WanRadioInfo& info)
     const auto clients = buildDisconnectClients(info);
     if (clients.isEmpty()) {
         m_connPanel->setStatusText("No remote clients to disconnect");
-        statusBar()->showMessage("No remote clients are currently reported for that radio.", 4000);
+        statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "No remote clients are currently reported for that radio."), 4000);
         return;
     }
 
@@ -788,7 +789,7 @@ void MainWindow::disconnectWanRadioClients(const WanRadioInfo& info)
 
     if (sendWanRadioClientDisconnects(info.serial, handles)) {
         m_connPanel->setStatusText("Disconnect request sent");
-        statusBar()->showMessage("Remote client disconnect request sent through SmartLink.", 4000);
+        statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "Remote client disconnect request sent through SmartLink."), 4000);
     }
 }
 
@@ -830,13 +831,13 @@ void MainWindow::handleMultiFlexClientDisconnect(quint32 handle, const QString& 
         if (sendWanRadioClientDisconnects(serial, {handle})) {
             m_connPanel->setStatusText("Disconnect request sent");
             statusBar()->showMessage(
-                QString("SmartLink disconnect request sent for %1.").arg(name), 4000);
+                QCoreApplication::translate("AetherSDR::MainWindow", "SmartLink disconnect request sent for %1.").arg(name), 4000);
         }
         return;
     }
 
     if (m_radioModel.disconnectClient(handle))
-        statusBar()->showMessage(QString("Disconnect request sent for %1.").arg(name), 4000);
+        statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "Disconnect request sent for %1.").arg(name), 4000);
 }
 
 void MainWindow::startWanRadioConnect(const WanRadioInfo& info, bool promptForClientSlots)
@@ -1123,7 +1124,7 @@ MainWindow::MainWindow(QWidget* parent)
     // call, so this is also the construction point.
     theme::setContainer(statusBar(), QStringLiteral("statusbar"));
 
-    setWindowTitle(QString("AetherSDR v%1").arg(QCoreApplication::applicationVersion()));
+    setWindowTitle(QCoreApplication::translate("AetherSDR::MainWindow", "AetherSDR v%1").arg(QCoreApplication::applicationVersion()));
     setWindowIcon(QIcon(":/icon.png"));
     setMinimumSize(1024, 400);
     resize(1400, 800);
@@ -3000,7 +3001,7 @@ void MainWindow::applyOperatorTuningStep(int step)
         stepStr = QString("%1 kHz").arg(step / 1000.0, 0, 'f', step % 1000 ? 1 : 0);
     else
         stepStr = QString("%1 Hz").arg(step);
-    statusBar()->showMessage(QString("Step: %1").arg(stepStr), 2000);
+    statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "Step: %1").arg(stepStr), 2000);
 }
 
 void MainWindow::preparePanadapterUiForShutdown()
@@ -4807,7 +4808,7 @@ void MainWindow::closeEvent(QCloseEvent* event)
 void MainWindow::cancelTransmitFromIndicator()
 {
     if (!m_radioModel.isConnected()) {
-        statusBar()->showMessage("TX cancel ignored: not connected", 2000);
+        statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "TX cancel ignored: not connected"), 2000);
         return;
     }
 
@@ -4815,7 +4816,7 @@ void MainWindow::cancelTransmitFromIndicator()
     const quint32 ours = m_radioModel.ourClientHandle();
     if (owner != 0 && ours != 0 && owner != ours
         && !m_radioModel.transmitModel().isTransmitting()) {
-        statusBar()->showMessage("TX is owned by another station", 2500);
+        statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "TX is owned by another station"), 2500);
         return;
     }
 
@@ -4846,7 +4847,7 @@ void MainWindow::cancelTransmitFromIndicator()
     m_pttHoldInput = {};
     m_radioModel.cancelLocalTransmit();
 
-    statusBar()->showMessage("TX cancel requested", 2000);
+    statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "TX cancel requested"), 2000);
 }
 
 void MainWindow::setCwStraightKeyState(bool down, const QString& source,
@@ -5340,8 +5341,8 @@ void MainWindow::showQuickAddMemoryDialog(const QString& preferredPanId)
     if (!slice) {
         statusBar()->showMessage(
             preferredPanId.isEmpty()
-                ? "Open a slice before saving a memory."
-                : "Open a slice on this pan before saving a memory.",
+                ? QCoreApplication::translate("AetherSDR::MainWindow", "Open a slice before saving a memory.")
+                : QCoreApplication::translate("AetherSDR::MainWindow", "Open a slice on this pan before saving a memory."),
             3000);
         return;
     }
@@ -5354,7 +5355,7 @@ void MainWindow::showQuickAddMemoryDialog(const QString& preferredPanId)
         .arg(slice->filterHigh());
 
     QDialog dialog(this);
-    dialog.setWindowTitle("Save Memory");
+    dialog.setWindowTitle(QCoreApplication::translate("AetherSDR::MainWindow", "Save Memory"));
     dialog.setModal(true);
     dialog.setMinimumWidth(360);
 
@@ -5362,14 +5363,14 @@ void MainWindow::showQuickAddMemoryDialog(const QString& preferredPanId)
     root->setContentsMargins(14, 14, 14, 14);
     root->setSpacing(10);
 
-    auto* nameLabel = new QLabel("Name:", &dialog);
+    auto* nameLabel = new QLabel(QCoreApplication::translate("AetherSDR::MainWindow", "Name:"), &dialog);
     root->addWidget(nameLabel);
 
     auto* nameEdit = new QLineEdit(&dialog);
-    nameEdit->setPlaceholderText("Enter a memory name");
+    nameEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::MainWindow", "Enter a memory name"));
     root->addWidget(nameEdit);
 
-    auto* freqLabel = new QLabel(QString("Current Frequency: %1 MHz").arg(frequencyText), &dialog);
+    auto* freqLabel = new QLabel(QCoreApplication::translate("AetherSDR::MainWindow", "Current Frequency: %1 MHz").arg(frequencyText), &dialog);
     AetherSDR::ThemeManager::instance().applyStyleSheet(freqLabel, "QLabel { color: {{color.text.primary}}; font-size: 12px; }");
     root->addWidget(freqLabel);
 
@@ -5380,11 +5381,11 @@ void MainWindow::showQuickAddMemoryDialog(const QString& preferredPanId)
     auto* buttonRow = new QHBoxLayout;
     buttonRow->addStretch(1);
 
-    auto* cancelButton = new QPushButton("Cancel", &dialog);
+    auto* cancelButton = new QPushButton(QCoreApplication::translate("AetherSDR::MainWindow", "Cancel"), &dialog);
     cancelButton->setAutoDefault(false);
     buttonRow->addWidget(cancelButton);
 
-    auto* saveButton = new QPushButton("Save", &dialog);
+    auto* saveButton = new QPushButton(QCoreApplication::translate("AetherSDR::MainWindow", "Save"), &dialog);
     saveButton->setDefault(true);
     saveButton->setEnabled(false);
     buttonRow->addWidget(saveButton);
@@ -5404,8 +5405,8 @@ void MainWindow::showQuickAddMemoryDialog(const QString& preferredPanId)
                                                          cancelButton]() {
         auto* currentSlice = m_radioModel.slice(sliceId);
         if (!currentSlice) {
-            QMessageBox::warning(this, "Save Memory",
-                                 "That slice is no longer available.");
+            QMessageBox::warning(this, QCoreApplication::translate("AetherSDR::MainWindow", "Save Memory"),
+                                 QCoreApplication::translate("AetherSDR::MainWindow", "That slice is no longer available."));
             return;
         }
 
@@ -5421,15 +5422,15 @@ void MainWindow::showQuickAddMemoryDialog(const QString& preferredPanId)
 
             if (code == 0) {
                 statusBar()->showMessage(
-                    QString("Saved \"%1\" to memories.").arg(name),
+                    QCoreApplication::translate("AetherSDR::MainWindow", "Saved \"%1\" to memories.").arg(name),
                     3000);
                 dialogGuard->accept();
                 return;
             }
 
-            QMessageBox::warning(dialogGuard, "Save Memory",
+            QMessageBox::warning(dialogGuard, QCoreApplication::translate("AetherSDR::MainWindow", "Save Memory"),
                                  body.isEmpty()
-                                     ? "Couldn't save the current slice to memory."
+                                     ? QCoreApplication::translate("AetherSDR::MainWindow", "Couldn't save the current slice to memory.")
                                      : body);
             nameEdit->setEnabled(true);
             saveButton->setEnabled(!nameEdit->text().trimmed().isEmpty());
@@ -5457,23 +5458,23 @@ void MainWindow::updatePaTempLabel()
              || m_radioModel.transmitModel().isMox())
             && meters.hasPaCurrent();
         m_paTempLabel->setText(liveTxCurrent
-            ? QString("Id %1 A").arg(meters.paCurrent(), 0, 'f', 1)
-            : QStringLiteral("Id —"));
-        m_paTempLabel->setToolTip(QStringLiteral("PA drain current"));
+            ? QCoreApplication::translate("AetherSDR::MainWindow", "Id %1 A").arg(meters.paCurrent(), 0, 'f', 1)
+            : QCoreApplication::translate("AetherSDR::MainWindow", "Id —"));
+        m_paTempLabel->setToolTip(QCoreApplication::translate("AetherSDR::MainWindow", "PA drain current"));
         return;
     }
     const QString unit = m_paTempUseFahrenheit ? "F" : "C";
     if (!m_hasPaTempTelemetry) {
-        m_paTempLabel->setText(QString("PA --\u00B0%1").arg(unit));
+        m_paTempLabel->setText(QCoreApplication::translate("AetherSDR::MainWindow", "PA --\u00B0%1").arg(unit));
     } else if (m_paTempUseFahrenheit) {
         const float paTempF = (m_lastPaTempC * 9.0f / 5.0f) + 32.0f;
-        m_paTempLabel->setText(QString("PA %1\u00B0F").arg(paTempF, 0, 'f', 1));
+        m_paTempLabel->setText(QCoreApplication::translate("AetherSDR::MainWindow", "PA %1\u00B0F").arg(paTempF, 0, 'f', 1));
     } else {
-        m_paTempLabel->setText(QString("PA %1\u00B0C").arg(m_lastPaTempC, 0, 'f', 1));
+        m_paTempLabel->setText(QCoreApplication::translate("AetherSDR::MainWindow", "PA %1\u00B0C").arg(m_lastPaTempC, 0, 'f', 1));
     }
 
     m_paTempLabel->setToolTip(
-        QString("PA temperature\nClick to switch to %1")
+        QCoreApplication::translate("AetherSDR::MainWindow", "PA temperature\nClick to switch to %1")
             .arg(m_paTempUseFahrenheit ? "Celsius (\u00B0C)" : "Fahrenheit (\u00B0F)"));
 }
 
@@ -6011,8 +6012,8 @@ void MainWindow::buildUI()
         if (BandStackSettings::instance().entries(m_radioModel.settingsScope()).isEmpty())
             return;
         auto answer = QMessageBox::question(
-            this, "Clear All Bookmarks",
-            "Remove all band stack bookmarks?",
+            this, QCoreApplication::translate("AetherSDR::MainWindow", "Clear All Bookmarks"),
+            QCoreApplication::translate("AetherSDR::MainWindow", "Remove all band stack bookmarks?"),
             QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
         if (answer != QMessageBox::Yes) return;
         BandStackSettings::instance().clearAllEntries(m_radioModel.settingsScope());
@@ -6306,7 +6307,7 @@ void MainWindow::buildUI()
             m_bandStackIndicator = new QLabel;
             m_bandStackIndicator->setPixmap(buildBandStackIndicatorPixmap(false));
             m_bandStackIndicator->setCursor(Qt::PointingHandCursor);
-            m_bandStackIndicator->setToolTip("Open band stack panel");
+            m_bandStackIndicator->setToolTip(QCoreApplication::translate("AetherSDR::MainWindow", "Open band stack panel"));
             m_bandStackIndicator->setAccessibleName(QStringLiteral("Band stack panel"));
             m_bandStackIndicator->installEventFilter(this);
             keyboardOperable(m_bandStackIndicator, true);
@@ -6320,7 +6321,7 @@ void MainWindow::buildUI()
         addPanBtn->setAccessibleName("Add Panadapter");
         addPanBtn->setPixmap(pm);
         addPanBtn->setCursor(Qt::PointingHandCursor);
-        addPanBtn->setToolTip("Add Panadapter");
+        addPanBtn->setToolTip(QCoreApplication::translate("AetherSDR::MainWindow", "Add Panadapter"));
         addPanBtn->installEventFilter(this);
         keyboardOperable(addPanBtn);
         hbox->addWidget(addPanBtn);
@@ -6350,7 +6351,7 @@ void MainWindow::buildUI()
     m_cwxIndicator = new QLabel("CWX");
     m_cwxIndicator->setStyleSheet(greyIndLg);
     m_cwxIndicator->setCursor(Qt::PointingHandCursor);
-    m_cwxIndicator->setToolTip("CW Keyer — click to toggle");
+    m_cwxIndicator->setToolTip(QCoreApplication::translate("AetherSDR::MainWindow", "CW Keyer — click to toggle"));
     m_cwxIndicator->setAccessibleName(QStringLiteral("CW keyer"));
     m_cwxIndicator->installEventFilter(this);
     keyboardOperable(m_cwxIndicator, true);
@@ -6360,7 +6361,7 @@ void MainWindow::buildUI()
     m_asrIndicator = new QLabel("ASR");
     m_asrIndicator->setStyleSheet(greyIndLg);
     m_asrIndicator->setCursor(Qt::PointingHandCursor);
-    m_asrIndicator->setToolTip("Speech-to-text (Copy Assist) — click to toggle");
+    m_asrIndicator->setToolTip(QCoreApplication::translate("AetherSDR::MainWindow", "Speech-to-text (Copy Assist) — click to toggle"));
     m_asrIndicator->setAccessibleName(QStringLiteral("Speech-to-text (Copy Assist)"));
     m_asrIndicator->installEventFilter(this);
     keyboardOperable(m_asrIndicator, true);
@@ -6381,7 +6382,7 @@ void MainWindow::buildUI()
     m_fdxIndicator = new QLabel("FDX");
     m_fdxIndicator->setStyleSheet(greyIndLg);
     m_fdxIndicator->setCursor(Qt::PointingHandCursor);
-    m_fdxIndicator->setToolTip("Full Duplex — RX stays active during TX (click to toggle)");
+    m_fdxIndicator->setToolTip(QCoreApplication::translate("AetherSDR::MainWindow", "Full Duplex — RX stays active during TX (click to toggle)"));
     m_fdxIndicator->setAccessibleName(QStringLiteral("Full duplex"));
     m_fdxIndicator->installEventFilter(this);
     keyboardOperable(m_fdxIndicator, true);
@@ -6436,7 +6437,7 @@ void MainWindow::buildUI()
     m_stationNickLabel->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Preferred);
     setStatusBarStationText(m_stationNickLabel, m_stationNickLabel->text());
     m_stationNickLabel->setCursor(Qt::PointingHandCursor);
-    m_stationNickLabel->setToolTip("Double-click to connect/disconnect");
+    m_stationNickLabel->setToolTip(QCoreApplication::translate("AetherSDR::MainWindow", "Double-click to connect/disconnect"));
     m_stationNickLabel->installEventFilter(this);
     hbox->addWidget(m_stationNickLabel);
     m_stationLabel = m_stationNickLabel;  // alias for existing references
@@ -6459,7 +6460,7 @@ void MainWindow::buildUI()
     gpsStack->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Preferred);
     gpsStack->setCursor(Qt::PointingHandCursor);
     gpsStack->setFocusPolicy(Qt::TabFocus);
-    gpsStack->setToolTip(QStringLiteral("Open AetherGPS"));
+    gpsStack->setToolTip(QCoreApplication::translate("AetherSDR::MainWindow", "Open AetherGPS"));
     gpsStack->setAccessibleName(QStringLiteral("GPS and station location"));
     gpsStack->setAccessibleDescription(
         QStringLiteral("Open the live GPS, map, satellite reception, and time dashboard"));
@@ -6512,19 +6513,19 @@ void MainWindow::buildUI()
         cpuVbox->setContentsMargins(0, 0, 0, 0);
         cpuVbox->setSpacing(0);
         cpuVbox->setAlignment(Qt::AlignVCenter);
-        m_cpuLabel = new QLabel("CPU: \u2014");
+        m_cpuLabel = new QLabel(QCoreApplication::translate("AetherSDR::MainWindow", "CPU: \u2014"));
         applyStatusBarCompactLabelStyle(m_cpuLabel, QStringLiteral("{{color.text.secondary}}"));
         m_cpuLabel->setAlignment(Qt::AlignCenter);
-        m_cpuLabel->setToolTip("AetherSDR process CPU usage");
-        m_memLabel = new QLabel("Mem: \u2014");
+        m_cpuLabel->setToolTip(QCoreApplication::translate("AetherSDR::MainWindow", "AetherSDR process CPU usage"));
+        m_memLabel = new QLabel(QCoreApplication::translate("AetherSDR::MainWindow", "Mem: \u2014"));
         applyStatusBarCompactLabelStyle(m_memLabel, QStringLiteral("{{color.text.label}}"));
         m_memLabel->setAlignment(Qt::AlignCenter);
 #if defined(Q_OS_WIN)
-        m_memLabel->setToolTip("AetherSDR process working set (matches Task Manager)");
+        m_memLabel->setToolTip(QCoreApplication::translate("AetherSDR::MainWindow", "AetherSDR process working set (matches Task Manager)"));
 #elif defined(Q_OS_MACOS)
-        m_memLabel->setToolTip("AetherSDR process physical footprint (matches Activity Monitor)");
+        m_memLabel->setToolTip(QCoreApplication::translate("AetherSDR::MainWindow", "AetherSDR process physical footprint (matches Activity Monitor)"));
 #else
-        m_memLabel->setToolTip("AetherSDR process resident set (VmRSS from /proc/self/status)");
+        m_memLabel->setToolTip(QCoreApplication::translate("AetherSDR::MainWindow", "AetherSDR process resident set (VmRSS from /proc/self/status)"));
 #endif
         cpuVbox->addWidget(m_cpuLabel);
         cpuVbox->addWidget(m_memLabel);
@@ -6578,7 +6579,7 @@ void MainWindow::buildUI()
                 QString color = "#8aa8c0";
                 if (cpuPct >= 80.0) color = "#e05050";
                 else if (cpuPct >= 50.0) color = "#f0c040";
-                m_cpuLabel->setText(QString("CPU: %1%").arg(cpuPct, 0, 'f', 1));
+                m_cpuLabel->setText(QCoreApplication::translate("AetherSDR::MainWindow", "CPU: %1%").arg(cpuPct, 0, 'f', 1));
                 applyStatusBarCompactLabelStyle(m_cpuLabel, color);
             }
 
@@ -6616,7 +6617,7 @@ void MainWindow::buildUI()
 #endif
             if (memBytes > 0) {
                 double mb = memBytes / (1024.0 * 1024.0);
-                m_memLabel->setText(QString("Mem: %1 MB").arg(static_cast<int>(mb)));
+                m_memLabel->setText(QCoreApplication::translate("AetherSDR::MainWindow", "Mem: %1 MB").arg(static_cast<int>(mb)));
             }
         });
         m_cpuTimer->start();
@@ -6669,7 +6670,7 @@ void MainWindow::buildUI()
     netVbox->setContentsMargins(0, 0, 0, 0);
     netVbox->setSpacing(0);
     netVbox->setAlignment(Qt::AlignVCenter);
-    auto* netTitle = new QLabel("Network:");
+    auto* netTitle = new QLabel(QCoreApplication::translate("AetherSDR::MainWindow", "Network:"));
     applyStatusBarCompactLabelStyle(netTitle, QStringLiteral("{{color.text.secondary}}"));
     netTitle->setAlignment(Qt::AlignCenter);
     // Both rows share the container's hover and double-click hit area.
@@ -6715,7 +6716,7 @@ void MainWindow::buildUI()
     // so the top label never shifts when the bottom label cycles through states.
     m_tgxlContainer = new QWidget;
     m_tgxlContainer->setCursor(Qt::PointingHandCursor);
-    m_tgxlContainer->setToolTip("Tuner Genius XL\nClick to cycle OPERATE / BYPASS / STANDBY");
+    m_tgxlContainer->setToolTip(QCoreApplication::translate("AetherSDR::MainWindow", "Tuner Genius XL\nClick to cycle OPERATE / BYPASS / STANDBY"));
     m_tgxlContainer->setAccessibleName("Tuner Genius XL status");
     m_tgxlContainer->setAccessibleDescription("Click to cycle between OPERATE, BYPASS, and STANDBY");
     m_tgxlContainer->setProperty("aetherStateCycle",
@@ -6731,7 +6732,7 @@ void MainWindow::buildUI()
         m_tgxlIndicator = new QLabel("TUN");
         m_tgxlIndicator->setStyleSheet("QLabel { font-size:18px; font-weight:bold; }");
         m_tgxlIndicator->setAlignment(Qt::AlignCenter);
-        m_tgxlStateLabel = new QLabel("STANDBY");
+        m_tgxlStateLabel = new QLabel(QCoreApplication::translate("AetherSDR::MainWindow", "STANDBY"));
         m_tgxlStateLabel->setStyleSheet("QLabel { font-size:11px; }");
         m_tgxlStateLabel->setAlignment(Qt::AlignCenter);
         // Fix minimum width to the widest state so "TUN" never shifts.
@@ -6755,7 +6756,7 @@ void MainWindow::buildUI()
     // AMP container — same pattern; PGXL has no BYPASS so widest state is "STANDBY".
     m_pgxlContainer = new QWidget;
     m_pgxlContainer->setCursor(Qt::PointingHandCursor);
-    m_pgxlContainer->setToolTip("Power Genius XL\nClick to cycle OPERATE / STANDBY");
+    m_pgxlContainer->setToolTip(QCoreApplication::translate("AetherSDR::MainWindow", "Power Genius XL\nClick to cycle OPERATE / STANDBY"));
     m_pgxlContainer->setAccessibleName("Power Genius XL status");
     m_pgxlContainer->setAccessibleDescription("Click to cycle between OPERATE and STANDBY");
     m_pgxlContainer->setProperty("aetherStateCycle",
@@ -6771,7 +6772,7 @@ void MainWindow::buildUI()
         m_pgxlIndicator = new QLabel("AMP");
         m_pgxlIndicator->setStyleSheet("QLabel { font-size:18px; font-weight:bold; }");
         m_pgxlIndicator->setAlignment(Qt::AlignCenter);
-        m_pgxlStateLabel = new QLabel("STANDBY");
+        m_pgxlStateLabel = new QLabel(QCoreApplication::translate("AetherSDR::MainWindow", "STANDBY"));
         m_pgxlStateLabel->setStyleSheet("QLabel { font-size:11px; }");
         m_pgxlStateLabel->setAlignment(Qt::AlignCenter);
         {
@@ -6795,7 +6796,7 @@ void MainWindow::buildUI()
     m_kpa500Container = new QWidget;
     m_kpa500Container->setObjectName(QStringLiteral("kpa500Indicator"));
     // Cursor and tooltip are set dynamically by updateKpa500Style(). (#7549)
-    m_kpa500Container->setToolTip("Elecraft KPA500");
+    m_kpa500Container->setToolTip(QCoreApplication::translate("AetherSDR::MainWindow", "Elecraft KPA500"));
     m_kpa500Container->setAccessibleName("KPA500: Unknown");
     // aetherStateCycle not set: the action wording is per-state (switch to
     // Standby / Operate / clear fault), so updateKpa500Style() sets the
@@ -6830,7 +6831,7 @@ void MainWindow::buildUI()
     m_txIndicator->setFixedSize(36, 36);
     m_txIndicator->setAlignment(Qt::AlignCenter);
     m_txIndicator->setCursor(Qt::PointingHandCursor);
-    m_txIndicator->setToolTip("Click to cancel TX");
+    m_txIndicator->setToolTip(QCoreApplication::translate("AetherSDR::MainWindow", "Click to cancel TX"));
     m_txIndicator->setAccessibleName("Cancel transmit");
     m_txIndicator->setAccessibleDescription("Click to send key up, PTT off, Tune off, and MOX off.");
     m_txIndicator->installEventFilter(this);
@@ -7107,7 +7108,7 @@ void MainWindow::onConnectionStateChanged(bool connected)
         refreshRadioIdentityLabels();
         setStatusBarStationText(m_stationLabel, m_radioModel.nickname());
         updateStatusBarMinimumWidth();
-        m_connStatusLabel->setText("Connected");
+        m_connStatusLabel->setText(QCoreApplication::translate("AetherSDR::MainWindow", "Connected"));
         m_connPanel->setStatusText("Connected");
 
         // Slice tab toggle is initialized from infoChanged when radio
@@ -7451,7 +7452,7 @@ void MainWindow::onConnectionStateChanged(bool connected)
         QMetaObject::invokeMethod(m_freedvClient, [this] { m_freedvClient->stopConnection(); });
 #endif
         const bool terminalConnectionFailure = !m_terminalConnectionError.isEmpty();
-        m_connStatusLabel->setText(terminalConnectionFailure ? "Error" : "Disconnected");
+        m_connStatusLabel->setText(terminalConnectionFailure ? QCoreApplication::translate("AetherSDR::MainWindow", "Error") : QCoreApplication::translate("AetherSDR::MainWindow", "Disconnected"));
         m_radioInfoLabel->setText("");
         m_radioVersionLabel->setText("");
         m_radioManufacturer.clear();
@@ -7617,7 +7618,7 @@ void MainWindow::onConnectionError(const QString& msg)
     // because this is the only place a connect is known to have ended badly.
     noteAutoConnectFinished(false);
     m_connPanel->setStatusText("Error: " + msg);
-    m_connStatusLabel->setText("Error");
+    m_connStatusLabel->setText(QCoreApplication::translate("AetherSDR::MainWindow", "Error"));
     statusBar()->showMessage("Connection error: " + msg, 5000);
     if (!m_reconnectDlg)
         setPanadapterConnectionAnimation(false);
@@ -8038,8 +8039,8 @@ void MainWindow::updateBandStackIndicator()
 
     const bool visible = m_panStack->bandStackPanel()->isVisible();
     m_bandStackIndicator->setPixmap(buildBandStackIndicatorPixmap(visible));
-    m_bandStackIndicator->setToolTip(visible ? "Close band stack panel"
-                                             : "Open band stack panel");
+    m_bandStackIndicator->setToolTip(visible ? QCoreApplication::translate("AetherSDR::MainWindow", "Close band stack panel")
+                                             : QCoreApplication::translate("AetherSDR::MainWindow", "Open band stack panel"));
     StatusIndicator::setCheckedFor(m_bandStackIndicator, visible);
 }
 
@@ -8049,14 +8050,14 @@ bool MainWindow::activateMemorySpot(int memoryIndex, const QString& preferredPan
     if (!slice) {
         statusBar()->showMessage(
             preferredPanId.isEmpty()
-                ? "Open a slice before recalling a memory."
-                : "Open a slice on this pan before recalling a memory.",
+                ? QCoreApplication::translate("AetherSDR::MainWindow", "Open a slice before recalling a memory.")
+                : QCoreApplication::translate("AetherSDR::MainWindow", "Open a slice on this pan before recalling a memory."),
             3000);
         return false;
     }
     if (slice->isLocked()) {
         slice->notifyTuneBlockedByLock();
-        statusBar()->showMessage("Unlock the target slice before recalling a memory.", 3000);
+        statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "Unlock the target slice before recalling a memory."), 3000);
         return false;
     }
 
@@ -10252,7 +10253,7 @@ void MainWindow::updateNr2Availability()
     if (opusActive && m_audio->nr2Enabled()) {
         m_nr2DisabledForCompression = true;
         QMetaObject::invokeMethod(m_audio, [this]() { m_audio->setNr2Enabled(false); });
-        statusBar()->showMessage("NR2 disabled — not available with compressed (SmartLink) audio", 4000);
+        statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "NR2 disabled — not available with compressed (SmartLink) audio"), 4000);
     }
 
     // Update the NR2 selector in the AetherDSP applet — the only
@@ -10339,7 +10340,7 @@ void MainWindow::enableNr2WithWisdom()
                     m_rxDialog->syncFromEngine();
                 }
                 persistAetherDspSelection();
-                statusBar()->showMessage("NR2 was not enabled; audio is unchanged", 4000);
+                statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "NR2 was not enabled; audio is unchanged"), 4000);
                 QTimer::singleShot(800, this, [dlg, thread]() {
                     dlg->accept();
                     dlg->deleteLater();
@@ -10383,8 +10384,8 @@ void MainWindow::applyUiScale(int pct)
     AppSettings::instance().setValue("UiScalePercent", QString::number(pct));
     AppSettings::instance().save();
 
-    auto answer = FramelessMessageBox::question(this, "UI Scale",
-        QString("UI scale changed to %1%. Restart AetherSDR now to apply?").arg(pct),
+    auto answer = FramelessMessageBox::question(this, QCoreApplication::translate("AetherSDR::MainWindow", "UI Scale"),
+        QCoreApplication::translate("AetherSDR::MainWindow", "UI scale changed to %1%. Restart AetherSDR now to apply?").arg(pct),
         QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes);
     if (answer == QMessageBox::Yes) {
         m_relaunchingApp = true;
@@ -11564,10 +11565,8 @@ void MainWindow::showNr2ParamPopup(const QPoint& globalPos)
             || config.gainMethod == 2;
         threshold.setEnabled(available);
         threshold.setToolTip(available
-            ? QStringLiteral(
-                "Speech-presence threshold used by this gain method.")
-            : QStringLiteral(
-                "Voice Threshold does not affect the selected gain method."));
+            ? QCoreApplication::translate("AetherSDR::MainWindow", "Speech-presence threshold used by this gain method.")
+            : QCoreApplication::translate("AetherSDR::MainWindow", "Voice Threshold does not affect the selected gain method."));
     });
 
     popup->finalize(
@@ -11853,7 +11852,7 @@ void MainWindow::showPanadapterSliceCapacityMessage()
         ? QStringLiteral("This radio")
         : m_radioModel.model();
     statusBar()->showMessage(
-        QStringLiteral("Panadapter capacity is full (%1 supports %2 panadapter%3)")
+        QCoreApplication::translate("AetherSDR::MainWindow", "Panadapter capacity is full (%1 supports %2 panadapter%3)")
             .arg(model)
             .arg(limit)
             .arg(limit == 1 ? QString() : QStringLiteral("s")),
@@ -11966,7 +11965,7 @@ void MainWindow::floatAppletPanel()
     if (frameless) flags |= Qt::FramelessWindowHint;
 
     m_appletPanelFloatWindow = new QWidget(nullptr, flags);
-    m_appletPanelFloatWindow->setWindowTitle("AetherSDR — Applet Panel");
+    m_appletPanelFloatWindow->setWindowTitle(QCoreApplication::translate("AetherSDR::MainWindow", "AetherSDR — Applet Panel"));
     m_appletPanelFloatWindow->setAttribute(Qt::WA_DeleteOnClose, false);
     m_appletPanelFloatWindow->setAttribute(Qt::WA_QuitOnClose, false);
     m_appletPanelFloatWindow->setAttribute(Qt::WA_StyledBackground, true);

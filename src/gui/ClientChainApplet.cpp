@@ -17,6 +17,7 @@
 #include <QSignalBlocker>
 #include <QTimer>
 #include <QVBoxLayout>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -103,7 +104,7 @@ ClientChainApplet::ClientChainApplet(QWidget* parent) : QWidget(parent)
         m_txBtn->setAccessibleDescription(tr("Show the transmit audio chain"));
         m_txBtn->setStyleSheet(kModeBtnStyle);
         m_txBtn->setFixedHeight(22);
-        m_txBtn->setToolTip("Show and edit the TX DSP chain");
+        m_txBtn->setToolTip(QCoreApplication::translate("AetherSDR::ClientChainApplet", "Show and edit the TX DSP chain"));
         m_txBtn->setChecked(true);
         group->addButton(m_txBtn, static_cast<int>(ChainMode::Tx));
         row->addWidget(m_txBtn);
@@ -114,7 +115,7 @@ ClientChainApplet::ClientChainApplet(QWidget* parent) : QWidget(parent)
         m_rxBtn->setAccessibleDescription(tr("Show the receive audio chain"));
         m_rxBtn->setStyleSheet(kModeBtnStyle);
         m_rxBtn->setFixedHeight(22);
-        m_rxBtn->setToolTip("Show and edit the RX DSP chain");
+        m_rxBtn->setToolTip(QCoreApplication::translate("AetherSDR::ClientChainApplet", "Show and edit the RX DSP chain"));
         group->addButton(m_rxBtn, static_cast<int>(ChainMode::Rx));
         row->addWidget(m_rxBtn);
 
@@ -124,26 +125,23 @@ ClientChainApplet::ClientChainApplet(QWidget* parent) : QWidget(parent)
         // grouping stays intact.
         row->addSpacing(6);
 
-        m_monRecBtn = new QPushButton(QString::fromUtf8("\xe2\x8f\xba"));   // ⏺
+        m_monRecBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ClientChainApplet", "\xe2\x8f\xba"));   // ⏺
         m_monRecBtn->setCheckable(true);
         m_monRecBtn->setFixedSize(20, 20);
         m_monRecBtn->setEnabled(false);
         m_monRecBtn->setToolTip(
-            "Record up to 30 s of post-PooDoo™ TX audio (MIC must be set "
-            "to PC and DAX off).  Click again to stop; playback starts "
-            "automatically.");
+            QCoreApplication::translate("AetherSDR::ClientChainApplet", "Record up to 30 s of post-PooDoo™ TX audio (MIC must be set " "to PC and DAX off).  Click again to stop; playback starts " "automatically."));
         connect(m_monRecBtn, &QPushButton::clicked, this, [this]() {
             emit monitorRecordClicked();
         });
         row->addWidget(m_monRecBtn);
 
-        m_monPlayBtn = new QPushButton(QString::fromUtf8("\xe2\x96\xb6")); // ▶
+        m_monPlayBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ClientChainApplet", "\xe2\x96\xb6")); // ▶
         m_monPlayBtn->setCheckable(true);
         m_monPlayBtn->setFixedSize(20, 20);
         m_monPlayBtn->setEnabled(false);
         m_monPlayBtn->setToolTip(
-            "Play back the captured PooDoo™ audio.  Click again to "
-            "cancel playback.");
+            QCoreApplication::translate("AetherSDR::ClientChainApplet", "Play back the captured PooDoo™ audio.  Click again to " "cancel playback."));
         connect(m_monPlayBtn, &QPushButton::clicked, this, [this]() {
             emit monitorPlayClicked();
         });
@@ -168,15 +166,12 @@ ClientChainApplet::ClientChainApplet(QWidget* parent) : QWidget(parent)
 
         row->addStretch();
 
-        m_bypassBtn = new QPushButton("BYPASS");
+        m_bypassBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ClientChainApplet", "BYPASS"));
         m_bypassBtn->setCheckable(true);
         m_bypassBtn->setStyleSheet(kBypassBtnStyle);
         m_bypassBtn->setFixedHeight(22);
         m_bypassBtn->setToolTip(
-            "Disable every stage in the selected chain (including RN2).  "
-            "Click again to restore the stages that were on before.  "
-            "Scope is global (per audio engine), not per-profile — the "
-            "button stays pressed across profile switches.");
+            QCoreApplication::translate("AetherSDR::ClientChainApplet", "Disable every stage in the selected chain (including RN2).  " "Click again to restore the stages that were on before.  " "Scope is global (per audio engine), not per-profile — the " "button stays pressed across profile switches."));
         connect(m_bypassBtn, &QPushButton::toggled,
                 this, &ClientChainApplet::onBypassToggled);
         row->addWidget(m_bypassBtn);
@@ -209,7 +204,7 @@ ClientChainApplet::ClientChainApplet(QWidget* parent) : QWidget(parent)
 
     // ── Hint (below the chain) ──────────────────────────────────
     m_hint = new QLabel(
-        "Click to bypass · Double click to edit · Drag to reorder");
+        QCoreApplication::translate("AetherSDR::ClientChainApplet", "Click to bypass · Double click to edit · Drag to reorder"));
     m_hint->setStyleSheet(
         "QLabel { color: #607888; font-size: 9px;"
         " background: transparent; border: none; }");

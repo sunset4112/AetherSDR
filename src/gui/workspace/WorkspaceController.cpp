@@ -18,6 +18,7 @@
 #include <algorithm>
 #include <QPoint>
 #include <QWidget>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -1709,7 +1710,7 @@ void WorkspaceController::onContextMenuRequested(WorkspaceCanvas* canvas,
     // Edit Layout leads in BOTH postures — it is the door between them —
     // and everything below it is placement, so a locked canvas shows only
     // the door.  Posture is controller-wide; any canvas answers for all.
-    QAction* editToggle = menu.addAction(QStringLiteral("Edit layout"));
+    QAction* editToggle = menu.addAction(QCoreApplication::translate("AetherSDR::WorkspaceController", "Edit layout"));
     editToggle->setCheckable(true);
     editToggle->setChecked(canvas->isEditMode());
     connect(editToggle, &QAction::toggled, this,
@@ -1719,7 +1720,7 @@ void WorkspaceController::onContextMenuRequested(WorkspaceCanvas* canvas,
     // operating, not editing.
     const QList<QPair<QString, QString>> wsList = workspaceList();
     if (wsList.size() > 1) {
-        QMenu* switcher = menu.addMenu(QStringLiteral("Workspace"));
+        QMenu* switcher = menu.addMenu(QCoreApplication::translate("AetherSDR::WorkspaceController", "Workspace"));
         const QString active = activeWorkspaceId();
         for (const auto& [wsId, wsLabel] : wsList) {
             QAction* a = switcher->addAction(menuText(wsLabel));
@@ -1738,7 +1739,7 @@ void WorkspaceController::onContextMenuRequested(WorkspaceCanvas* canvas,
     // Ones already on the canvas render as a checked, disabled entry with a
     // highlight bar — visibly present, not re-addable.
     if (!m_widgetCatalog.isEmpty()) {
-        QMenu* add = menu.addMenu(QStringLiteral("Add widget"));
+        QMenu* add = menu.addMenu(QCoreApplication::translate("AetherSDR::WorkspaceController", "Add widget"));
         theme::setContainer(add, QStringLiteral("root"));
         ThemeManager::instance().applyStyleSheet(add,
             QStringLiteral("QMenu::item:disabled:checked {"
@@ -1839,10 +1840,10 @@ void WorkspaceController::onContextMenuRequested(WorkspaceCanvas* canvas,
     // that owns cross-top-level reparents.  Applets and pans only; the
     // band stack and the phase-3 panstack are shell furniture.
     if (onApplet || onPan) {
-        QMenu* moveMenu = menu.addMenu(QStringLiteral("Move to"));
+        QMenu* moveMenu = menu.addMenu(QCoreApplication::translate("AetherSDR::WorkspaceController", "Move to"));
         const QString here = surfaceOf(canvas);
         if (here != WorkspaceSurface::kMainId) {
-            moveMenu->addAction(QStringLiteral("Main window"), this,
+            moveMenu->addAction(QCoreApplication::translate("AetherSDR::WorkspaceController", "Main window"), this,
                                 [this, itemId] {
                                     moveItemToSurface(
                                         itemId, WorkspaceSurface::kMainId);
@@ -1861,7 +1862,7 @@ void WorkspaceController::onContextMenuRequested(WorkspaceCanvas* canvas,
                 });
         }
         moveMenu->addSeparator();
-        moveMenu->addAction(QStringLiteral("New canvas window"), this,
+        moveMenu->addAction(QCoreApplication::translate("AetherSDR::WorkspaceController", "New canvas window"), this,
                             [this, itemId] {
                                 const QString sid =
                                     addCanvasWindow(QString());
@@ -1874,7 +1875,7 @@ void WorkspaceController::onContextMenuRequested(WorkspaceCanvas* canvas,
 
     if (onPan) {
         const QString panId = panIdForItem(itemId);
-        QAction* popOut = menu.addAction(QStringLiteral("Pop out"), this,
+        QAction* popOut = menu.addAction(QCoreApplication::translate("AetherSDR::WorkspaceController", "Pop out"), this,
                                          [this, panId] {
                                              if (m_panHost.requestFloat) {
                                                  m_panHost.requestFloat(panId);
@@ -1888,39 +1889,39 @@ void WorkspaceController::onContextMenuRequested(WorkspaceCanvas* canvas,
         // persistence layer reverts is worse than not offering it.
         // Deliberate pan-over-applet layering arrives with phase 6's
         // pinning, as a property the normalization respects.
-        menu.addAction(QStringLiteral("Send to back"), this,
+        menu.addAction(QCoreApplication::translate("AetherSDR::WorkspaceController", "Send to back"), this,
                        [canvas, itemId] { canvas->sendItemToBack(itemId); });
         menu.addSeparator();
     }
     if (itemId == kBandStackItemId) {
-        menu.addAction(QStringLiteral("Hide band stack"), this,
+        menu.addAction(QCoreApplication::translate("AetherSDR::WorkspaceController", "Hide band stack"), this,
                        [this] { setBandStackVisible(false); });
         menu.addSeparator();
     }
 
     if (onApplet) {
         const QString appletId = itemId.mid(kAppletItemPrefix.size());
-        menu.addAction(QStringLiteral("Return to panel"), this,
+        menu.addAction(QCoreApplication::translate("AetherSDR::WorkspaceController", "Return to panel"), this,
                        [this, appletId] { returnAppletToPanel(appletId); });
-        menu.addAction(QStringLiteral("Bring to front"), this,
+        menu.addAction(QCoreApplication::translate("AetherSDR::WorkspaceController", "Bring to front"), this,
                        [canvas, itemId] { canvas->bringItemToFront(itemId); });
-        menu.addAction(QStringLiteral("Send to back"), this,
+        menu.addAction(QCoreApplication::translate("AetherSDR::WorkspaceController", "Send to back"), this,
                        [canvas, itemId] { canvas->sendItemToBack(itemId); });
         menu.addSeparator();
     }
 
-    QAction* gridSnap = menu.addAction(QStringLiteral("Snap to grid"));
+    QAction* gridSnap = menu.addAction(QCoreApplication::translate("AetherSDR::WorkspaceController", "Snap to grid"));
     gridSnap->setCheckable(true);
     gridSnap->setChecked(canvas->isGridSnapEnabled());
     connect(gridSnap, &QAction::toggled, this,
             [canvas](bool on) { canvas->setGridSnapEnabled(on); });
 
-    QAction* undo = menu.addAction(QStringLiteral("Undo last placement"), this,
+    QAction* undo = menu.addAction(QCoreApplication::translate("AetherSDR::WorkspaceController", "Undo last placement"), this,
                                    [this] { undoLastPlacement(); });
     undo->setEnabled(canUndo());
-    menu.addAction(QStringLiteral("Tidy layout"), this,
+    menu.addAction(QCoreApplication::translate("AetherSDR::WorkspaceController", "Tidy layout"), this,
                    [this, canvas] { tidyLayout(canvas); });
-    menu.addAction(QStringLiteral("Reset layout to Classic"), this,
+    menu.addAction(QCoreApplication::translate("AetherSDR::WorkspaceController", "Reset layout to Classic"), this,
                    [this] { resetToClassic(); });
 
     menu.exec(globalPos);

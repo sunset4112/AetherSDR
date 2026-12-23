@@ -93,6 +93,7 @@
 #include <vector>
 #include "core/ThemeManager.h"
 #include "FreqLineEdit.h"
+#include <QCoreApplication>
 
 // QSlider that always accepts wheel events, preventing propagation to parent
 // (e.g. SpectrumWidget frequency scroll) at min/max boundaries. (#547 BUG-002)
@@ -916,7 +917,7 @@ void VfoWidget::buildUI()
     // is hidden. The radio then keys off frequency (an IC-705 on 14.200 USB
     // transmits on 14.700 and inhibits RF). Shown, never cleared silently: the
     // click is the operator's choice of simplex.
-    m_duplexBadge = new QPushButton(QStringLiteral("DUP+"));
+    m_duplexBadge = new QPushButton(QCoreApplication::translate("AetherSDR::VfoWidget", "DUP+"));
     m_duplexBadge->setFlat(true);
     m_duplexBadge->setFixedHeight(20);
     m_duplexBadge->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
@@ -950,7 +951,7 @@ void VfoWidget::buildUI()
         "QPushButton:hover { color: rgba(255,255,255,180); }");
     m_splitBadge->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
     connect(m_splitBadge, &QPushButton::clicked, this, [this]() {
-        if (m_splitBadge->text() == "SWAP")
+        if (m_splitBadge->text() == QCoreApplication::translate("AetherSDR::VfoWidget", "SWAP"))
             emit swapRequested();
         else
             emit splitToggled();
@@ -1021,10 +1022,10 @@ void VfoWidget::buildUI()
 
     // Record button
 
-    m_recordBtn = new QPushButton(QString::fromUtf8("\xe2\x8f\xba"), btnParent);  // ⏺
+    m_recordBtn = new QPushButton(QCoreApplication::translate("AetherSDR::VfoWidget", "\xe2\x8f\xba"), btnParent);  // ⏺
     m_recordBtn->setFixedSize(20, 20);
     m_recordBtn->setCheckable(true);
-    m_recordBtn->setToolTip("Record slice audio");
+    m_recordBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Record slice audio"));
     m_recordBtn->setStyleSheet(sliceBtnStyle +
         "QPushButton { color: #c06060; }"
         "QPushButton:checked { color: #ff2020; background: rgba(255,50,50,110); }");
@@ -1049,11 +1050,11 @@ void VfoWidget::buildUI()
     });
 
     // Play button
-    m_playBtn = new QPushButton(QString::fromUtf8("\xe2\x96\xb6"), btnParent);  // ▶
+    m_playBtn = new QPushButton(QCoreApplication::translate("AetherSDR::VfoWidget", "\xe2\x96\xb6"), btnParent);  // ▶
     m_playBtn->setFixedSize(20, 20);
     m_playBtn->setCheckable(true);
     m_playBtn->setEnabled(false);
-    m_playBtn->setToolTip("Play recorded audio");
+    m_playBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Play recorded audio"));
     m_playBtn->setStyleSheet(sliceBtnStyle +
         "QPushButton { color: #60a070; }"
         "QPushButton:checked { color: #30d050; background: rgba(50,200,80,110); }"
@@ -1771,13 +1772,13 @@ void VfoWidget::buildTabContent()
         vb->addLayout(panRow);
 
         // Audio tab tooltips
-        m_muteBtn->setToolTip("Mutes this slice's audio output.");
-        m_afGainSlider->setToolTip("Audio output volume for this slice.");
-        m_sqlBtn->setToolTip("Squelch gate \u2014 silences audio when the signal drops below the threshold.");
-        m_sqlSlider->setToolTip("Squelch threshold. Increase to require a stronger signal before audio opens.");
-        m_agcCmb->setToolTip("AGC speed. Slow resists pumping on quiet bands; Fast tracks rapid signal changes.");
-        m_agcTSlider->setToolTip(QString("AGC Threshold: %1").arg(m_agcTSlider->value()));
-        m_panSlider->setToolTip("Pans audio between left and right channels.");
+        m_muteBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Mutes this slice's audio output."));
+        m_afGainSlider->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Audio output volume for this slice."));
+        m_sqlBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Squelch gate \u2014 silences audio when the signal drops below the threshold."));
+        m_sqlSlider->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Squelch threshold. Increase to require a stronger signal before audio opens."));
+        m_agcCmb->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "AGC speed. Slow resists pumping on quiet bands; Fast tracks rapid signal changes."));
+        m_agcTSlider->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "AGC Threshold: %1").arg(m_agcTSlider->value()));
+        m_panSlider->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Pans audio between left and right channels."));
 
         // Accessible names set inline after each widget creation below (#870)
 
@@ -1814,7 +1815,7 @@ void VfoWidget::buildTabContent()
         escTopRow->addWidget(m_escPhaseLbl);
         m_escPlus180Btn = new QPushButton("+180");
         m_escPlus180Btn->setAccessibleName("Add 180 degrees to ESC phase");
-        m_escPlus180Btn->setToolTip("Shift ESC phase by 180\u00B0 to check the out-of-phase null. Click again to return.");
+        m_escPlus180Btn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Shift ESC phase by 180\u00B0 to check the out-of-phase null. Click again to return."));
         m_escPlus180Btn->setFixedHeight(20);
         m_escPlus180Btn->setFixedWidth(40);
         m_escPlus180Btn->setStyleSheet(kDspToggle);
@@ -1856,7 +1857,7 @@ void VfoWidget::buildTabContent()
         escMeterRow->setSpacing(4);
         escMeterRow->setContentsMargins(0, 0, 10, 0);
         escMeterRow->addStretch();
-        m_escMeterLbl = new QLabel("ESC:");
+        m_escMeterLbl = new QLabel(QCoreApplication::translate("AetherSDR::VfoWidget", "ESC:"));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_escMeterLbl, "QLabel { color: {{color.accent}}; font-size: 11px; font-family: monospace; }");
         escMeterRow->addWidget(m_escMeterLbl);
         m_escMeterBar = new LevelBar(m_escLevelDbm);
@@ -1948,8 +1949,8 @@ void VfoWidget::buildTabContent()
             const QString gain = agcKnobText(v, scaled
                 ? m_radioModel->backendCapabilities().agcGainScale : std::nullopt);
             m_agcTSlider->setToolTip(agcOff
-                ? QString("AGC Off Level: %1").arg(gain)
-                : QString("AGC Threshold: %1").arg(gain));
+                ? QCoreApplication::translate("AetherSDR::VfoWidget", "AGC Off Level: %1").arg(gain)
+                : QCoreApplication::translate("AetherSDR::VfoWidget", "AGC Threshold: %1").arg(gain));
             if (!m_updatingFromModel && m_slice && m_agcTSlider->isEnabled()) {
                 if (agcOff) m_slice->setAgcOffLevel(v);
                 else m_slice->setAgcThreshold(v);
@@ -2078,25 +2079,25 @@ void VfoWidget::buildTabContent()
         // Client-side AetherDSP launcher — same kDspToggle styling and
         // single-cell width as the radio-side toggles, but non-checkable.
         // Placed by relayoutDspGrid() at the end of the radio-side toggle list.
-        m_aetherDspBtn = new QPushButton("AetherRX");
+        m_aetherDspBtn = new QPushButton(QCoreApplication::translate("AetherSDR::VfoWidget", "AetherRX"));
         m_aetherDspBtn->setObjectName("aetherDspBtn");
         m_aetherDspBtn->setCheckable(false);
         m_aetherDspBtn->setFixedHeight(26);
         m_aetherDspBtn->setStyleSheet(kDspToggle);
         m_aetherDspBtn->setAccessibleName("AetherRX");
-        m_aetherDspBtn->setToolTip("Open AetherRX — the receive chain: noise reduction, gate, EQ, compressor, tube, voice processor, output");
+        m_aetherDspBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Open AetherRX — the receive chain: noise reduction, gate, EQ, compressor, tube, voice processor, output"));
         connect(m_aetherDspBtn, &QPushButton::clicked, this,
                 &VfoWidget::aetherDspRequested);
 
         // AetherTX launcher — opens the transmit chain window. Placed by
         // relayoutDspGrid() beside AetherRX, always at the same width.
-        m_aetherVoiceBtn = new QPushButton("AetherTX");
+        m_aetherVoiceBtn = new QPushButton(QCoreApplication::translate("AetherSDR::VfoWidget", "AetherTX"));
         m_aetherVoiceBtn->setObjectName("aetherVoiceBtn");
         m_aetherVoiceBtn->setCheckable(false);
         m_aetherVoiceBtn->setFixedHeight(26);
         m_aetherVoiceBtn->setStyleSheet(kDspToggle);
         m_aetherVoiceBtn->setAccessibleName("AetherTX");
-        m_aetherVoiceBtn->setToolTip("Open AetherTX — the transmit chain: RN2, tube, EQ, compressor, exciter, reverb, output");
+        m_aetherVoiceBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Open AetherTX — the transmit chain: RN2, tube, EQ, compressor, exciter, reverb, output"));
         connect(m_aetherVoiceBtn, &QPushButton::clicked, this,
                 &VfoWidget::aetherVoiceRequested);
 
@@ -2261,23 +2262,17 @@ void VfoWidget::buildTabContent()
         // Not "radio-side": on a radio that sends IQ (HL2, ANAN, RTL) this is the
         // NR inside this computer's receive channel, and the AetherRX modules are
         // a different stage with similar names, so the tooltip says which is which.
-        m_nrBtn->setToolTip("Receiver noise reduction \u2014 attenuates uncorrelated background noise. "
-                            "Runs in the radio, or, for a radio that sends IQ, in this computer's receive "
-                            "channel, so TCI clients and decoders get the processed audio too. "
-                            "Not the AetherRX modules (NR2, RN2, ...), which run later, on the audio this computer plays.");
-        m_nbBtn->setToolTip("Noise blanker \u2014 detects and removes fast impulse noise from sparks and switching sources. "
-                            "Where this host runs the blanker, clicking again selects NB2, which reconstructs the blanked window instead of silencing it.");
-        m_anfBtn->setToolTip("Auto notch filter \u2014 detects and cancels persistent unwanted tones. "
-                             "Runs in the radio, or, for a radio that sends IQ, in this computer's receive channel.");
-        m_apfBtn->setToolTip("CW audio peaking filter \u2014 narrows the audio passband around the CW pitch frequency to improve S/N.");
-        m_nrlBtn->setToolTip("Leaky LMS adaptive filter \u2014 preserves correlated signals while removing uncorrelated noise. Best for daily SSB/CW.");
-        m_nrsBtn->setToolTip("Spectral subtraction with voice activity detection \u2014 cuts noise most aggressively between words.");
-        m_rnnBtn->setToolTip("Deep-learning recurrent neural network \u2014 separates speech from complex noise. Best at low SNR.");
-        m_nrfBtn->setToolTip("Spectral subtraction filter \u2014 computes speech/noise probability per frequency bin to remove steady noise.");
-        m_anflBtn->setToolTip("Leaky LMS notch filter \u2014 removes steady tones such as power-line hum or carriers.");
-        m_anftBtn->setToolTip("FFT-based notch filter \u2014 removes up to five persistent tones from transformers or power supplies.");
-        m_mnBtn->setToolTip("Manual notch \u2014 the radio's own single notch. The level slider moves it "
-                            "across the passband; it is a POSITION, not a depth.");
+        m_nrBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Receiver noise reduction \u2014 attenuates uncorrelated background noise. " "Runs in the radio, or, for a radio that sends IQ, in this computer's receive " "channel, so TCI clients and decoders get the processed audio too. " "Not the AetherRX modules (NR2, RN2, ...), which run later, on the audio this computer plays."));
+        m_nbBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Noise blanker \u2014 detects and removes fast impulse noise from sparks and switching sources. " "Where this host runs the blanker, clicking again selects NB2, which reconstructs the blanked window instead of silencing it."));
+        m_anfBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Auto notch filter \u2014 detects and cancels persistent unwanted tones. " "Runs in the radio, or, for a radio that sends IQ, in this computer's receive channel."));
+        m_apfBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "CW audio peaking filter \u2014 narrows the audio passband around the CW pitch frequency to improve S/N."));
+        m_nrlBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Leaky LMS adaptive filter \u2014 preserves correlated signals while removing uncorrelated noise. Best for daily SSB/CW."));
+        m_nrsBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Spectral subtraction with voice activity detection \u2014 cuts noise most aggressively between words."));
+        m_rnnBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Deep-learning recurrent neural network \u2014 separates speech from complex noise. Best at low SNR."));
+        m_nrfBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Spectral subtraction filter \u2014 computes speech/noise probability per frequency bin to remove steady noise."));
+        m_anflBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Leaky LMS notch filter \u2014 removes steady tones such as power-line hum or carriers."));
+        m_anftBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "FFT-based notch filter \u2014 removes up to five persistent tones from transformers or power supplies."));
+        m_mnBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Manual notch \u2014 the radio's own single notch. The level slider moves it " "across the passband; it is a POSITION, not a depth."));
 
         // DSP button accessible names (#870)
         // Accessible names set inline after each widget creation below (#870)
@@ -2299,7 +2294,7 @@ void VfoWidget::buildTabContent()
             m_apfSlider->setRange(0, 100);
             m_apfSlider->setValue(50);
             applyPrimarySliderStyle(m_apfSlider);
-            m_apfSlider->setToolTip("Adjusts APF bandwidth. Higher values narrow the peak for better CW selectivity. Enabled when APF is on in the DSP grid.");
+            m_apfSlider->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Adjusts APF bandwidth. Higher values narrow the peak for better CW selectivity. Enabled when APF is on in the DSP grid."));
             apfVb->addWidget(m_apfSlider, 1);
             m_apfValueLbl = new QLabel("50");
             m_apfValueLbl->setStyleSheet(kLabelStyle);
@@ -2359,10 +2354,7 @@ void VfoWidget::buildTabContent()
                                      "Hold sample", "Interpolate"});
             AetherSDR::applyComboStyle(m_nbFillCombo);
             m_nbFillCombo->setToolTip(
-                "NB2 fill — Zero blanks the impulse to silence, as NB does. "
-                "The others reconstruct the blanked window from the samples "
-                "either side, which sounds better when the impulse lands on a "
-                "signal and worse when the noise is dense.");
+                QCoreApplication::translate("AetherSDR::VfoWidget", "NB2 fill — Zero blanks the impulse to silence, as NB does. " "The others reconstruct the blanked window from the samples " "either side, which sounds better when the impulse lands on a " "signal and worse when the noise is dense."));
             fillHb->addWidget(m_nbFillCombo, 1);
 
             connect(m_nbFillCombo, QOverload<int>::of(&QComboBox::currentIndexChanged),
@@ -2397,11 +2389,11 @@ void VfoWidget::buildTabContent()
                 auto* lblRow = new QHBoxLayout;
                 lblRow->setContentsMargins(0, 0, 0, 0);
                 lblRow->setSpacing(4);
-                auto* markLbl = new QLabel("Mark");
+                auto* markLbl = new QLabel(QCoreApplication::translate("AetherSDR::VfoWidget", "Mark"));
                 markLbl->setStyleSheet(kDimLabel);
                 markLbl->setAlignment(Qt::AlignCenter);
                 lblRow->addWidget(markLbl, 1);
-                auto* shiftLbl = new QLabel("Shift");
+                auto* shiftLbl = new QLabel(QCoreApplication::translate("AetherSDR::VfoWidget", "Shift"));
                 shiftLbl->setStyleSheet(kDimLabel);
                 shiftLbl->setAlignment(Qt::AlignCenter);
                 lblRow->addWidget(shiftLbl, 1);
@@ -2495,7 +2487,7 @@ void VfoWidget::buildTabContent()
             dvb->setContentsMargins(0, 2, 0, 0);
             dvb->setSpacing(2);
 
-            auto* lbl = new QLabel("Offset");
+            auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::VfoWidget", "Offset"));
             lbl->setStyleSheet(kDimLabel2);
             lbl->setAlignment(Qt::AlignCenter);
             dvb->addWidget(lbl);
@@ -2515,7 +2507,7 @@ void VfoWidget::buildTabContent()
             m_digOffsetLabel->setAlignment(Qt::AlignCenter);
             m_digOffsetLabel->setStyleSheet(kStepLabelStyle2);
             m_digOffsetLabel->setCursor(Qt::PointingHandCursor);
-            m_digOffsetLabel->setToolTip("Double-click to enter offset directly");
+            m_digOffsetLabel->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Double-click to enter offset directly"));
             m_digOffsetStack->addWidget(m_digOffsetLabel);  // index 0
 
             m_digOffsetEdit = new QLineEdit;
@@ -2621,8 +2613,8 @@ void VfoWidget::buildTabContent()
             toneRow->setSpacing(2);
             m_fmToneModeCmb = new GuardedComboBox;
             m_fmToneModeCmb->setAccessibleName("FM tone mode");
-            m_fmToneModeCmb->addItem("Off", QString("off"));
-            m_fmToneModeCmb->addItem("CTCSS TX", QString("ctcss_tx"));
+            m_fmToneModeCmb->addItem(QCoreApplication::translate("AetherSDR::VfoWidget", "Off"), QString("off"));
+            m_fmToneModeCmb->addItem(QCoreApplication::translate("AetherSDR::VfoWidget", "CTCSS TX"), QString("ctcss_tx"));
             AetherSDR::applyComboStyle(m_fmToneModeCmb);
             toneRow->addWidget(m_fmToneModeCmb, 1);
 
@@ -2674,13 +2666,13 @@ void VfoWidget::buildTabContent()
 
             m_fmDtcsCodeCmb = new GuardedComboBox;
             m_fmDtcsCodeCmb->setAccessibleName("DTCS code");
-            m_fmDtcsCodeCmb->setPlaceholderText("DTCS code");
+            m_fmDtcsCodeCmb->setPlaceholderText(QCoreApplication::translate("AetherSDR::VfoWidget", "DTCS code"));
             AetherSDR::applyComboStyle(m_fmDtcsCodeCmb);
             m_fmDtcsCodeCmb->setVisible(false);
 
             m_fmDtcsPolarityCmb = new GuardedComboBox;
             m_fmDtcsPolarityCmb->setAccessibleName("DTCS polarity");
-            m_fmDtcsPolarityCmb->setPlaceholderText("Polarity");
+            m_fmDtcsPolarityCmb->setPlaceholderText(QCoreApplication::translate("AetherSDR::VfoWidget", "Polarity"));
             m_fmDtcsPolarityCmb->setCurrentIndex(-1);
             AetherSDR::applyComboStyle(m_fmDtcsPolarityCmb);
             m_fmDtcsPolarityCmb->setVisible(false);
@@ -2719,7 +2711,7 @@ void VfoWidget::buildTabContent()
             // Offset row
             auto* offRow = new QHBoxLayout;
             offRow->setSpacing(4);
-            auto* offLbl = new QLabel("Offset:");
+            auto* offLbl = new QLabel(QCoreApplication::translate("AetherSDR::VfoWidget", "Offset:"));
             offLbl->setStyleSheet(kLabelStyle);
             offRow->addWidget(offLbl);
             m_fmOffsetSpin = new QDoubleSpinBox;
@@ -2758,7 +2750,7 @@ void VfoWidget::buildTabContent()
                 m_fmOffsetUp->setChecked(dir == "up");
             };
 
-            m_fmOffsetDown = new QPushButton(QString::fromUtf8("\xe2\x88\x92"));
+            m_fmOffsetDown = new QPushButton(QCoreApplication::translate("AetherSDR::VfoWidget", "\xe2\x88\x92"));
             m_fmOffsetDown->setAccessibleName("Repeater offset down");
             m_fmOffsetDown->setCheckable(true);
             m_fmOffsetDown->setStyleSheet(kDirBtn);
@@ -2768,7 +2760,7 @@ void VfoWidget::buildTabContent()
             connect(m_fmOffsetDown, &QPushButton::clicked, this, [applyDir] { applyDir("down"); });
             dirRow->addWidget(m_fmOffsetDown);
 
-            m_fmSimplexBtn = new QPushButton("Simplex");
+            m_fmSimplexBtn = new QPushButton(QCoreApplication::translate("AetherSDR::VfoWidget", "Simplex"));
             m_fmSimplexBtn->setAccessibleName("Repeater simplex");
             m_fmSimplexBtn->setCheckable(true);
             m_fmSimplexBtn->setChecked(true);
@@ -3099,7 +3091,7 @@ void VfoWidget::buildTabContent()
             m_ritBtn->setCheckable(true);
             m_ritBtn->setFixedHeight(22);
             m_ritBtn->setStyleSheet(kRitBtnStyle);
-            m_ritBtn->setToolTip("Receive Incremental Tuning \u2014 offsets the receive frequency without moving transmit.");
+            m_ritBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Receive Incremental Tuning \u2014 offsets the receive frequency without moving transmit."));
             row->addWidget(m_ritBtn);
 
             auto* zero = new QPushButton("0");
@@ -3157,7 +3149,7 @@ void VfoWidget::buildTabContent()
             m_xitBtn->setCheckable(true);
             m_xitBtn->setFixedHeight(22);
             m_xitBtn->setStyleSheet(kRitBtnStyle);
-            m_xitBtn->setToolTip("Transmit Incremental Tuning \u2014 offsets the transmit frequency without moving receive.");
+            m_xitBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Transmit Incremental Tuning \u2014 offsets the transmit frequency without moving receive."));
             row->addWidget(m_xitBtn);
 
             auto* zero = new QPushButton("0");
@@ -3210,7 +3202,7 @@ void VfoWidget::buildTabContent()
 
         auto* row = new QHBoxLayout;
         row->setSpacing(3);
-        auto* lbl = new QLabel("DAX Ch");
+        auto* lbl = new QLabel(QCoreApplication::translate("AetherSDR::VfoWidget", "DAX Ch"));
         lbl->setStyleSheet(kLabelStyle);
         row->addWidget(lbl);
         m_daxCmb = new GuardedComboBox;
@@ -5001,7 +4993,7 @@ void VfoWidget::setReceiveMeterReading(
         m_dbmLabel->setAccessibleName("Signal level dBm");
     } else {
         m_signalDbm = -130.0f;
-        m_dbmLabel->setText(QStringLiteral("Meter ---"));
+        m_dbmLabel->setText(QCoreApplication::translate("AetherSDR::VfoWidget", "Meter ---"));
         m_dbmLabel->setAccessibleName("Meter unavailable");
     }
     updateSignalMeterTarget();
@@ -5730,8 +5722,8 @@ void VfoWidget::updateDuplexBadge()
         return;
     }
     const bool up = dir == QLatin1String("up");
-    m_duplexBadge->setText(up ? QStringLiteral("DUP+")
-                              : QString::fromUtf8("DUP\xe2\x88\x92"));
+    m_duplexBadge->setText(up ? QCoreApplication::translate("AetherSDR::VfoWidget", "DUP+")
+                              : QCoreApplication::translate("AetherSDR::VfoWidget", "DUP\xe2\x88\x92"));
     const double offsetMhz = m_slice->effectiveTxOffsetMhz(true);
     m_duplexBadge->setToolTip(offsetMhz != 0.0
         ? tr("Repeater duplex is still on at the radio: it transmits on %1 MHz, "
@@ -5748,7 +5740,7 @@ void VfoWidget::updateSplitBadge(bool isTxSlice, bool isRxSplit)
     // dispatches on this text, so a stale "SWAP" after the split pair is torn
     // down (or after roles flip via swap) would keep emitting swapRequested()
     // and Split could never be re-enabled (#4051).
-    m_splitBadge->setText(isTxSlice ? "SWAP" : "SPLIT");
+    m_splitBadge->setText(isTxSlice ? QCoreApplication::translate("AetherSDR::VfoWidget", "SWAP") : "SPLIT");
     if (isTxSlice) {
         // TX slice in split pair — show SWAP button
         m_splitBadge->show();
@@ -6053,7 +6045,7 @@ void VfoWidget::updateFreqLabel()
 {
     if (!m_slice) return;
     if (m_slice->isLockedFeedbackActive()) {
-        m_freqLabel->setText(QStringLiteral("LOCKED"));
+        m_freqLabel->setText(QCoreApplication::translate("AetherSDR::VfoWidget", "LOCKED"));
         // Announce immediately — lock state is user-triggered and infrequent.
         // Suppress repeats while the 500 ms lock-feedback gate is active.
         if (QAccessible::isActive() &&
@@ -6161,7 +6153,7 @@ void VfoWidget::updateFilterLabel()
     // (RFC #3878). Otherwise the normal width readout — feature off, or the
     // weak-signal fallback to the operator's selected filter.
     if (m_slice->adaptiveFilterEnabled() && m_slice->adaptiveActive()) {
-        m_filterWidthLbl->setText(QStringLiteral("AUTO"));
+        m_filterWidthLbl->setText(QCoreApplication::translate("AetherSDR::VfoWidget", "AUTO"));
         return;
     }
     // Single source of truth with the RX applet's filter readout to keep both
@@ -6517,7 +6509,7 @@ void VfoWidget::rebuildFilterButtons()
             ? m_radioFilterControl.presets.at(i) : RxFilterPreset{};
         auto* btn = createFilterButton(stablePresets ? preset.label : formatFilterLabel(w));
         if (stablePresets) {
-            btn->setToolTip(QStringLiteral("%1: %2 receive bandwidth")
+            btn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "%1: %2 receive bandwidth")
                                 .arg(preset.label, formatFilterLabel(preset.widthHz)));
             btn->setAccessibleName(QStringLiteral("Receive filter %1")
                                        .arg(preset.label));
@@ -6560,14 +6552,14 @@ void VfoWidget::rebuildFilterButtons()
             QMenu& menu = *menuOwner.get();
             // Rebuilding presets deletes btn; old actions must not address the
             // replacement mode's preset arrays after a nested event loop.
-            menu.addAction("Set Custom Edges...", btn,
+            menu.addAction(QCoreApplication::translate("AetherSDR::VfoWidget", "Set Custom Edges..."), btn,
                            [this, i, button = QPointer<QPushButton>(btn)] {
                 if (!m_slice) return;
                 const QPointer<VfoWidget> self(this);
                 const QPointer<SliceModel> slice(m_slice);
                 ScopedChildWidget<QDialog> dialogOwner(this);
                 QDialog& dlg = *dialogOwner.get();
-                dlg.setWindowTitle("Set Custom Filter Edges");
+                dlg.setWindowTitle(QCoreApplication::translate("AetherSDR::VfoWidget", "Set Custom Filter Edges"));
                 auto* form = new QFormLayout(&dlg);
                 auto* loSpin = new QSpinBox(&dlg);
                 auto* hiSpin = new QSpinBox(&dlg);
@@ -6583,8 +6575,8 @@ void VfoWidget::rebuildFilterButtons()
                                 ? m_filterCustomHi[i] : m_slice->filterHigh();
                 loSpin->setValue(curLo);
                 hiSpin->setValue(curHi);
-                form->addRow("Low edge:", loSpin);
-                form->addRow("High edge:", hiSpin);
+                form->addRow(QCoreApplication::translate("AetherSDR::VfoWidget", "Low edge:"), loSpin);
+                form->addRow(QCoreApplication::translate("AetherSDR::VfoWidget", "High edge:"), hiSpin);
                 auto* btns = new QDialogButtonBox(
                     QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg);
                 QObject::connect(btns, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
@@ -6607,7 +6599,7 @@ void VfoWidget::rebuildFilterButtons()
                 rebuildFilterButtons();
                 m_slice->setFilterWidth(lo, hi);
             });
-            menu.addAction("Reset to Default", btn, [this, i] {
+            menu.addAction(QCoreApplication::translate("AetherSDR::VfoWidget", "Reset to Default"), btn, [this, i] {
                 if (!m_slice) return;
                 const QVector<int> factory = defaultFilterWidths(m_slice->mode());
                 const int folded = m_slice->mode() == "RTTY"
@@ -6646,7 +6638,7 @@ void VfoWidget::rebuildFilterButtons()
         m_markerThicknessBtn = new QPushButton(markerLabel);
         m_markerThicknessBtn->setFixedHeight(26);
         m_markerThicknessBtn->setStyleSheet(kModeBtn);
-        m_markerThicknessBtn->setToolTip("Cycle VFO marker: Off → 1 px → 3 px");
+        m_markerThicknessBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Cycle VFO marker: Off → 1 px → 3 px"));
         connect(m_markerThicknessBtn, &QPushButton::clicked, this, [this]() {
             int next = (m_markerWidth == 0) ? 1 : (m_markerWidth == 1) ? 3 : 0;
             setMarkerWidth(next);
@@ -6654,12 +6646,12 @@ void VfoWidget::rebuildFilterButtons()
         m_filterGrid->addWidget(m_markerThicknessBtn, row, 0, 1, 2);
 
         // Filter edge lines: checkable on/off.  Checked = edges shown.
-        m_edgesBtn = new QPushButton("Filter Edge");
+        m_edgesBtn = new QPushButton(QCoreApplication::translate("AetherSDR::VfoWidget", "Filter Edge"));
         m_edgesBtn->setCheckable(true);
         m_edgesBtn->setChecked(!m_filterEdgesHidden);
         m_edgesBtn->setFixedHeight(26);
         m_edgesBtn->setStyleSheet(kModeBtn);
-        m_edgesBtn->setToolTip("Show filter edge lines");
+        m_edgesBtn->setToolTip(QCoreApplication::translate("AetherSDR::VfoWidget", "Show filter edge lines"));
         connect(m_edgesBtn, &QPushButton::toggled, this, [this](bool on) {
             setFilterEdgesHidden(!on);
         });
@@ -6696,7 +6688,7 @@ void VfoWidget::rebuildFilterButtons()
         hbox->setContentsMargins(0, 0, 0, 0);
         hbox->setSpacing(4);
 
-        auto* label = new QLabel("Autotune:");
+        auto* label = new QLabel(QCoreApplication::translate("AetherSDR::VfoWidget", "Autotune:"));
         label->setStyleSheet("QLabel { color: #8898a8; font-size: 11px; }");
         hbox->addWidget(label);
 
@@ -6708,7 +6700,7 @@ void VfoWidget::rebuildFilterButtons()
             "QPushButton:checked { background: #00607a; color: #e0f0ff; border-color: #00b4d8; }";
 
         if (m_cwAutotuneLicensed || m_cwLoopRequested) {
-            m_autotuneOnceBtn = new QPushButton("Once");
+            m_autotuneOnceBtn = new QPushButton(QCoreApplication::translate("AetherSDR::VfoWidget", "Once"));
             m_autotuneOnceBtn->setAccessibleName(tr("CW auto-tune once"));
             m_autotuneOnceBtn->setObjectName(QStringLiteral("cwAutoTuneOnce"));
             m_autotuneOnceBtn->setFixedHeight(26);
@@ -6718,7 +6710,7 @@ void VfoWidget::rebuildFilterButtons()
             });
             hbox->addWidget(m_autotuneOnceBtn, 1);
 
-            m_autotuneLoopBtn = new QPushButton("Loop");
+            m_autotuneLoopBtn = new QPushButton(QCoreApplication::translate("AetherSDR::VfoWidget", "Loop"));
             m_autotuneLoopBtn->setAccessibleName(tr("CW auto-tune loop request"));
             m_autotuneLoopBtn->setObjectName(QStringLiteral("cwAutoTuneLoop"));
             m_autotuneLoopBtn->setCheckable(true);
@@ -6730,7 +6722,7 @@ void VfoWidget::rebuildFilterButtons()
             });
             hbox->addWidget(m_autotuneLoopBtn, 1);
         } else {
-            m_zeroBeatBtn = new QPushButton("Zero Beat");
+            m_zeroBeatBtn = new QPushButton(QCoreApplication::translate("AetherSDR::VfoWidget", "Zero Beat"));
             m_zeroBeatBtn->setFixedHeight(26);
             applyZeroBeatState();
             ThemeManager::instance().applyStyleSheet(m_zeroBeatBtn, btnStyle
@@ -7101,7 +7093,7 @@ void VfoWidget::syncSqlVisuals()
                 m_sqlSlider->setEnabled(m_sqlBtn->isEnabled());
                 break;
             case LocalSqlMode::Auto:
-                m_sqlBtn->setText("AUTO");
+                m_sqlBtn->setText(QCoreApplication::translate("AetherSDR::VfoWidget", "AUTO"));
                 m_sqlBtn->setStyleSheet(
                     "QPushButton { background: #604000; color: #ffb800; "
                     "border: 1px solid #906000; border-radius: 3px; "
@@ -7115,13 +7107,8 @@ void VfoWidget::syncSqlVisuals()
             }
             m_sqlSlider->setToolTip(
                 standaloneSqlMode() == LocalSqlMode::Auto
-                    ? QStringLiteral("Auto SQL margin (5-20 dB). dB above "
-                                     "the measured noise floor where the "
-                                     "squelch gate opens.")
-                    : QStringLiteral("Kiwi SQL threshold (0-99, mapped to a "
-                                     "signed dB offset from the receiver "
-                                     "noise floor). Increase to require a "
-                                     "stronger signal before audio opens."));
+                    ? QCoreApplication::translate("AetherSDR::VfoWidget", "Auto SQL margin (5-20 dB). dB above " "the measured noise floor where the " "squelch gate opens.")
+                    : QCoreApplication::translate("AetherSDR::VfoWidget", "Kiwi SQL threshold (0-99, mapped to a " "signed dB offset from the receiver " "noise floor). Increase to require a " "stronger signal before audio opens."));
             if (m_sqlValueLbl) {
                 m_sqlValueLbl->setText(QString::number(m_sqlSlider->value()));
             }
@@ -7149,12 +7136,8 @@ void VfoWidget::syncSqlVisuals()
         m_sqlSlider->setValue(clampManualSqlLevel(level));
         m_sqlSlider->setEnabled(m_sqlBtn->isEnabled() && on);
         m_sqlSlider->setToolTip(m_slice && m_slice->externalReceiveReplacementActive()
-            ? QStringLiteral("Kiwi SQL threshold (0-99, mapped to a signed "
-                             "dB offset from the receiver noise floor). "
-                             "Increase to require a stronger signal before "
-                             "audio opens.")
-            : QStringLiteral("Squelch threshold (0-100). Increase to require "
-                             "a stronger signal before audio opens."));
+            ? QCoreApplication::translate("AetherSDR::VfoWidget", "Kiwi SQL threshold (0-99, mapped to a signed " "dB offset from the receiver noise floor). " "Increase to require a stronger signal before " "audio opens.")
+            : QCoreApplication::translate("AetherSDR::VfoWidget", "Squelch threshold (0-100). Increase to require " "a stronger signal before audio opens."));
         if (m_sqlValueLbl) {
             m_sqlValueLbl->setText(QString::number(m_sqlSlider->value()));
         }
@@ -7194,7 +7177,7 @@ void VfoWidget::syncSqlVisuals()
             + kDisabledBtn);
         break;
     case RxApplet::SqlMode::Auto:
-        m_sqlBtn->setText("AUTO");
+        m_sqlBtn->setText(QCoreApplication::translate("AetherSDR::VfoWidget", "AUTO"));
         m_sqlBtn->setStyleSheet(
             "QPushButton { background: #604000; color: #ffb800; "
             "border: 1px solid #906000; border-radius: 3px; "
@@ -7213,12 +7196,8 @@ void VfoWidget::syncSqlVisuals()
         m_sqlSlider->setValue(m_rxApplet->sqlManualLevel());
         m_sqlSlider->setEnabled(m_sqlBtn->isEnabled());
         m_sqlSlider->setToolTip(m_slice && m_slice->externalReceiveReplacementActive()
-            ? QStringLiteral("Kiwi SQL threshold (0-99, mapped to a signed "
-                             "dB offset from the receiver noise floor). "
-                             "Increase to require a stronger signal before "
-                             "audio opens.")
-            : QStringLiteral("Squelch threshold (0-100). Increase to require "
-                             "a stronger signal before audio opens."));
+            ? QCoreApplication::translate("AetherSDR::VfoWidget", "Kiwi SQL threshold (0-99, mapped to a signed " "dB offset from the receiver noise floor). " "Increase to require a stronger signal before " "audio opens.")
+            : QCoreApplication::translate("AetherSDR::VfoWidget", "Squelch threshold (0-100). Increase to require " "a stronger signal before audio opens."));
         if (m_sqlValueLbl)
             m_sqlValueLbl->setText(QString::number(m_sqlSlider->value()));
         break;
@@ -7228,8 +7207,7 @@ void VfoWidget::syncSqlVisuals()
         m_sqlSlider->setValue(m_rxApplet->autoSqlMarginDb());
         m_sqlSlider->setEnabled(m_sqlBtn->isEnabled());
         m_sqlSlider->setToolTip(
-            QStringLiteral("Auto SQL margin (5-20 dB). dB above the measured "
-                           "noise floor where the squelch gate opens."));
+            QCoreApplication::translate("AetherSDR::VfoWidget", "Auto SQL margin (5-20 dB). dB above the measured " "noise floor where the squelch gate opens."));
         if (m_sqlValueLbl)
             m_sqlValueLbl->setText(QString::number(m_sqlSlider->value()));
         break;
@@ -7237,8 +7215,7 @@ void VfoWidget::syncSqlVisuals()
     case RxApplet::SqlMode::Off:
         m_sqlSlider->setEnabled(false);
         m_sqlSlider->setToolTip(
-            QStringLiteral("Squelch threshold. Increase to require a stronger "
-                           "signal before audio opens."));
+            QCoreApplication::translate("AetherSDR::VfoWidget", "Squelch threshold. Increase to require a stronger " "signal before audio opens."));
         break;
     }
     m_sqlSlider->style()->unpolish(m_sqlSlider);
@@ -7856,8 +7833,8 @@ void VfoWidget::updateAntennaButton(QPushButton* button, const QString& token, b
                   effectiveToken, !m_radioModel->antennaAlias(effectiveToken).isEmpty())
             : effectiveToken);
     button->setToolTip(!profileId.isEmpty()
-        ? QStringLiteral("Receive antenna: %1").arg(full)
-        : QStringLiteral("%1 antenna port: %2")
+        ? QCoreApplication::translate("AetherSDR::VfoWidget", "Receive antenna: %1").arg(full)
+        : QCoreApplication::translate("AetherSDR::VfoWidget", "%1 antenna port: %2")
               .arg(tx ? QStringLiteral("Transmit") : QStringLiteral("Receive"),
                    full));
 
@@ -7940,7 +7917,7 @@ bool VfoWidget::eventFilter(QObject* obj, QEvent* event)
             AetherSDR::ThemeManager::instance().applyStyleSheet(&menu, "QMenu { background: {{color.background.0}}; color: {{color.text.primary}}; border: 1px solid #304060; }"
                 "QMenu::item:selected { background: palette(highlight); color: palette(highlighted-text); }");
             const QPointer<SliceModel> slice(m_slice);
-            menu.addAction("Add Spot", this, [this, slice] {
+            menu.addAction(QCoreApplication::translate("AetherSDR::VfoWidget", "Add Spot"), this, [this, slice] {
                 if (!slice || m_slice != slice.data()) {
                     return;
                 }

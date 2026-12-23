@@ -21,6 +21,7 @@
 #include <QSignalBlocker>
 #include <QTimer>
 #include "ScopedChildWidget.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -139,19 +140,19 @@ ProfileManagerDialog::ProfileManagerDialog(RadioModel* model, QWidget* parent)
     m_tabs->addTab(
         buildProfileTab("global", model->globalProfiles(),
                         model->activeGlobalProfile()),
-        "Global");
+        QCoreApplication::translate("AetherSDR::ProfileManagerDialog", "Global"));
 
     // Transmit tab
     m_tabs->addTab(
         buildProfileTab("transmit", model->transmitModel().profileList(),
                         model->transmitModel().activeProfile()),
-        "Transmit");
+        QCoreApplication::translate("AetherSDR::ProfileManagerDialog", "Transmit"));
 
     // Microphone tab
     m_tabs->addTab(
         buildProfileTab("mic", model->transmitModel().micProfileList(),
                         model->transmitModel().activeMicProfile()),
-        "Microphone");
+        QCoreApplication::translate("AetherSDR::ProfileManagerDialog", "Microphone"));
 
     // CW tab — SmartSDR 4.3.16 added CW profiles; older firmware dims the page.
     QWidget* cwPage = buildProfileTab("cw", model->transmitModel().cwProfileList(),
@@ -163,7 +164,7 @@ ProfileManagerDialog::ProfileManagerDialog(RadioModel* model, QWidget* parent)
         [](bool, const RadioCapabilities& caps) { return caps.cwProfileControl.has_value(); });
 
     // Auto-Save tab
-    m_tabs->addTab(buildAutoSaveTab(), "Auto-Save");
+    m_tabs->addTab(buildAutoSaveTab(), QCoreApplication::translate("AetherSDR::ProfileManagerDialog", "Auto-Save"));
 
     root->addWidget(m_tabs, 1);
 
@@ -205,7 +206,7 @@ QWidget* ProfileManagerDialog::buildProfileTab(const QString& type,
     // so object names are what let an assertion (or the automation bridge) name
     // *which* tab's field it means.
     auto* nameEdit = new QLineEdit;
-    nameEdit->setPlaceholderText("New Profile Name");
+    nameEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::ProfileManagerDialog", "New Profile Name"));
     nameEdit->setObjectName(QString("profileNameEdit_%1").arg(type));
     nameEdit->setAccessibleName(QString("%1 profile name").arg(tabLabel(type)));
     vbox->addWidget(nameEdit);
@@ -216,10 +217,10 @@ QWidget* ProfileManagerDialog::buildProfileTab(const QString& type,
     // command. TX/Mic profiles update via autosave instead, so the button on
     // those tabs is labelled "Create" to reflect what the radio actually does.
     auto* btnRow = new QHBoxLayout;
-    auto* loadBtn = new QPushButton("Load");
+    auto* loadBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ProfileManagerDialog", "Load"));
     const bool isGlobal = (type == "global");
-    auto* saveBtn = new QPushButton(isGlobal ? "Save" : "Create");
-    auto* deleteBtn = new QPushButton("Delete");
+    auto* saveBtn = new QPushButton(isGlobal ? QCoreApplication::translate("AetherSDR::ProfileManagerDialog", "Save") : QCoreApplication::translate("AetherSDR::ProfileManagerDialog", "Create"));
+    auto* deleteBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ProfileManagerDialog", "Delete"));
     saveBtn->setObjectName(QString("profileSaveBtn_%1").arg(type));
     loadBtn->setObjectName(QString("profileLoadBtn_%1").arg(type));
     deleteBtn->setObjectName(QString("profileDeleteBtn_%1").arg(type));
@@ -248,13 +249,13 @@ QWidget* ProfileManagerDialog::buildProfileTab(const QString& type,
     QPushButton* resetBtn = nullptr;
     if (isCw) {
         // FlexLib 4.3.16 gives CW profiles a reset verb that TX/Mic lack.
-        resetBtn = new QPushButton("Reset");
+        resetBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ProfileManagerDialog", "Reset"));
         resetBtn->setObjectName(QStringLiteral("profileResetBtn_cw"));
         resetBtn->setEnabled(false);
         btnRow->insertWidget(2, resetBtn);
 
         // The radio flags edits to the active CW profile that are not yet saved.
-        m_cwUnsavedLabel = new QLabel("The active CW profile has unsaved changes.", page);
+        m_cwUnsavedLabel = new QLabel(QCoreApplication::translate("AetherSDR::ProfileManagerDialog", "The active CW profile has unsaved changes."), page);
         m_cwUnsavedLabel->setObjectName(QStringLiteral("profileUnsaved_cw"));
         m_cwUnsavedLabel->setVisible(m_model->transmitModel().cwProfileUnsaved());
         vbox->addWidget(m_cwUnsavedLabel);
@@ -262,12 +263,8 @@ QWidget* ProfileManagerDialog::buildProfileTab(const QString& type,
 
     if (!isGlobal) {
         auto* note = new QLabel(isCw
-            ? QStringLiteral("Create makes a new CW profile; it does not overwrite an\n"
-                             "existing one. Reset returns the selected profile to the radio's\n"
-                             "built-in CW values, not to the settings of the Default profile.")
-            : QStringLiteral("Updates to existing profiles save automatically — enable\n"
-                             "Auto-Save (Auto-Save tab) so changes follow the active profile.\n"
-                             "Create makes a new profile; it does not overwrite an existing one."));
+            ? QCoreApplication::translate("AetherSDR::ProfileManagerDialog", "Create makes a new CW profile; it does not overwrite an\n" "existing one. Reset returns the selected profile to the radio's\n" "built-in CW values, not to the settings of the Default profile.")
+            : QCoreApplication::translate("AetherSDR::ProfileManagerDialog", "Updates to existing profiles save automatically — enable\n" "Auto-Save (Auto-Save tab) so changes follow the active profile.\n" "Create makes a new profile; it does not overwrite an existing one."));
         note->setObjectName(QStringLiteral("profileHint"));
         note->setWordWrap(true);
         vbox->addWidget(note);
@@ -576,14 +573,13 @@ QWidget* ProfileManagerDialog::buildAutoSaveTab()
     auto* vbox = new QVBoxLayout(page);
 
     auto* desc = new QLabel(
-        "When auto-save is enabled, changes to TX and Mic\n"
-        "settings are automatically saved to the active profile.");
+        QCoreApplication::translate("AetherSDR::ProfileManagerDialog", "When auto-save is enabled, changes to TX and Mic\n" "settings are automatically saved to the active profile."));
     desc->setObjectName(QStringLiteral("profileHint"));
     desc->setWordWrap(true);
     vbox->addWidget(desc);
     vbox->addSpacing(10);
 
-    m_autoSaveTx = new QCheckBox("Auto-save profile changes");
+    m_autoSaveTx = new QCheckBox(QCoreApplication::translate("AetherSDR::ProfileManagerDialog", "Auto-save profile changes"));
 
     // Read initial state from radio (auto_save in radio status)
     m_autoSaveTx->setChecked(m_model->autoSave());

@@ -44,6 +44,7 @@
 #include <QDir>
 #include <QVBoxLayout>
 #include <QWidget>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -122,7 +123,7 @@ QString promptText(QWidget* parent, const QString& title, const QString& label,
     root->addWidget(field);
     auto* buttons = new QHBoxLayout;
     buttons->addStretch(1);
-    auto* cancel = new QPushButton(QStringLiteral("Cancel"), dlg.bodyWidget());
+    auto* cancel = new QPushButton(QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Cancel"), dlg.bodyWidget());
     cancel->setAutoDefault(false);
     auto* accept = new QPushButton(action, dlg.bodyWidget());
     accept->setDefault(true);
@@ -344,20 +345,15 @@ ThemeEditorDialog::ThemeEditorDialog(QWidget* parent)
     // longest container-path label + 4 px pad on each side; no
     // stretch so it doesn't grow with the dialog.
     auto* inspectRow = new QHBoxLayout;
-    inspectRow->addWidget(new QLabel(QStringLiteral("Scope:"), bodyWidget()));
+    inspectRow->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Scope:"), bodyWidget()));
     m_containerCombo = new QComboBox(bodyWidget());
     m_containerCombo->setSizeAdjustPolicy(QComboBox::AdjustToContents);
-    m_containerCombo->setToolTip(QStringLiteral(
-        "Container scope to edit.  \"(root)\" is the global namespace.\n"
-        "Selecting a nested scope (e.g. applet.tx) routes new overrides\n"
-        "into that scope, and only widgets inside that container see them."));
+    m_containerCombo->setToolTip(QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Container scope to edit.  \"(root)\" is the global namespace.\n" "Selecting a nested scope (e.g. applet.tx) routes new overrides\n" "into that scope, and only widgets inside that container see them."));
     inspectRow->addWidget(m_containerCombo);
 
-    m_inspectBtn = new QPushButton(QStringLiteral("🎯  Inspect"), bodyWidget());
+    m_inspectBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "🎯  Inspect"), bodyWidget());
     m_inspectBtn->setCheckable(true);
-    m_inspectBtn->setToolTip(QStringLiteral(
-        "Click, then point at any region of the main UI to find the\n"
-        "token(s) painting it.  ESC cancels."));
+    m_inspectBtn->setToolTip(QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Click, then point at any region of the main UI to find the\n" "token(s) painting it.  ESC cancels."));
     inspectRow->addWidget(m_inspectBtn);
     // "Editing: <token>" sits left-aligned right after the Inspect
     // button.  Inspector status text takes the leftover stretch so
@@ -383,7 +379,7 @@ ThemeEditorDialog::ThemeEditorDialog(QWidget* parent)
     auto* filterRow = new QHBoxLayout;
     filterRow->setSpacing(8);
     m_filterEdit = new QLineEdit(bodyWidget());
-    m_filterEdit->setPlaceholderText(QStringLiteral("Filter tokens (e.g. accent, slice, meter)…"));
+    m_filterEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Filter tokens (e.g. accent, slice, meter)…"));
     m_filterEdit->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
     filterRow->addWidget(m_filterEdit, 1);
     if (auto* hdr = m_tokenEditor->headerLabel()) {
@@ -413,18 +409,18 @@ ThemeEditorDialog::ThemeEditorDialog(QWidget* parent)
     // theme is built-in.
     // No trailing ▾ in the label — QPushButton auto-renders a dropdown
     // arrow once setMenu() is called below, and the two collide visually.
-    auto* themeActionsBtn = new QPushButton(QStringLiteral("Theme actions"), bodyWidget());
+    auto* themeActionsBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Theme actions"), bodyWidget());
     auto* themeActionsMenu = new QMenu(themeActionsBtn);
-    auto* renameAct = themeActionsMenu->addAction(QStringLiteral("Rename theme…"));
-    auto* deleteAct = themeActionsMenu->addAction(QStringLiteral("Delete theme…"));
+    auto* renameAct = themeActionsMenu->addAction(QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Rename theme…"));
+    auto* deleteAct = themeActionsMenu->addAction(QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Delete theme…"));
     themeActionsMenu->addSeparator();
-    auto* exportAct = themeActionsMenu->addAction(QStringLiteral("Export to file…"));
-    auto* importAct = themeActionsMenu->addAction(QStringLiteral("Import from file…"));
+    auto* exportAct = themeActionsMenu->addAction(QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Export to file…"));
+    auto* importAct = themeActionsMenu->addAction(QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Import from file…"));
     themeActionsBtn->setMenu(themeActionsMenu);
     btnRow->addWidget(themeActionsBtn);
 
     btnRow->addStretch(1);
-    m_saveAsBtn = new QPushButton(QStringLiteral("Save As…"), bodyWidget());
+    m_saveAsBtn = new QPushButton(QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Save As…"), bodyWidget());
     btnRow->addWidget(m_saveAsBtn);
     root->addLayout(btnRow);
 
@@ -664,9 +660,9 @@ void ThemeEditorDialog::updateRow(QTreeWidgetItem* item)
 void ThemeEditorDialog::updateTitle()
 {
     const QString name = ThemeManager::instance().activeTheme();
-    m_themeLabel->setText(QStringLiteral("Profile: %1").arg(
+    m_themeLabel->setText(QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Profile: %1").arg(
         name.isEmpty() ? QStringLiteral("(no active theme)") : name));
-    setWindowTitle(QStringLiteral("Theme Editor — %1").arg(name));
+    setWindowTitle(QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Theme Editor — %1").arg(name));
 }
 
 void ThemeEditorDialog::onTokenRowSelectionChanged()
@@ -704,7 +700,7 @@ void ThemeEditorDialog::onRenameThemeClicked()
     auto& tm = ThemeManager::instance();
     const QString current = tm.activeTheme();
     if (tm.isBuiltInTheme(current)) {
-        showNotice(this, QStringLiteral("Cannot rename"),
+        showNotice(this, QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Cannot rename"),
             QStringLiteral("\"%1\" is a built-in theme and can't be renamed. "
                            "Use Save As… to create an editable copy under a "
                            "different name first.").arg(current));
@@ -726,12 +722,12 @@ void ThemeEditorDialog::onRenameThemeClicked()
     // directory permissions.
     QString why;
     if (!ThemeManager::isValidThemeName(newName, &why)) {
-        showNotice(this, QStringLiteral("Rename failed"), why);
+        showNotice(this, QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Rename failed"), why);
         return;
     }
 
     if (!tm.renameTheme(current, newName)) {
-        showNotice(this, QStringLiteral("Rename failed"),
+        showNotice(this, QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Rename failed"),
             QStringLiteral("Could not rename \"%1\" to \"%2\".  A theme with "
                            "that name may already exist, or the theme file "
                            "may be unwriteable.").arg(current, newName));
@@ -752,7 +748,7 @@ void ThemeEditorDialog::onExportThemeClicked()
                               + QLatin1Char('/')
                               + current + QStringLiteral(".aethertheme");
     const QString path = QFileDialog::getSaveFileName(this,
-        QStringLiteral("Export theme"), suggested,
+        QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Export theme"), suggested,
         QStringLiteral("AetherSDR themes (*.aethertheme *.json)"));
     if (!self || path.isEmpty()) {
         return;
@@ -760,7 +756,7 @@ void ThemeEditorDialog::onExportThemeClicked()
 
     QString err;
     if (!tm.exportThemeToFile(current, path, &err)) {
-        showNotice(this, QStringLiteral("Export failed"),
+        showNotice(this, QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Export failed"),
             QStringLiteral("Could not write \"%1\":\n\n%2").arg(path, err));
         return;
     }
@@ -770,7 +766,7 @@ void ThemeEditorDialog::onImportThemeClicked()
 {
     const QPointer<ThemeEditorDialog> self(this);
     const QString path = QFileDialog::getOpenFileName(this,
-        QStringLiteral("Import theme"), QDir::homePath(),
+        QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Import theme"), QDir::homePath(),
         QStringLiteral("AetherSDR themes (*.aethertheme *.json)"));
     if (!self || path.isEmpty()) {
         return;
@@ -788,11 +784,11 @@ void ThemeEditorDialog::importThemeFromPath(const QString& filePath)
         return;
     }
     if (name.isEmpty()) {
-        showNotice(this, QStringLiteral("Import failed"),
+        showNotice(this, QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Import failed"),
             QStringLiteral("Could not import \"%1\":\n\n%2").arg(filePath, err));
         return;
     }
-    showNotice(this, QStringLiteral("Theme imported"),
+    showNotice(this, QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Theme imported"),
         QStringLiteral("Installed \"%1\" and made it the active theme.").arg(name));
 }
 
@@ -834,7 +830,7 @@ void ThemeEditorDialog::onDeleteThemeClicked()
     auto& tm = ThemeManager::instance();
     const QString current = tm.activeTheme();
     if (tm.isBuiltInTheme(current)) {
-        showNotice(this, QStringLiteral("Cannot delete"),
+        showNotice(this, QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Cannot delete"),
             QStringLiteral("\"%1\" is a built-in theme and can't be deleted.").arg(current));
         return;
     }
@@ -850,7 +846,7 @@ void ThemeEditorDialog::onDeleteThemeClicked()
     }
 
     if (!tm.deleteTheme(current)) {
-        showNotice(this, QStringLiteral("Delete failed"),
+        showNotice(this, QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Delete failed"),
             QStringLiteral("Could not delete \"%1\". The theme file may be "
                            "locked by another process.").arg(current));
         return;
@@ -888,7 +884,7 @@ void ThemeEditorDialog::onSaveAsClicked()
     // Name first, so a rejected name is reported as a rejected name.
     QString why;
     if (!ThemeManager::isValidThemeName(name, &why)) {
-        showNotice(this, QStringLiteral("Save failed"), why);
+        showNotice(this, QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Save failed"), why);
         return;
     }
 
@@ -907,7 +903,7 @@ void ThemeEditorDialog::onSaveAsClicked()
     }
 
     if (!tm.saveCurrentThemeAs(name)) {
-        showNotice(this, QStringLiteral("Save failed"),
+        showNotice(this, QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Save failed"),
             QStringLiteral("Could not write the theme file. Check that "
                            "%1 is writable.").arg(userThemesDir()));
         return;
@@ -946,14 +942,14 @@ void ThemeEditorDialog::onSaveAsBeforeCommit()
     // name and keep the edit instead of concluding the editor is broken.
     QString why;
     if (!ThemeManager::isValidThemeName(name, &why)) {
-        showNotice(this, QStringLiteral("Save failed"), why);
+        showNotice(this, QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Save failed"), why);
         return;
     }
 
     // Disallow accidentally writing to another built-in or overwriting
     // an existing user theme without confirmation.
     if (tm.isBuiltInTheme(name)) {
-        showNotice(this, QStringLiteral("Reserved name"),
+        showNotice(this, QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Reserved name"),
             QStringLiteral("\"%1\" is a built-in theme name and can't be used.")
                 .arg(name));
         return;
@@ -970,7 +966,7 @@ void ThemeEditorDialog::onSaveAsBeforeCommit()
     }
 
     if (!tm.saveCurrentThemeAs(name)) {
-        showNotice(this, QStringLiteral("Save failed"),
+        showNotice(this, QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Save failed"),
             QStringLiteral("Could not write the theme file. Check that "
                            "%1 is writable.").arg(userThemesDir()));
         return;
@@ -1140,7 +1136,7 @@ void ThemeEditorDialog::refreshContainerCombo()
     m_containerCombo->clear();
     // Friendlier label for the empty (root) path so the dropdown is
     // self-explanatory; userData carries the real path string.
-    m_containerCombo->addItem(QStringLiteral("(root)"), QString());
+    m_containerCombo->addItem(QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "(root)"), QString());
     for (const QString& path : ThemeManager::instance().containerPaths()) {
         if (path.isEmpty()) continue;  // already added as "(root)"
         m_containerCombo->addItem(path, path);
@@ -1232,7 +1228,7 @@ void ThemeEditorDialog::onTokenContextMenu(const QPoint& pos)
     ScopedChildWidget<QMenu> menuOwner(this);
     QMenu& menu = *menuOwner.get();
     QAction* clearAct = menu.addAction(
-        QStringLiteral("Clear override at %1").arg(scopeLabel));
+        QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Clear override at %1").arg(scopeLabel));
     QAction* picked = menu.exec(m_tokenList->viewport()->mapToGlobal(pos));
     if (!self || !menuOwner || !tokenList
         || self->m_tokenList != tokenList.data() || picked != clearAct

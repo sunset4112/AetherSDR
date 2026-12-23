@@ -68,7 +68,7 @@ PanadapterHeader PanadapterHeader::build(QWidget* host)
     titleLayout->setContentsMargins(8, 0, 8, 0);
     titleLayout->setSpacing(6);
 
-    auto* grip = new QLabel(QString::fromUtf8("\xe2\x8b\xae\xe2\x8b\xae"));
+    auto* grip = new QLabel(QCoreApplication::translate("AetherSDR::PanadapterHeader", "\xe2\x8b\xae\xe2\x8b\xae"));
     grip->setObjectName(QStringLiteral("panHeaderGrip"));
     titleLayout->addWidget(grip);
 

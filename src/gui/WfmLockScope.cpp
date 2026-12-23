@@ -10,6 +10,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 namespace {
@@ -67,12 +68,7 @@ WfmLockScope::WfmLockScope(QWidget* parent) : QWidget(parent)
     Q_UNUSED(factoryInstalled);
     setObjectName(QStringLiteral("wfmLockScope"));
     setAccessibleName(QStringLiteral("WFM pilot lock scope"));
-    setToolTip(QStringLiteral(
-        "Measured 19 kHz pilot magnitude and the decoder's acquire/release "
-        "thresholds, in relative detector units. Stereo also requires consecutive "
-        "decoder blocks above or below the threshold. Up to 40 seconds of current "
-        "receiver observations; state strip shows actual stereo/mono output. "
-        "This is not SNR or calibrated RF power."));
+    setToolTip(QCoreApplication::translate("AetherSDR::WfmLockScope", "Measured 19 kHz pilot magnitude and the decoder's acquire/release " "thresholds, in relative detector units. Stereo also requires consecutive " "decoder blocks above or below the threshold. Up to 40 seconds of current " "receiver observations; state strip shows actual stereo/mono output. " "This is not SNR or calibrated RF power."));
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     setMinimumSize(minimumSizeHint());
     connect(&ThemeManager::instance(), &ThemeManager::themeChanged,

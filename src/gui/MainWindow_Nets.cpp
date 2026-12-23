@@ -35,6 +35,7 @@
 #include <QString>
 #include <QSystemTrayIcon>
 #include <QTimer>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -112,12 +113,12 @@ void MainWindow::tuneToNet(const NetEntry& entry)
 {
     SliceModel* slice = preferredMemorySlice({});
     if (!slice) {
-        statusBar()->showMessage(QStringLiteral("Open a slice before tuning to a net."), 3000);
+        statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "Open a slice before tuning to a net."), 3000);
         return;
     }
     if (slice->isLocked()) {
         slice->notifyTuneBlockedByLock();
-        statusBar()->showMessage(QStringLiteral("Unlock the slice to tune to a net."), 3000);
+        statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "Unlock the slice to tune to a net."), 3000);
         return;
     }
 
@@ -158,7 +159,7 @@ void MainWindow::tuneToNet(const NetEntry& entry)
                     << " reason=" << reason
                     << " available_xvtrs=" << xvtrListSummary(xvtrs);
                 statusBar()->showMessage(
-                    QString("Can't tune %1 — %2").arg(entry.name, reason), 5000);
+                    QCoreApplication::translate("AetherSDR::MainWindow", "Can't tune %1 — %2").arg(entry.name, reason), 5000);
                 return;
             }
         }
@@ -204,7 +205,7 @@ void MainWindow::tuneToNet(const NetEntry& entry)
     if (!fixup.empty()) { m_radioModel.requestSlicePreset(slice, fixup); }
     if (!current()) { return; }
 
-    statusBar()->showMessage(QString("Tuned to %1").arg(entry.name), 3000);
+    statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "Tuned to %1").arg(entry.name), 3000);
 }
 
 void MainWindow::onNetReminderDue(const NetEntry& entry, const QDateTime& occurrenceUtc)

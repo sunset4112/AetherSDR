@@ -1,3 +1,4 @@
+#include <QCoreApplication>
 #ifdef HAVE_WEBSOCKETS
 
 #include "FreeDvReporterDialog.h"
@@ -282,7 +283,7 @@ void FreeDvReporterDialog::buildBody()
     msgRow->setContentsMargins(0, 0, 0, 0);
     msgRow->setSpacing(6);
 
-    m_msgLabel = new QLabel("Message");
+    m_msgLabel = new QLabel(QCoreApplication::translate("AetherSDR::FreeDvReporterDialog", "Message"));
     msgRow->addWidget(m_msgLabel);
     // Set after m_msgEdit exists — see below.
 
@@ -295,7 +296,7 @@ void FreeDvReporterDialog::buildBody()
     m_msgLabel->setBuddy(m_msgEdit);
     msgRow->addWidget(m_msgEdit, 1);
 
-    m_msgSendBtn = new QPushButton("Send");
+    m_msgSendBtn = new QPushButton(QCoreApplication::translate("AetherSDR::FreeDvReporterDialog", "Send"));
     m_msgSendBtn->setObjectName(QStringLiteral("fdvReporterMessageSendButton"));
     m_msgSendBtn->setAutoDefault(false);
     m_msgSendBtn->setAccessibleName("Send FreeDV Reporter status message");
@@ -338,12 +339,12 @@ void FreeDvReporterDialog::buildBody()
     auto* bottom = new QHBoxLayout;
     bottom->setSpacing(6);
 
-    m_trackCheck = new QCheckBox("Track");
+    m_trackCheck = new QCheckBox(QCoreApplication::translate("AetherSDR::FreeDvReporterDialog", "Track"));
     bottom->addWidget(m_trackCheck);
 
-    m_bandRadio = new QRadioButton("Band");
+    m_bandRadio = new QRadioButton(QCoreApplication::translate("AetherSDR::FreeDvReporterDialog", "Band"));
     m_bandRadio->setChecked(true);
-    m_bandRadio->setToolTip("Ctrl+click band buttons to select multiple bands");
+    m_bandRadio->setToolTip(QCoreApplication::translate("AetherSDR::FreeDvReporterDialog", "Ctrl+click band buttons to select multiple bands"));
     bottom->addWidget(m_bandRadio);
 
     m_freqRadio = new QRadioButton("Freq");
@@ -476,11 +477,11 @@ void FreeDvReporterDialog::setReportingActive(bool active)
     // FreeDvMyMessage — so for anyone who has ever set a message (i.e. the
     // people this feature is for) the placeholder never shows and the tooltip
     // would be the only remedy (#4231 review).
-    m_msgLabel->setText(active ? QStringLiteral("Message")
-                               : QStringLiteral("Message (reporting off)"));
+    m_msgLabel->setText(active ? QCoreApplication::translate("AetherSDR::FreeDvReporterDialog", "Message")
+                               : QCoreApplication::translate("AetherSDR::FreeDvReporterDialog", "Message (reporting off)"));
     m_msgEdit->setPlaceholderText(
-        active ? QStringLiteral("Optional status shown on the reporter map")
-               : QStringLiteral("Enable FreeDV reporting to send a status message"));
+        active ? QCoreApplication::translate("AetherSDR::FreeDvReporterDialog", "Optional status shown on the reporter map")
+               : QCoreApplication::translate("AetherSDR::FreeDvReporterDialog", "Enable FreeDV reporting to send a status message"));
     // Same explanation for screen readers, not just hover.
     m_msgEdit->setAccessibleDescription(tip);
     m_msgSendBtn->setAccessibleDescription(tip);

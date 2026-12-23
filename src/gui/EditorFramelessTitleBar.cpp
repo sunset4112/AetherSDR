@@ -5,6 +5,7 @@
 #include <QLabel>
 #include <QMouseEvent>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -36,29 +37,29 @@ EditorFramelessTitleBar::EditorFramelessTitleBar(QWidget* parent)
         "border-radius: 3px; }"
         "QLabel:hover { color: #ffffff; background: #cc2030; }");
 
-    m_minLbl = new QLabel(QString::fromUtf8("\xe2\x80\x94"), this);  // —
+    m_minLbl = new QLabel(QCoreApplication::translate("AetherSDR::EditorFramelessTitleBar", "\xe2\x80\x94"), this);  // —
     m_minLbl->setFixedHeight(20);
     m_minLbl->setAlignment(Qt::AlignCenter);
     m_minLbl->setCursor(Qt::PointingHandCursor);
-    m_minLbl->setToolTip("Minimize");
+    m_minLbl->setToolTip(QCoreApplication::translate("AetherSDR::EditorFramelessTitleBar", "Minimize"));
     m_minLbl->setStyleSheet(lblStyle);
     m_minLbl->installEventFilter(this);
     row->addWidget(m_minLbl);
 
-    m_maxLbl = new QLabel(QString::fromUtf8("\xe2\x96\xa1"), this);  // □
+    m_maxLbl = new QLabel(QCoreApplication::translate("AetherSDR::EditorFramelessTitleBar", "\xe2\x96\xa1"), this);  // □
     m_maxLbl->setFixedHeight(20);
     m_maxLbl->setAlignment(Qt::AlignCenter);
     m_maxLbl->setCursor(Qt::PointingHandCursor);
-    m_maxLbl->setToolTip("Maximize");
+    m_maxLbl->setToolTip(QCoreApplication::translate("AetherSDR::EditorFramelessTitleBar", "Maximize"));
     m_maxLbl->setStyleSheet(lblStyle);
     m_maxLbl->installEventFilter(this);
     row->addWidget(m_maxLbl);
 
-    m_closeLbl = new QLabel(QString::fromUtf8("\xe2\x9c\x95"), this); // ✕
+    m_closeLbl = new QLabel(QCoreApplication::translate("AetherSDR::EditorFramelessTitleBar", "\xe2\x9c\x95"), this); // ✕
     m_closeLbl->setFixedHeight(20);
     m_closeLbl->setAlignment(Qt::AlignCenter);
     m_closeLbl->setCursor(Qt::PointingHandCursor);
-    m_closeLbl->setToolTip("Close");
+    m_closeLbl->setToolTip(QCoreApplication::translate("AetherSDR::EditorFramelessTitleBar", "Close"));
     m_closeLbl->setStyleSheet(closeStyle);
     m_closeLbl->installEventFilter(this);
     row->addWidget(m_closeLbl);

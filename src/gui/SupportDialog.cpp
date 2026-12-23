@@ -40,6 +40,7 @@
 #include <QApplication>
 #include <QVBoxLayout>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -148,7 +149,7 @@ void SupportDialog::buildUI()
     // The grid is built unparented and installed once, inside groupLayout:
     // parenting it to the group box and then setting groupLayout on the box
     // gave the grid two parents and the box two layouts (Qt warned twice).
-    auto* logGroup = new QGroupBox("Diagnostic Logging");
+    auto* logGroup = new QGroupBox(QCoreApplication::translate("AetherSDR::SupportDialog", "Diagnostic Logging"));
     // The 48-odd categories scroll inside the group: laid out in full they
     // need some 430 px, which with the rest of the window would not fit a
     // 768 px screen, and the old fixed floor crushed the rows instead.
@@ -177,8 +178,8 @@ void SupportDialog::buildUI()
     }
 
     auto* btnRow = new QHBoxLayout;
-    auto* enableAllBtn = new QPushButton("Enable All");
-    auto* disableAllBtn = new QPushButton("Disable All");
+    auto* enableAllBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SupportDialog", "Enable All"));
+    auto* disableAllBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SupportDialog", "Disable All"));
     connect(enableAllBtn, &QPushButton::clicked, this, &SupportDialog::enableAll);
     connect(disableAllBtn, &QPushButton::clicked, this, &SupportDialog::disableAll);
     btnRow->addWidget(enableAllBtn);
@@ -217,7 +218,7 @@ void SupportDialog::buildUI()
     // report, and a long one scrolls instead of widening the window.
     const QString logPath = QDir::toNativeSeparators(
         ExternalFilePath::resolve(LogManager::instance().logFilePath()));
-    auto* pathCaption = new QLabel(QStringLiteral("Log:"));
+    auto* pathCaption = new QLabel(QCoreApplication::translate("AetherSDR::SupportDialog", "Log:"));
     pathCaption->setObjectName(QStringLiteral("supportLogCaption"));
     auto* pathField = new QLineEdit(logPath);
     pathField->setObjectName(QStringLiteral("supportLogPath"));
@@ -244,9 +245,9 @@ void SupportDialog::buildUI()
 
     // ── Log action buttons ────────────────────────────────────────────────
     auto* actionRow = new QHBoxLayout;
-    auto* refreshBtn = new QPushButton("Refresh");
-    auto* clearBtn = new QPushButton("Clear Log");
-    auto* openBtn = new QPushButton("Open Log Folder");
+    auto* refreshBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SupportDialog", "Refresh"));
+    auto* clearBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SupportDialog", "Clear Log"));
+    auto* openBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SupportDialog", "Open Log Folder"));
     connect(refreshBtn, &QPushButton::clicked, this, &SupportDialog::refreshLog);
     connect(clearBtn, &QPushButton::clicked, this, &SupportDialog::clearLog);
     connect(openBtn, &QPushButton::clicked, this, &SupportDialog::openLogFolder);
@@ -260,7 +261,7 @@ void SupportDialog::buildUI()
     // Self-help before a report: the troubleshooting symptom index and the
     // Log Analyzer, which checks a log or support bundle in the browser.
     auto* docsRow = new QHBoxLayout;
-    auto* docsLabel = new QLabel("Before you report:");
+    auto* docsLabel = new QLabel(QCoreApplication::translate("AetherSDR::SupportDialog", "Before you report:"));
     docsLabel->setObjectName(QStringLiteral("supportDocsLabel"));
     docsRow->addWidget(docsLabel);
     const auto addDocsButton = [this, docsRow](const QString& text,
@@ -270,7 +271,7 @@ void SupportDialog::buildUI()
         auto* btn = new QPushButton(text);
         btn->setObjectName(objectName);
         btn->setAccessibleName(accessibleName);
-        btn->setToolTip(QStringLiteral("Opens %1 in your browser").arg(docsUrl));
+        btn->setToolTip(QCoreApplication::translate("AetherSDR::SupportDialog", "Opens %1 in your browser").arg(docsUrl));
         connect(btn, &QPushButton::clicked, this, [docsUrl] { DocsLinks::open(docsUrl); });
         docsRow->addWidget(btn);
     };
@@ -291,12 +292,7 @@ void SupportDialog::buildUI()
     // "File an Issue" lives on Help and "Reset Settings" on Settings;
     // point the user there rather than duplicating the buttons here.
     auto* instructions = new QLabel(
-        "<p>"
-        "To report an issue:<br>"
-        "1. Enable logging for the relevant module(s) above<br>"
-        "2. <b>Restart AetherSDR</b> (logging changes take effect on next launch)<br>"
-        "3. Reproduce the problem<br>"
-        "4. Choose <b>Help \xE2\x86\x92 File an Issue\xE2\x80\xA6</b> and drag your log file into the GitHub form</p>");
+        QCoreApplication::translate("AetherSDR::SupportDialog", "<p>" "To report an issue:<br>" "1. Enable logging for the relevant module(s) above<br>" "2. <b>Restart AetherSDR</b> (logging changes take effect on next launch)<br>" "3. Reproduce the problem<br>" "4. Choose <b>Help \xE2\x86\x92 File an Issue\xE2\x80\xA6</b> and drag your log file into the GitHub form</p>"));
     instructions->setObjectName(QStringLiteral("supportInstructions"));
     instructions->setTextFormat(Qt::RichText);
     layout->addWidget(instructions);
@@ -455,8 +451,8 @@ void SupportDialog::fileIssue(QWidget* parent, RadioModel* radioModel, const Aud
     const QJsonObject radioSnapshot = radioModel ? radioModel->troubleshootingSnapshot() : QJsonObject{};
     QString bundlePath = SupportBundle::createBundle(radio, radioSnapshot, audio);
     if (bundlePath.isEmpty()) {
-        FramelessMessageBox::warning(parent, "Error",
-            "Failed to create support bundle.");
+        FramelessMessageBox::warning(parent, QCoreApplication::translate("AetherSDR::SupportDialog", "Error"),
+            QCoreApplication::translate("AetherSDR::SupportDialog", "Failed to create support bundle."));
         return;
     }
 
@@ -517,7 +513,7 @@ void SupportDialog::fileIssue(QWidget* parent, RadioModel* radioModel, const Aud
     QApplication::clipboard()->setText(prompt);
 
     FramelessMessageBox dlg(parent);
-    dlg.setWindowTitle("AI-Assisted Bug Report");
+    dlg.setWindowTitle(QCoreApplication::translate("AetherSDR::SupportDialog", "AI-Assisted Bug Report"));
     dlg.setIcon(QMessageBox::Information);
     dlg.setText(
         "<h3>Get Help Describing Your Issue</h3>"
@@ -598,12 +594,8 @@ void SupportDialog::fileIssue(QWidget* parent, RadioModel* radioModel, const Aud
         QFileInfo fi(ExternalFilePath::resolve(bundlePath));
         QDesktopServices::openUrl(QUrl::fromLocalFile(fi.absolutePath()));
 
-        FramelessMessageBox::information(parent, "Submit Bug Report",
-            QString("Your browser and support folder have been opened.\n\n"
-                    "The issue form is pre-filled with your system + radio "
-                    "snapshot%1.\n"
-                    "1. Fill in what happened / expected / steps\n"
-                    "2. Drag and drop the support bundle: %2")
+        FramelessMessageBox::information(parent, QCoreApplication::translate("AetherSDR::SupportDialog", "Submit Bug Report"),
+            QCoreApplication::translate("AetherSDR::SupportDialog", "Your browser and support folder have been opened.\n\n" "The issue form is pre-filled with your system + radio " "snapshot%1.\n" "1. Fill in what happened / expected / steps\n" "2. Drag and drop the support bundle: %2")
                 .arg(logTrimmed
                          ? " (the recent log was too long for the link \xE2\x80\x94 "
                            "it's on your clipboard; paste it in or just attach "
@@ -613,10 +605,8 @@ void SupportDialog::fileIssue(QWidget* parent, RadioModel* radioModel, const Aud
     }
 
     if (openedLLM) {
-        FramelessMessageBox::information(parent, "Prompt Copied",
-            "The diagnostic prompt has been copied to your clipboard.\n\n"
-            "Paste it into the AI, describe your issue, then come back\n"
-            "and click \"Submit Bug Report\" to file it on GitHub.");
+        FramelessMessageBox::information(parent, QCoreApplication::translate("AetherSDR::SupportDialog", "Prompt Copied"),
+            QCoreApplication::translate("AetherSDR::SupportDialog", "The diagnostic prompt has been copied to your clipboard.\n\n" "Paste it into the AI, describe your issue, then come back\n" "and click \"Submit Bug Report\" to file it on GitHub."));
     }
 }
 

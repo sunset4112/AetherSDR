@@ -41,6 +41,7 @@
 #include <algorithm>
 #include <cmath>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -773,7 +774,7 @@ StripFinalOutputPanel::StripFinalOutputPanel(AudioEngine* engine, QWidget* paren
         m_ovrLed = ovrBtn;
         col->addWidget(ovrBtn);
 
-        m_limitLed = new QLabel("LIMIT", this);
+        m_limitLed = new QLabel(QCoreApplication::translate("AetherSDR::StripFinalOutputPanel", "LIMIT"), this);
         m_limitLed->setAlignment(Qt::AlignCenter);
         m_limitLed->setFixedSize(56, 18);
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_limitLed, "QLabel { background: {{color.background.1}}; border: 1px solid {{color.background.1}};"
@@ -781,7 +782,7 @@ StripFinalOutputPanel::StripFinalOutputPanel(AudioEngine* engine, QWidget* paren
             " font-weight: bold; padding: 1px; }");
         col->addWidget(m_limitLed);
 
-        m_activityLbl = new QLabel("Lim: 0%", this);
+        m_activityLbl = new QLabel(QCoreApplication::translate("AetherSDR::StripFinalOutputPanel", "Lim: 0%"), this);
         m_activityLbl->setAlignment(Qt::AlignCenter);
         m_activityLbl->setFixedSize(56, 18);
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_activityLbl, "QLabel { background: transparent; color: {{color.background.3}};"
@@ -799,7 +800,7 @@ StripFinalOutputPanel::StripFinalOutputPanel(AudioEngine* engine, QWidget* paren
         // engaged so the operator can read off the max over a TX
         // burst without having to watch the live meter the whole time.
         // Click again to release; the held maxima reset on engage.
-        m_holdBtn = new QPushButton("HOLD", this);
+        m_holdBtn = new QPushButton(QCoreApplication::translate("AetherSDR::StripFinalOutputPanel", "HOLD"), this);
         m_holdBtn->setCheckable(true);
         m_holdBtn->setFixedSize(56, 18);
         m_holdBtn->setCursor(Qt::PointingHandCursor);
@@ -1111,7 +1112,7 @@ void StripFinalOutputPanel::showQuindarEditor()
         " font-size: 10px; font-weight: bold; }");
     tbLayout->addWidget(tbTitle);
     tbLayout->addStretch();
-    auto* tbCloseBtn = new QPushButton(QString::fromUtf8("\xc3\x97"), titleBar);
+    auto* tbCloseBtn = new QPushButton(QCoreApplication::translate("AetherSDR::StripFinalOutputPanel", "\xc3\x97"), titleBar);
     tbCloseBtn->setFixedSize(16, 16);
     AetherSDR::ThemeManager::instance().applyStyleSheet(tbCloseBtn, "QPushButton { background: transparent; border: none;"
         " color: {{color.text.primary}}; font-size: 11px; font-weight: bold;"
@@ -1447,7 +1448,7 @@ void StripFinalOutputPanel::tickMeters()
 
     if (m_activityLbl) {
         const int pct = static_cast<int>(std::clamp(activity, 0.0f, 1.0f) * 100.0f);
-        m_activityLbl->setText(QString("Lim: %1%").arg(pct));
+        m_activityLbl->setText(QCoreApplication::translate("AetherSDR::StripFinalOutputPanel", "Lim: %1%").arg(pct));
         const QString tint = pct > 90 ? "{{color.accent.danger}}"
                            : pct > 50 ? "{{color.meter.gainReduction}}"
                                       : "{{color.text.label}}";

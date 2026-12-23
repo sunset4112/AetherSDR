@@ -38,6 +38,7 @@
 #include <QTimeEdit>
 #include <QTimeZone>
 #include <QVBoxLayout>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -312,8 +313,8 @@ bool editNetEntry(QWidget* parent, NetEntry& entry,
     root->addLayout(form);
 
     c.name = new QLineEdit(&dlg);
-    c.name->setPlaceholderText(QStringLiteral("e.g. Tuesday County ARES Net"));
-    form->addRow(QStringLiteral("Name"), c.name);
+    c.name->setPlaceholderText(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "e.g. Tuesday County ARES Net"));
+    form->addRow(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Name"), c.name);
 
     // Repeats row.
     auto* repeatRow = new QHBoxLayout();
@@ -322,22 +323,22 @@ bool editNetEntry(QWidget* parent, NetEntry& entry,
                           QStringLiteral("Weekly"), QStringLiteral("Monthly")});
     c.freqUnit->setCurrentIndex(2);
     repeatRow->addWidget(c.freqUnit);
-    auto* everyLabel = new QLabel(QStringLiteral("every"), &dlg);
+    auto* everyLabel = new QLabel(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "every"), &dlg);
     repeatRow->addWidget(everyLabel);
     c.interval = new QSpinBox(&dlg);
     c.interval->setRange(1, NetScheduleService::kMaxInterval);
     c.interval->setValue(1);
     repeatRow->addWidget(c.interval);
-    c.intervalUnit = new QLabel(QStringLiteral("week(s)"), &dlg);
+    c.intervalUnit = new QLabel(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "week(s)"), &dlg);
     repeatRow->addWidget(c.intervalUnit);
     repeatRow->addStretch(1);
-    form->addRow(QStringLiteral("Repeats"), repeatRow);
+    form->addRow(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Repeats"), repeatRow);
 
     // One-time date (Once only).
     c.date = new QDateEdit(QDate::currentDate(), &dlg);
     c.date->setCalendarPopup(true);
     c.date->setDisplayFormat(QStringLiteral("ddd MMM d, yyyy"));
-    c.dateLabel = new QLabel(QStringLiteral("On date"), &dlg);
+    c.dateLabel = new QLabel(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "On date"), &dlg);
     form->addRow(c.dateLabel, c.date);
 
     // Weekday chips (weekly only).
@@ -356,14 +357,14 @@ bool editNetEntry(QWidget* parent, NetEntry& entry,
         chipRow->addWidget(chip);
     }
     chipRow->addStretch(1);
-    form->addRow(QStringLiteral("On"), c.weekdayRow);
+    form->addRow(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "On"), c.weekdayRow);
 
     // Monthly ordinal/weekday (monthly only).
     c.monthlyRow = new QFrame(&dlg);
     auto* monthRow = new QHBoxLayout(c.monthlyRow);
     monthRow->setContentsMargins(0, 0, 0, 0);
     monthRow->setSpacing(6);
-    monthRow->addWidget(new QLabel(QStringLiteral("on the"), c.monthlyRow));
+    monthRow->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "on the"), c.monthlyRow));
     c.monthlyOrdinal = new QComboBox(c.monthlyRow);
     c.monthlyOrdinal->addItems({QStringLiteral("first"), QStringLiteral("second"),
                                 QStringLiteral("third"), QStringLiteral("fourth"),
@@ -389,16 +390,16 @@ bool editNetEntry(QWidget* parent, NetEntry& entry,
     c.timezone->setInsertPolicy(QComboBox::NoInsert);
     c.timezone->addItems(netTimeZoneChoices());
     timeRow->addWidget(c.timezone, 1);
-    form->addRow(QStringLiteral("At"), timeRow);
+    form->addRow(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "At"), timeRow);
 
     // Reminder lead.
     c.lead = new QComboBox(&dlg);
-    c.lead->addItem(QStringLiteral("At start time"), 0);
+    c.lead->addItem(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "At start time"), 0);
     for (int minutes : {5, 10, 15, 30})
-        c.lead->addItem(QStringLiteral("%1 minutes before").arg(minutes), minutes);
-    c.lead->addItem(QStringLiteral("1 hour before"), 60);
+        c.lead->addItem(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "%1 minutes before").arg(minutes), minutes);
+    c.lead->addItem(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "1 hour before"), 60);
     c.lead->setCurrentIndex(2);
-    form->addRow(QStringLiteral("Remind me"), c.lead);
+    form->addRow(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Remind me"), c.lead);
 
     // Separator, spanning the one form so both halves share a label column.
     auto* sep = new QFrame(&dlg);
@@ -419,10 +420,10 @@ bool editNetEntry(QWidget* parent, NetEntry& entry,
     c.mode->addItems(commonModes());
     c.mode->setCurrentText(QStringLiteral("FM"));
     freqRow->addWidget(c.mode);
-    auto* captureBtn = new QPushButton(QStringLiteral("Capture current VFO"), &dlg);
+    auto* captureBtn = new QPushButton(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Capture current VFO"), &dlg);
     captureBtn->setCursor(Qt::PointingHandCursor);
     freqRow->addWidget(captureBtn);
-    form->addRow(QStringLiteral("Frequency"), freqRow);
+    form->addRow(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Frequency"), freqRow);
 
     auto* filterRow = new QHBoxLayout();
     c.filterLow = new QSpinBox(&dlg);
@@ -435,11 +436,11 @@ bool editNetEntry(QWidget* parent, NetEntry& entry,
     filterRow->addWidget(new QLabel(QStringLiteral("to"), &dlg));
     filterRow->addWidget(c.filterHigh);
     filterRow->addStretch(1);
-    form->addRow(QStringLiteral("Filter"), filterRow);
+    form->addRow(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Filter"), filterRow);
 
     c.notes = new QLineEdit(&dlg);
-    c.notes->setPlaceholderText(QStringLiteral("Net control, NetLogger name, etc."));
-    form->addRow(QStringLiteral("Notes"), c.notes);
+    c.notes->setPlaceholderText(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Net control, NetLogger name, etc."));
+    form->addRow(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Notes"), c.notes);
 
     // Live next-occurrence preview.
     c.nextLabel = new QLabel(&dlg);
@@ -450,7 +451,7 @@ bool editNetEntry(QWidget* parent, NetEntry& entry,
     auto* buttons = new QHBoxLayout();
     buttons->setSpacing(8);
     buttons->addStretch(1);
-    auto* cancelBtn = new QPushButton(QStringLiteral("Cancel"), &dlg);
+    auto* cancelBtn = new QPushButton(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Cancel"), &dlg);
     auto* okBtn = new QPushButton(QStringLiteral("OK"), &dlg);
     okBtn->setDefault(true);
     buttons->addWidget(cancelBtn);
@@ -480,7 +481,7 @@ bool editNetEntry(QWidget* parent, NetEntry& entry,
     auto refresh = [&c, everyLabel, snapshotEntry]() {
         const int kind = c.freqUnit->currentIndex();  // 0 once,1 daily,2 weekly,3 monthly
         const bool once = (kind == 0);
-        c.intervalUnit->setText(kind == 1   ? QStringLiteral("day(s)")
+        c.intervalUnit->setText(kind == 1   ? QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "day(s)")
                                 : kind == 2 ? QStringLiteral("week(s)")
                                             : QStringLiteral("month(s)"));
         everyLabel->setVisible(!once);
@@ -515,7 +516,7 @@ bool editNetEntry(QWidget* parent, NetEntry& entry,
             return;
         }
         if (m.freq <= 0.0) {
-            showNotice(dialogGuard.data(), QStringLiteral("Capture current VFO"),
+            showNotice(dialogGuard.data(), QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Capture current VFO"),
                        QStringLiteral("Open a slice on a connected radio first."));
             return;
         }
@@ -624,7 +625,7 @@ NetSchedulerDialog::NetSchedulerDialog(NetScheduleService& service, CaptureFn ca
     root->addWidget(makeCanonHeader(QStringLiteral("Net Scheduler")));
 
     auto* intro = new QLabel(
-        QStringLiteral("Schedule recurring nets and get a reminder with one-click tuning."),
+        QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Schedule recurring nets and get a reminder with one-click tuning."),
         bodyWidget());
     intro->setObjectName(QStringLiteral("netSchedulerIntro"));
     root->addWidget(intro);
@@ -667,19 +668,19 @@ NetSchedulerDialog::NetSchedulerDialog(NetScheduleService& service, CaptureFn ca
     });
 
     auto* btnRow = new QHBoxLayout();
-    auto* addBtn = new QPushButton(QStringLiteral("Add…"), bodyWidget());
-    m_editBtn = new QPushButton(QStringLiteral("Edit…"), bodyWidget());
-    m_removeBtn = new QPushButton(QStringLiteral("Remove"), bodyWidget());
-    m_toggleBtn = new QPushButton(QStringLiteral("Disable"), bodyWidget());
-    m_tuneBtn = new QPushButton(QStringLiteral("Tune Now"), bodyWidget());
+    auto* addBtn = new QPushButton(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Add…"), bodyWidget());
+    m_editBtn = new QPushButton(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Edit…"), bodyWidget());
+    m_removeBtn = new QPushButton(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Remove"), bodyWidget());
+    m_toggleBtn = new QPushButton(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Disable"), bodyWidget());
+    m_tuneBtn = new QPushButton(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Tune Now"), bodyWidget());
     btnRow->addWidget(addBtn);
     btnRow->addWidget(m_editBtn);
     btnRow->addWidget(m_removeBtn);
     btnRow->addWidget(m_toggleBtn);
     btnRow->addWidget(m_tuneBtn);
     btnRow->addStretch(1);
-    auto* importBtn = new QPushButton(QStringLiteral("Import…"), bodyWidget());
-    auto* exportBtn = new QPushButton(QStringLiteral("Export…"), bodyWidget());
+    auto* importBtn = new QPushButton(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Import…"), bodyWidget());
+    auto* exportBtn = new QPushButton(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Export…"), bodyWidget());
     btnRow->addWidget(importBtn);
     btnRow->addWidget(exportBtn);
     root->addLayout(btnRow);
@@ -778,8 +779,8 @@ void NetSchedulerDialog::updateButtons()
     m_toggleBtn->setEnabled(has);
     m_tuneBtn->setEnabled(has);
     if (has)
-        m_toggleBtn->setText(m_service.entries().at(row).enabled ? QStringLiteral("Disable")
-                                                       : QStringLiteral("Enable"));
+        m_toggleBtn->setText(m_service.entries().at(row).enabled ? QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Disable")
+                                                       : QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Enable"));
 }
 
 QList<NetEntry> NetSchedulerDialog::entries() const
@@ -807,7 +808,7 @@ bool NetSchedulerDialog::writeEntry(const QString& action, const NetEntry& entry
 {
     const auto reply = m_service.write(action, entry, entry.revision);
     if (!reply.value("ok").toBool()) {
-        showNotice(this, QStringLiteral("Net Scheduler"), scheduleError(reply));
+        showNotice(this, QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Net Scheduler"), scheduleError(reply));
         return false;
     }
     return true;
@@ -891,7 +892,7 @@ void NetSchedulerDialog::onImport()
 {
     const QPointer<NetSchedulerDialog> self(this);
     const QString path = QFileDialog::getOpenFileName(
-        this, QStringLiteral("Import Net Schedule"), QString(),
+        this, QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Import Net Schedule"), QString(),
         QStringLiteral("Net schedule (*.json);;All files (*)"));
     if (!self || path.isEmpty()) {
         return;
@@ -899,19 +900,19 @@ void NetSchedulerDialog::onImport()
 
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly)) {
-        showNotice(self.data(), QStringLiteral("Import"),
+        showNotice(self.data(), QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Import"),
                    QStringLiteral("Could not open the file."));
         return;
     }
     const auto result = NetScheduleStore::parse(file.readAll());
     if (!result.ok()) {
-        showNotice(self.data(), QStringLiteral("Import"),
+        showNotice(self.data(), QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Import"),
                    QStringLiteral("Could not read this file:\n%1")
                        .arg(result.errors.join('\n')));
         return;
     }
     if (result.nets.isEmpty()) {
-        showNotice(self.data(), QStringLiteral("Import"),
+        showNotice(self.data(), QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Import"),
                    QStringLiteral("No nets were found in this file."));
         return;
     }
@@ -947,7 +948,7 @@ void NetSchedulerDialog::onImport()
     const auto imported = NetScheduleStore::merge(original, result.nets, policy);
     const auto reply = m_service.importEntries(original, imported);
     if (self && !reply["ok"].toBool()) {
-        showNotice(self.data(), QStringLiteral("Import Net Schedule"), scheduleError(reply));
+        showNotice(self.data(), QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Import Net Schedule"), scheduleError(reply));
     }
 }
 
@@ -955,7 +956,7 @@ void NetSchedulerDialog::onExport()
 {
     const QPointer<NetSchedulerDialog> self(this);
     const QString path = QFileDialog::getSaveFileName(
-        this, QStringLiteral("Export Net Schedule"), QStringLiteral("net-schedule.json"),
+        this, QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Export Net Schedule"), QStringLiteral("net-schedule.json"),
         QStringLiteral("Net schedule (*.json)"));
     if (!self || path.isEmpty()) {
         return;
@@ -965,7 +966,7 @@ void NetSchedulerDialog::onExport()
         self->m_service.entries(), QDateTime::currentDateTimeUtc().toString(Qt::ISODate));
     QSaveFile file(path);
     if (!file.open(QIODevice::WriteOnly) || file.write(json) != json.size() || !file.commit()) {
-        showNotice(self.data(), QStringLiteral("Export"),
+        showNotice(self.data(), QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Export"),
                    QStringLiteral("Could not write the file."));
         return;
     }

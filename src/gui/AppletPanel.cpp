@@ -94,6 +94,7 @@
 #include "core/LogManager.h"
 #include "core/ThemeManager.h"
 #include "FavoritesPickerDialog.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -364,9 +365,9 @@ AppletPanel::AppletPanel(QWidget* parent) : QWidget(parent)
     // Uses full-size triangle glyphs (▼/▲) at a larger font size so the
     // affordance reads at panel-bar scale; the small caret glyphs (▾/▴)
     // were nearly invisible at the bar's 11px default.
-    m_drawerToggleBtn = new QPushButton(QString::fromUtf8("\xe2\x96\xbc"), m_favRow); // ▼
+    m_drawerToggleBtn = new QPushButton(QCoreApplication::translate("AetherSDR::AppletPanel", "\xe2\x96\xbc"), m_favRow); // ▼
     m_drawerToggleBtn->setCheckable(true);
-    m_drawerToggleBtn->setToolTip("Show / hide additional buttons\nRight-click: customize favorites");
+    m_drawerToggleBtn->setToolTip(QCoreApplication::translate("AetherSDR::AppletPanel", "Show / hide additional buttons\nRight-click: customize favorites"));
     m_drawerToggleBtn->setAccessibleName("Toggle button drawer");
     m_drawerToggleBtn->setAccessibleDescription(
         "Show or hide the panel of non-favorite buttons");
@@ -674,10 +675,9 @@ AppletPanel::AppletPanel(QWidget* parent) : QWidget(parent)
 
     // Controls lock toggle — disables wheel/mouse on sidebar sliders (#745)
     {
-        m_lockBtn = new QPushButton("LOCK", m_drawer);
+        m_lockBtn = new QPushButton(QCoreApplication::translate("AetherSDR::AppletPanel", "LOCK"), m_drawer);
         m_lockBtn->setCheckable(true);
-        m_lockBtn->setToolTip("Lock sidebar controls — prevent accidental\n"
-                              "value changes while scrolling");
+        m_lockBtn->setToolTip(QCoreApplication::translate("AetherSDR::AppletPanel", "Lock sidebar controls — prevent accidental\n" "value changes while scrolling"));
         m_lockBtn->setAccessibleName("Lock controls");
         m_lockBtn->setAccessibleDescription("Lock sidebar controls to prevent accidental value changes");
         // LCK is session-only: start every app launch unlocked and do not
@@ -695,7 +695,7 @@ AppletPanel::AppletPanel(QWidget* parent) : QWidget(parent)
     // VU button — toggles the S-Meter container (not in the
     // reorderable stack; sits permanently at the top of the sidebar).
     {
-        m_vuBtn = new QPushButton("VU", m_drawer);
+        m_vuBtn = new QPushButton(QCoreApplication::translate("AetherSDR::AppletPanel", "VU"), m_drawer);
         m_vuBtn->setCheckable(true);
         m_vuBtn->setChecked(sMeterOn);
         registerBarButton("VU", "VU", "S-Meter", m_vuBtn);
@@ -1254,8 +1254,8 @@ AppletPanel::AppletPanel(QWidget* parent) : QWidget(parent)
     }
     m_drawer->setVisible(drawerOpen);
     m_drawerToggleBtn->setText(drawerOpen
-        ? QString::fromUtf8("\xe2\x96\xb2")
-        : QString::fromUtf8("\xe2\x96\xbc"));
+        ? QCoreApplication::translate("AetherSDR::AppletPanel", "\xe2\x96\xb2")
+        : QCoreApplication::translate("AetherSDR::AppletPanel", "\xe2\x96\xbc"));
 
     // ── Restore saved order ─────────────────────────────────────────────────
     QString savedOrder = settings.value("AppletOrder").toString();
@@ -1456,7 +1456,7 @@ void AppletPanel::showStandardMeterContextMenu(QWidget* source,
     }
 
     addHeader(QStringLiteral("Peak Hold"));
-    QAction* peakAction = menu.addAction(QStringLiteral("Enabled"));
+    QAction* peakAction = menu.addAction(QCoreApplication::translate("AetherSDR::AppletPanel", "Enabled"));
     peakAction->setCheckable(true);
     peakAction->setChecked(m_vuPeakHoldEnabled);
     connect(peakAction, &QAction::toggled, this, [this](bool enabled) {
@@ -1487,7 +1487,7 @@ void AppletPanel::showStandardMeterContextMenu(QWidget* source,
     }
 
     menu.addSeparator();
-    QAction* resetAction = menu.addAction(QStringLiteral("Reset Peak Hold"));
+    QAction* resetAction = menu.addAction(QCoreApplication::translate("AetherSDR::AppletPanel", "Reset Peak Hold"));
     connect(resetAction, &QAction::triggered,
             m_sMeter, &SMeterWidget::resetPeak);
 
@@ -2068,7 +2068,7 @@ bool AppletPanel::controlsLocked() const
 void AppletPanel::setControlsLocked(bool locked)
 {
     ControlsLock::setLocked(locked);
-    m_lockBtn->setText("LOCK");
+    m_lockBtn->setText(QCoreApplication::translate("AetherSDR::AppletPanel", "LOCK"));
     m_lockBtn->setChecked(locked);
 }
 
@@ -2469,8 +2469,8 @@ void AppletPanel::setDrawerOpen(bool open)
     m_drawer->setVisible(open);
     // Full-size triangle: ▼ closed, ▲ open
     m_drawerToggleBtn->setText(open
-        ? QString::fromUtf8("\xe2\x96\xb2")
-        : QString::fromUtf8("\xe2\x96\xbc"));
+        ? QCoreApplication::translate("AetherSDR::AppletPanel", "\xe2\x96\xb2")
+        : QCoreApplication::translate("AetherSDR::AppletPanel", "\xe2\x96\xbc"));
     AppSettings::instance().setValue(
         "ButtonBarDrawerOpen", open ? "True" : "False");
     AppSettings::instance().save();

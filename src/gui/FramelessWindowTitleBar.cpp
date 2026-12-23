@@ -6,6 +6,7 @@
 #include <QMouseEvent>
 #include <QPushButton>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -46,7 +47,7 @@ FramelessWindowTitleBar::FramelessWindowTitleBar(const QString& title, QWidget* 
     row->setContentsMargins(6, 0, 2, 0);
     row->setSpacing(4);
 
-    auto* grip = new QLabel(QString::fromUtf8("\xe2\x8b\xae\xe2\x8b\xae"), this);
+    auto* grip = new QLabel(QCoreApplication::translate("AetherSDR::FramelessWindowTitleBar", "\xe2\x8b\xae\xe2\x8b\xae"), this);
     AetherSDR::ThemeManager::instance().applyStyleSheet(grip, "QLabel { background: transparent; color: {{color.text.secondary}}; font-size: 10px; }");
     row->addWidget(grip);
 
@@ -55,11 +56,11 @@ FramelessWindowTitleBar::FramelessWindowTitleBar(const QString& title, QWidget* 
     row->addWidget(m_titleLabel);
     row->addStretch();
 
-    auto* minButton = new QPushButton(QString::fromUtf8("\xe2\x80\x94"), this);
+    auto* minButton = new QPushButton(QCoreApplication::translate("AetherSDR::FramelessWindowTitleBar", "\xe2\x80\x94"), this);
     minButton->setFixedSize(16, 16);
     minButton->setCursor(Qt::ArrowCursor);
     minButton->setStyleSheet(kButtonStyle);
-    minButton->setToolTip("Minimize");
+    minButton->setToolTip(QCoreApplication::translate("AetherSDR::FramelessWindowTitleBar", "Minimize"));
     // Title-bar buttons must never become the dialog's default button, or
     // pressing Return in a text field would trigger them (on macOS this minimized
     // the window). Keep them out of the Return/Tab focus chain entirely.
@@ -72,11 +73,11 @@ FramelessWindowTitleBar::FramelessWindowTitleBar(const QString& title, QWidget* 
     });
     row->addWidget(minButton);
 
-    auto* maxButton = new QPushButton(QString::fromUtf8("\xe2\x96\xa1"), this);
+    auto* maxButton = new QPushButton(QCoreApplication::translate("AetherSDR::FramelessWindowTitleBar", "\xe2\x96\xa1"), this);
     maxButton->setFixedSize(16, 16);
     maxButton->setCursor(Qt::ArrowCursor);
     maxButton->setStyleSheet(kButtonStyle);
-    maxButton->setToolTip("Maximize");
+    maxButton->setToolTip(QCoreApplication::translate("AetherSDR::FramelessWindowTitleBar", "Maximize"));
     maxButton->setAutoDefault(false);
     maxButton->setDefault(false);
     maxButton->setFocusPolicy(Qt::NoFocus);
@@ -91,11 +92,11 @@ FramelessWindowTitleBar::FramelessWindowTitleBar(const QString& title, QWidget* 
     });
     row->addWidget(maxButton);
 
-    auto* closeButton = new QPushButton(QString::fromUtf8("\xc3\x97"), this);
+    auto* closeButton = new QPushButton(QCoreApplication::translate("AetherSDR::FramelessWindowTitleBar", "\xc3\x97"), this);
     closeButton->setFixedSize(16, 16);
     closeButton->setCursor(Qt::ArrowCursor);
     closeButton->setStyleSheet(kCloseButtonStyle);
-    closeButton->setToolTip("Close");
+    closeButton->setToolTip(QCoreApplication::translate("AetherSDR::FramelessWindowTitleBar", "Close"));
     closeButton->setAutoDefault(false);
     closeButton->setDefault(false);
     closeButton->setFocusPolicy(Qt::NoFocus);

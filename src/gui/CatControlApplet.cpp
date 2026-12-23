@@ -18,6 +18,7 @@
 #include <QScrollArea>
 #include <QVBoxLayout>
 #include <QWidget>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -136,7 +137,7 @@ void CatControlApplet::buildDockedView(QWidget* page)
     row->setSpacing(6);
 
     const bool catEnabled = AppSettings::instance().value("CatEnabled", "False").toString() == "True";
-    m_enableBtn = new QPushButton(catEnabled ? "Enabled" : "Disabled");
+    m_enableBtn = new QPushButton(catEnabled ? QCoreApplication::translate("AetherSDR::CatControlApplet", "Enabled") : QCoreApplication::translate("AetherSDR::CatControlApplet", "Disabled"));
     m_enableBtn->setCheckable(true);
     applyToggleButtonStyle(m_enableBtn, ToggleTribe::Success);
     m_enableBtn->setFixedSize(100, 22);
@@ -150,7 +151,7 @@ void CatControlApplet::buildDockedView(QWidget* page)
 
     root->addStretch();
 
-    auto* hint = new QPushButton("Pop out for configuration.");
+    auto* hint = new QPushButton(QCoreApplication::translate("AetherSDR::CatControlApplet", "Pop out for configuration."));
     ThemeManager::instance().applyStyleSheet(hint, kHintBtn);
     hint->setFlat(true);
     hint->setCursor(Qt::PointingHandCursor);
@@ -159,9 +160,9 @@ void CatControlApplet::buildDockedView(QWidget* page)
     root->addWidget(hint);
 
     connect(m_enableBtn, &QPushButton::toggled, this, [this](bool on) {
-        m_enableBtn->setText(on ? "Enabled" : "Disabled");
+        m_enableBtn->setText(on ? QCoreApplication::translate("AetherSDR::CatControlApplet", "Enabled") : QCoreApplication::translate("AetherSDR::CatControlApplet", "Disabled"));
         if (m_floatingEnableBtn) {
-            m_floatingEnableBtn->setText(on ? "Enabled" : "Disabled");
+            m_floatingEnableBtn->setText(on ? QCoreApplication::translate("AetherSDR::CatControlApplet", "Enabled") : QCoreApplication::translate("AetherSDR::CatControlApplet", "Disabled"));
         }
         auto& s = AppSettings::instance();
         s.setValue("CatEnabled", on ? "True" : "False");
@@ -177,12 +178,12 @@ void CatControlApplet::setCatEnabled(bool on)
     if (m_enableBtn) {
         QSignalBlocker b(m_enableBtn);
         m_enableBtn->setChecked(on);
-        m_enableBtn->setText(on ? "Enabled" : "Disabled");
+        m_enableBtn->setText(on ? QCoreApplication::translate("AetherSDR::CatControlApplet", "Enabled") : QCoreApplication::translate("AetherSDR::CatControlApplet", "Disabled"));
     }
     if (m_floatingEnableBtn) {
         QSignalBlocker b(m_floatingEnableBtn);
         m_floatingEnableBtn->setChecked(on);
-        m_floatingEnableBtn->setText(on ? "Enabled" : "Disabled");
+        m_floatingEnableBtn->setText(on ? QCoreApplication::translate("AetherSDR::CatControlApplet", "Enabled") : QCoreApplication::translate("AetherSDR::CatControlApplet", "Disabled"));
     }
     for (int i = 0; i < m_rows.size(); ++i)
         updateRowLocked(i);
@@ -204,7 +205,7 @@ void CatControlApplet::setFloating(bool on)
             enableRow->setSpacing(8);
             const bool floatingCatEnabled =
                 AppSettings::instance().value("CatEnabled", "False").toString() == "True";
-            m_floatingEnableBtn = new QPushButton(floatingCatEnabled ? "Enabled" : "Disabled");
+            m_floatingEnableBtn = new QPushButton(floatingCatEnabled ? QCoreApplication::translate("AetherSDR::CatControlApplet", "Enabled") : QCoreApplication::translate("AetherSDR::CatControlApplet", "Disabled"));
             m_floatingEnableBtn->setCheckable(true);
             applyToggleButtonStyle(m_floatingEnableBtn, ToggleTribe::Success);
             m_floatingEnableBtn->setFixedSize(100, 22);
@@ -212,7 +213,7 @@ void CatControlApplet::setFloating(bool on)
                 QSignalBlocker b(m_floatingEnableBtn);
                 m_floatingEnableBtn->setChecked(floatingCatEnabled);
             }
-            auto* noteLabel = new QLabel("Enable before configuring ports.");
+            auto* noteLabel = new QLabel(QCoreApplication::translate("AetherSDR::CatControlApplet", "Enable before configuring ports."));
             ThemeManager::instance().applyStyleSheet(noteLabel,
                 "QLabel { color: {{color.text.label}}; font-size: 10px; font-style: italic; }");
             enableRow->addWidget(m_floatingEnableBtn);
@@ -221,14 +222,14 @@ void CatControlApplet::setFloating(bool on)
             floatingRoot->addLayout(enableRow);
 
             connect(m_floatingEnableBtn, &QPushButton::toggled, this, [this](bool on) {
-                m_floatingEnableBtn->setText(on ? "Enabled" : "Disabled");
+                m_floatingEnableBtn->setText(on ? QCoreApplication::translate("AetherSDR::CatControlApplet", "Enabled") : QCoreApplication::translate("AetherSDR::CatControlApplet", "Disabled"));
                 auto& s = AppSettings::instance();
                 s.setValue("CatEnabled", on ? "True" : "False");
                 s.save();
                 if (m_enableBtn) {
                     QSignalBlocker b(m_enableBtn);
                     m_enableBtn->setChecked(on);
-                    m_enableBtn->setText(on ? "Enabled" : "Disabled");
+                    m_enableBtn->setText(on ? QCoreApplication::translate("AetherSDR::CatControlApplet", "Enabled") : QCoreApplication::translate("AetherSDR::CatControlApplet", "Disabled"));
                 }
                 emit enableChanged(on);
             });
@@ -353,7 +354,7 @@ void CatControlApplet::buildTableRows()
         row.enableCheck = new QCheckBox;
         row.enableCheck->setObjectName(QStringLiteral("catPort%1Enabled").arg(i));
         ThemeManager::instance().applyStyleSheet(row.enableCheck, kEnableCheck);
-        row.enableCheck->setToolTip("Enable this CAT port");
+        row.enableCheck->setToolTip(QCoreApplication::translate("AetherSDR::CatControlApplet", "Enable this CAT port"));
         {
             bool en = settings.value(prefix + "Enabled", "False").toString() == "True";
             QSignalBlocker b(row.enableCheck);
@@ -368,7 +369,7 @@ void CatControlApplet::buildTableRows()
         row.portEdit->setFixedWidth(50);
         row.portEdit->setAlignment(Qt::AlignCenter);
         row.portEdit->setValidator(new QIntValidator(kMinPort, kMaxPort, row.portEdit));
-        row.portEdit->setPlaceholderText("port");
+        row.portEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::CatControlApplet", "port"));
         {
             QString portStr = settings.value(prefix + "Port", "").toString();
             QSignalBlocker b(row.portEdit);
@@ -380,8 +381,8 @@ void CatControlApplet::buildTableRows()
         row.dialectCombo->setObjectName(QStringLiteral("catPort%1Dialect").arg(i));
         ThemeManager::instance().applyStyleSheet(row.dialectCombo, kComboStyle);
         row.dialectCombo->setFixedWidth(84);
-        row.dialectCombo->addItem("Rigctld",  static_cast<int>(CatDialect::Rigctld));
-        row.dialectCombo->addItem("TS-2000",  static_cast<int>(CatDialect::TS2000));
+        row.dialectCombo->addItem(QCoreApplication::translate("AetherSDR::CatControlApplet", "Rigctld"),  static_cast<int>(CatDialect::Rigctld));
+        row.dialectCombo->addItem(QCoreApplication::translate("AetherSDR::CatControlApplet", "TS-2000"),  static_cast<int>(CatDialect::TS2000));
         row.dialectCombo->addItem("Flex",     static_cast<int>(CatDialect::FlexCAT));
         row.dialectCombo->addItem("OTRSP",    static_cast<int>(CatDialect::OTRSP));
         row.dialectCombo->setAccessibleName(tr("CAT port %1 dialect").arg(QChar('A' + i)));
@@ -452,7 +453,7 @@ void CatControlApplet::buildTableRows()
                     const QString path = m_rows[i].ptyLabel->text();
                     if (path.isEmpty() || path == "—") return;
                     QMenu menu;
-                    QAction* act = menu.addAction("Copy PTY Name");
+                    QAction* act = menu.addAction(QCoreApplication::translate("AetherSDR::CatControlApplet", "Copy PTY Name"));
                     if (menu.exec(m_rows[i].ptyLabel->mapToGlobal(pos)) == act)
                         QGuiApplication::clipboard()->setText(path);
                 });

@@ -18,6 +18,7 @@
 #include <QVBoxLayout>
 
 #include <algorithm>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -135,7 +136,7 @@ CallsignCard::CallsignCard(Variant variant, QWidget* parent)
     m_callLabel->setAccessibleName(QStringLiteral("Callsign"));
     m_callLabel->setCursor(Qt::PointingHandCursor);
     m_callLabel->setFocusPolicy(Qt::TabFocus);
-    m_callLabel->setToolTip(QStringLiteral("Open this station's QRZ.com page"));
+    m_callLabel->setToolTip(QCoreApplication::translate("AetherSDR::CallsignCard", "Open this station's QRZ.com page"));
     callRow->addWidget(m_callLabel);
 
     m_classChip = new QLabel(this);
@@ -152,7 +153,7 @@ CallsignCard::CallsignCard(Variant variant, QWidget* parent)
     m_closeBtn->setObjectName(QStringLiteral("callsignCardClose"));
     m_closeBtn->setAccessibleName(QStringLiteral("Close contact card"));
     m_closeBtn->setFixedSize(16, 16);
-    m_closeBtn->setToolTip(QStringLiteral("Hide the contact card"));
+    m_closeBtn->setToolTip(QCoreApplication::translate("AetherSDR::CallsignCard", "Hide the contact card"));
     m_closeBtn->setVisible(false);
     connect(m_closeBtn, &QPushButton::clicked, this, &CallsignCard::closeRequested);
     callRow->addWidget(m_closeBtn, 0, Qt::AlignTop);
@@ -299,7 +300,7 @@ void CallsignCard::showPending(const QString& call)
     clearCard();
     m_call = call;
     m_callLabel->setText(call);
-    m_nameLabel->setText(QStringLiteral("Looking up…"));
+    m_nameLabel->setText(QCoreApplication::translate("AetherSDR::CallsignCard", "Looking up…"));
 }
 
 void CallsignCard::showError(const QString& call, const QString& message)
@@ -319,7 +320,7 @@ void CallsignCard::showInfo(const CallsignInfo& info, bool fromCache)
     m_classChip->setVisible(!info.licenseClass.isEmpty());
     // One provenance hint slot: "cached" (7-day cache) or "prefix"
     // (country-level cty.dat stand-in while QRZ is unreachable/slow).
-    m_cacheHint->setText(info.prefixOnly ? QStringLiteral("prefix")
+    m_cacheHint->setText(info.prefixOnly ? QCoreApplication::translate("AetherSDR::CallsignCard", "prefix")
                          : fromCache     ? QStringLiteral("cached")
                                          : QString());
     m_cacheHint->setVisible(info.prefixOnly || fromCache);

@@ -35,6 +35,7 @@
 
 #include <algorithm>
 #include <array>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -812,7 +813,7 @@ bool TncTerminalWidget::confirmLargeConverseSend(const TncTerminal::AirtimeEstim
         .arg(formatAirtimeDuration(est.estimatedMs));
     return QMessageBox::question(
                this,
-               QStringLiteral("Confirm Packet Transmission"),
+               QCoreApplication::translate("AetherSDR::TncTerminalWidget", "Confirm Packet Transmission"),
                detail,
                QMessageBox::Yes | QMessageBox::Cancel,
                QMessageBox::Cancel)
@@ -1864,24 +1865,24 @@ void TncTerminalWidget::mouseDoubleClickEvent(QMouseEvent* event)
 void TncTerminalWidget::contextMenuEvent(QContextMenuEvent* event)
 {
     QMenu menu(this);
-    QAction* copyAct = menu.addAction(QStringLiteral("Copy"));
+    QAction* copyAct = menu.addAction(QCoreApplication::translate("AetherSDR::TncTerminalWidget", "Copy"));
     copyAct->setEnabled(m_hasSelection);
     connect(copyAct, &QAction::triggered, this, &TncTerminalWidget::copySelection);
 
-    QAction* pasteAct = menu.addAction(QStringLiteral("Paste"));
+    QAction* pasteAct = menu.addAction(QCoreApplication::translate("AetherSDR::TncTerminalWidget", "Paste"));
     pasteAct->setProperty("aetherTxKeying", true);
     const QClipboard* cb = QApplication::clipboard();
     pasteAct->setEnabled(cb && !cb->text().isEmpty());
     connect(pasteAct, &QAction::triggered, this, &TncTerminalWidget::pasteClipboard);
 
     menu.addSeparator();
-    QAction* clearAct = menu.addAction(QStringLiteral("Clear"));
+    QAction* clearAct = menu.addAction(QCoreApplication::translate("AetherSDR::TncTerminalWidget", "Clear"));
     connect(clearAct, &QAction::triggered, this, [this] {
         clearTerminal();
         emit clearRequested();
     });
 
-    QAction* cmdAct = menu.addAction(QStringLiteral("Command Mode (Ctrl+C)"));
+    QAction* cmdAct = menu.addAction(QCoreApplication::translate("AetherSDR::TncTerminalWidget", "Command Mode (Ctrl+C)"));
     cmdAct->setEnabled(m_mode == TncTerminal::Mode::Converse);
     connect(cmdAct, &QAction::triggered, this, &TncTerminalWidget::escapeRequested);
 

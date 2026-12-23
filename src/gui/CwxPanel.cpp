@@ -31,6 +31,7 @@
 #include "core/ThemeManager.h"
 
 #include <optional>
+#include <QCoreApplication>
 
 namespace {
 
@@ -287,30 +288,30 @@ CwxPanel::CwxPanel(CwxModel* model, QWidget* parent)
     barLayout->setContentsMargins(4, 4, 4, 4);
     barLayout->setSpacing(4);
 
-    m_sendBtn = new QPushButton("Send");
+    m_sendBtn = new QPushButton(QCoreApplication::translate("AetherSDR::CwxPanel", "Send"));
     markTxKeying(m_sendBtn);   // sends CW → keys TX; label "Send" matches no keyword (#3646 review)
     m_sendBtn->setStyleSheet(kBtnStyle);
     barLayout->addWidget(m_sendBtn);
 
-    m_liveBtn = new QPushButton("Live");
+    m_liveBtn = new QPushButton(QCoreApplication::translate("AetherSDR::CwxPanel", "Live"));
     m_liveBtn->setCheckable(true);
     m_liveBtn->setStyleSheet(kBtnStyle);
     barLayout->addWidget(m_liveBtn);
 
-    m_practiceBtn = new QPushButton("Practice");
+    m_practiceBtn = new QPushButton(QCoreApplication::translate("AetherSDR::CwxPanel", "Practice"));
     m_practiceBtn->setObjectName(QStringLiteral("cwxPracticeBtn"));
     m_practiceBtn->setCheckable(true);
     m_practiceBtn->setToolTip(tr("Practice: CWX plays local sidetone only. Nothing is sent to the radio."));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_practiceBtn, kBtnStyle);
     m_practiceBtn->setText(tr("Practice: sidetone only, no TX"));
 
-    m_setupBtn = new QPushButton("Setup");
+    m_setupBtn = new QPushButton(QCoreApplication::translate("AetherSDR::CwxPanel", "Setup"));
     m_setupBtn->setCheckable(true);
     m_setupBtn->setStyleSheet(QString(kBtnStyle) +
         " QPushButton { padding: 4px 6px; }");
     barLayout->addWidget(m_setupBtn);
 
-    auto* speedLabel = new QLabel("Speed:");
+    auto* speedLabel = new QLabel(QCoreApplication::translate("AetherSDR::CwxPanel", "Speed:"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(speedLabel, "QLabel { color: {{color.text.primary}}; font-size: 11px; }");
     barLayout->addWidget(speedLabel);
 
@@ -571,7 +572,7 @@ void CwxPanel::buildSendView()
     m_textEdit = new QTextEdit;
     m_textEdit->setStyleSheet(kTextStyle +
         QString(" QTextEdit { border-top: 1px solid #304050; }"));
-    m_textEdit->setPlaceholderText("Type CW message...");
+    m_textEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::CwxPanel", "Type CW message..."));
     m_textEdit->setAcceptRichText(false);
     m_textEdit->setFixedHeight(60);
     m_textEdit->installEventFilter(this);
@@ -600,7 +601,7 @@ void CwxPanel::buildSetupView()
 
     // Delay + QSK + Speed Step
     auto* topRow = new QHBoxLayout;
-    topRow->addWidget(new QLabel("Delay:"));
+    topRow->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::CwxPanel", "Delay:")));
     m_delaySpin = new QSpinBox;
     m_delaySpin->setRange(0, 2000);
     m_delaySpin->setValue(5);
@@ -614,14 +615,14 @@ void CwxPanel::buildSetupView()
     m_qskBtn->setStyleSheet(kBtnStyle);
     topRow->addWidget(m_qskBtn);
 
-    topRow->addWidget(new QLabel("Step:"));
+    topRow->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::CwxPanel", "Step:")));
     m_speedStepSpin = new QSpinBox;
     m_speedStepSpin->setObjectName("cwxSpeedStepSpin");  // addressable via automation bridge
     m_speedStepSpin->setRange(1, 20);
     m_speedStepSpin->setValue(readSpeedStep());
     m_speedStepSpin->setSuffix(" wpm");
     m_speedStepSpin->setFixedWidth(60);
-    m_speedStepSpin->setToolTip("WPM delta applied by each + or - speed modifier prefix");
+    m_speedStepSpin->setToolTip(QCoreApplication::translate("AetherSDR::CwxPanel", "WPM delta applied by each + or - speed modifier prefix"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_speedStepSpin, "QSpinBox { background: {{color.background.1}}; color: {{color.text.primary}}; border: 1px solid {{color.background.2}}; "
         "border-radius: 2px; font-size: 11px; }");
     topRow->addWidget(m_speedStepSpin);
@@ -670,7 +671,7 @@ void CwxPanel::buildSetupView()
         // See macroRowMinimumHeight() above (#4945/#5121 review) for why
         // this exists and why it's derived from font metrics.
         m_macroEdits[i]->setMinimumHeight(macroRowMinimumHeight(m_macroEdits[i]->font()));
-        m_macroEdits[i]->setPlaceholderText(QString("F%1 macro...").arg(i + 1));
+        m_macroEdits[i]->setPlaceholderText(QCoreApplication::translate("AetherSDR::CwxPanel", "F%1 macro...").arg(i + 1));
         m_macroEdits[i]->setAcceptRichText(false);
         m_macroEdits[i]->setLineWrapMode(QTextEdit::WidgetWidth);
         macroGrid->addWidget(m_macroEdits[i], i, 1);
@@ -720,10 +721,7 @@ void CwxPanel::buildSetupView()
 
     // Prosign, speed-modifier and placeholder legend
     auto* legend = new QLabel(
-        "Prosigns: = (BT)  + (AR)  ( (KN)  & (BK)  $ (SK)\n"
-        "Speed: +word (faster)  -word (slower)  ++/-- (2\xc3\x97 step)\n"
-        "  + or - at word-start only; standalone + remains AR\n"
-        "{CALL}: the DX call from the box at the top");
+        QCoreApplication::translate("AetherSDR::CwxPanel", "Prosigns: = (BT)  + (AR)  ( (KN)  & (BK)  $ (SK)\n" "Speed: +word (faster)  -word (slower)  ++/-- (2\xc3\x97 step)\n" "  + or - at word-start only; standalone + remains AR\n" "{CALL}: the DX call from the box at the top"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(legend, "QLabel { color: {{color.text.label}}; font-size: 9px; padding: 4px; }");
     legend->setWordWrap(true);
     vbox->addWidget(legend);
@@ -974,9 +972,9 @@ bool AetherSDR::CwxPanel::eventFilter(QObject* obj, QEvent* event)
             AetherSDR::ThemeManager::instance().applyStyleSheet(menu.get(), "QMenu { background: {{color.background.1}}; color: {{color.text.primary}}; border: 1px solid {{color.background.2}}; }"
                 "QMenu::item:selected { background: palette(highlight); color: palette(highlighted-text); }"
                 "QMenu::separator { height: 1px; background: {{color.background.2}}; margin: 4px 8px; }");
-            QAction* resendAction = menu->addAction("Resend");
+            QAction* resendAction = menu->addAction(QCoreApplication::translate("AetherSDR::CwxPanel", "Resend"));
             menu->addSeparator();
-            QAction* clearAction  = menu->addAction("Clear History");
+            QAction* clearAction  = menu->addAction(QCoreApplication::translate("AetherSDR::CwxPanel", "Clear History"));
             connect(this, &QObject::destroyed, menu.get(), &QMenu::close);
             QAction* chosen = menu->exec(ce->globalPos());
             if (!guard) { return true; }

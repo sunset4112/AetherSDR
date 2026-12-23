@@ -22,6 +22,7 @@
 #include <QVBoxLayout>
 
 #include <algorithm>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -303,10 +304,7 @@ GradientEditorDialog::GradientEditorDialog(const QString& tokenName,
     root->setContentsMargins(10, 10, 10, 10);
     root->setSpacing(8);
 
-    auto* hdr = new QLabel(QStringLiteral(
-        "<b>%1</b><br>Click a stop to recolor it, drag along the strip "
-        "to reposition, right-click to delete, or double-click an empty "
-        "spot to add a new stop.").arg(tokenName.toHtmlEscaped()), bodyWidget());
+    auto* hdr = new QLabel(QCoreApplication::translate("AetherSDR::GradientEditorDialog", "<b>%1</b><br>Click a stop to recolor it, drag along the strip " "to reposition, right-click to delete, or double-click an empty " "spot to add a new stop.").arg(tokenName.toHtmlEscaped()), bodyWidget());
     hdr->setWordWrap(true);
     root->addWidget(hdr);
 
@@ -322,9 +320,9 @@ GradientEditorDialog::GradientEditorDialog(const QString& tokenName,
     listRow->addWidget(m_stopList, 1);
 
     auto* stopBtnCol = new QVBoxLayout;
-    auto* addBtn  = new QPushButton(QStringLiteral("+ Add stop"), bodyWidget());
-    auto* delBtn  = new QPushButton(QStringLiteral("− Delete stop"), bodyWidget());
-    auto* editBtn = new QPushButton(QStringLiteral("Edit color…"), bodyWidget());
+    auto* addBtn  = new QPushButton(QCoreApplication::translate("AetherSDR::GradientEditorDialog", "+ Add stop"), bodyWidget());
+    auto* delBtn  = new QPushButton(QCoreApplication::translate("AetherSDR::GradientEditorDialog", "− Delete stop"), bodyWidget());
+    auto* editBtn = new QPushButton(QCoreApplication::translate("AetherSDR::GradientEditorDialog", "Edit color…"), bodyWidget());
     stopBtnCol->addWidget(addBtn);
     stopBtnCol->addWidget(delBtn);
     stopBtnCol->addWidget(editBtn);
@@ -334,7 +332,7 @@ GradientEditorDialog::GradientEditorDialog(const QString& tokenName,
 
     // Angle row — only meaningful for linear gradients.
     auto* angleRow = new QHBoxLayout;
-    m_angleLabel = new QLabel(QStringLiteral("Angle:"), bodyWidget());
+    m_angleLabel = new QLabel(QCoreApplication::translate("AetherSDR::GradientEditorDialog", "Angle:"), bodyWidget());
     angleRow->addWidget(m_angleLabel);
     m_angleSpin = new QSpinBox(bodyWidget());
     m_angleSpin->setRange(0, 360);
@@ -356,10 +354,8 @@ GradientEditorDialog::GradientEditorDialog(const QString& tokenName,
     // back" — exactly what we want.
     auto* resetBtn = btnBox->button(QDialogButtonBox::RestoreDefaults);
     if (resetBtn) {
-        resetBtn->setText(QStringLiteral("Reset to default"));
-        resetBtn->setToolTip(QStringLiteral(
-            "Restore the canonical stops shipped in the bundled Default "
-            "Dark theme.  Discards every edit made in this dialog."));
+        resetBtn->setText(QCoreApplication::translate("AetherSDR::GradientEditorDialog", "Reset to default"));
+        resetBtn->setToolTip(QCoreApplication::translate("AetherSDR::GradientEditorDialog", "Restore the canonical stops shipped in the bundled Default " "Dark theme.  Discards every edit made in this dialog."));
         // Disable when no factory value exists (custom token added by a
         // third-party theme, etc.) so the button can't mislead.
         const ThemeGradient factory =
@@ -482,7 +478,7 @@ void GradientEditorDialog::onStopMoved(int index, qreal newAt)
     // Update the list row's text so the numeric position stays current.
     if (auto* item = m_stopList->item(index)) {
         const auto& s = m_gradient.stops[index];
-        item->setText(QStringLiteral("%1  at %2  %3")
+        item->setText(QCoreApplication::translate("AetherSDR::GradientEditorDialog", "%1  at %2  %3")
                           .arg(index, 2, 10, QChar('0'))
                           .arg(QString::number(s.at, 'f', 4), -8)
                           .arg(colorToTokenHex(s.color)));
@@ -549,9 +545,8 @@ void GradientEditorDialog::onRequestDeleteStop(int index)
 {
     if (index < 0 || index >= m_gradient.stops.size()) return;
     if (m_gradient.stops.size() <= 2) {
-        QMessageBox::information(this, QStringLiteral("Cannot delete stop"),
-            QStringLiteral("A gradient needs at least two stops.  Delete this "
-                           "one would leave the gradient under-defined."));
+        QMessageBox::information(this, QCoreApplication::translate("AetherSDR::GradientEditorDialog", "Cannot delete stop"),
+            QCoreApplication::translate("AetherSDR::GradientEditorDialog", "A gradient needs at least two stops.  Delete this " "one would leave the gradient under-defined."));
         return;
     }
     m_gradient.stops.removeAt(index);
@@ -598,10 +593,8 @@ void GradientEditorDialog::onResetToDefaultClicked()
     if (factory.stops.isEmpty()) return;  // shouldn't happen (button disabled)
 
     const auto reply = QMessageBox::question(this,
-        QStringLiteral("Reset to default"),
-        QStringLiteral("Replace the current stops with the canonical "
-                       "value from the bundled Default Dark theme?\n\n"
-                       "Any edits made in this dialog will be discarded."),
+        QCoreApplication::translate("AetherSDR::GradientEditorDialog", "Reset to default"),
+        QCoreApplication::translate("AetherSDR::GradientEditorDialog", "Replace the current stops with the canonical " "value from the bundled Default Dark theme?\n\n" "Any edits made in this dialog will be discarded."),
         QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
     if (reply != QMessageBox::Yes) return;
 

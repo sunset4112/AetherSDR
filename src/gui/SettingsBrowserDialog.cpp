@@ -36,6 +36,7 @@
 #include <QVBoxLayout>
 
 #include <functional>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -285,7 +286,7 @@ SettingsBrowserDialog::SettingsBrowserDialog(QWidget* parent)
     right->setSpacing(6);
 
     m_search = new QLineEdit;
-    m_search->setPlaceholderText("Filter keys and values…");
+    m_search->setPlaceholderText(QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Filter keys and values…"));
     m_search->setClearButtonEnabled(true);
     m_search->setAccessibleName("Settings filter");
     m_search->setAccessibleDescription(
@@ -337,19 +338,19 @@ SettingsBrowserDialog::SettingsBrowserDialog(QWidget* parent)
     root->addWidget(m_status);
 
     auto* buttons = new QHBoxLayout;
-    m_addBtn = new QPushButton("Add Key…");
+    m_addBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Add Key…"));
     m_addBtn->setAccessibleName("Add settings key");
     connect(m_addBtn, &QPushButton::clicked, this,
             &SettingsBrowserDialog::addKey);
     buttons->addWidget(m_addBtn);
 
-    m_deleteBtn = new QPushButton("Delete");
+    m_deleteBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Delete"));
     m_deleteBtn->setAccessibleName("Delete selected setting");
     connect(m_deleteBtn, &QPushButton::clicked, this,
             &SettingsBrowserDialog::deleteSelected);
     buttons->addWidget(m_deleteBtn);
 
-    m_refreshBtn = new QPushButton("Refresh");
+    m_refreshBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Refresh"));
     m_refreshBtn->setAccessibleName("Refresh settings view");
     connect(m_refreshBtn, &QPushButton::clicked, this,
             [this] { rebuildTree(); });
@@ -357,7 +358,7 @@ SettingsBrowserDialog::SettingsBrowserDialog(QWidget* parent)
 
     buttons->addStretch();
 
-    m_exportBtn = new QPushButton("Export Sanitized…");
+    m_exportBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Export Sanitized…"));
     m_exportBtn->setAccessibleName("Export sanitized settings dump");
     m_exportBtn->setAccessibleDescription(
         "Writes the secret-redacted diagnostic dump — not a restorable backup");
@@ -545,10 +546,7 @@ void SettingsBrowserDialog::populateTable()
         }
         if (secret) {
             valueItem->setToolTip(
-                QStringLiteral("Credential-shaped values are masked and read-only "
-                               "here — credentials belong in the OS keychain, not "
-                               "this store. To remove this row, quit AetherSDR and "
-                               "run: AetherSDR --config unset %1")
+                QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Credential-shaped values are masked and read-only " "here — credentials belong in the OS keychain, not " "this store. To remove this row, quit AetherSDR and " "run: AetherSDR --config unset %1")
                     .arg(key));
         }
         m_table->setItem(row, 1, valueItem);
@@ -594,7 +592,7 @@ void SettingsBrowserDialog::populateTable()
             auto* docItem = new QTableWidgetItem(
                 SettingsSanitizer::redactedDocument(entry.feature, entry.value));
             docItem->setFlags(docItem->flags() & ~Qt::ItemIsEditable);
-            docItem->setToolTip("Double-click to view the document");
+            docItem->setToolTip(QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Double-click to view the document"));
             m_table->setItem(row, 2, docItem);
         }
         break;
@@ -786,7 +784,7 @@ void SettingsBrowserDialog::openDocumentViewer(const QString& family,
     viewer.setReturnClicksDefault(false);
 
     auto* header = new QLabel(
-        QStringLiteral("%1 / %2 / %3 — schema v%4%5")
+        QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "%1 / %2 / %3 — schema v%4%5")
             .arg(family, scopeLabelForRadioId(radioId), feature)
             .arg(schemaVersion)
             .arg(corrupt ? (hasSecret ? QStringLiteral("  ·  DOES NOT PARSE, masked — read-only")
@@ -811,7 +809,7 @@ void SettingsBrowserDialog::openDocumentViewer(const QString& family,
     layout->addWidget(text, 1);
 
     auto* buttons = new QHBoxLayout;
-    auto* editBtn = new QPushButton("Edit Raw JSON…");
+    auto* editBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Edit Raw JSON…"));
     // Editing a redacted buffer would save "[REDACTED]" over the live
     // credential — documents holding one are read-only here, matching the
     // masked flat rows. (Delete stays available: a whole-document delete is
@@ -820,19 +818,15 @@ void SettingsBrowserDialog::openDocumentViewer(const QString& family,
     editBtn->setEnabled(m_storeWritable && !hasSecret && !corrupt);
     if (corrupt) {
         editBtn->setToolTip(
-            "This document does not parse — editing here would overwrite "
-            "recoverable bytes. Delete it to let the owning feature start "
-            "fresh.");
+            QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "This document does not parse — editing here would overwrite " "recoverable bytes. Delete it to let the owning feature start " "fresh."));
     } else if (hasSecret) {
         editBtn->setToolTip(
-            "This document holds credential-shaped content — edit it "
-            "through the owning feature's UI, which keeps any secret in the "
-            "OS keychain");
+            QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "This document holds credential-shaped content — edit it " "through the owning feature's UI, which keeps any secret in the " "OS keychain"));
     }
     editBtn->setAccessibleDescription(editBtn->toolTip());
-    auto* saveBtn = new QPushButton("Save");
+    auto* saveBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Save"));
     saveBtn->setEnabled(false);
-    auto* closeBtn = new QPushButton("Close");
+    auto* closeBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Close"));
     for (QPushButton* b : {editBtn, saveBtn, closeBtn})
         b->setAutoDefault(false);
     buttons->addWidget(editBtn);
@@ -862,7 +856,7 @@ void SettingsBrowserDialog::openDocumentViewer(const QString& family,
             text->toPlainText().toUtf8(), &parseError);
         if (parsed.isNull() || !parsed.isObject()) {
             showNotice(
-                &viewer, "Invalid JSON",
+                &viewer, QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Invalid JSON"),
                 parseError.error != QJsonParseError::NoError
                     ? QStringLiteral("Not saved — %1 at offset %2.")
                           .arg(parseError.errorString())
@@ -874,7 +868,7 @@ void SettingsBrowserDialog::openDocumentViewer(const QString& family,
         // A document this viewer would mask is a credential, never stored.
         if (SettingsSanitizer::documentHidesSecret(
                 feature, QString::fromUtf8(parsed.toJson(QJsonDocument::Compact)))) {
-            showNotice(&viewer, "Credential Refused",
+            showNotice(&viewer, QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Credential Refused"),
                        QStringLiteral("Not saved — the document would hold a "
                                       "credential-shaped field. %1")
                            .arg(QString::fromUtf8(kCredentialRefusedText)));
@@ -892,7 +886,7 @@ void SettingsBrowserDialog::openDocumentViewer(const QString& family,
             family, radioId, feature, &nowVersion);
         if (nowVersion != schemaVersion || nowDoc != openTimeDoc) {
             showNotice(
-                &viewer, "Document Changed",
+                &viewer, QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Document Changed"),
                 "This document was rewritten by its owning feature while the "
                 "viewer was open. Nothing saved — close and re-open to edit "
                 "the current version.");
@@ -901,7 +895,7 @@ void SettingsBrowserDialog::openDocumentViewer(const QString& family,
         if (!AppSettings::instance().setRadioFeature(
                 family, radioId, feature, schemaVersion, parsed.object())) {
             showNotice(
-                &viewer, "Write Refused",
+                &viewer, QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Write Refused"),
                 "The store refused this write (read-only session, or the "
                 "stored document is from a newer version). Nothing changed.");
             return;
@@ -940,14 +934,14 @@ void SettingsBrowserDialog::addKey()
     keyEdit->setAccessibleName("New key name");
     auto* valueEdit = new QLineEdit;
     valueEdit->setAccessibleName("New key value");
-    form->addRow(new QLabel(QStringLiteral("Scope: %1").arg(scopeName)));
-    form->addRow("Key:", keyEdit);
-    form->addRow("Value:", valueEdit);
+    form->addRow(new QLabel(QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Scope: %1").arg(scopeName)));
+    form->addRow(QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Key:"), keyEdit);
+    form->addRow(QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Value:"), valueEdit);
     // Cancel, then OK at the far right, as CanonMessageBox lays out its row.
     // OK is the default: Return in a field adds the key.
     auto* buttonRow = new QHBoxLayout;
     buttonRow->addStretch(1);
-    auto* cancelBtn = new QPushButton(QStringLiteral("Cancel"));
+    auto* cancelBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Cancel"));
     cancelBtn->setAutoDefault(false);
     auto* okBtn = new QPushButton(QStringLiteral("OK"));
     okBtn->setDefault(true);
@@ -975,7 +969,7 @@ void SettingsBrowserDialog::addKey()
                                ? s.value(key).toString() : s.stationValue(key).toString();
     if (SettingsSanitizer::hidesSecret(key, previousValue)
         || SettingsSanitizer::hidesSecret(key, valueEdit->text())) {
-        showNotice(this, "Credential Refused", QString::fromUtf8(kCredentialRefusedText));
+        showNotice(this, QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Credential Refused"), QString::fromUtf8(kCredentialRefusedText));
         return;
     }
     const bool exists = scope.kind == ScopeKind::App
@@ -1084,7 +1078,7 @@ void SettingsBrowserDialog::exportSanitized()
 {
     const QPointer<SettingsBrowserDialog> self(this);
     const QString path = QFileDialog::getSaveFileName(
-        this, "Export Sanitized Settings",
+        this, QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Export Sanitized Settings"),
         QDir::home().filePath(QStringLiteral("AetherSDR-settings.txt")),
         "Text files (*.txt);;All files (*)");
     if (!self || path.isEmpty()) {

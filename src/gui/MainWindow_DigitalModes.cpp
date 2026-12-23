@@ -1256,10 +1256,8 @@ bool MainWindow::startDax()
     // Only start if the macOS HAL driver bundle is installed.
     if (!macDaxDriverInstalled()) {
         qWarning() << "MainWindow: DAX HAL plugin not installed";
-        QMessageBox::warning(this, "DAX Audio Driver Missing",
-            "The AetherSDR DAX audio driver is not installed on this Mac.\n\n"
-            "Install the DAX Virtual Audio Driver from the AetherSDR DMG package, "
-            "then enable DAX again.");
+        QMessageBox::warning(this, QCoreApplication::translate("AetherSDR::MainWindow", "DAX Audio Driver Missing"),
+            QCoreApplication::translate("AetherSDR::MainWindow", "The AetherSDR DAX audio driver is not installed on this Mac.\n\n" "Install the DAX Virtual Audio Driver from the AetherSDR DMG package, " "then enable DAX again."));
         return false;
     }
 #endif
@@ -1270,9 +1268,8 @@ bool MainWindow::startDax()
     // runs on the 3 s post-connect timer, well after the radio reported it.
     if (!m_daxBridge->open(m_radioModel.maxSlices(), nativeReceive)) {
         qWarning() << "MainWindow: failed to open DAX audio bridge";
-        QMessageBox::warning(this, "DAX Audio Bridge Error",
-            "AetherSDR could not open the DAX audio bridge.\n\n"
-            "If the DAX driver was just installed, quit and relaunch AetherSDR and try again.");
+        QMessageBox::warning(this, QCoreApplication::translate("AetherSDR::MainWindow", "DAX Audio Bridge Error"),
+            QCoreApplication::translate("AetherSDR::MainWindow", "AetherSDR could not open the DAX audio bridge.\n\n" "If the DAX driver was just installed, quit and relaunch AetherSDR and try again."));
         delete m_daxBridge;
         m_daxBridge = nullptr;
         return false;
@@ -1821,7 +1818,7 @@ void MainWindow::showVoiceKeyerSourceMenu(const QPoint& globalPos)
     radioChoice->setEnabled(radioUnavailable.isEmpty());
     addChoice(QStringLiteral("Local — recordings on this computer"), VoiceKeyerSourceSetting::Local);
     menu.addSeparator();
-    QAction* openFolder = menu.addAction(QStringLiteral("Open Local Recordings Folder"));
+    QAction* openFolder = menu.addAction(QCoreApplication::translate("AetherSDR::MainWindow", "Open Local Recordings Folder"));
     openFolder->setToolTip(m_voiceKeyer->recordingsDir());
 
     QAction* chosen = menu.exec(globalPos);

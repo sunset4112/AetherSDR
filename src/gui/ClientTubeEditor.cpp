@@ -20,6 +20,7 @@
 #include <QTimer>
 #include <QVBoxLayout>
 #include <cmath>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -67,7 +68,7 @@ ClientTubeEditor::ClientTubeEditor(AudioEngine* engine, QWidget* parent)
     : QWidget(parent, Qt::Window | Qt::FramelessWindowHint)
     , m_audio(engine)
 {
-    setWindowTitle("Aetherial Tube");
+    setWindowTitle(QCoreApplication::translate("AetherSDR::ClientTubeEditor", "Aetherial Tube"));
     setStyleSheet(kWindowStyle);
     resize(kDefaultWidth, kDefaultHeight);
 

@@ -9,6 +9,7 @@
 #include <QColorDialog>
 #include "core/ThemeManager.h"
 #include "Theme.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -16,7 +17,7 @@ SpotSettingsDialog::SpotSettingsDialog(RadioModel* model, QWidget* parent)
     : QDialog(parent), m_model(model)
 {
     theme::setContainer(this, QStringLiteral("dialog/spotSettings"));
-    setWindowTitle("Spot Settings");
+    setWindowTitle(QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Spot Settings"));
     setMinimumSize(380, 520);
     resize(380, 520);
 
@@ -42,7 +43,7 @@ SpotSettingsDialog::SpotSettingsDialog(RadioModel* model, QWidget* parent)
 
     auto* root = new QVBoxLayout(this);
 
-    auto* title = new QLabel("Spot Settings");
+    auto* title = new QLabel(QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Spot Settings"));
     title->setAlignment(Qt::AlignCenter);
     AetherSDR::ThemeManager::instance().applyStyleSheet(title, "QLabel { font-size: 16px; font-weight: bold; color: {{color.text.primary}}; }");
     root->addWidget(title);
@@ -60,8 +61,8 @@ SpotSettingsDialog::SpotSettingsDialog(RadioModel* model, QWidget* parent)
     };
 
     // ── Spots: Enabled/Disabled ─────────────────────────────────────────
-    grid->addWidget(new QLabel("Spots:"), row, 0);
-    m_spotsToggle = new QPushButton(m_spotsEnabled ? "Enabled" : "Disabled");
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Spots:")), row, 0);
+    m_spotsToggle = new QPushButton(m_spotsEnabled ? QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Enabled") : QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Disabled"));
     m_spotsToggle->setCheckable(true);
     m_spotsToggle->setChecked(m_spotsEnabled);
     m_spotsToggle->setFixedWidth(80);
@@ -69,48 +70,48 @@ SpotSettingsDialog::SpotSettingsDialog(RadioModel* model, QWidget* parent)
         "QPushButton { background: #206030; color: white; border: 1px solid #305040; padding: 3px; }"
         "QPushButton:!checked { background: #603020; }");
     connect(m_spotsToggle, &QPushButton::toggled, this, [this, save](bool on) {
-        m_spotsToggle->setText(on ? "Enabled" : "Disabled");
+        m_spotsToggle->setText(on ? QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Enabled") : QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Disabled"));
         m_spotsEnabled = on;
         save("IsSpotsEnabled", on ? "True" : "False");
     });
     grid->addWidget(m_spotsToggle, row++, 1, Qt::AlignLeft);
 
     // ── Memories: Enabled/Disabled ──────────────────────────────────────
-    grid->addWidget(new QLabel("Memories:"), row, 0);
-    m_memoriesToggle = new QPushButton(m_memoriesEnabled ? "Enabled" : "Disabled");
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Memories:")), row, 0);
+    m_memoriesToggle = new QPushButton(m_memoriesEnabled ? QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Enabled") : QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Disabled"));
     m_memoriesToggle->setCheckable(true);
     m_memoriesToggle->setChecked(m_memoriesEnabled);
     m_memoriesToggle->setFixedWidth(80);
     m_memoriesToggle->setToolTip(
-        "Show radio memory channels as a spot-like feed on the panadapter.");
+        QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Show radio memory channels as a spot-like feed on the panadapter."));
     m_memoriesToggle->setStyleSheet(
         "QPushButton { background: #206030; color: white; border: 1px solid #305040; padding: 3px; }"
         "QPushButton:!checked { background: #603020; }");
     connect(m_memoriesToggle, &QPushButton::toggled, this, [this, save](bool on) {
-        m_memoriesToggle->setText(on ? "Enabled" : "Disabled");
+        m_memoriesToggle->setText(on ? QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Enabled") : QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Disabled"));
         m_memoriesEnabled = on;
         save("IsMemorySpotsEnabled", on ? "True" : "False");
     });
     grid->addWidget(m_memoriesToggle, row++, 1, Qt::AlignLeft);
 
     // ── Kiwi DX: Enabled/Disabled ───────────────────────────────────────
-    grid->addWidget(new QLabel("Kiwi DX:"), row, 0);
-    m_kiwiDxToggle = new QPushButton(m_kiwiDxEnabled ? "Enabled" : "Disabled");
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Kiwi DX:")), row, 0);
+    m_kiwiDxToggle = new QPushButton(m_kiwiDxEnabled ? QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Enabled") : QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Disabled"));
     m_kiwiDxToggle->setCheckable(true);
     m_kiwiDxToggle->setChecked(m_kiwiDxEnabled);
     m_kiwiDxToggle->setFixedWidth(80);
     m_kiwiDxToggle->setToolTip(
-        "Overlay KiwiSDR Community DX database spots (beacons, utilities, time signals) on the band plan strip.");
+        QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Overlay KiwiSDR Community DX database spots (beacons, utilities, time signals) on the band plan strip."));
     applyToggleButtonStyle(m_kiwiDxToggle, ToggleTribe::Success);
     connect(m_kiwiDxToggle, &QPushButton::toggled, this, [this, save](bool on) {
-        m_kiwiDxToggle->setText(on ? "Enabled" : "Disabled");
+        m_kiwiDxToggle->setText(on ? QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Enabled") : QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Disabled"));
         m_kiwiDxEnabled = on;
         save("ShowKiwiDxSpots", on ? "True" : "False");
     });
     grid->addWidget(m_kiwiDxToggle, row++, 1, Qt::AlignLeft);
 
     // ── Levels slider ───────────────────────────────────────────────────
-    grid->addWidget(new QLabel("Levels:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Levels:")), row, 0);
     auto* levelsRow = new QHBoxLayout;
     m_levelsSlider = new GuardedSlider(Qt::Horizontal);
     m_levelsSlider->setRange(1, 10);
@@ -127,7 +128,7 @@ SpotSettingsDialog::SpotSettingsDialog(RadioModel* model, QWidget* parent)
     grid->addLayout(levelsRow, row++, 1);
 
     // ── Position slider ─────────────────────────────────────────────────
-    grid->addWidget(new QLabel("Position:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Position:")), row, 0);
     auto* posRow = new QHBoxLayout;
     m_positionSlider = new GuardedSlider(Qt::Horizontal);
     m_positionSlider->setRange(0, 100);
@@ -144,7 +145,7 @@ SpotSettingsDialog::SpotSettingsDialog(RadioModel* model, QWidget* parent)
     grid->addLayout(posRow, row++, 1);
 
     // ── Font Size slider ────────────────────────────────────────────────
-    grid->addWidget(new QLabel("Font Size:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Font Size:")), row, 0);
     auto* fontRow = new QHBoxLayout;
     m_fontSizeSlider = new GuardedSlider(Qt::Horizontal);
     m_fontSizeSlider->setRange(8, 32);
@@ -161,7 +162,7 @@ SpotSettingsDialog::SpotSettingsDialog(RadioModel* model, QWidget* parent)
     grid->addLayout(fontRow, row++, 1);
 
     // ── Spot Lifetime slider (non-linear: seconds → minutes → hours) ──
-    grid->addWidget(new QLabel("Spot Lifetime:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Spot Lifetime:")), row, 0);
     auto* lifeRow = new QHBoxLayout;
 
     static QVector<int> lifeSteps;
@@ -199,9 +200,9 @@ SpotSettingsDialog::SpotSettingsDialog(RadioModel* model, QWidget* parent)
     grid->addLayout(lifeRow, row++, 1);
 
     // ── Override Colors + color picker ──────────────────────────────────
-    grid->addWidget(new QLabel("Override Colors:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Override Colors:")), row, 0);
     auto* colorRow = new QHBoxLayout;
-    m_overrideColorsToggle = new QPushButton(m_overrideColors ? "Enabled" : "Disabled");
+    m_overrideColorsToggle = new QPushButton(m_overrideColors ? QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Enabled") : QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Disabled"));
     m_overrideColorsToggle->setCheckable(true);
     m_overrideColorsToggle->setChecked(m_overrideColors);
     m_overrideColorsToggle->setFixedWidth(80);
@@ -209,7 +210,7 @@ SpotSettingsDialog::SpotSettingsDialog(RadioModel* model, QWidget* parent)
         "QPushButton { background: #206030; color: white; border: 1px solid #305040; padding: 3px; }"
         "QPushButton:!checked { background: #603020; }");
     connect(m_overrideColorsToggle, &QPushButton::toggled, this, [this, save](bool on) {
-        m_overrideColorsToggle->setText(on ? "Enabled" : "Disabled");
+        m_overrideColorsToggle->setText(on ? QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Enabled") : QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Disabled"));
         m_overrideColors = on;
         save("IsSpotsOverrideColorsEnabled", on ? "True" : "False");
     });
@@ -233,11 +234,11 @@ SpotSettingsDialog::SpotSettingsDialog(RadioModel* model, QWidget* parent)
     // ── Override Background + Auto + color picker ───────────────────────
     grid->addWidget(new QLabel("Override Background:"), row, 0);
     auto* bgRow = new QHBoxLayout;
-    m_overrideBgEnabled = new QPushButton(m_overrideBg ? "Enabled" : "Disabled");
+    m_overrideBgEnabled = new QPushButton(m_overrideBg ? QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Enabled") : QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Disabled"));
     m_overrideBgEnabled->setCheckable(true);
     m_overrideBgEnabled->setChecked(m_overrideBg);
     m_overrideBgEnabled->setFixedWidth(76);
-    m_overrideBgAuto = new QPushButton("Auto");
+    m_overrideBgAuto = new QPushButton(QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Auto"));
     m_overrideBgAuto->setCheckable(true);
     m_overrideBgAuto->setChecked(m_overrideBgAutoMode);
     m_overrideBgAuto->setFixedWidth(50);
@@ -247,7 +248,7 @@ SpotSettingsDialog::SpotSettingsDialog(RadioModel* model, QWidget* parent)
     m_overrideBgEnabled->setStyleSheet(bgStyle);
     m_overrideBgAuto->setStyleSheet(bgStyle);
     connect(m_overrideBgEnabled, &QPushButton::toggled, this, [this, save](bool on) {
-        m_overrideBgEnabled->setText(on ? "Enabled" : "Disabled");
+        m_overrideBgEnabled->setText(on ? QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Enabled") : QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Disabled"));
         m_overrideBg = on;
         save("IsSpotsOverrideBackgroundColorsEnabled", on ? "True" : "False");
     });
@@ -274,7 +275,7 @@ SpotSettingsDialog::SpotSettingsDialog(RadioModel* model, QWidget* parent)
     grid->addLayout(bgRow, row++, 1);
 
     // ── Background Opacity slider ───────────────────────────────────────
-    grid->addWidget(new QLabel("Background Opacity:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Background Opacity:")), row, 0);
     auto* opacRow = new QHBoxLayout;
     m_bgOpacitySlider = new GuardedSlider(Qt::Horizontal);
     m_bgOpacitySlider->setRange(0, 100);
@@ -292,24 +293,24 @@ SpotSettingsDialog::SpotSettingsDialog(RadioModel* model, QWidget* parent)
     grid->addLayout(opacRow, row++, 1);
 
     // ── Spot Lines ──────────────────────────────────────────────────────
-    grid->addWidget(new QLabel("Spot Lines:"), row, 0);
-    m_spotLinesToggle = new QPushButton(m_spotShowLines ? "Enabled" : "Disabled");
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Spot Lines:")), row, 0);
+    m_spotLinesToggle = new QPushButton(m_spotShowLines ? QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Enabled") : QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Disabled"));
     m_spotLinesToggle->setCheckable(true);
     m_spotLinesToggle->setChecked(m_spotShowLines);
     m_spotLinesToggle->setFixedWidth(80);
-    m_spotLinesToggle->setToolTip("Show vertical lines from the spectrum up to each spot label.\nDisable during contests to reduce clutter.");
+    m_spotLinesToggle->setToolTip(QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Show vertical lines from the spectrum up to each spot label.\nDisable during contests to reduce clutter."));
     m_spotLinesToggle->setStyleSheet(
         "QPushButton { background: #206030; color: white; border: 1px solid #305040; padding: 3px; }"
         "QPushButton:!checked { background: #603020; }");
     connect(m_spotLinesToggle, &QPushButton::toggled, this, [this, save](bool on) {
-        m_spotLinesToggle->setText(on ? "Enabled" : "Disabled");
+        m_spotLinesToggle->setText(on ? QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Enabled") : QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Disabled"));
         m_spotShowLines = on;
         save("IsSpotsLinesEnabled", on ? "True" : "False");
     });
     grid->addWidget(m_spotLinesToggle, row++, 1, Qt::AlignLeft);
 
     // ── Total Spots ─────────────────────────────────────────────────────
-    grid->addWidget(new QLabel("Total Spots:"), row, 0);
+    grid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Total Spots:")), row, 0);
     m_totalSpotsLabel = new QLabel("0");
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_totalSpotsLabel, "QLabel { color: {{color.text.primary}}; font-weight: bold; }");
     grid->addWidget(m_totalSpotsLabel, row++, 1);
@@ -319,7 +320,7 @@ SpotSettingsDialog::SpotSettingsDialog(RadioModel* model, QWidget* parent)
 
     // ── Clear All Spots button ──────────────────────────────────────────
     auto* btnRow = new QHBoxLayout;
-    auto* clearBtn = new QPushButton("Clear All Spots");
+    auto* clearBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SpotSettingsDialog", "Clear All Spots"));
     clearBtn->setFixedWidth(120);
     connect(clearBtn, &QPushButton::clicked, this, [this] {
         SpotRequest request;

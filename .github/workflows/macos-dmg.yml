@@ -577,6 +577,27 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+      - name: Package ad-hoc signed DMG (fork builds)
+        if: github.repository != 'aethersdr/AetherSDR'
+        run: |
+          set -euo pipefail
+          SAFE_REF="${GITHUB_REF_NAME//[^A-Za-z0-9._-]/_}"
+          mkdir -p fork-dmg-stage out-dmg
+          ditto build/AetherSDR.app fork-dmg-stage/AetherSDR.app
+          codesign --force --deep --sign - fork-dmg-stage/AetherSDR.app
+          ln -s /Applications fork-dmg-stage/Applications
+          DMG="out-dmg/AetherSDR-${SAFE_REF}-macOS-${{ matrix.label }}.dmg"
+          hdiutil create -volname "AetherSDR" -srcfolder fork-dmg-stage -ov -format UDZO "$DMG"
+          ls -lh "$DMG"
+
+      - name: Upload fork DMG
+        if: github.repository != 'aethersdr/AetherSDR'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: macOS-Fork-DMG-${{ matrix.label }}
+          path: out-dmg/AetherSDR-*.dmg
+          if-no-files-found: error
+
   # ----------------------------------------------------------------------
   # Code signing, packaging and notarization. The only job holding the
   # Apple identities: it checks out nothing, compiles nothing, and works on

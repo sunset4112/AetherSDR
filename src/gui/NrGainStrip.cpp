@@ -7,6 +7,7 @@
 #include <QShowEvent>
 
 #include <algorithm>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -25,10 +26,7 @@ NrGainStrip::NrGainStrip(QWidget* parent)
 {
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     setAccessibleName(QStringLiteral("Noise reduction gain"));
-    setToolTip(QStringLiteral(
-        "How much the active noise-reduction method is passing through.\n"
-        "High = speech is coming through, low = the gap between syllables is\n"
-        "being suppressed. Flat baseline means no method is running."));
+    setToolTip(QCoreApplication::translate("AetherSDR::NrGainStrip", "How much the active noise-reduction method is passing through.\n" "High = speech is coming through, low = the gap between syllables is\n" "being suppressed. Flat baseline means no method is running."));
     setAccessibleDescription(toolTip());
     m_sweep.setInterval(kFrameMs);
     connect(&m_sweep, &QTimer::timeout, this, [this] { advance(); });

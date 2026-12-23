@@ -27,6 +27,7 @@
 #include <QStyle>
 #include <QTimer>
 #include <QVBoxLayout>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -367,7 +368,7 @@ TailnetShimDialog::TailnetShimDialog(RadioModel* model, bool native, QWidget* pa
     keyGrid->addWidget(m_hostnameEdit, 0, 1);
     m_keyEdit = new QLineEdit(m_keyPanel);
     m_keyEdit->setEchoMode(QLineEdit::Password);
-    m_keyEdit->setPlaceholderText(QStringLiteral("tskey-auth-…"));
+    m_keyEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::TailnetShimDialog", "tskey-auth-…"));
     m_keyEdit->setAccessibleName(tr("Tailscale auth key"));
     m_keyEdit->setAccessibleDescription(
         tr("A single-use key from the Tailscale admin console. It is sent to the radio once "

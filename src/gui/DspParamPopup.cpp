@@ -14,6 +14,7 @@
 #include <QApplication>
 #include <QScreen>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -153,14 +154,14 @@ void DspParamPopup::finalize(std::function<void()> onMore, std::function<void()>
 
     auto* btnRow = new QHBoxLayout;
 
-    auto* moreBtn = new QPushButton("AetherDSP Settings...");
+    auto* moreBtn = new QPushButton(QCoreApplication::translate("AetherSDR::DspParamPopup", "AetherDSP Settings..."));
     connect(moreBtn, &QPushButton::clicked, this, [this, onMore]() {
         if (onMore) onMore();
         close();
     });
     btnRow->addWidget(moreBtn);
 
-    auto* resetBtn = new QPushButton("Reset");
+    auto* resetBtn = new QPushButton(QCoreApplication::translate("AetherSDR::DspParamPopup", "Reset"));
     connect(resetBtn, &QPushButton::clicked, this, [this, onReset]() {
         for (auto& fn : m_resetters) fn();
         if (onReset) onReset();

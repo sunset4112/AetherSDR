@@ -15,6 +15,7 @@
 #include <QVBoxLayout>
 #include <cmath>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -117,23 +118,21 @@ void ClientPuduApplet::buildUI()
         auto* group = new QButtonGroup(this);
         group->setExclusive(true);
 
-        m_modeA = new QPushButton("Even");
+        m_modeA = new QPushButton(QCoreApplication::translate("AetherSDR::ClientPuduApplet", "Even"));
         m_modeA->setCheckable(true);
         m_modeA->setStyleSheet(kModeStyle);
         m_modeA->setFixedHeight(22);
         m_modeA->setToolTip(
-            "Aphex-lineage asymmetric shaping — predominantly even "
-            "harmonics, warmer, with Big Bottom LF saturation.");
+            QCoreApplication::translate("AetherSDR::ClientPuduApplet", "Aphex-lineage asymmetric shaping — predominantly even " "harmonics, warmer, with Big Bottom LF saturation."));
         group->addButton(m_modeA, 0);
         row->addWidget(m_modeA);
 
-        m_modeB = new QPushButton("Odd");
+        m_modeB = new QPushButton(QCoreApplication::translate("AetherSDR::ClientPuduApplet", "Odd"));
         m_modeB->setCheckable(true);
         m_modeB->setStyleSheet(kModeStyle);
         m_modeB->setFixedHeight(22);
         m_modeB->setToolTip(
-            "Behringer-lineage symmetric tanh shaping — pure odd "
-            "harmonics, brighter, with a feed-forward bass compressor.");
+            QCoreApplication::translate("AetherSDR::ClientPuduApplet", "Behringer-lineage symmetric tanh shaping — pure odd " "harmonics, brighter, with a feed-forward bass compressor."));
         group->addButton(m_modeB, 1);
         row->addWidget(m_modeB);
         row->addStretch();
@@ -158,8 +157,8 @@ void ClientPuduApplet::buildUI()
         grid->setVerticalSpacing(1);
         grid->setColumnMinimumWidth(3, 8);    // gap between Body and Clarity
 
-        grid->addWidget(makeBracketLabel("Body"),    0, 0, 1, 3);
-        grid->addWidget(makeBracketLabel("Clarity"), 0, 4, 1, 3);
+        grid->addWidget(makeBracketLabel(QCoreApplication::translate("AetherSDR::ClientPuduApplet", "Body")),    0, 0, 1, 3);
+        grid->addWidget(makeBracketLabel(QCoreApplication::translate("AetherSDR::ClientPuduApplet", "Clarity")), 0, 4, 1, 3);
 
         auto makeKnob = [](const QString& label) {
             auto* k = new ClientCompKnob;

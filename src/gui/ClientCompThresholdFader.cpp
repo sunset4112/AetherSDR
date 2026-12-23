@@ -16,6 +16,7 @@
 #include <algorithm>
 #include <cmath>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -39,9 +40,7 @@ ClientCompThresholdFader::ClientCompThresholdFader(QWidget* parent)
     setFocusPolicy(Qt::ClickFocus);
     setCursor(Qt::ArrowCursor);
     setToolTip(
-        "Threshold (dBFS). Drag to set, wheel for 0.5 dB step,\n"
-        "double-click to reset to -18 dB.\n"
-        "Linked to the threshold chevron on the curve.");
+        QCoreApplication::translate("AetherSDR::ClientCompThresholdFader", "Threshold (dBFS). Drag to set, wheel for 0.5 dB step,\n" "double-click to reset to -18 dB.\n" "Linked to the threshold chevron on the curve."));
 
     auto* root = new QVBoxLayout(this);
     root->setContentsMargins(0, 2, 0, 2);

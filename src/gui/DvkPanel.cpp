@@ -21,6 +21,7 @@
 #include "RoundedMenu.h"
 #include "core/ThemeManager.h"
 #include "core/TxKeyingMarker.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -123,7 +124,7 @@ DvkPanel::DvkPanel(VoiceKeyer* keyer, QWidget* parent)
     auto* titleRow = new QHBoxLayout;
     titleRow->setContentsMargins(0, 0, 0, 0);
     titleRow->setSpacing(6);
-    m_titleLabel = new QLabel("Digital Voice Keyer");
+    m_titleLabel = new QLabel(QCoreApplication::translate("AetherSDR::DvkPanel", "Digital Voice Keyer"));
     m_titleLabel->setObjectName(QStringLiteral("dvkTitle"));
     titleRow->addWidget(m_titleLabel, 1);
     // The keyer source (Automatic, Radio DVK or Local) is chosen here and
@@ -139,7 +140,7 @@ DvkPanel::DvkPanel(VoiceKeyer* keyer, QWidget* parent)
     m_settingsBtn->setAccessibleName(QStringLiteral("Voice keyer settings"));
     m_settingsBtn->setAccessibleDescription(
         QStringLiteral("Choose the keyer: automatic, the radio's DVK, or recordings on this computer"));
-    m_settingsBtn->setToolTip(QStringLiteral("Keyer source: Automatic, Radio DVK or Local"));
+    m_settingsBtn->setToolTip(QCoreApplication::translate("AetherSDR::DvkPanel", "Keyer source: Automatic, Radio DVK or Local"));
     connect(m_settingsBtn, &QPushButton::clicked, this, &DvkPanel::settingsRequested);
     titleRow->addWidget(m_settingsBtn, 0, Qt::AlignVCenter);
     outerVbox->addLayout(titleRow);
@@ -151,7 +152,7 @@ DvkPanel::DvkPanel(VoiceKeyer* keyer, QWidget* parent)
     m_statusDot->setObjectName(QStringLiteral("dvkStatusDot"));
     m_statusDot->setFixedSize(8, 8);
     statusRow->addWidget(m_statusDot, 0, Qt::AlignTop);
-    m_statusLabel = new QLabel("Idle");
+    m_statusLabel = new QLabel(QCoreApplication::translate("AetherSDR::DvkPanel", "Idle"));
     m_statusLabel->setObjectName(QStringLiteral("dvkStatus"));
     // A QLabel with no accessible name announces every setText(). This one's
     // name carries the last announced state, so the 10 Hz elapsed-time text is
@@ -201,7 +202,7 @@ DvkPanel::DvkPanel(VoiceKeyer* keyer, QWidget* parent)
         fkeyBtn->setProperty("dvkRole", QStringLiteral("fkey"));
         fkeyBtn->setProperty("empty", true);
         fkeyBtn->setFixedSize(34, 22);
-        fkeyBtn->setToolTip(QString("Play recording %1 on-air (F%1)").arg(id));
+        fkeyBtn->setToolTip(QCoreApplication::translate("AetherSDR::DvkPanel", "Play recording %1 on-air (F%1)").arg(id));
         markTxKeying(fkeyBtn);   // plays the slot on air → keys TX
         // The keyboard path to the slot's menu: the Menu key or Shift+F10 on
         // the focused F-key opens what a right-click on the row does (#7152);
@@ -210,7 +211,7 @@ DvkPanel::DvkPanel(VoiceKeyer* keyer, QWidget* parent)
         fkeyBtn->installEventFilter(this);
         rowLayout->addWidget(fkeyBtn);
 
-        auto* nameLabel = new QLabel(QString("Recording %1").arg(id));
+        auto* nameLabel = new QLabel(QCoreApplication::translate("AetherSDR::DvkPanel", "Recording %1").arg(id));
         nameLabel->setObjectName(QString("dvkSlotName%1").arg(id));
         nameLabel->setProperty("dvkRole", QStringLiteral("name"));
         nameLabel->setProperty("empty", true);
@@ -219,7 +220,7 @@ DvkPanel::DvkPanel(VoiceKeyer* keyer, QWidget* parent)
         nameLabel->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
         rowLayout->addWidget(nameLabel, 1);
 
-        auto* durLabel = new QLabel("Empty");
+        auto* durLabel = new QLabel(QCoreApplication::translate("AetherSDR::DvkPanel", "Empty"));
         durLabel->setObjectName(QString("dvkSlotLength%1").arg(id));
         durLabel->setProperty("dvkRole", QStringLiteral("length"));
         durLabel->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
@@ -293,7 +294,7 @@ DvkPanel::DvkPanel(VoiceKeyer* keyer, QWidget* parent)
     btnRow->setSpacing(4);
 
     // The glyph prefixes would be read aloud, so each button carries a plain name.
-    m_recBtn = new QPushButton(QString::fromUtf8("\u25CF REC"));
+    m_recBtn = new QPushButton(QCoreApplication::translate("AetherSDR::DvkPanel", "\u25CF REC"));
     m_recBtn->setObjectName(QStringLiteral("dvkRecord"));
     m_recBtn->setAccessibleName(QStringLiteral("Record"));
     // Its accessible description names the bound keyer's own limit, so
@@ -301,14 +302,14 @@ DvkPanel::DvkPanel(VoiceKeyer* keyer, QWidget* parent)
     m_recBtn->setCheckable(true);
     btnRow->addWidget(m_recBtn);
 
-    m_stopBtn = new QPushButton(QString::fromUtf8("\u25A0 STOP"));
+    m_stopBtn = new QPushButton(QCoreApplication::translate("AetherSDR::DvkPanel", "\u25A0 STOP"));
     m_stopBtn->setObjectName(QStringLiteral("dvkStop"));
     m_stopBtn->setAccessibleName(QStringLiteral("Stop"));
     m_stopBtn->setAccessibleDescription(
         QStringLiteral("Stops the recording, preview or playback in progress."));
     btnRow->addWidget(m_stopBtn);
 
-    m_playBtn = new QPushButton(QString::fromUtf8("\u25B6 PLAY"));
+    m_playBtn = new QPushButton(QCoreApplication::translate("AetherSDR::DvkPanel", "\u25B6 PLAY"));
     m_playBtn->setObjectName(QStringLiteral("dvkPlay"));
     m_playBtn->setAccessibleName(QStringLiteral("Play on air"));
     m_playBtn->setAccessibleDescription(
@@ -317,7 +318,7 @@ DvkPanel::DvkPanel(VoiceKeyer* keyer, QWidget* parent)
     markTxKeying(m_playBtn);   // plays the selected slot on air → keys TX
     btnRow->addWidget(m_playBtn);
 
-    m_prevBtn = new QPushButton(QString::fromUtf8("\u25C0 PREV"));
+    m_prevBtn = new QPushButton(QCoreApplication::translate("AetherSDR::DvkPanel", "\u25C0 PREV"));
     m_prevBtn->setObjectName(QStringLiteral("dvkPreview"));
     m_prevBtn->setAccessibleName(QStringLiteral("Preview"));
     m_prevBtn->setAccessibleDescription(
@@ -718,7 +719,7 @@ void DvkPanel::onRecordingChanged(int id)
         }
     }
     m_nameLabels[idx]->setText(name);
-    m_durLabels[idx]->setText(durationMs > 0 ? formatDuration(durationMs) : "Empty");
+    m_durLabels[idx]->setText(durationMs > 0 ? formatDuration(durationMs) : QCoreApplication::translate("AetherSDR::DvkPanel", "Empty"));
     updateSlotAccessibility(id, name, durationMs);
     setStyleProperty(m_nameLabels[idx], "empty", durationMs <= 0);
     setStyleProperty(m_fkeyBtns[idx], "empty", durationMs <= 0);
@@ -737,7 +738,7 @@ void DvkPanel::onElapsedTick()
 
     switch (s) {
     case VoiceKeyer::Recording:
-        m_statusLabel->setText(QString("Recording · slot %1 · %2 of %3%4")
+        m_statusLabel->setText(QCoreApplication::translate("AetherSDR::DvkPanel", "Recording · slot %1 · %2 of %3%4")
             .arg(m_timerSlotId).arg(elapsed, formatDuration(m_model->maxRecordingMs()),
                  statusSuffix()));
         break;
@@ -745,7 +746,7 @@ void DvkPanel::onElapsedTick()
     case VoiceKeyer::Preview: {
         const QString label = (s == VoiceKeyer::Playback) ? "On air" : "Previewing";
         const QString of = totalMs > 0 ? QString(" of %1").arg(formatDuration(totalMs)) : QString();
-        m_statusLabel->setText(QString("%1 · slot %2 · %3%4%5")
+        m_statusLabel->setText(QCoreApplication::translate("AetherSDR::DvkPanel", "%1 · slot %2 · %3%4%5")
             .arg(label).arg(m_timerSlotId).arg(elapsed, of, statusSuffix()));
         break;
     }
@@ -920,7 +921,7 @@ QPoint DvkPanel::settingsMenuAnchor() const
 
 void DvkPanel::refreshFromKeyer()
 {
-    m_titleLabel->setText(QStringLiteral("Digital Voice Keyer (%1)")
+    m_titleLabel->setText(QCoreApplication::translate("AetherSDR::DvkPanel", "Digital Voice Keyer (%1)")
                               .arg(m_sourceQualifier.isEmpty()
                                        ? m_model->sourceLabel()
                                        : m_model->sourceLabel() + QStringLiteral(" · ")
@@ -960,17 +961,16 @@ void DvkPanel::showContextMenu(int id, const QPoint& globalPos)
             showNotice(m_unavailableReason, true);
             return false;
         }
-        showNotice(QStringLiteral("The voice keyer changed while the slot menu was open, "
-                                  "so nothing was changed — try again."), true);
+        showNotice(QCoreApplication::translate("AetherSDR::DvkPanel", "The voice keyer changed while the slot menu was open, " "so nothing was changed — try again."), true);
         return false;
     };
 
-    auto* renameAct = menu.addAction("Rename…");
+    auto* renameAct = menu.addAction(QCoreApplication::translate("AetherSDR::DvkPanel", "Rename…"));
     menu.addSeparator();
-    auto* clearAct = menu.addAction("Clear");
+    auto* clearAct = menu.addAction(QCoreApplication::translate("AetherSDR::DvkPanel", "Clear"));
     menu.addSeparator();
-    auto* importAct = menu.addAction("Import WAV…");
-    auto* exportAct = menu.addAction("Export WAV…");
+    auto* importAct = menu.addAction(QCoreApplication::translate("AetherSDR::DvkPanel", "Import WAV…"));
+    auto* exportAct = menu.addAction(QCoreApplication::translate("AetherSDR::DvkPanel", "Export WAV…"));
 
     int dur = durationForSlot(id);
     bool hasRecording = dur > 0;
@@ -999,7 +999,7 @@ void DvkPanel::showContextMenu(int id, const QPoint& globalPos)
             return;
         }
         QString path = QFileDialog::getOpenFileName(this,
-            "Import WAV to DVK Slot",
+            QCoreApplication::translate("AetherSDR::DvkPanel", "Import WAV to DVK Slot"),
             QDir::homePath(),
             "WAV Files (*.wav)");
         if (!self || path.isEmpty() || !ownerIsCurrent()) { return; }
@@ -1019,7 +1019,7 @@ void DvkPanel::showContextMenu(int id, const QPoint& globalPos)
         name.replace(QRegularExpression("[^\\w\\s-]"), "_");
 
         QString path = QFileDialog::getSaveFileName(this,
-            "Export DVK Recording",
+            QCoreApplication::translate("AetherSDR::DvkPanel", "Export DVK Recording"),
             QDir::homePath() + "/" + name + ".wav",
             "WAV Files (*.wav)");
         if (!self || path.isEmpty() || !ownerIsCurrent()) { return; }

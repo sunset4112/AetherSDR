@@ -13,6 +13,7 @@
 #include <QMenu>
 #include <QVBoxLayout>
 #include <QWidgetAction>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -189,7 +190,7 @@ void CrossNeedleMeterApplet::showContextMenu(const QPoint& position)
     addHeader(QStringLiteral("Face theme"));
     auto* faceThemeGroup = new QActionGroup(&menu);
 
-    QAction* classicThemeAction = menu.addAction(QStringLiteral("Classic warm"));
+    QAction* classicThemeAction = menu.addAction(QCoreApplication::translate("AetherSDR::CrossNeedleMeterApplet", "Classic warm"));
     classicThemeAction->setObjectName(
         QStringLiteral("crossNeedleClassicFaceThemeAction"));
     classicThemeAction->setCheckable(true);
@@ -199,7 +200,7 @@ void CrossNeedleMeterApplet::showContextMenu(const QPoint& position)
         setFaceTheme(MeterSettings::kClassicTheme, true);
     });
 
-    QAction* uplightThemeAction = menu.addAction(QStringLiteral("Dark-room uplight"));
+    QAction* uplightThemeAction = menu.addAction(QCoreApplication::translate("AetherSDR::CrossNeedleMeterApplet", "Dark-room uplight"));
     uplightThemeAction->setObjectName(
         QStringLiteral("crossNeedleUplightFaceThemeAction"));
     uplightThemeAction->setCheckable(true);
@@ -209,7 +210,7 @@ void CrossNeedleMeterApplet::showContextMenu(const QPoint& position)
         setFaceTheme(MeterSettings::kUplightTheme, true);
     });
 
-    QAction* darkThemeAction = menu.addAction(QStringLiteral("Graphite dark"));
+    QAction* darkThemeAction = menu.addAction(QCoreApplication::translate("AetherSDR::CrossNeedleMeterApplet", "Graphite dark"));
     darkThemeAction->setObjectName(QStringLiteral("crossNeedleDarkFaceThemeAction"));
     darkThemeAction->setCheckable(true);
     darkThemeAction->setChecked(m_faceTheme == MeterSettings::kDarkTheme);
@@ -232,7 +233,7 @@ void CrossNeedleMeterApplet::showContextMenu(const QPoint& position)
         menu.addSeparator();
         addHeader(QStringLiteral("Automation proof"));
         QAction* activeProof =
-            menu.addAction(QStringLiteral("Test 100 W / 4 W reflected"));
+            menu.addAction(QCoreApplication::translate("AetherSDR::CrossNeedleMeterApplet", "Test 100 W / 4 W reflected"));
         activeProof->setObjectName(QStringLiteral("crossNeedleActiveProofAction"));
         connect(activeProof, &QAction::triggered, this, [this]() {
             // A 100 W radio: its 200 W range is the face's validation proof.
@@ -269,7 +270,7 @@ void CrossNeedleMeterApplet::showContextMenu(const QPoint& position)
             });
         }
 
-        QAction* idleProof = menu.addAction(QStringLiteral("Clear test"));
+        QAction* idleProof = menu.addAction(QCoreApplication::translate("AetherSDR::CrossNeedleMeterApplet", "Clear test"));
         idleProof->setObjectName(QStringLiteral("crossNeedleIdleProofAction"));
         connect(idleProof, &QAction::triggered, this, [this]() {
             m_meter->clearAutomationFixture();

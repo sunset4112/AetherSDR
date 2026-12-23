@@ -2,6 +2,7 @@
 #include "gui/ConnectionPanel.h"
 #include "gui/FramelessMessageBox.h"
 #include "gui/SliceColorManager.h"
+#include "gui/TranslationManager.h"
 #include "core/UpdateInstaller.h"
 #include "core/LinuxInstall.h"
 #include "core/BundledRuntime.h"
@@ -499,6 +500,10 @@ int main(int argc, char* argv[])
         }
     }
 
+    // Register cross-platform CJK fallbacks for Inter and common mono fonts so
+    // Chinese UI labels render crisply without altering ASCII/English metrics.
+    AetherSDR::TranslationManager::installCjkFontFallbacks();
+
     // Request microphone permission early (macOS only).
     // Shows the system prompt on first launch so it's ready before PTT.
     requestMicrophonePermission();
@@ -608,6 +613,10 @@ int main(int argc, char* argv[])
     // to LogManager. SHistorySoftEdgeDb migration moved here for the same
     // reason.
     AetherSDR::AppSettings::instance().load();
+
+    // Install UI language translator (AETHER_LANGUAGE > AppSettings[UiLanguage]
+    // > system locale) before any window or widget is constructed.
+    AetherSDR::TranslationManager::instance().install(&app);
     // What AetherSDRUpdater did last time, read once; a rolled-back release
     // is remembered so it is not offered again (RFC #5304 Phase 3).
     AetherSDR::UpdateInstaller::takeSwapResult();
@@ -703,6 +712,7 @@ int main(int argc, char* argv[])
     AetherSDR::LogManager::instance().flushLog();
 
     qDebug() << "Starting AetherSDR" << app.applicationVersion();
+    qInfo() << "UI language:" << AetherSDR::TranslationManager::instance().activeLocaleCode();
 
     int exitCode = 0;
     {

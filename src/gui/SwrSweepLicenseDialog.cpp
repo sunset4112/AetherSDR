@@ -7,6 +7,7 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -45,7 +46,7 @@ SwrSweepLicenseDialog::SwrSweepLicenseDialog(QWidget* parent)
     AetherSDR::ThemeManager::instance().applyStyleSheet(disclaimer, "QLabel { color: {{color.text.primary}}; font-size: 12px; line-height: 1.4; }");
     root->addWidget(disclaimer);
 
-    m_rememberCheck = new QCheckBox("Remember my answer");
+    m_rememberCheck = new QCheckBox(QCoreApplication::translate("AetherSDR::SwrSweepLicenseDialog", "Remember my answer"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_rememberCheck, "QCheckBox { color: {{color.text.secondary}}; font-size: 11px; }"
         "QCheckBox::indicator { width: 14px; height: 14px;"
         " border: 1px solid #406080; border-radius: 2px; background: {{color.background.0}}; }"
@@ -56,7 +57,7 @@ SwrSweepLicenseDialog::SwrSweepLicenseDialog(QWidget* parent)
     btnRow->setSpacing(8);
     btnRow->addStretch();
 
-    auto* cancelBtn = new QPushButton("Cancel");
+    auto* cancelBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SwrSweepLicenseDialog", "Cancel"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(cancelBtn, "QPushButton { background: {{color.background.1}}; color: {{color.text.primary}}; "
         "border: 1px solid {{color.background.2}}; border-radius: 3px;"
         " padding: 6px 16px; font-size: 11px; }"
@@ -64,7 +65,7 @@ SwrSweepLicenseDialog::SwrSweepLicenseDialog(QWidget* parent)
     connect(cancelBtn, &QPushButton::clicked, this, &QDialog::reject);
     btnRow->addWidget(cancelBtn);
 
-    auto* acceptBtn = new QPushButton("I am licensed to use this feature");
+    auto* acceptBtn = new QPushButton(QCoreApplication::translate("AetherSDR::SwrSweepLicenseDialog", "I am licensed to use this feature"));
     acceptBtn->setDefault(true);
     AetherSDR::ThemeManager::instance().applyStyleSheet(acceptBtn, "QPushButton { background: {{color.accent}}; color: {{color.background.0}}; font-weight: bold;"
         " border: 1px solid {{color.accent.dim}}; border-radius: 3px;"

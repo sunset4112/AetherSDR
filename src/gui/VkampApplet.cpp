@@ -10,6 +10,7 @@
 #include <QMessageBox>
 #include <QStyle>
 #include <QVBoxLayout>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -180,15 +181,15 @@ VkampApplet::VkampApplet(QWidget* parent)
     const QString kTelStyle = "QLabel { color: {{color.text.primary}}; font-size: 10px; }";
     auto& theme = AetherSDR::ThemeManager::instance();
 
-    m_tempLabel = new QLabel("TEMP  — C", this);
+    m_tempLabel = new QLabel(QCoreApplication::translate("AetherSDR::VkampApplet", "TEMP  — C"), this);
     theme.applyStyleSheet(m_tempLabel, kTelStyle);
-    m_voltsLabel = new QLabel("SUPPLY  — V", this);
+    m_voltsLabel = new QLabel(QCoreApplication::translate("AetherSDR::VkampApplet", "SUPPLY  — V"), this);
     theme.applyStyleSheet(m_voltsLabel, kTelStyle);
-    m_currentLabel = new QLabel("CURR  — A", this);
+    m_currentLabel = new QLabel(QCoreApplication::translate("AetherSDR::VkampApplet", "CURR  — A"), this);
     theme.applyStyleSheet(m_currentLabel, kTelStyle);
-    m_bandLabel = new QLabel("BAND  —", this);
+    m_bandLabel = new QLabel(QCoreApplication::translate("AetherSDR::VkampApplet", "BAND  —"), this);
     theme.applyStyleSheet(m_bandLabel, kTelStyle);
-    m_antennaLabel = new QLabel("ANT  —", this);
+    m_antennaLabel = new QLabel(QCoreApplication::translate("AetherSDR::VkampApplet", "ANT  —"), this);
     theme.applyStyleSheet(m_antennaLabel, kTelStyle);
 
     auto* infoGrid = new QGridLayout;
@@ -215,7 +216,7 @@ VkampApplet::VkampApplet(QWidget* parent)
     vbox->addWidget(m_faultLabel);
 
     // ── Bypass / Cooling row ─────────────────────────────────────────────────
-    m_bypassBtn = makeSmallButton("BYPASS", this);
+    m_bypassBtn = makeSmallButton(QCoreApplication::translate("AetherSDR::VkampApplet", "BYPASS"), this);
     m_bypassBtn->setAccessibleDescription(
         tr("Switches the amplifier between bypass and in-line. The label shows the current state, "
            "not the action."));
@@ -284,8 +285,8 @@ VkampApplet::VkampApplet(QWidget* parent)
     // real-hardware safety finding, not a cosmetic choice.
     auto* railLabel = new QLabel("RAIL", this);
     theme.applyStyleSheet(railLabel, kTelStyle);
-    m_voltLowBtn = makeSmallButton("LOW", this);
-    m_voltHighBtn = makeSmallButton("HIGH", this);
+    m_voltLowBtn = makeSmallButton(QCoreApplication::translate("AetherSDR::VkampApplet", "LOW"), this);
+    m_voltHighBtn = makeSmallButton(QCoreApplication::translate("AetherSDR::VkampApplet", "HIGH"), this);
     m_voltLowBtn->setAccessibleName(tr("Low voltage rail"));
     m_voltHighBtn->setAccessibleName(tr("High voltage rail"));
     m_voltLowBtn->setAccessibleDescription(
@@ -313,7 +314,7 @@ VkampApplet::VkampApplet(QWidget* parent)
     // dialog here is this app's own gate against an accidental click, same
     // pattern as every other destructive-action confirm in this codebase
     // (see e.g. ProfileManagerDialog's delete-profile confirm).
-    m_resetBtn = new QPushButton("RESET", this);
+    m_resetBtn = new QPushButton(QCoreApplication::translate("AetherSDR::VkampApplet", "RESET"), this);
     m_resetBtn->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
     m_resetBtn->setAccessibleName(tr("Reset amplifier"));
     m_resetBtn->setAccessibleDescription(
@@ -325,9 +326,8 @@ VkampApplet::VkampApplet(QWidget* parent)
         "QPushButton:disabled { background: {{color.background.0}}; border: 1px solid {{color.border.subtle}}; "
         "color: {{color.text.disabled}}; }");
     connect(m_resetBtn, &QPushButton::clicked, this, [this]() {
-        const auto reply = QMessageBox::question(this, "Reset Amplifier",
-            "Reset the VK3AMP? The amp needs the reset command held for about "
-            "10 seconds to register.",
+        const auto reply = QMessageBox::question(this, QCoreApplication::translate("AetherSDR::VkampApplet", "Reset Amplifier"),
+            QCoreApplication::translate("AetherSDR::VkampApplet", "Reset the VK3AMP? The amp needs the reset command held for about " "10 seconds to register."),
             QMessageBox::Yes | QMessageBox::No);
         if (reply == QMessageBox::Yes) {
             emit resetRequested();
@@ -430,7 +430,7 @@ void VkampApplet::setAntenna(int port)
 void VkampApplet::setBypass(bool on)
 {
     m_bypassed = on;
-    m_bypassBtn->setText(on ? "BYPASS" : "AMP ON");
+    m_bypassBtn->setText(on ? QCoreApplication::translate("AetherSDR::VkampApplet", "BYPASS") : QCoreApplication::translate("AetherSDR::VkampApplet", "AMP ON"));
     // The label is a STATE, not an action ("BYPASS" means it is bypassed), so
     // spell that out for an AT rather than leaving it to infer a verb --
     // docs/a11y.md Section 1's dynamic-name case.
@@ -486,7 +486,7 @@ void VkampApplet::setFaultCode(int code)
         m_faultLabel->clear();
         return;
     }
-    m_faultLabel->setText(QStringLiteral("Error %1").arg(code));
+    m_faultLabel->setText(QCoreApplication::translate("AetherSDR::VkampApplet", "Error %1").arg(code));
     m_faultLabel->show();
 }
 
@@ -495,10 +495,10 @@ void VkampApplet::setResetProgress(double remainingSeconds, bool active)
     m_resetting = active;
     if (active) {
         m_resetBtn->setEnabled(false);
-        m_resetBtn->setText(QStringLiteral("RESETTING… %1s").arg(static_cast<int>(remainingSeconds + 0.5)));
+        m_resetBtn->setText(QCoreApplication::translate("AetherSDR::VkampApplet", "RESETTING… %1s").arg(static_cast<int>(remainingSeconds + 0.5)));
     } else {
         m_resetBtn->setEnabled(m_connected);
-        m_resetBtn->setText("RESET");
+        m_resetBtn->setText(QCoreApplication::translate("AetherSDR::VkampApplet", "RESET"));
     }
     // The hold owns the wire for its whole duration -- VkampConnection drops
     // any other command while it runs, so these have to look unavailable
@@ -530,7 +530,7 @@ void VkampApplet::setConnected(bool connected)
     m_resetBtn->setEnabled(connected);
     refreshVoltageButtons();
 
-    m_statusPill->setText(connected ? QStringLiteral("CONNECTED") : QStringLiteral("—"));
+    m_statusPill->setText(connected ? QCoreApplication::translate("AetherSDR::VkampApplet", "CONNECTED") : QStringLiteral("—"));
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_statusPill, connected
         ? "QLabel { background: {{color.background.0}}; color: {{color.accent.success}}; "
           "border: 1px solid {{color.accent.success}}; border-radius: 3px; font-size: 9px; "
@@ -545,17 +545,17 @@ void VkampApplet::setConnected(bool connected)
         setCoolingOverride(false);
         m_antennaPort = 0;
         m_pendingBand.clear();
-        m_bandLabel->setText("BAND  —");
-        m_antennaLabel->setText("ANT  —");
+        m_bandLabel->setText(QCoreApplication::translate("AetherSDR::VkampApplet", "BAND  —"));
+        m_antennaLabel->setText(QCoreApplication::translate("AetherSDR::VkampApplet", "ANT  —"));
         for (auto* btn : {m_ant1Btn, m_ant2Btn, m_ant3Btn}) {
             setBtnState(btn, QString());
         }
         m_tempC = 0.0f;
         m_volts = 0.0f;
         m_currentAmps = 0.0f;
-        m_tempLabel->setText("TEMP  — C");
-        m_voltsLabel->setText("SUPPLY  — V");
-        m_currentLabel->setText("CURR  — A");
+        m_tempLabel->setText(QCoreApplication::translate("AetherSDR::VkampApplet", "TEMP  — C"));
+        m_voltsLabel->setText(QCoreApplication::translate("AetherSDR::VkampApplet", "SUPPLY  — V"));
+        m_currentLabel->setText(QCoreApplication::translate("AetherSDR::VkampApplet", "CURR  — A"));
         // Consume any pending status update now, before updateValueLabels()
         // below -- otherwise a status frame that landed in the last
         // <=100ms leaves this true, and updateValueLabels()'s own
@@ -584,18 +584,18 @@ void VkampApplet::updateValueLabels()
         ? QStringLiteral("REF  %1").arg(static_cast<int>(m_reflectedWatts))
         : QStringLiteral("REF"));
     m_swrLabel->setText(m_fwdWatts >= 1.0f
-        ? QStringLiteral("SWR  %1:1").arg(m_swrVal, 0, 'f', 1)
+        ? QCoreApplication::translate("AetherSDR::VkampApplet", "SWR  %1:1").arg(m_swrVal, 0, 'f', 1)
         : QStringLiteral("SWR"));
 
     if (m_valuesDirty) {
         m_valuesDirty = false;
-        m_tempLabel->setText(QStringLiteral("TEMP  %1C").arg(static_cast<int>(m_tempC)));
-        m_voltsLabel->setText(QStringLiteral("SUPPLY  %1V").arg(m_volts, 0, 'f', 1));
-        m_currentLabel->setText(QStringLiteral("CURR  %1A").arg(m_currentAmps, 0, 'f', 1));
+        m_tempLabel->setText(QCoreApplication::translate("AetherSDR::VkampApplet", "TEMP  %1C").arg(static_cast<int>(m_tempC)));
+        m_voltsLabel->setText(QCoreApplication::translate("AetherSDR::VkampApplet", "SUPPLY  %1V").arg(m_volts, 0, 'f', 1));
+        m_currentLabel->setText(QCoreApplication::translate("AetherSDR::VkampApplet", "CURR  %1A").arg(m_currentAmps, 0, 'f', 1));
     }
     if (m_bandDirty) {
         m_bandDirty = false;
-        m_bandLabel->setText(QStringLiteral("BAND  %1").arg(m_pendingBand.isEmpty() ? QStringLiteral("—") : m_pendingBand));
+        m_bandLabel->setText(QCoreApplication::translate("AetherSDR::VkampApplet", "BAND  %1").arg(m_pendingBand.isEmpty() ? QStringLiteral("—") : m_pendingBand));
         m_antennaLabel->setText(QStringLiteral("ANT  %1").arg(m_antennaPort > 0 ? QString::number(m_antennaPort) : QStringLiteral("—")));
     }
 }

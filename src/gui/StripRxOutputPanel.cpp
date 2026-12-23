@@ -20,6 +20,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <QCoreApplication>
 
 namespace {
 
@@ -230,7 +231,7 @@ StripRxOutputPanel::StripRxOutputPanel(AudioEngine* engine, QWidget* parent)
             auto* lbl = new QLabel(tag, this);
             AetherSDR::ThemeManager::instance().applyStyleSheet(lbl, labelCss);
             lbl->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
-            outVal = new QLabel(QString::fromUtf8("-\xe2\x88\x9e"), this);
+            outVal = new QLabel(QCoreApplication::translate("AetherSDR::StripRxOutputPanel", "-\xe2\x88\x9e"), this);
             AetherSDR::ThemeManager::instance().applyStyleSheet(outVal, valCss);
             outVal->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
             outVal->setMinimumWidth(44);
@@ -282,7 +283,7 @@ StripRxOutputPanel::StripRxOutputPanel(AudioEngine* engine, QWidget* parent)
         col->setContentsMargins(0, 0, 0, 0);
         col->setSpacing(2);
 
-        m_muteBtn = new QPushButton(QStringLiteral("MUTE"), this);
+        m_muteBtn = new QPushButton(QCoreApplication::translate("AetherSDR::StripRxOutputPanel", "MUTE"), this);
         m_muteBtn->setCheckable(true);
         m_muteBtn->setFixedSize(56, 18);
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_muteBtn, muteStyle);

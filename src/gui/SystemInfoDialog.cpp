@@ -38,6 +38,7 @@
 #include <QVBoxLayout>
 
 #include <iterator>
+#include <QCoreApplication>
 
 // The gui-side ring repeats the collector's cadence rather than including the
 // core header (aetherd touchpoint burndown); this is where the two are pinned.
@@ -309,7 +310,7 @@ SystemInfoDialog::SystemInfoDialog(MemoryHistoryRing* history, CpuHistoryRing* c
     // which is how the network dialog handles its Logs and TCI pages.
     auto* header = new QHBoxLayout;
     header->addStretch(1);
-    m_rangeLabel = new QLabel(QStringLiteral("Timeframe"), bodyWidget());
+    m_rangeLabel = new QLabel(QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Timeframe"), bodyWidget());
     m_range = new QComboBox(bodyWidget());
     m_rangeLabel->setBuddy(m_range);
     m_range->setObjectName(QStringLiteral("systemInfoTimeframe"));
@@ -319,10 +320,10 @@ SystemInfoDialog::SystemInfoDialog(MemoryHistoryRing* history, CpuHistoryRing* c
     m_range->setFixedWidth(132);
     // The issue's four (#2554); the rings hold an hour raw, so nothing longer
     // is offered.
-    m_range->addItem(QStringLiteral("1 minute"), 60);
-    m_range->addItem(QStringLiteral("5 minutes"), 5 * 60);
-    m_range->addItem(QStringLiteral("15 minutes"), 15 * 60);
-    m_range->addItem(QStringLiteral("1 hour"), 60 * 60);
+    m_range->addItem(QCoreApplication::translate("AetherSDR::SystemInfoDialog", "1 minute"), 60);
+    m_range->addItem(QCoreApplication::translate("AetherSDR::SystemInfoDialog", "5 minutes"), 5 * 60);
+    m_range->addItem(QCoreApplication::translate("AetherSDR::SystemInfoDialog", "15 minutes"), 15 * 60);
+    m_range->addItem(QCoreApplication::translate("AetherSDR::SystemInfoDialog", "1 hour"), 60 * 60);
     m_range->setCurrentIndex(1);   // 5 minutes: 200 points at 1.5 s
     // Hidden, not removed: the row keeps its height while Threads or Logs is
     // current, so the tab strip does not jump under the pointer.
@@ -343,12 +344,12 @@ SystemInfoDialog::SystemInfoDialog(MemoryHistoryRing* history, CpuHistoryRing* c
 
     auto* tabs = new QTabWidget(bodyWidget());
     // The issue's order: Overview / Threads / Memory / (Painters) / Logs.
-    tabs->addTab(buildOverviewTab(), QStringLiteral("Overview"));
+    tabs->addTab(buildOverviewTab(), QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Overview"));
     QWidget* threadsTab = buildThreadsTab();
-    tabs->addTab(threadsTab, QStringLiteral("Threads"));
-    tabs->addTab(buildMemoryTab(), QStringLiteral("Memory"));
+    tabs->addTab(threadsTab, QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Threads"));
+    tabs->addTab(buildMemoryTab(), QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Memory"));
     QWidget* logsTab = buildLogsTab();
-    tabs->addTab(logsTab, QStringLiteral("Logs"));
+    tabs->addTab(logsTab, QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Logs"));
     // By page, not by index: the order has changed once already (#5427 put
     // Overview first) and the rule is about which pages draw a chart.
     const auto showTimeframeForPage = [this, tabs, threadsTab, logsTab](int) {
@@ -412,7 +413,7 @@ QWidget* SystemInfoDialog::buildThreadsTab()
     auto* page = new QWidget;
     auto* layout = new QVBoxLayout(page);
 
-    m_threadSummary = new QLabel(QStringLiteral("Sampling…"), page);
+    m_threadSummary = new QLabel(QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Sampling…"), page);
     // Named so the automation bridge and the tests can address it directly
     // rather than by guessing which QLabel in the dialog this is.
     m_threadSummary->setObjectName(QStringLiteral("systemInfoThreadSummary"));
@@ -424,32 +425,15 @@ QWidget* SystemInfoDialog::buildThreadsTab()
          QStringLiteral("State"), QStringLiteral("CPU %"), QStringLiteral("Peak 60 s"),
          QStringLiteral("Total CPU (s)"), QStringLiteral("Last 60 s"), QString()});
     m_threadTable->horizontalHeaderItem(ColState)->setToolTip(
-        QStringLiteral("What the thread is doing at the instant of the sample. "
-                       "Running means on a core; Waiting means asleep, which is "
-                       "what a healthy idle worker looks like.\n\nA dash means "
-                       "the platform does not report it. Windows exposes no "
-                       "per-thread state, and a value derived from something "
-                       "else would not be the same measurement as the other "
-                       "two platforms'."));
+        QCoreApplication::translate("AetherSDR::SystemInfoDialog", "What the thread is doing at the instant of the sample. " "Running means on a core; Waiting means asleep, which is " "what a healthy idle worker looks like.\n\nA dash means " "the platform does not report it. Windows exposes no " "per-thread state, and a value derived from something " "else would not be the same measurement as the other " "two platforms'."));
     m_threadTable->horizontalHeaderItem(ColCpu)->setToolTip(
-        QStringLiteral("Share of ONE core, 0-100. Not a share of the machine: a "
-                       "single thread pinning one core reads 100 % here however "
-                       "many cores are idle."));
+        QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Share of ONE core, 0-100. Not a share of the machine: a " "single thread pinning one core reads 100 % here however " "many cores are idle."));
     m_threadTable->horizontalHeaderItem(ColPeak)->setToolTip(
-        QStringLiteral("Highest CPU % this thread reached in the last 60 s "
-                       "(%1 samples at %2 ms). A spike between two glances at "
-                       "the CPU % column is invisible without it.\n\nReset "
-                       "when the dialog is hidden: sampling stops there, so a "
-                       "peak carried across the gap would describe a minute "
-                       "nobody observed.")
+        QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Highest CPU % this thread reached in the last 60 s " "(%1 samples at %2 ms). A spike between two glances at " "the CPU % column is invisible without it.\n\nReset " "when the dialog is hidden: sampling stops there, so a " "peak carried across the gap would describe a minute " "nobody observed.")
             .arg(ThreadCpuRing::kSamples)
             .arg(SystemInfoCollector::kSampleIntervalMs));
     m_threadTable->horizontalHeaderItem(ColSpark)->setToolTip(
-        QStringLiteral("The same 60 s as Peak, drawn. The vertical scale is "
-                       "fixed at 0-100 % of one core on every row, so a tall "
-                       "line means a busy thread rather than a thread whose "
-                       "own quiet range happened to be scaled up.\n\nSorting "
-                       "this column sorts by peak."));
+        QCoreApplication::translate("AetherSDR::SystemInfoDialog", "The same 60 s as Peak, drawn. The vertical scale is " "fixed at 0-100 % of one core on every row, so a tall " "line means a busy thread rather than a thread whose " "own quiet range happened to be scaled up.\n\nSorting " "this column sorts by peak."));
     m_threadTable->setItemDelegateForColumn(ColSpark, new SparklineDelegate(m_threadTable));
 
     auto* oneDecimal = new OneDecimalDelegate(m_threadTable);
@@ -570,7 +554,7 @@ void SystemInfoDialog::applySample(const QVector<ThreadCpuSample>& threads)
             ? QStringLiteral("—")
             : displayName(threads.at(busiest));
         m_threadSummary->setText(
-            QStringLiteral("%1 threads · busiest %2 at %3 % of one core")
+            QCoreApplication::translate("AetherSDR::SystemInfoDialog", "%1 threads · busiest %2 at %3 % of one core")
                 .arg(threads.size())
                 .arg(busiestName)
                 .arg(busiestPercent, 0, 'f', 1));
@@ -604,10 +588,7 @@ void SystemInfoDialog::applyAlertStyle()
             : QStringLiteral("QLabel { color: {{color.text.primary}}; }"));
     m_threadSummary->setToolTip(
         m_thresholdAlert
-            ? QStringLiteral("%1 crossed %2 %% of one core. One thread saturating "
-                             "one core while the others idle is this app's "
-                             "characteristic stall, and the status bar's "
-                             "system-wide figure cannot show it.")
+            ? QCoreApplication::translate("AetherSDR::SystemInfoDialog", "%1 crossed %2 %% of one core. One thread saturating " "one core while the others idle is this app's " "characteristic stall, and the status bar's " "system-wide figure cannot show it.")
                   .arg(m_alertThreadName)
                   .arg(SystemInfoCollector::kMaxThreadPercentOfCore, 0, 'f', 0)
             : QString());
@@ -727,7 +708,7 @@ QWidget* SystemInfoDialog::buildMemoryTab()
     // Header row: what is being measured. How much history the chart shows
     // is the window's timeframe above the tabs, shared with Overview (#5496).
     auto* header = new QHBoxLayout;
-    m_memorySummary = new QLabel(QStringLiteral("Sampling…"), page);
+    m_memorySummary = new QLabel(QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Sampling…"), page);
     m_memorySummary->setObjectName(QStringLiteral("systemInfoMemorySummary"));
     m_memorySummary->setAccessibleName(QStringLiteral("Process memory summary"));
     header->addWidget(m_memorySummary);
@@ -790,11 +771,7 @@ QWidget* SystemInfoDialog::buildMemoryTab()
     m_memoryGraph->setObjectName(QStringLiteral("systemInfoMemoryGraph"));
     m_memoryGraph->setAccessibleName(QStringLiteral("Process memory over time"));
     m_memoryGraph->setToolTip(
-        QStringLiteral("Resident, private and peak memory over the selected "
-                       "timeframe, sampled every %1 ms while this dialog is "
-                       "open. A break in a line is time with no samples: the dialog "
-                       "hidden, the machine asleep, or a late tick. "
-                       "Click a legend entry to show that series alone.")
+        QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Resident, private and peak memory over the selected " "timeframe, sampled every %1 ms while this dialog is " "open. A break in a line is time with no samples: the dialog " "hidden, the machine asleep, or a late tick. " "Click a legend entry to show that series alone.")
             .arg(SystemInfoCollector::kSampleIntervalMs));
     layout->addWidget(m_memoryGraph, 1);
     return page;
@@ -842,10 +819,10 @@ void SystemInfoDialog::refreshMemoryChart()
         // dashes would still read as a measurement.
         m_memorySummary->setText(
             latest->valid
-                ? QStringLiteral("Resident = %1 · %2 samples")
+                ? QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Resident = %1 · %2 samples")
                       .arg(memoryMetricLabel(latest->residentMetric))
                       .arg(m_memoryRing->size())
-                : QStringLiteral("Process memory: not available on this platform"));
+                : QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Process memory: not available on this platform"));
     }
     // A field the platform left at zero is not a measurement — Windows never
     // fills virtualBytes, Linux leaves privateBytes at zero without
@@ -963,33 +940,24 @@ QWidget* SystemInfoDialog::buildOverviewTab()
     m_overviewCpuGraph->setObjectName(QStringLiteral("systemInfoOverviewCpuGraph"));
     m_overviewCpuGraph->setAccessibleName(QStringLiteral("CPU over time"));
     m_overviewCpuGraph->setToolTip(
-        QStringLiteral("Process: share of the whole machine. Busiest thread: that "
-                       "thread's share of one core. Both are percentages, on one "
-                       "0–100 axis. Click a legend entry to show that series alone."));
+        QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Process: share of the whole machine. Busiest thread: that " "thread's share of one core. Both are percentages, on one " "0–100 axis. Click a legend entry to show that series alone."));
     m_overviewCpuGraph->setFixedYRange(0.0, 100.0);
     m_overviewMemoryGraph = new TimeSeriesGraphWidget(QStringLiteral("Memory"), QStringLiteral(" MB"), page);
     m_overviewMemoryGraph->setObjectName(QStringLiteral("systemInfoOverviewMemoryGraph"));
     m_overviewMemoryGraph->setAccessibleName(QStringLiteral("Memory over time"));
     m_overviewMemoryGraph->setToolTip(
-        QStringLiteral("Resident memory with the OS's recorded peak beside it; "
-                       "the Memory tab has the full set of readouts."));
+        QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Resident memory with the OS's recorded peak beside it; " "the Memory tab has the full set of readouts."));
     m_overviewThreadsGraph = new TimeSeriesGraphWidget(QStringLiteral("Top threads"), QStringLiteral("%"), page);
     m_overviewThreadsGraph->setObjectName(QStringLiteral("systemInfoOverviewThreadsGraph"));
     m_overviewThreadsGraph->setAccessibleName(QStringLiteral("Top threads"));
     m_overviewThreadsGraph->setToolTip(
-        QStringLiteral("The %1 threads with the highest mean share of a core over "
-                       "the selected timeframe, each as its own line in percent of one "
-                       "core, so one hot thread stands clear of the rest. Click a "
-                       "legend entry to show that thread alone.")
+        QCoreApplication::translate("AetherSDR::SystemInfoDialog", "The %1 threads with the highest mean share of a core over " "the selected timeframe, each as its own line in percent of one " "core, so one hot thread stands clear of the rest. Click a " "legend entry to show that thread alone.")
             .arg(CpuHistoryRing::kTopThreads));
     m_overviewTickGraph = new TimeSeriesGraphWidget(QStringLiteral("GUI tick lag"), QStringLiteral(" ms"), page);
     m_overviewTickGraph->setObjectName(QStringLiteral("systemInfoOverviewTickGraph"));
     m_overviewTickGraph->setAccessibleName(QStringLiteral("GUI tick lag over time"));
     m_overviewTickGraph->setToolTip(
-        QStringLiteral("How late the GUI thread's 50 ms heartbeat fired — the "
-                       "worst and the mean lag per sampling interval. A busy "
-                       "event loop shows here before it shows as a stalled "
-                       "window."));
+        QCoreApplication::translate("AetherSDR::SystemInfoDialog", "How late the GUI thread's 50 ms heartbeat fired — the " "worst and the mean lag per sampling interval. A busy " "event loop shows here before it shows as a stalled " "window."));
     // Keep the graph's 220 px floor: five wrapped thread labels need space
     // below the plot. The page scrolls instead of shrinking populated charts
     // or forcing every tab (and restored dialog geometry) above screen height.
@@ -1102,9 +1070,9 @@ void SystemInfoDialog::refreshOverview()
                                                 : SystemInfo::CardLevel::Normal);
         if (m_cardMaxThreadCaption != nullptr) {
             m_cardMaxThreadCaption->setText(
-                have ? QStringLiteral("%1 · % of one core")
+                have ? QCoreApplication::translate("AetherSDR::SystemInfoDialog", "%1 · % of one core")
                            .arg(cpu->busiestName.isEmpty() ? QStringLiteral("(unnamed)") : cpu->busiestName)
-                     : QStringLiteral("% of one core"));
+                     : QCoreApplication::translate("AetherSDR::SystemInfoDialog", "% of one core"));
         }
         announce(m_cardMaxThreadValue, QStringLiteral("Busiest thread"));
     }
@@ -1223,7 +1191,7 @@ QWidget* SystemInfoDialog::buildLogsTab()
         m_logPathLabel,
         QStringLiteral("QLabel { color: {{color.text.secondary}}; font-size: 11px; }"));
     infoRow->addWidget(m_logPathLabel, 1);
-    m_logLiveToggle = new QPushButton(QStringLiteral("Live"), page);
+    m_logLiveToggle = new QPushButton(QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Live"), page);
     m_logLiveToggle->setObjectName(QStringLiteral("systemInfoLogLiveToggle"));
     m_logLiveToggle->setCheckable(true);
     m_logLiveToggle->setChecked(true);
@@ -1284,7 +1252,7 @@ void SystemInfoDialog::rebuildCategoryFilters()
     }
     m_categoryBoxes.clear();
 
-    m_filterRow->addWidget(new QLabel(QStringLiteral("Show:"), m_logsPage));
+    m_filterRow->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Show:"), m_logsPage));
 
     QHash<QString, LogManager::Category> byId;
     for (const LogManager::Category& category : LogManager::instance().categories()) {
@@ -1318,9 +1286,7 @@ void SystemInfoDialog::rebuildCategoryFilters()
             // window sheet draws a warnings-only box in canon.muted.
             box->setProperty("warningsOnly", true);
             box->setToolTip(
-                QStringLiteral("%1 — %2\n\nWarnings and criticals only: this "
-                               "category's full logging is switched off. Turn it "
-                               "on in Help \u2192 Support & Diagnostics.")
+                QCoreApplication::translate("AetherSDR::SystemInfoDialog", "%1 — %2\n\nWarnings and criticals only: this " "category's full logging is switched off. Turn it " "on in Help \u2192 Support & Diagnostics.")
                     .arg(key, found->description));
         }
 
@@ -1349,12 +1315,10 @@ void SystemInfoDialog::rebuildCategoryFilters()
     // Only when it has something to explain. A permanent legend beside three
     // bright boxes is noise.
     if (anyWarningsOnly) {
-        auto* legend = new QLabel(QStringLiteral("dimmed = warnings only"), m_logsPage);
+        auto* legend = new QLabel(QCoreApplication::translate("AetherSDR::SystemInfoDialog", "dimmed = warnings only"), m_logsPage);
         legend->setObjectName(QStringLiteral("systemInfoFilterLegend"));
         legend->setToolTip(
-            QStringLiteral("A dimmed category is switched off in Help \u2192 "
-                           "Support & Diagnostics, so only its warnings and criticals reach the "
-                           "log at all. Ticking it here shows those."));
+            QCoreApplication::translate("AetherSDR::SystemInfoDialog", "A dimmed category is switched off in Help \u2192 " "Support & Diagnostics, so only its warnings and criticals reach the " "log at all. Ticking it here shows those."));
         m_filterRow->addWidget(legend);
     }
 }
@@ -1401,8 +1365,8 @@ bool SystemInfoDialog::reopenLogTail(const QString& path)
     if (m_logPathLabel != nullptr) {
         // Display only: m_logFile below keeps the original path.
         m_logPathLabel->setText(
-            path.isEmpty() ? QStringLiteral("Log: (not writing to a file)")
-                           : QStringLiteral("Log: %1").arg(
+            path.isEmpty() ? QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Log: (not writing to a file)")
+                           : QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Log: %1").arg(
                                  QDir::toNativeSeparators(ExternalFilePath::resolve(path))));
     }
     if (path.isEmpty()) {
@@ -1535,12 +1499,10 @@ void SystemInfoDialog::setLogFollowLive(bool on)
         // toggled signal would fight the scrollbar handler.
         const QSignalBlocker blocker(m_logLiveToggle);
         m_logLiveToggle->setChecked(on);
-        m_logLiveToggle->setText(on ? QStringLiteral("Live") : QStringLiteral("Paused"));
+        m_logLiveToggle->setText(on ? QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Live") : QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Paused"));
         m_logLiveToggle->setToolTip(
-            on ? QStringLiteral("Following the newest output. Scroll up, or turn "
-                                "this off, to hold still on older lines.")
-               : QStringLiteral("Paused. Lines are still being collected — turn "
-                                "Live back on to catch up to the newest."));
+            on ? QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Following the newest output. Scroll up, or turn " "this off, to hold still on older lines.")
+               : QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Paused. Lines are still being collected — turn " "Live back on to catch up to the newest."));
     }
     // Catching up replays everything retained while paused, so resuming shows
     // the lines that arrived rather than resuming from wherever the file is now.

@@ -440,7 +440,7 @@ void UlanziDialMapperDialog::buildPills()
                     const QString twin = m_actions->shortcutIdForMidi(mp.id);
                     if (!twin.isEmpty() && m_shortcuts->action(twin)) continue;
                 }
-                p.combo->addItem(QStringLiteral("[MIDI %1] %2").arg(mp.category, mp.displayName),
+                p.combo->addItem(QCoreApplication::translate("AetherSDR::UlanziDialMapperDialog", "[MIDI %1] %2").arg(mp.category, mp.displayName),
                                  QStringLiteral("midi:%1").arg(mp.id));
             }
         }
@@ -652,7 +652,7 @@ void UlanziDialMapperDialog::loadActions()
         if (idx < 0 && m_midi && actionId.startsWith(QLatin1String("midi:"))) {
             if (const MidiParam* mp = m_midi->findParam(actionId.mid(5))) {
                 m_pills[i].combo->addItem(
-                    QStringLiteral("[MIDI %1] %2").arg(mp->category, mp->displayName), actionId);
+                    QCoreApplication::translate("AetherSDR::UlanziDialMapperDialog", "[MIDI %1] %2").arg(mp->category, mp->displayName), actionId);
                 idx = m_pills[i].combo->count() - 1;
             }
         }

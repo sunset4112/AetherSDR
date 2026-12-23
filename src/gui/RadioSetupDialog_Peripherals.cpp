@@ -86,6 +86,7 @@
 #include <optional>
 #include <type_traits>
 #include <utility>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -616,7 +617,7 @@ void finishDetailPage(DetailPage& detail, PeripheralDeviceUi& ui,
 // click runs ui.openWebUi.
 QPushButton* makeWebUiButton(PeripheralDeviceUi& ui, const QString& toolTip)
 {
-    auto* button = new QPushButton(QStringLiteral("⚙ Web UI"));
+    auto* button = new QPushButton(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "⚙ Web UI"));
     button->setObjectName(QStringLiteral("peripheralWebUi_%1").arg(ui.id));
     button->setAccessibleName(RadioSetupDialog::tr("Open the %1 web interface").arg(ui.label));
     button->setAccessibleDescription(toolTip);
@@ -628,8 +629,8 @@ QPushButton* makeWebUiButton(PeripheralDeviceUi& ui, const QString& toolTip)
 
 QPushButton* makeConnectButton(PeripheralDeviceUi& ui)
 {
-    auto* button = new QPushButton(ui.isConnected() ? QStringLiteral("Disconnect")
-                                                    : QStringLiteral("Connect"));
+    auto* button = new QPushButton(ui.isConnected() ? QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Disconnect")
+                                                    : QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Connect"));
     button->setObjectName(QStringLiteral("peripheralConnect_%1").arg(ui.id));
     button->setAccessibleName(RadioSetupDialog::tr("Connect or disconnect %1").arg(ui.label));
     return button;
@@ -1073,9 +1074,9 @@ void RadioSetupDialog::buildSerialNetworkDevice(PeripheralDeviceUi& ui, QWidget*
     ui.modeCombo->setObjectName(QStringLiteral("peripheralMode_%1").arg(ui.id));
     ui.modeCombo->setAccessibleName(tr("%1 connection type").arg(ui.label));
 #ifdef HAVE_SERIALPORT
-    ui.modeCombo->addItem("Serial", "Serial");
+    ui.modeCombo->addItem(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Serial"), "Serial");
 #endif
-    ui.modeCombo->addItem("Network", "Network");
+    ui.modeCombo->addItem(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Network"), "Network");
     if (ui.connectRadioCable) {
         ui.modeCombo->addItem(tr("Radio USB"), "Radio");
     }

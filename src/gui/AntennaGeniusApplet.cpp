@@ -24,6 +24,7 @@
 #include "core/ThemeManager.h"
 
 #include <algorithm>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -96,7 +97,7 @@ void AntennaGeniusApplet::buildUI()
         m_deviceCombo->setMinimumWidth(0);
         row->addWidget(m_deviceCombo, 1);
 
-        m_connectBtn = new QPushButton("Connect");
+        m_connectBtn = new QPushButton(QCoreApplication::translate("AetherSDR::AntennaGeniusApplet", "Connect"));
         m_connectBtn->setAccessibleName(tr("Antenna Genius connection"));
         m_connectBtn->setAccessibleDescription(tr("Disconnected. Activate to connect."));
         m_connectBtn->setFixedWidth(72);
@@ -109,7 +110,7 @@ void AntennaGeniusApplet::buildUI()
     }
 
     // Status label
-    m_statusLabel = new QLabel("No device found");
+    m_statusLabel = new QLabel(QCoreApplication::translate("AetherSDR::AntennaGeniusApplet", "No device found"));
     m_statusLabel->setObjectName(QStringLiteral("agConnectionStatus"));
     m_statusLabel->setAccessibleName(tr("Antenna Genius status"));
     m_statusLabel->setAccessibleDescription(m_statusLabel->text());
@@ -122,7 +123,7 @@ void AntennaGeniusApplet::buildUI()
         auto* row = new QHBoxLayout;
         row->setSpacing(4);
 
-        auto* label = new QLabel("Manual IP:");
+        auto* label = new QLabel(QCoreApplication::translate("AetherSDR::AntennaGeniusApplet", "Manual IP:"));
         label->setStyleSheet(kLabelStyle);
         row->addWidget(label);
 
@@ -131,7 +132,7 @@ void AntennaGeniusApplet::buildUI()
         m_manualIpEdit->setAccessibleDescription(tr("Enter an IPv4 or IPv6 address, or a hostname."));
         AetherSDR::ThemeManager::instance().applyStyleSheet(m_manualIpEdit, "QLineEdit { background: {{color.background.1}}; border: 1px solid {{color.background.1}}; "
             "border-radius: 3px; padding: 2px 4px; color: {{color.text.primary}}; font-size: 10px; }");
-        m_manualIpEdit->setPlaceholderText("IP address");
+        m_manualIpEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::AntennaGeniusApplet", "IP address"));
         m_manualIpEdit->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
         m_manualIpEdit->setMinimumWidth(0);
 
@@ -172,7 +173,7 @@ void AntennaGeniusApplet::buildUI()
         // Port A header row: label + band + antenna name
         auto* hdr = new QHBoxLayout;
         hdr->setSpacing(4);
-        auto* portLabel = new QLabel("Port A");
+        auto* portLabel = new QLabel(QCoreApplication::translate("AetherSDR::AntennaGeniusApplet", "Port A"));
         portLabel->setStyleSheet(kLabelStyle);
         hdr->addWidget(portLabel);
 
@@ -219,7 +220,7 @@ void AntennaGeniusApplet::buildUI()
         pv->addLayout(selections);
 
         // AUTO button
-        m_portAAutoBtn = new QPushButton("AUTO");
+        m_portAAutoBtn = new QPushButton(QCoreApplication::translate("AetherSDR::AntennaGeniusApplet", "AUTO"));
         m_portAAutoBtn->setAccessibleName(tr("Port A automatic antenna selection"));
         m_portAAutoBtn->setCheckable(true);
         m_portAAutoBtn->setStyleSheet(QString(kButtonBase) + kGreenActive);
@@ -243,7 +244,7 @@ void AntennaGeniusApplet::buildUI()
 
         auto* hdr = new QHBoxLayout;
         hdr->setSpacing(4);
-        auto* portLabel = new QLabel("Port B");
+        auto* portLabel = new QLabel(QCoreApplication::translate("AetherSDR::AntennaGeniusApplet", "Port B"));
         portLabel->setStyleSheet(kLabelStyle);
         hdr->addWidget(portLabel);
 
@@ -289,7 +290,7 @@ void AntennaGeniusApplet::buildUI()
         addSelectionGrid(tr("TX"), m_portBTxBtnGrid, m_portBTxHeading);
         pv->addLayout(selections);
 
-        m_portBAutoBtn = new QPushButton("AUTO");
+        m_portBAutoBtn = new QPushButton(QCoreApplication::translate("AetherSDR::AntennaGeniusApplet", "AUTO"));
         m_portBAutoBtn->setAccessibleName(tr("Port B automatic antenna selection"));
         m_portBAutoBtn->setCheckable(true);
         m_portBAutoBtn->setStyleSheet(QString(kButtonBase) + kGreenActive);
@@ -298,7 +299,7 @@ void AntennaGeniusApplet::buildUI()
     vbox->addWidget(m_portBSection);
 
     vbox->addStretch(1);
-    m_sourceLabel = new QLabel(QStringLiteral("● OFFLINE"), this);
+    m_sourceLabel = new QLabel(QCoreApplication::translate("AetherSDR::AntennaGeniusApplet", "● OFFLINE"), this);
     m_sourceLabel->setObjectName(QStringLiteral("agConnectionSource"));
     m_sourceLabel->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
     vbox->addWidget(m_sourceLabel, 0, Qt::AlignRight);
@@ -447,7 +448,7 @@ void AntennaGeniusApplet::setModel(AntennaGeniusModel* model, Discovery discover
         m_initializationWarning.clear();
         ++m_selectionRefusalGeneration;
         setConnectionSource(!AntennaGeniusModel::isShackSwitch(m_model->connectedDevice()));
-        m_connectBtn->setText("Disconnect");
+        m_connectBtn->setText(QCoreApplication::translate("AetherSDR::AntennaGeniusApplet", "Disconnect"));
         m_connectBtn->setAccessibleDescription(tr("Connected. Activate to disconnect."));
         setConnectionStatus(tr("Connected — %1 v%2")
             .arg(m_model->connectedDevice().name,
@@ -467,7 +468,7 @@ void AntennaGeniusApplet::setModel(AntennaGeniusModel* model, Discovery discover
         m_initializationWarning.clear();
         ++m_selectionRefusalGeneration;
         setConnectionSource(false);
-        m_connectBtn->setText("Connect");
+        m_connectBtn->setText(QCoreApplication::translate("AetherSDR::AntennaGeniusApplet", "Connect"));
         m_connectBtn->setAccessibleDescription(tr("Disconnected. Activate to connect."));
         setConnectionStatus(tr("Disconnected"), true);
         m_statusLabel->setStyleSheet("color: #606878; font-size: 10px;");

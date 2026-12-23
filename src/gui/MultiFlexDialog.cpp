@@ -14,6 +14,7 @@
 #include <QStyledItemDelegate>
 #include <QTableWidget>
 #include <QTableWidgetItem>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -170,7 +171,7 @@ MultiFlexDialog::MultiFlexDialog(RadioModel* model, QWidget* parent)
     pttRow->addStretch();
     m_pttLabel = new QLabel;
     pttRow->addWidget(m_pttLabel);
-    m_pttBtn = new QPushButton("Enable");
+    m_pttBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MultiFlexDialog", "Enable"));
     connect(m_pttBtn, &QPushButton::clicked, this, [this]() {
         m_model->requestLocalPtt();
     });
@@ -209,7 +210,7 @@ void MultiFlexDialog::refresh()
     m_enableBtn->setAccessibleDescription(available ? QString()
         : tr("Requires confirmed multiFLEX status from a connected radio."));
     m_enableBtn->setToolTip(m_enableBtn->accessibleDescription());
-    m_enableBtn->setText(enabled ? "Enabled" : "Disabled");
+    m_enableBtn->setText(enabled ? QCoreApplication::translate("AetherSDR::MultiFlexDialog", "Enabled") : QCoreApplication::translate("AetherSDR::MultiFlexDialog", "Disabled"));
     if (m_enableBtn->property("multiFlexOn") != QVariant(enabled)) {
         m_enableBtn->setProperty("multiFlexOn", enabled);
         m_enableBtn->style()->unpolish(m_enableBtn);
@@ -315,7 +316,7 @@ void MultiFlexDialog::refresh()
         if (!isUs) {
             const bool pending = m_pendingDisconnects.contains(handle);
             auto* disconnectBtn = new QPushButton(
-                pending ? "Disconnecting" : "Disconnect", m_table);
+                pending ? QCoreApplication::translate("AetherSDR::MultiFlexDialog", "Disconnecting") : QCoreApplication::translate("AetherSDR::MultiFlexDialog", "Disconnect"), m_table);
             disconnectBtn->setObjectName("disconnectClientButton");
             markCanonDestructive(disconnectBtn);
             disconnectBtn->setCursor(Qt::PointingHandCursor);
@@ -324,7 +325,7 @@ void MultiFlexDialog::refresh()
             connect(disconnectBtn, &QPushButton::clicked,
                     this, [this, disconnectBtn, handle, displayName]() {
                 disconnectBtn->setEnabled(false);
-                disconnectBtn->setText("Disconnecting");
+                disconnectBtn->setText(QCoreApplication::translate("AetherSDR::MultiFlexDialog", "Disconnecting"));
                 m_pendingDisconnects.insert(handle);
                 emit disconnectClientRequested(handle, displayName);
             });
@@ -360,7 +361,7 @@ void MultiFlexDialog::refresh()
         if (!selIsUs && infoMap.contains(selHandle)) {
             QString selStation = infoMap.value(selHandle).station;
             m_pttLabel->setText(
-                QString("%1 must claim PTT from their station.").arg(selStation));
+                QCoreApplication::translate("AetherSDR::MultiFlexDialog", "%1 must claim PTT from their station.").arg(selStation));
             m_pttLabel->show();
         } else {
             m_pttLabel->hide();
@@ -369,9 +370,9 @@ void MultiFlexDialog::refresh()
     } else {
         // We don't have PTT — offer to claim it for our station
         m_pttLabel->setText(
-            QString("Enable Local PTT for this station (%1):").arg(ourStation));
+            QCoreApplication::translate("AetherSDR::MultiFlexDialog", "Enable Local PTT for this station (%1):").arg(ourStation));
         m_pttLabel->show();
-        m_pttBtn->setText("Enable");
+        m_pttBtn->setText(QCoreApplication::translate("AetherSDR::MultiFlexDialog", "Enable"));
         m_pttBtn->show();
     }
 }

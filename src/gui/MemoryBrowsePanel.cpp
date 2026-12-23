@@ -21,6 +21,7 @@
 #include <QTableWidget>
 #include <QVBoxLayout>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -48,7 +49,7 @@ MemoryBrowsePanel::MemoryBrowsePanel(QWidget* parent)
     root->setContentsMargins(3, 3, 3, 3);
     root->setSpacing(4);
 
-    m_emptyLabel = new QLabel("No memories are available yet.", this);
+    m_emptyLabel = new QLabel(QCoreApplication::translate("AetherSDR::MemoryBrowsePanel", "No memories are available yet."), this);
     m_emptyLabel->setAlignment(Qt::AlignCenter);
     m_emptyLabel->setWordWrap(true);
     AetherSDR::ThemeManager::instance().applyStyleSheet(m_emptyLabel, "QLabel { color: {{color.text.label}}; font-size: 12px; padding: 12px 8px; }");
@@ -83,7 +84,7 @@ MemoryBrowsePanel::MemoryBrowsePanel(QWidget* parent)
 
     // Keep the list action above the scrolling rows as the drawer shrinks
     // to fit the panadapter.
-    m_addBtn = new QPushButton(QStringLiteral("Add Memory"), this);
+    m_addBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MemoryBrowsePanel", "Add Memory"), this);
     m_addBtn->setObjectName(QStringLiteral("memoryAddButton"));
     m_addBtn->setAccessibleName(QStringLiteral("Add Memory"));
     m_addBtn->setAccessibleDescription(
@@ -94,7 +95,7 @@ MemoryBrowsePanel::MemoryBrowsePanel(QWidget* parent)
         "color: {{color.text.primary}}; font-size: 11px; font-weight: bold; }"
         "QPushButton:hover { background: rgba(0, 112, 192, 180); "
         "border: 1px solid {{color.accent.dim}}; }");
-    m_addBtn->setToolTip("Save the current slice on this panadapter as a memory.");
+    m_addBtn->setToolTip(QCoreApplication::translate("AetherSDR::MemoryBrowsePanel", "Save the current slice on this panadapter as a memory."));
     auto* actions = new QHBoxLayout;
     actions->setSpacing(4);
     actions->addWidget(m_addBtn, 1);
@@ -103,7 +104,7 @@ MemoryBrowsePanel::MemoryBrowsePanel(QWidget* parent)
     searchButton->setAccessibleName(QStringLiteral("Search memories"));
     searchButton->setAccessibleDescription(
         QStringLiteral("Show or hide the memory name filter. Hiding it clears the filter."));
-    searchButton->setToolTip(QStringLiteral("Search memories"));
+    searchButton->setToolTip(QCoreApplication::translate("AetherSDR::MemoryBrowsePanel", "Search memories"));
     searchButton->setCheckable(true);
     searchButton->setFixedSize(22, 22);
     ThemeManager::instance().applyStyleSheet(searchButton,
@@ -135,7 +136,7 @@ MemoryBrowsePanel::MemoryBrowsePanel(QWidget* parent)
     m_searchEdit->setAccessibleName(QStringLiteral("Memory name filter"));
     m_searchEdit->setAccessibleDescription(
         QStringLiteral("Filter memory names as you type. Typing does not recall a memory."));
-    m_searchEdit->setPlaceholderText(QStringLiteral("Search memory names"));
+    m_searchEdit->setPlaceholderText(QCoreApplication::translate("AetherSDR::MemoryBrowsePanel", "Search memory names"));
     m_searchEdit->setClearButtonEnabled(true);
     m_searchEdit->setFixedHeight(22);
     ThemeManager::instance().applyStyleSheet(m_searchEdit,
@@ -182,8 +183,8 @@ void MemoryBrowsePanel::setWritable(bool writable)
 {
     m_addBtn->setEnabled(writable);
     m_addBtn->setToolTip(writable
-        ? QStringLiteral("Save the current slice on this panadapter as a memory.")
-        : QStringLiteral("Radio memories are read-only in this version."));
+        ? QCoreApplication::translate("AetherSDR::MemoryBrowsePanel", "Save the current slice on this panadapter as a memory.")
+        : QCoreApplication::translate("AetherSDR::MemoryBrowsePanel", "Radio memories are read-only in this version."));
 }
 
 void MemoryBrowsePanel::focusClosestToFrequency(double frequencyMhz)
@@ -287,8 +288,8 @@ void MemoryBrowsePanel::populateTable()
     }
 
     m_emptyLabel->setText(sortedMemories.isEmpty()
-        ? QStringLiteral("No memories are available yet.")
-        : QStringLiteral("No matching memories."));
+        ? QCoreApplication::translate("AetherSDR::MemoryBrowsePanel", "No memories are available yet.")
+        : QCoreApplication::translate("AetherSDR::MemoryBrowsePanel", "No matching memories."));
     const bool hasRows = m_table->rowCount() > 0;
     m_emptyLabel->setVisible(!hasRows);
     m_table->setVisible(hasRows);

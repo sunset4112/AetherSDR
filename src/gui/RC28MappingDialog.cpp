@@ -1,3 +1,4 @@
+#include <QCoreApplication>
 #ifdef HAVE_HIDAPI
 #include "RC28MappingDialog.h"
 
@@ -221,7 +222,7 @@ RC28MappingDialog::RC28MappingDialog(HidEncoderManager* encoder,
     buildEncoderSection();
     buildLogSection();
 
-    auto* closeBtn = new QPushButton("Close");
+    auto* closeBtn = new QPushButton(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Close"));
     closeBtn->setObjectName(QStringLiteral("rc28MappingClose"));
     closeBtn->setAutoDefault(false);
     auto* btnRow = new QHBoxLayout;
@@ -244,7 +245,7 @@ RC28MappingDialog::RC28MappingDialog(HidEncoderManager* encoder,
 
 void RC28MappingDialog::buildDeviceSection()
 {
-    auto* group = new QGroupBox("Device");
+    auto* group = new QGroupBox(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Device"));
 
     auto* form = new QFormLayout(group);
     form->setSpacing(4);
@@ -253,7 +254,7 @@ void RC28MappingDialog::buildDeviceSection()
     auto* statusRow = new QHBoxLayout;
     m_statusDot   = new QLabel("●");
     m_statusDot->setProperty("rc28Role", QStringLiteral("dot"));
-    m_statusLabel = new QLabel("Not connected");
+    m_statusLabel = new QLabel(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Not connected"));
     m_statusLabel->setProperty("rc28Role", QStringLiteral("status"));
     statusRow->addWidget(m_statusDot);
     statusRow->addWidget(m_statusLabel);
@@ -266,10 +267,10 @@ void RC28MappingDialog::buildDeviceSection()
     m_serialLabel  = new QLabel("–");
     m_firmwareLabel = new QLabel("–");
 
-    auto* vidPidKey  = new QLabel("VID:PID");
-    auto* pathKey    = new QLabel("Path");
-    auto* serialKey  = new QLabel("Serial");
-    auto* firmwareKey = new QLabel("Firmware");
+    auto* vidPidKey  = new QLabel(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "VID:PID"));
+    auto* pathKey    = new QLabel(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Path"));
+    auto* serialKey  = new QLabel(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Serial"));
+    auto* firmwareKey = new QLabel(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Firmware"));
     for (QLabel* l : {vidPidKey, pathKey, serialKey, firmwareKey})
         l->setProperty("rc28Role", QStringLiteral("key"));
 
@@ -283,13 +284,13 @@ void RC28MappingDialog::buildDeviceSection()
 
 void RC28MappingDialog::buildTxBarSection()
 {
-    auto* group = new QGroupBox("Transmit (PTT) Button");
+    auto* group = new QGroupBox(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Transmit (PTT) Button"));
     auto* vbox = new QVBoxLayout(group);
     vbox->setSpacing(4);
     vbox->setContentsMargins(8, 2, 8, 4);
 
-    m_momentaryBtn = new QRadioButton("Momentary  —  hold to transmit, release to stop");
-    m_latchedBtn   = new QRadioButton("Latched  —  press to start transmitting, press again to stop");
+    m_momentaryBtn = new QRadioButton(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Momentary  —  hold to transmit, release to stop"));
+    m_latchedBtn   = new QRadioButton(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Latched  —  press to start transmitting, press again to stop"));
 
     const bool latched =
         HidEncoderManager::rc28MappingField("pttMode", "Momentary") == "Latched";
@@ -313,7 +314,7 @@ void RC28MappingDialog::buildTxBarSection()
 
 void RC28MappingDialog::buildAssignSection()
 {
-    auto* group = new QGroupBox("Button Assignments");
+    auto* group = new QGroupBox(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Button Assignments"));
     auto* form = new QFormLayout(group);
     form->setSpacing(5);
     form->setContentsMargins(8, 2, 8, 4);
@@ -328,22 +329,22 @@ void RC28MappingDialog::buildAssignSection()
     populateActionCombo(m_f2PressCombo, "f2Press", "StepDown");
     populateActionCombo(m_f2HoldCombo,  "f2Hold",  "ModeCycle", true);
 
-    form->addRow("F1  —  short press:", m_f1PressCombo);
-    form->addRow("F1  —  long press:", m_f1HoldCombo);
-    form->addRow("F2  —  short press:", m_f2PressCombo);
-    form->addRow("F2  —  long press:", m_f2HoldCombo);
+    form->addRow(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "F1  —  short press:"), m_f1PressCombo);
+    form->addRow(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "F1  —  long press:"), m_f1HoldCombo);
+    form->addRow(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "F2  —  short press:"), m_f2PressCombo);
+    form->addRow(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "F2  —  long press:"), m_f2HoldCombo);
 
     static_cast<QVBoxLayout*>(bodyWidget()->layout())->addWidget(group);
 }
 
 void RC28MappingDialog::buildEncoderSection()
 {
-    auto* group = new QGroupBox("Encoder");
+    auto* group = new QGroupBox(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Encoder"));
     auto* vbox = new QVBoxLayout(group);
     vbox->setSpacing(4);
     vbox->setContentsMargins(8, 2, 8, 4);
 
-    auto* invertCheck = new QCheckBox("Invert encoder direction");
+    auto* invertCheck = new QCheckBox(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Invert encoder direction"));
     invertCheck->setChecked(
         AppSettings::instance().value("HidEncoderInvertDir", "False").toString() == "True");
     connect(invertCheck, &QCheckBox::toggled, this, [this](bool on) {
@@ -359,7 +360,7 @@ void RC28MappingDialog::buildEncoderSection()
     // Sensitivity divider: how many encoder pulses are required to produce one
     // frequency step.  1 = normal (every pulse fires), 10 = most reduced. (#3841)
     auto* sensRow = new QHBoxLayout;
-    auto* sensKey = new QLabel("Pulses per step:");
+    auto* sensKey = new QLabel(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Pulses per step:"));
     sensKey->setProperty("rc28Role", QStringLiteral("key"));
     m_sensitivitySlider = new QSlider(Qt::Horizontal);
     m_sensitivitySlider->setRange(1, 10);
@@ -383,7 +384,7 @@ void RC28MappingDialog::buildEncoderSection()
 
     // Auto-snap: after the knob stops for 600 ms, snap to the nearest 1 kHz
     // without recentering the spectrum display. (#3841)
-    m_autoSnapCheck = new QCheckBox("Auto-snap to nearest 1 kHz after rotation stops");
+    m_autoSnapCheck = new QCheckBox(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Auto-snap to nearest 1 kHz after rotation stops"));
     m_autoSnapCheck->setChecked(
         HidEncoderManager::rc28MappingField("autoSnap", "False") == "True");
     connect(m_autoSnapCheck, &QCheckBox::toggled, this, [this](bool on) {
@@ -398,7 +399,7 @@ void RC28MappingDialog::buildEncoderSection()
 
 void RC28MappingDialog::buildLogSection()
 {
-    auto* group = new QGroupBox("Activity");
+    auto* group = new QGroupBox(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Activity"));
     auto* vbox = new QVBoxLayout(group);
     vbox->setContentsMargins(8, 2, 8, 4);
     vbox->setSpacing(4);
@@ -408,10 +409,10 @@ void RC28MappingDialog::buildLogSection()
     m_log->setAccessibleName("RC-28 activity log");
     m_log->setMaximumBlockCount(50);
     m_log->setMinimumHeight(48);
-    m_log->setPlaceholderText("Button events appear here while the dialog is open…");
+    m_log->setPlaceholderText(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Button events appear here while the dialog is open…"));
     vbox->addWidget(m_log);
 
-    auto* clearBtn = new QPushButton("Clear");
+    auto* clearBtn = new QPushButton(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Clear"));
     clearBtn->setAutoDefault(false);
     clearBtn->setAccessibleName("Clear activity log");
     connect(clearBtn, &QPushButton::clicked, m_log, &QPlainTextEdit::clear);
@@ -483,7 +484,7 @@ void RC28MappingDialog::refreshDeviceInfo()
 
     if (connected)
         m_knownDeviceName = m_encoder->deviceName();
-    m_statusLabel->setText(connected ? m_knownDeviceName : "Not connected");
+    m_statusLabel->setText(connected ? m_knownDeviceName : QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Not connected"));
     setStatusState(connected ? QStringLiteral("connected") : QStringLiteral("idle"));
 
     if (connected) {
@@ -494,7 +495,7 @@ void RC28MappingDialog::refreshDeviceInfo()
         m_pathLabel->setText(
             m_encoder->devicePath().isEmpty() ? "–" : m_encoder->devicePath());
         m_serialLabel->setText(
-            m_encoder->serialNumber().isEmpty() ? "(none)" : m_encoder->serialNumber());
+            m_encoder->serialNumber().isEmpty() ? QCoreApplication::translate("AetherSDR::RC28MappingDialog", "(none)") : m_encoder->serialNumber());
         const uint16_t rel = m_encoder->releaseNumber();
         m_firmwareLabel->setText(
             rel ? QString("%1.%2%3")
@@ -521,8 +522,7 @@ void RC28MappingDialog::onConnectionChanged(bool connected,
 void RC28MappingDialog::onMultipleDevicesDetected(const QString& deviceName)
 {
     m_statusLabel->setText(
-        QString("Multiple %1s detected on this system. "
-                "Only one encoder is supported at a time.").arg(deviceName));
+        QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Multiple %1s detected on this system. " "Only one encoder is supported at a time.").arg(deviceName));
     setStatusState(QStringLiteral("warning"));
     for (QLabel* l : {m_vidPidLabel, m_pathLabel, m_serialLabel, m_firmwareLabel})
         l->setText("–");
