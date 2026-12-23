@@ -1,0 +1,71 @@
+name: Publish zh-CN Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      win_run_id:
+        description: 'Run ID of completed Windows Installer workflow'
+        required: false
+        default: ''
+        type: string
+      mac_run_id:
+        description: 'Run ID of completed macOS DMG workflow'
+        required: false
+        default: ''
+        type: string
+      tag:
+        description: 'Release tag to create/update'
+        required: false
+        default: 'zh-cn-latest'
+        type: string
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      WIN_RUN_ID: ${{ inputs.win_run_id }}
+      MAC_RUN_ID: ${{ inputs.mac_run_id }}
+      TAG: ${{ inputs.tag }}
+
+    steps:
+      - name: Stage clean Windows and macOS artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p stage/win stage/mac out
+
+          if [ -n "${WIN_RUN_ID}" ]; then
+            echo "Downloading Windows-Installer from run ${WIN_RUN_ID}..."
+            gh run download "${WIN_RUN_ID}" -R "${GITHUB_REPOSITORY}" -n Windows-Installer -D stage/win
+            find stage/win -maxdepth 2 -type f \( -name 'AetherSDR-*-setup.exe' -o -name 'AetherSDR-*-portable.zip' \) -exec cp -v {} out/ \;
+          fi
+
+          if [ -n "${MAC_RUN_ID}" ]; then
+            echo "Downloading macOS Fork DMGs from run ${MAC_RUN_ID}..."
+            gh run download "${MAC_RUN_ID}" -R "${GITHUB_REPOSITORY}" -n macOS-Fork-DMG-intel -D stage/mac/intel || true
+            gh run download "${MAC_RUN_ID}" -R "${GITHUB_REPOSITORY}" -n macOS-Fork-DMG-apple-silicon -D stage/mac/arm64 || true
+            find stage/mac -maxdepth 3 -type f -name 'AetherSDR-*.dmg' -exec cp -v {} out/ \;
+          fi
+
+          echo "=== Staged release assets ==="
+          ls -lh out/
+          if [ -z "$(ls -A out/)" ]; then
+            echo "::error::No release assets staged in out/"
+            exit 1
+          fi
+
+      - name: Create or update GitHub Release
+        run: |
+          set -euo pipefail
+          if ! gh release view "${TAG}" -R "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release create "${TAG}" -R "${GITHUB_REPOSITORY}" \
+              --target zh-cn \
+              --title "AetherSDR 简体中文版 (zh-cn)" \
+              --notes "自动构建的 AetherSDR 简体中文版（Windows x64 安装包/便携版 & macOS DMG）。未进行商业代码签名，首次运行请参考系统安全提示放行。"
+          fi
+          gh release upload "${TAG}" out/* -R "${GITHUB_REPOSITORY}" --clobber
+          echo "Published to: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}"
