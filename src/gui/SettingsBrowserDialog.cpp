@@ -246,7 +246,7 @@ QString nicknameFor(const QList<AppSettings::RadioFeatureEntry>& rows,
 } // namespace
 
 SettingsBrowserDialog::SettingsBrowserDialog(QWidget* parent)
-    : CanonWindow(QStringLiteral("Settings Browser"), parent, Kind::Workspace)
+    : CanonWindow(QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Settings Browser"), parent, Kind::Workspace)
 {
     setObjectName(QStringLiteral("SettingsBrowserDialog"));
     theme::setContainer(this, QStringLiteral("canon/settingsBrowser"));
@@ -259,7 +259,7 @@ SettingsBrowserDialog::SettingsBrowserDialog(QWidget* parent)
     auto* root = new QVBoxLayout(bodyWidget());
     root->setContentsMargins(14, 12, 14, 14);
     root->setSpacing(9);
-    root->addWidget(makeCanonHeader(QStringLiteral("Settings Browser")));
+    root->addWidget(makeCanonHeader(QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Settings Browser")));
 
     m_banner = new QLabel(kAdvancedBannerText);
     m_banner->setObjectName(QStringLiteral("settingsBrowserBanner"));
@@ -402,12 +402,12 @@ void SettingsBrowserDialog::rebuildTree()
     m_tree->clear();
 
     auto* appItem = new QTreeWidgetItem(
-        m_tree, {QStringLiteral("App Settings (%1)")
+        m_tree, {QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "App Settings (%1)")
                      .arg(s.allKeysForDiagnostics().size())});
     appItem->setData(0, kRoleKind, int(ScopeKind::App));
 
     auto* stationItem = new QTreeWidgetItem(
-        m_tree, {QStringLiteral("Station: %1 (%2)")
+        m_tree, {QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Station: %1 (%2)")
                      .arg(s.stationName())
                      .arg(s.stationKeysForDiagnostics().size())});
     stationItem->setData(0, kRoleKind, int(ScopeKind::Station));
@@ -415,7 +415,7 @@ void SettingsBrowserDialog::rebuildTree()
     const QList<AppSettings::RadioFeatureEntry> rows =
         s.radioFeatureEntriesForDiagnostics();
     if (!rows.isEmpty()) {
-        auto* radiosItem = new QTreeWidgetItem(m_tree, {QStringLiteral("Radios")});
+        auto* radiosItem = new QTreeWidgetItem(m_tree, {QCoreApplication::translate("AetherSDR::SettingsBrowserDialog", "Radios")});
         radiosItem->setFlags(radiosItem->flags() & ~Qt::ItemIsSelectable);
 
         // family -> ordered unique radioIds ('' first when present)

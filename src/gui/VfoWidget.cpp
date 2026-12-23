@@ -1699,7 +1699,10 @@ void VfoWidget::buildTabContent()
         agcRow->setSpacing(3);
         m_agcCmb = new GuardedComboBox;
         m_agcCmb->setAccessibleName("AGC mode");
-        m_agcCmb->addItems({"Off", "Slow", "Med", "Fast"});
+        m_agcCmb->addItem(QCoreApplication::translate("AetherSDR::VfoWidget", "Off"), QStringLiteral("off"));
+        m_agcCmb->addItem(QCoreApplication::translate("AetherSDR::VfoWidget", "Slow"), QStringLiteral("slow"));
+        m_agcCmb->addItem(QCoreApplication::translate("AetherSDR::VfoWidget", "Med"), QStringLiteral("med"));
+        m_agcCmb->addItem(QCoreApplication::translate("AetherSDR::VfoWidget", "Fast"), QStringLiteral("fast"));
         m_agcCmb->setFixedHeight(20);
         m_agcCmb->setFixedWidth(60);
         m_sqlBtn->setFixedWidth(60);  // match AGC combo width
@@ -1930,14 +1933,12 @@ void VfoWidget::buildTabContent()
                                           clampManualSqlLevel(v));
             }
         });
-        connect(m_agcCmb, &QComboBox::currentTextChanged, this, [this](const QString& text) {
+        connect(m_agcCmb, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int idx) {
             if (!m_updatingFromModel && m_slice && currentAgcModeAvailable(m_agcCmb)) {
-                QString mode = text.toLower();
-                if (mode == "off") mode = "off";
-                else if (mode == "slow") mode = "slow";
-                else if (mode == "med") mode = "med";
-                else if (mode == "fast") mode = "fast";
-                m_slice->setAgcMode(mode);
+                const QString mode = m_agcCmb->itemData(idx).toString();
+                if (!mode.isEmpty()) {
+                    m_slice->setAgcMode(mode);
+                }
             }
         });
         connect(m_agcTSlider, &QSlider::valueChanged, this, [this](int v) {
@@ -2350,8 +2351,12 @@ void VfoWidget::buildTabContent()
             // Order and index ARE WDSP's mode numbering — see
             // AetherSDR::NoiseBlankerFill — so the index is the value and there
             // is no table here to fall out of step with the engine.
-            m_nbFillCombo->addItems({"Zero", "Sample hold", "Mean hold",
-                                     "Hold sample", "Interpolate"});
+            m_nbFillCombo->addItems({
+                QCoreApplication::translate("AetherSDR::VfoWidget", "Zero"),
+                QCoreApplication::translate("AetherSDR::VfoWidget", "Sample hold"),
+                QCoreApplication::translate("AetherSDR::VfoWidget", "Mean hold"),
+                QCoreApplication::translate("AetherSDR::VfoWidget", "Hold sample"),
+                QCoreApplication::translate("AetherSDR::VfoWidget", "Interpolate")});
             AetherSDR::applyComboStyle(m_nbFillCombo);
             m_nbFillCombo->setToolTip(
                 QCoreApplication::translate("AetherSDR::VfoWidget", "NB2 fill — Zero blanks the impulse to silence, as NB does. " "The others reconstruct the blanked window from the samples " "either side, which sounds better when the impulse lands on a " "signal and worse when the noise is dense."));
@@ -5543,10 +5548,9 @@ void VfoWidget::setSlice(SliceModel* slice)
         // Map protocol value to display text
         const QString receiveMode =
             m_slice ? m_slice->receiveAgcMode() : QString();
-        if (receiveMode == "off") m_agcCmb->setCurrentText("Off");
-        else if (receiveMode == "slow") m_agcCmb->setCurrentText("Slow");
-        else if (receiveMode == "med") m_agcCmb->setCurrentText("Med");
-        else if (receiveMode == "fast") m_agcCmb->setCurrentText("Fast");
+        if (const int idx = m_agcCmb->findData(receiveMode); idx >= 0) {
+            m_agcCmb->setCurrentIndex(idx);
+        }
         updateAgcSliderFromSlice();
         m_updatingFromModel = false;
     };
@@ -5881,10 +5885,9 @@ void VfoWidget::syncFromSlice()
     {
         QSignalBlocker sb(m_agcCmb);
         const QString mode = m_slice->receiveAgcMode();
-        if (mode == "off") m_agcCmb->setCurrentText("Off");
-        else if (mode == "slow") m_agcCmb->setCurrentText("Slow");
-        else if (mode == "med") m_agcCmb->setCurrentText("Med");
-        else if (mode == "fast") m_agcCmb->setCurrentText("Fast");
+        if (const int idx = m_agcCmb->findData(mode); idx >= 0) {
+            m_agcCmb->setCurrentIndex(idx);
+        }
     }
     updateAgcSliderFromSlice();
 

@@ -119,7 +119,7 @@ QMenu::separator {
 } // namespace
 
 SupportDialog::SupportDialog(QWidget* parent)
-    : CanonWindow(QStringLiteral("Support & Diagnostics"), parent)
+    : CanonWindow(QCoreApplication::translate("AetherSDR::SupportDialog", "Support & Diagnostics"), parent)
 {
     setObjectName(QStringLiteral("SupportDialog"));
     theme::setContainer(this, QStringLiteral("canon/support"));
@@ -143,7 +143,7 @@ void SupportDialog::buildUI()
     auto* layout = new QVBoxLayout(bodyWidget());
     layout->setContentsMargins(14, 12, 14, 14);
     layout->setSpacing(8);
-    layout->addWidget(makeCanonHeader(QStringLiteral("Support & Diagnostics")));
+    layout->addWidget(makeCanonHeader(QCoreApplication::translate("AetherSDR::SupportDialog", "Support & Diagnostics")));
 
     // ── Diagnostic Logging group ──────────────────────────────────────────
     // The grid is built unparented and installed once, inside groupLayout:
@@ -276,12 +276,12 @@ void SupportDialog::buildUI()
         docsRow->addWidget(btn);
     };
     addDocsButton(
-        QStringLiteral("Troubleshooting Guide"),
+        QCoreApplication::translate("AetherSDR::SupportDialog", "Troubleshooting Guide"),
         QStringLiteral("supportTroubleshootingGuideButton"),
         QStringLiteral("Open the troubleshooting guide in your browser"),
         DocsLinks::troubleshooting());
     addDocsButton(
-        QStringLiteral("Log Analyzer"),
+        QCoreApplication::translate("AetherSDR::SupportDialog", "Log Analyzer"),
         QStringLiteral("supportLogAnalyzerButton"),
         QStringLiteral("Open the Log Analyzer in your browser"),
         DocsLinks::logAnalyzer());

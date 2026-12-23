@@ -115,7 +115,7 @@ QMenu::separator {
 static constexpr int kSaveResponseTimeoutMs = 15000;
 
 ProfileManagerDialog::ProfileManagerDialog(RadioModel* model, QWidget* parent)
-    : CanonWindow(QStringLiteral("Profile Manager"), parent, Kind::Workspace),
+    : CanonWindow(QCoreApplication::translate("AetherSDR::ProfileManagerDialog", "Profile Manager"), parent, Kind::Workspace),
       m_model(model)
 {
     setObjectName(QStringLiteral("ProfileManagerDialog"));
@@ -132,7 +132,7 @@ ProfileManagerDialog::ProfileManagerDialog(RadioModel* model, QWidget* parent)
     auto* root = new QVBoxLayout(bodyWidget());
     root->setContentsMargins(14, 12, 14, 14);
     root->setSpacing(9);
-    root->addWidget(makeCanonHeader(QStringLiteral("Profile Manager")));
+    root->addWidget(makeCanonHeader(QCoreApplication::translate("AetherSDR::ProfileManagerDialog", "Profile Manager")));
 
     m_tabs = new QTabWidget;
 

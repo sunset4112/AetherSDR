@@ -12,6 +12,7 @@
 #include "models/TnfModel.h"
 #include "core/ThemeManager.h"
 
+#include <QCoreApplication>
 #include <QFileInfo>
 #include <QKeyEvent>
 #include <QLabel>
@@ -80,21 +81,22 @@ QString bandTuneRefusalText(const XvtrPolicy::BandTuneAdmissibility& admissibili
 // Shown where a figure exists in the readout but this transport cannot produce
 // it. Deliberately not "0" or "—": the operator must be able to tell a
 // measurement of nothing from the absence of a measurement.
-const QString kNetworkNotMeasured = QStringLiteral("not measured on this link");
+const QString kNetworkNotMeasured =
+    QT_TRANSLATE_NOOP("AetherSDR::MainWindow", "not measured on this link");
 
 QString formatNetworkMs(int ms)
 {
-    return ms < 1 ? "< 1 ms" : QString("%1 ms").arg(ms);
+    return ms < 1 ? QStringLiteral("< 1 ms") : QStringLiteral("%1 ms").arg(ms);
 }
 
 QString formatNetworkSeqErrors(int errors, int packets)
 {
     if (packets == 0) {
-        return "0 / 0 packets";
+        return QCoreApplication::translate("AetherSDR::MainWindow", "0 / 0 packets");
     }
 
     const double pct = (errors * 100.0) / packets;
-    return QString("%1 / %2 packets (%3%)")
+    return QCoreApplication::translate("AetherSDR::MainWindow", "%1 / %2 packets (%3%)")
         .arg(errors)
         .arg(packets)
         .arg(pct, 0, 'f', 2);
@@ -103,13 +105,36 @@ QString formatNetworkSeqErrors(int errors, int packets)
 namespace {
 constexpr int kNetworkTooltipWidthPx = 300;
 
+QString translateNetworkQuality(const QString& quality)
+{
+    if (quality == QLatin1String("Excellent")) {
+        return QCoreApplication::translate("AetherSDR::MainWindow", "Excellent");
+    }
+    if (quality == QLatin1String("Very Good")) {
+        return QCoreApplication::translate("AetherSDR::MainWindow", "Very Good");
+    }
+    if (quality == QLatin1String("Good")) {
+        return QCoreApplication::translate("AetherSDR::MainWindow", "Good");
+    }
+    if (quality == QLatin1String("Fair")) {
+        return QCoreApplication::translate("AetherSDR::MainWindow", "Fair");
+    }
+    if (quality == QLatin1String("Poor")) {
+        return QCoreApplication::translate("AetherSDR::MainWindow", "Poor");
+    }
+    if (quality == QLatin1String("Off")) {
+        return QCoreApplication::translate("AetherSDR::MainWindow", "Off");
+    }
+    return quality;
+}
+
 // Distinct name (not an overload of formatNetworkSeqErrors): an
 // anonymous-namespace overload would hide the namespace-scope two-int
 // overload from unqualified lookup inside this TU.
 QString formatCategorySeqErrors(const ReceiveStreamStats::Counters& stats,
                                ReceiveStreamStats::Category category)
 {
-    return QString("%1 / %2 packets (%3%)").arg(stats.errors).arg(stats.expectedPackets(category))
+    return QCoreApplication::translate("AetherSDR::MainWindow", "%1 / %2 packets (%3%)").arg(stats.errors).arg(stats.expectedPackets(category))
         .arg(stats.lossPercent(category), 0, 'f', 2);
 }
 
@@ -175,6 +200,8 @@ QString buildNetworkTooltip(const RadioModel& model,
         model.categoryStats(ReceiveStreamStats::Dax);
 
     const QString quality = model.networkQuality();
+    const QString notMeasuredText =
+        QCoreApplication::translate("AetherSDR::MainWindow", "not measured on this link");
     QString html = QStringLiteral(
         "<html><body>"
         // Dark background so the fixed light foreground colors below stay
@@ -183,65 +210,68 @@ QString buildNetworkTooltip(const RadioModel& model,
         "<table width='%1' bgcolor='#102131' cellspacing='0' cellpadding='3'>"
         "<tr>"
         "<td colspan='2'>"
-        "<span style='font-size:10pt; font-weight:600; color:#c8d8e8;'>"
-        "Network diagnostics"
-        "</span>&nbsp;&nbsp;"
+        "<span style='font-size:10pt; font-weight:600; color:#c8d8e8;'>%4</span>&nbsp;&nbsp;"
         "<span style='color:%2;'>&#9679; %3</span>"
         "</td>"
         "</tr>")
         .arg(kNetworkTooltipWidthPx)
-        .arg(networkQualityColor(quality), quality.toHtmlEscaped());
+        .arg(networkQualityColor(quality),
+             translateNetworkQuality(quality).toHtmlEscaped(),
+             QCoreApplication::translate("AetherSDR::MainWindow", "Network diagnostics").toHtmlEscaped());
 
     if (adaptiveFpsCap > 0) {
         const QString throttleStatus = throttleRestorePending
-            ? QStringLiteral("Adaptive throttle: %1 fps cap · restoring shortly")
+            ? QCoreApplication::translate("AetherSDR::MainWindow", "Adaptive throttle: %1 fps cap · restoring shortly")
                   .arg(adaptiveFpsCap)
-            : QStringLiteral("Adaptive throttle: %1 fps cap").arg(adaptiveFpsCap);
+            : QCoreApplication::translate("AetherSDR::MainWindow", "Adaptive throttle: %1 fps cap").arg(adaptiveFpsCap);
         html += QStringLiteral(
             "<tr><td colspan='2' style='color:#ffc000;'>%1</td></tr>")
                     .arg(throttleStatus.toHtmlEscaped());
     }
 
-    html += networkTooltipSection(QStringLiteral("LINK TIMING"));
+    html += networkTooltipSection(QCoreApplication::translate("AetherSDR::MainWindow", "LINK TIMING"));
     // A transport with no request/response exchange has no round trip to time.
     // formatNetworkMs(0) renders "< 1 ms", so printing the getter unconditionally
     // would show the best possible latency on a link nothing ever pinged.
     if (model.hasLinkRtt()) {
-        html += networkTooltipRow(QStringLiteral("Current RTT"),
+        html += networkTooltipRow(QCoreApplication::translate("AetherSDR::MainWindow", "Current RTT"),
                                   formatNetworkMs(model.lastPingRtt()));
-        html += networkTooltipRow(QStringLiteral("Session maximum"),
+        html += networkTooltipRow(QCoreApplication::translate("AetherSDR::MainWindow", "Session maximum"),
                                   formatNetworkMs(model.maxPingRtt()));
     } else {
-        html += networkTooltipRow(QStringLiteral("Current RTT"),
-                                  kNetworkNotMeasured);
+        html += networkTooltipRow(QCoreApplication::translate("AetherSDR::MainWindow", "Current RTT"),
+                                  notMeasuredText);
     }
     // Same rule, one field over. A backend is `reported` from its first tick on
     // purpose, but its first delivery-timing window has not closed yet, and the
     // getters clamp that "not measured" sentinel to 0 for the charts — which
     // reads here as the best delivery the app can display.
     if (model.hasLinkTiming()) {
-        html += networkTooltipRow(QStringLiteral("Network jitter"),
+        html += networkTooltipRow(QCoreApplication::translate("AetherSDR::MainWindow", "Network jitter"),
                                   formatNetworkMs(model.audioPacketJitterMs()));
         html += networkTooltipRow(
-            QStringLiteral("Audio gap"),
-            QStringLiteral("%1 · max %2")
+            QCoreApplication::translate("AetherSDR::MainWindow", "Audio gap"),
+            QCoreApplication::translate("AetherSDR::MainWindow", "%1 · max %2")
                 .arg(formatNetworkMs(model.audioPacketGapMs()),
                      formatNetworkMs(model.audioPacketGapMaxMs())));
     } else {
-        html += networkTooltipRow(QStringLiteral("Network jitter"), kNetworkNotMeasured);
-        html += networkTooltipRow(QStringLiteral("Audio gap"), kNetworkNotMeasured);
+        html += networkTooltipRow(QCoreApplication::translate("AetherSDR::MainWindow", "Network jitter"), notMeasuredText);
+        html += networkTooltipRow(QCoreApplication::translate("AetherSDR::MainWindow", "Audio gap"), notMeasuredText);
     }
 
-    html += networkTooltipSection(QStringLiteral("PACKET INTEGRITY"));
+    html += networkTooltipSection(QCoreApplication::translate("AetherSDR::MainWindow", "PACKET INTEGRITY"));
     html += networkTooltipRow(
-        (model.hasStreamCategoryStats() ? QStringLiteral("Recent gap events (%1 s)")
-                                       : QStringLiteral("Recent loss (%1 s)"))
+        (model.hasStreamCategoryStats()
+             ? QCoreApplication::translate("AetherSDR::MainWindow", "Recent gap events (%1 s)")
+             : QCoreApplication::translate("AetherSDR::MainWindow", "Recent loss (%1 s)"))
             .arg(model.packetLossWindowSeconds()),
         formatNetworkSeqErrors(model.packetLossWindowDrops(),
                                model.packetLossWindowPackets()));
     html += networkTooltipRow(
-        QStringLiteral("Session missing packets / DAX breaks"),
-        QStringLiteral("%1 (%2 received)").arg(model.packetDropCount()).arg(model.packetTotalCount()));
+        QCoreApplication::translate("AetherSDR::MainWindow", "Session missing packets / DAX breaks"),
+        QCoreApplication::translate("AetherSDR::MainWindow", "%1 (%2 received)")
+            .arg(model.packetDropCount())
+            .arg(model.packetTotalCount()));
 
     // Per-category counters are a property of the VITA-49 multiplex, where each
     // category is a separately-sequenced stream sharing one socket. A transport
@@ -249,31 +279,30 @@ QString buildNetworkTooltip(const RadioModel& model,
     // rows of "0 / 0 packets" would read as five dead streams rather than as a
     // distinction that does not apply.
     if (model.hasStreamCategoryStats()) {
-        html += networkTooltipSection(QStringLiteral("MISSING PACKETS / DAX BREAKS"));
-        html += networkTooltipRow(QStringLiteral("Audio"),
+        html += networkTooltipSection(QCoreApplication::translate("AetherSDR::MainWindow", "MISSING PACKETS / DAX BREAKS"));
+        html += networkTooltipRow(QCoreApplication::translate("AetherSDR::MainWindow", "Audio"),
                                   formatCategorySeqErrors(audioStats, ReceiveStreamStats::Audio));
-        html += networkTooltipRow(QStringLiteral("FFT"),
+        html += networkTooltipRow(QCoreApplication::translate("AetherSDR::MainWindow", "FFT"),
                                   formatCategorySeqErrors(fftStats, ReceiveStreamStats::Spectrum));
-        html += networkTooltipRow(QStringLiteral("Waterfall"),
+        html += networkTooltipRow(QCoreApplication::translate("AetherSDR::MainWindow", "Waterfall"),
                                   formatCategorySeqErrors(waterfallStats, ReceiveStreamStats::Waterfall));
-        html += networkTooltipRow(QStringLiteral("Meters"),
+        html += networkTooltipRow(QCoreApplication::translate("AetherSDR::MainWindow", "Meters"),
                                   formatCategorySeqErrors(meterStats, ReceiveStreamStats::Meter));
-        html += networkTooltipRow(QStringLiteral("DAX"),
+        html += networkTooltipRow(QCoreApplication::translate("AetherSDR::MainWindow", "DAX"),
                                   formatCategorySeqErrors(daxStats, ReceiveStreamStats::Dax));
     }
 
-    html += networkTooltipSection(QStringLiteral("UDP TRAFFIC"));
-    html += networkTooltipRow(QStringLiteral("Received"),
+    html += networkTooltipSection(QCoreApplication::translate("AetherSDR::MainWindow", "UDP TRAFFIC"));
+    html += networkTooltipRow(QCoreApplication::translate("AetherSDR::MainWindow", "Received"),
                               QLocale().formattedDataSize(model.rxBytes()));
-    html += networkTooltipRow(QStringLiteral("Sent"),
+    html += networkTooltipRow(QCoreApplication::translate("AetherSDR::MainWindow", "Sent"),
                               QLocale().formattedDataSize(model.txBytes()));
     html += QStringLiteral(
         "<tr>"
-        "<td colspan='2' style='color:#8aa8c0; padding-top:7px;'>"
-        "Double-click to open full diagnostics"
-        "</td>"
+        "<td colspan='2' style='color:#8aa8c0; padding-top:7px;'>%1</td>"
         "</tr>"
-        "</table></body></html>");
+        "</table></body></html>")
+        .arg(QCoreApplication::translate("AetherSDR::MainWindow", "Double-click to open full diagnostics").toHtmlEscaped());
     return html;
 }
 
@@ -300,13 +329,13 @@ QString formatTnfDepth(int depthDb)
 {
     switch (std::clamp(depthDb, 1, 3)) {
     case 1:
-        return QStringLiteral("Normal");
+        return QCoreApplication::translate("AetherSDR::MainWindow", "Normal");
     case 2:
-        return QStringLiteral("Deep");
+        return QCoreApplication::translate("AetherSDR::MainWindow", "Deep");
     case 3:
-        return QStringLiteral("Very Deep");
+        return QCoreApplication::translate("AetherSDR::MainWindow", "Very Deep");
     default:
-        return QStringLiteral("Normal");
+        return QCoreApplication::translate("AetherSDR::MainWindow", "Normal");
     }
 }
 
@@ -314,14 +343,12 @@ QString buildTnfTooltip(const TnfModel& tnfModel)
 {
     QString html = QStringLiteral(
         "<html><body style='white-space:nowrap;'>"
-        "<div style='font-size:10pt; font-weight:600; color:#c8d8e8; margin-bottom:5px;'>"
-        "Tracking Notch Filters — click to toggle"
-        "</div>");
+        "<div style='font-size:10pt; font-weight:600; color:#c8d8e8; margin-bottom:5px;'>%1</div>")
+        .arg(QCoreApplication::translate("AetherSDR::MainWindow", "Tracking Notch Filters — click to toggle").toHtmlEscaped());
 
     if (tnfModel.tnfs().isEmpty()) {
-        html += QStringLiteral(
-            "<div style='color:#8aa8c0;'>No TNF filters exist.</div>"
-            "</body></html>");
+        html += QStringLiteral("<div style='color:#8aa8c0;'>%1</div></body></html>")
+            .arg(QCoreApplication::translate("AetherSDR::MainWindow", "No TNF filters exist.").toHtmlEscaped());
         return html;
     }
 
@@ -342,21 +369,26 @@ QString buildTnfTooltip(const TnfModel& tnfModel)
     html += QStringLiteral(
         "<table cellspacing='0' cellpadding='3'>"
         "<tr style='color:#8aa8c0; font-size:8pt;'>"
-        "<th align='left'>Band</th>"
-        "<th align='left'>Frequency</th>"
-        "<th align='right'>Width</th>"
-        "<th align='left'>Depth</th>"
-        "<th align='left'>State</th>"
-        "</tr>");
+        "<th align='left'>%1</th>"
+        "<th align='left'>%2</th>"
+        "<th align='right'>%3</th>"
+        "<th align='left'>%4</th>"
+        "<th align='left'>%5</th>"
+        "</tr>")
+        .arg(QCoreApplication::translate("AetherSDR::MainWindow", "Band").toHtmlEscaped(),
+             QCoreApplication::translate("AetherSDR::MainWindow", "Frequency").toHtmlEscaped(),
+             QCoreApplication::translate("AetherSDR::MainWindow", "Width").toHtmlEscaped(),
+             QCoreApplication::translate("AetherSDR::MainWindow", "Depth").toHtmlEscaped(),
+             QCoreApplication::translate("AetherSDR::MainWindow", "State").toHtmlEscaped());
 
     for (const TnfEntry& tnf : filters) {
         const QString band = BandSettings::bandForFrequency(tnf.freqMhz).toHtmlEscaped();
         const QString frequency = formatTnfFrequency(tnf.freqMhz).toHtmlEscaped();
         const QString width = QStringLiteral("%1 Hz").arg(tnf.widthHz).toHtmlEscaped();
         const QString depth = formatTnfDepth(tnf.depthDb).toHtmlEscaped();
-        const QString state = tnf.permanent
-            ? QStringLiteral("Persistent")
-            : QStringLiteral("Temporary");
+        const QString state = (tnf.permanent
+            ? QCoreApplication::translate("AetherSDR::MainWindow", "Persistent")
+            : QCoreApplication::translate("AetherSDR::MainWindow", "Temporary")).toHtmlEscaped();
         const QString stateColor = tnf.permanent
             ? QStringLiteral("#30c030")
             : QStringLiteral("#ffc000");

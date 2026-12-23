@@ -359,7 +359,7 @@ static const QStringList COLUMNS = {
 };
 
 MemoryDialog::MemoryDialog(RadioModel* model, QWidget* parent)
-    : CanonWindow(QStringLiteral("Memory Channels"), parent, Kind::Workspace),
+    : CanonWindow(QCoreApplication::translate("AetherSDR::MemoryDialog", "Memory Channels"), parent, Kind::Workspace),
       m_model(model)
 {
     theme::setContainer(this, QStringLiteral("canon/memory"));
@@ -378,7 +378,7 @@ MemoryDialog::MemoryDialog(RadioModel* model, QWidget* parent)
     auto* root = new QVBoxLayout(bodyWidget());
     root->setContentsMargins(14, 12, 14, 14);
     root->setSpacing(10);
-    root->addWidget(makeCanonHeader(QStringLiteral("Memory Channels")));
+    root->addWidget(makeCanonHeader(QCoreApplication::translate("AetherSDR::MemoryDialog", "Memory Channels")));
 
     // ── Search + profile filter ──────────────────────────────────────────
     auto* filterRow = new QHBoxLayout;

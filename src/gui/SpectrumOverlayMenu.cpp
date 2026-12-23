@@ -1548,7 +1548,7 @@ void SpectrumOverlayMenu::buildDaxPanel()
     iqLbl->setStyleSheet(kLabelStyle);
     iqRow->addWidget(iqLbl);
     m_daxIqCmb = new GuardedComboBox;
-    m_daxIqCmb->addItems({"None", "1", "2", "3", "4"});
+    m_daxIqCmb->addItems({QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "None"), "1", "2", "3", "4"});
     AetherSDR::applyComboStyle(m_daxIqCmb);
     iqRow->addWidget(m_daxIqCmb, 1);
     vb->addLayout(iqRow);
@@ -1931,7 +1931,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
     };
 
     // ── Toggle button row ─────────────────────────────────────────────────
-    makeHeader("PANADAPTER");
+    makeHeader(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "PANADAPTER"));
     {
         auto* toggleRow = new QWidget;
         applyTransparentStyle(toggleRow, QStringLiteral("displayPanelToggleRow"));
@@ -2028,7 +2028,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
     // ── Sliders ───────────────────────────────────────────────────────────
 
     // AVG
-    makeRow("FFT AVG:", 0, 100, 0, m_avgSlider, m_avgLabel);
+    makeRow(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "FFT AVG:"), 0, 100, 0, m_avgSlider, m_avgLabel);
     m_avgSlider->setObjectName("displayFftAvgSlider");
     connect(m_avgSlider, &QSlider::valueChanged, this, [this](int v) {
         m_avgLabel->setText(QString::number(v));
@@ -2038,7 +2038,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
     // FPS — 60 ceiling: the per-pixel trace path made per-frame prep cost
     // width-flat (~120 µs), so the display, not the client, is the limit.
     // The radio clamps what it will actually deliver.
-    makeRow("FFT FPS:", 5, 60, 25, m_fpsSlider, m_fpsLabel);
+    makeRow(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "FFT FPS:"), 5, 60, 25, m_fpsSlider, m_fpsLabel);
     m_fpsSlider->setObjectName("displayFftFpsSlider");
     connect(m_fpsSlider, &QSlider::valueChanged, this, [this](int v) {
         m_fpsLabel->setText(QString::number(v));
@@ -2048,7 +2048,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
     // Smooth — display-only smoothing across frequency, in linear power (the
     // panadapter's counterpart of the AetherRX/TX EQ's Smoothing). The value
     // is the half-width in pixels; the client applies it to every radio.
-    makeRow("FFT Smooth:", 0, AetherSDR::kFftSmoothingMaxHalfWidthPx, 0,
+    makeRow(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "FFT Smooth:"), 0, AetherSDR::kFftSmoothingMaxHalfWidthPx, 0,
             m_smoothSlider, m_smoothLabel);
     m_smoothSlider->setObjectName("displayFftSmoothSlider");
     m_smoothSlider->setAccessibleName(tr("FFT smoothing"));
@@ -2071,7 +2071,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
     // curve over the comb a zoomed-in pan draws across SSB voice (the
     // speaker's pitch harmonics), keeping the signal's outline and peak level.
     // The value is the widest harmonic spacing removed, in Hz; 0 is off.
-    makeRow("De-comb Hz:", 0, AetherSDR::kFftDecombMaxHz, 0,
+    makeRow(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "De-comb Hz:"), 0, AetherSDR::kFftDecombMaxHz, 0,
             m_decombHzSlider, m_decombHzLabel);
     m_decombHzSlider->setObjectName("displayFftDecombHzSlider");
     m_decombHzSlider->setSingleStep(10);
@@ -2190,7 +2190,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
     }
 
     // ── Noise Floor reference line ────────────────────────────────────────
-    makeRowWithBtn("FFT Floor:", 1, 99, 75, m_floorSlider, m_floorLabel,
+    makeRowWithBtn(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "FFT Floor:"), 1, 99, 75, m_floorSlider, m_floorLabel,
                    m_floorEnableBtn, "Auto");
     m_floorSlider->setObjectName("displayNoiseFloorSlider");
     m_floorEnableBtn->setObjectName("displayNoiseFloorEnableBtn");
@@ -2206,7 +2206,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
 
     // Radio-owned: the slider shows what the pan reported and sends a request.
     const int rangeSteps = qRound(kNoiseFloorRangeMaximumDb / kNoiseFloorRangeStepDb);
-    makeRow("NF Range:", 0, rangeSteps, 3, m_floorRangeSlider, m_floorRangeLabel);
+    makeRow(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "NF Range:"), 0, rangeSteps, 3, m_floorRangeSlider, m_floorRangeLabel);
     m_floorRangeSlider->setObjectName("displayNoiseFloorRangeSlider");
     m_floorRangeSlider->setAccessibleName(tr("Noise floor range"));
     m_floorRangeSlider->setPageStep(2);
@@ -2224,10 +2224,10 @@ void SpectrumOverlayMenu::buildDisplayPanel()
             this, &SpectrumOverlayMenu::requestNoiseFloorRange);
     syncNoiseFloorRange();
 
-    makeHeader("WATERFALL");
+    makeHeader(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "WATERFALL"));
 
     // NB Blank + Off/On
-    makeRowWithBtn("NB Blank:", 5, 95, 15, m_wfBlankerThreshSlider, m_wfBlankerThreshLabel,
+    makeRowWithBtn(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "NB Blank:"), 5, 95, 15, m_wfBlankerThreshSlider, m_wfBlankerThreshLabel,
                    m_wfBlankerBtn, "Off");
     m_wfBlankerThreshSlider->setObjectName("displayWfBlankerThreshSlider");
     m_wfBlankerBtn->setObjectName("displayWfBlankerBtn");
@@ -2248,7 +2248,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
     //   AUTO on  → noise-floor offset (0..100, 50 = noise floor), value
     //              persists in m_blackAutoOffsetValue and emits
     //              wfAutoBlackOffsetChanged.
-    makeRowWithBtn("Black Level:", 0, 100, 50, m_blackSlider, m_blackLabel,
+    makeRowWithBtn(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "Black Level:"), 0, 100, 50, m_blackSlider, m_blackLabel,
                    m_autoBlackBtn, "SW", &m_blackTitleLabel);
     m_blackSlider->setObjectName("displayBlackLevelSlider");
     m_autoBlackBtn->setObjectName("displayAutoBlackBtn");
@@ -2294,7 +2294,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
     applyAutoBlackMode(m_autoBlackMode, /*emitSignals=*/false);  // initial label/slider role
 
     // Gain
-    makeRow("WtrFall Gain:", 0, 100, 50, m_gainSlider, m_gainLabel,
+    makeRow(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "WtrFall Gain:"), 0, 100, 50, m_gainSlider, m_gainLabel,
             &m_gainTitleLabel);
     m_gainSlider->setObjectName("displayWfGainSlider");
     connect(m_gainSlider, &QSlider::valueChanged, this, [this](int v) {
@@ -2343,7 +2343,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
         emit wfLineDurationChanged(lineDurationMs);
     });
 
-    makeHeader("BACKGROUND");
+    makeHeader(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "BACKGROUND"));
 
     // ── Background row: Choose / Clear / Off, opacity + colour swatch below ─
     // Layout:  "Background:"   [Choose...]  [Clear]  [Off]
@@ -2443,7 +2443,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
         ++row;
     }
 
-    makeHeader("APPEARANCE");
+    makeHeader(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "APPEARANCE"));
 
     // ── Freq Grid Spacing dropdown (#1390) ──────────────────────────────
     {
@@ -2523,7 +2523,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
     }
 
     // ── 3D floor depth — how far below the noise floor to surface (dB) ────
-    makeRow("3D Floor:", 0, 24, 6, m_dssFloorSlider, m_dssFloorLabel);
+    makeRow(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "3D Floor:"), 0, 24, 6, m_dssFloorSlider, m_dssFloorLabel);
     if (m_dssFloorSlider) m_dssFloorSlider->setObjectName("dssFloorDepthSlider");
     connect(m_dssFloorSlider, &QSlider::valueChanged, this, [this](int v) {
         if (m_dssFloorLabel) m_dssFloorLabel->setText(QString::number(v));
@@ -2531,7 +2531,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
     });
 
     // ── 3D gain — how far down the strength range the colormap reaches ────
-    makeRow("3D Gain:", 0, 100, 70, m_dssGainSlider, m_dssGainLabel);
+    makeRow(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "3D Gain:"), 0, 100, 70, m_dssGainSlider, m_dssGainLabel);
     if (m_dssGainSlider) {
         m_dssGainSlider->setObjectName("dssGainSlider");
         m_dssGainSlider->setToolTip(
@@ -2546,7 +2546,7 @@ void SpectrumOverlayMenu::buildDisplayPanel()
     // Caps how much of the radio's offscreen spectrum the surface may use to
     // close the empty wedges beside it. 100 spends everything available, so a
     // source that ships no overhang is unaffected at any setting.
-    makeRow("3D Span:", 0, 100, 100, m_dssRowSpanSlider, m_dssRowSpanLabel,
+    makeRow(QCoreApplication::translate("AetherSDR::SpectrumOverlayMenu", "3D Span:"), 0, 100, 100, m_dssRowSpanSlider, m_dssRowSpanLabel,
             &m_dssRowSpanTitle);
     if (m_dssRowSpanSlider) {
         m_dssRowSpanSlider->setObjectName("dssRowSpanSlider");

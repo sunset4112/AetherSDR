@@ -1090,7 +1090,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
 #ifdef AETHER_BACKEND_RTL
     m_manualRadioTypeCombo->addItem(tr("RTL-SDR (USB)"), QString::fromLatin1(kFamilyRtl));
 #endif
-    addManualRow(QStringLiteral("Radio type:"), m_manualRadioTypeCombo);
+    addManualRow(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Radio type:"), m_manualRadioTypeCombo);
 
     m_manualIpCombo = new QComboBox(manualGroup);
     m_manualIpCombo->setObjectName(QStringLiteral("connectionManualIpCombo"));
@@ -1114,7 +1114,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     // address sat visibly below the centre of its own field — and below the
     // Radio type text in the row above it. The row's height is the combo's
     // to set (addManualRow does), and the editor fills what it is given.
-    addManualRow(QStringLiteral("Radio IP:"), m_manualIpCombo);
+    addManualRow(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Radio IP:"), m_manualIpCombo);
 
     // Icom credentials. Hidden for every other family — see
     // updateManualFamilyHints(). An Icom will not answer the RS-BA1 handshake
@@ -1127,7 +1127,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     m_manualIcomUserEdit->setClearButtonEnabled(true);
     m_manualIcomUserEdit->setPlaceholderText(tr("Radio network user name"));
     ThemeManager::instance().applyStyleSheet(m_manualIcomUserEdit, lineEditStyle);
-    m_manualIcomUserRow = addManualRow(QStringLiteral("Icom user:"), m_manualIcomUserEdit);
+    m_manualIcomUserRow = addManualRow(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Icom user:"), m_manualIcomUserEdit);
 
     m_manualIcomPassEdit = new QLineEdit(manualGroup);
     m_manualIcomPassEdit->setObjectName(QStringLiteral("connectionManualIcomPassword"));
@@ -1138,7 +1138,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     m_manualIcomPassEdit->setEchoMode(QLineEdit::Password);
     m_manualIcomPassEdit->setPlaceholderText(tr("Radio network password"));
     ThemeManager::instance().applyStyleSheet(m_manualIcomPassEdit, lineEditStyle);
-    m_manualIcomPassRow = addManualRow(QStringLiteral("Icom password:"), m_manualIcomPassEdit);
+    m_manualIcomPassRow = addManualRow(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Icom password:"), m_manualIcomPassEdit);
 
     // The RS-BA1 transport is always three UDP ports: control, CI-V and audio.
     // NAT deployments commonly forward several radios through one public IP,
@@ -1159,7 +1159,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     m_manualIcomPortCombo->addItem(tr("Custom NAT ports..."),
                                    QStringLiteral("__custom__"));
     m_manualIcomPortRow =
-        addManualRow(QStringLiteral("Icom ports:"), m_manualIcomPortCombo);
+        addManualRow(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Icom ports:"), m_manualIcomPortCombo);
 
     m_manualIcomBasePortSpin = new QSpinBox(manualGroup);
     m_manualIcomBasePortSpin->setObjectName(QStringLiteral("connectionManualIcomBasePort"));
@@ -1172,7 +1172,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     m_manualIcomBasePortSpin->setToolTip(
         tr("First of three sequential UDP ports: control, CI-V, audio"));
     m_manualIcomPortCustomRow =
-        addManualRow(QStringLiteral("First UDP port:"), m_manualIcomBasePortSpin);
+        addManualRow(QCoreApplication::translate("AetherSDR::ConnectionPanel", "First UDP port:"), m_manualIcomBasePortSpin);
 
     if (!IcomSettings::usesDefaultPorts()) {
         m_manualIcomPortCombo->setCurrentIndex(1);
@@ -1194,7 +1194,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
            "CI-V address."));
     AetherSDR::applyComboStyle(m_manualIcomCivCombo, comboExtraRules);
     populateIcomCivCombo();
-    m_manualIcomCivRow = addManualRow(QStringLiteral("Icom CI-V:"), m_manualIcomCivCombo);
+    m_manualIcomCivRow = addManualRow(QCoreApplication::translate("AetherSDR::ConnectionPanel", "Icom CI-V:"), m_manualIcomCivCombo);
 
     m_ic7110Market = new QComboBox(manualGroup);
     m_ic7110Market->setObjectName(QStringLiteral("connectionIc7110Market"));
@@ -1231,7 +1231,7 @@ ConnectionPanel::ConnectionPanel(QWidget* parent, RemoteDiscovery remoteDiscover
     m_manualIcomCivEdit->setPlaceholderText(tr("e.g. A2"));
     ThemeManager::instance().applyStyleSheet(m_manualIcomCivEdit, lineEditStyle);
     m_manualIcomCivCustomRow =
-        addManualRow(QStringLiteral("CI-V address:"), m_manualIcomCivEdit);
+        addManualRow(QCoreApplication::translate("AetherSDR::ConnectionPanel", "CI-V address:"), m_manualIcomCivEdit);
 
     // Automation: the hex field is hidden until "Custom..." is selected, and the
     // bridge refuses hidden widgets. Select it first:

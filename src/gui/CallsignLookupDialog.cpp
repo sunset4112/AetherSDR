@@ -90,7 +90,7 @@ void LiveCwContactsDialog::clearContact()
 }
 
 CallsignLookupDialog::CallsignLookupDialog(QWidget* parent)
-    : CanonWindow(QStringLiteral("Callsign Lookup"), parent, Kind::Workspace)
+    : CanonWindow(QCoreApplication::translate("AetherSDR::CallsignLookupDialog", "Callsign Lookup"), parent, Kind::Workspace)
 {
     setObjectName(QStringLiteral("CallsignLookupDialog"));
     // The canon scope maps the base tokens the contact card paints with onto
@@ -124,7 +124,7 @@ CallsignLookupDialog::CallsignLookupDialog(QWidget* parent)
     auto* root = new QVBoxLayout(bodyWidget());
     root->setContentsMargins(14, 12, 14, 14);
     root->setSpacing(10);
-    root->addWidget(makeCanonHeader(QStringLiteral("Callsign Lookup")));
+    root->addWidget(makeCanonHeader(QCoreApplication::translate("AetherSDR::CallsignLookupDialog", "Callsign Lookup")));
 
     auto* inputRow = new QHBoxLayout;
     inputRow->setSpacing(8);

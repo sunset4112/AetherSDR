@@ -163,7 +163,7 @@ static const QString kBtnGlyphDestructiveStyle =
     + canonDestructiveButtonRules();
 
 MidiMappingDialog::MidiMappingDialog(MidiControlManager* manager, QWidget* parent)
-    : CanonWindow(QStringLiteral("MIDI Controller Mapping"), parent, Kind::Workspace),
+    : CanonWindow(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "MIDI Controller Mapping"), parent, Kind::Workspace),
       m_manager(manager)
 {
     setObjectName(QStringLiteral("MidiMappingDialog"));
@@ -177,7 +177,7 @@ MidiMappingDialog::MidiMappingDialog(MidiControlManager* manager, QWidget* paren
     auto* root = new QVBoxLayout(bodyWidget());
     root->setContentsMargins(14, 12, 14, 14);
     root->setSpacing(8);
-    root->addWidget(makeCanonHeader(QStringLiteral("MIDI Controller Mapping")));
+    root->addWidget(makeCanonHeader(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "MIDI Controller Mapping")));
 
     // ── Device section ──────────────────────────────────────────────────
     {
@@ -243,7 +243,13 @@ MidiMappingDialog::MidiMappingDialog(MidiControlManager* manager, QWidget* paren
         m_bindingTable->setObjectName(QStringLiteral("midiBindingTable"));
         m_bindingTable->setAccessibleName(QStringLiteral("MIDI parameter bindings"));
         m_bindingTable->setColumnCount(7);
-        m_bindingTable->setHorizontalHeaderLabels({"Parameter", "MIDI Source", "Channel", "Invert", "Relative", "", ""});
+        m_bindingTable->setHorizontalHeaderLabels({
+            QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Parameter"),
+            QCoreApplication::translate("AetherSDR::MidiMappingDialog", "MIDI Source"),
+            QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Channel"),
+            QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Invert"),
+            QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Relative"),
+            QString(), QString()});
         m_bindingTable->horizontalHeader()->setStretchLastSection(false);
         m_bindingTable->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Stretch);
         m_bindingTable->horizontalHeader()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
@@ -273,9 +279,25 @@ MidiMappingDialog::MidiMappingDialog(MidiControlManager* manager, QWidget* paren
         auto* addRow = new QHBoxLayout;
         m_categoryCombo = new QComboBox;
         m_categoryCombo->setObjectName(QStringLiteral("midiCategoryCombo"));
-        m_categoryCombo->addItems({"All", "RX", "TX", "Phone/CW", "EQ",
-                                   "Global", "Mode", "Band", "Filter",
-                                   "Slice", "Display", "Frequency"});
+        const char* const kCategories[] = {
+            QT_TRANSLATE_NOOP("AetherSDR::MidiMappingDialog", "All"),
+            QT_TRANSLATE_NOOP("AetherSDR::MidiMappingDialog", "RX"),
+            QT_TRANSLATE_NOOP("AetherSDR::MidiMappingDialog", "TX"),
+            QT_TRANSLATE_NOOP("AetherSDR::MidiMappingDialog", "Phone/CW"),
+            QT_TRANSLATE_NOOP("AetherSDR::MidiMappingDialog", "EQ"),
+            QT_TRANSLATE_NOOP("AetherSDR::MidiMappingDialog", "Global"),
+            QT_TRANSLATE_NOOP("AetherSDR::MidiMappingDialog", "Mode"),
+            QT_TRANSLATE_NOOP("AetherSDR::MidiMappingDialog", "Band"),
+            QT_TRANSLATE_NOOP("AetherSDR::MidiMappingDialog", "Filter"),
+            QT_TRANSLATE_NOOP("AetherSDR::MidiMappingDialog", "Slice"),
+            QT_TRANSLATE_NOOP("AetherSDR::MidiMappingDialog", "Display"),
+            QT_TRANSLATE_NOOP("AetherSDR::MidiMappingDialog", "Frequency"),
+        };
+        for (const char* catKey : kCategories) {
+            m_categoryCombo->addItem(
+                QCoreApplication::translate("AetherSDR::MidiMappingDialog", catKey),
+                QString::fromLatin1(catKey));
+        }
         addRow->addWidget(m_categoryCombo);
 
         m_paramCombo = new QComboBox;
@@ -285,13 +307,14 @@ MidiMappingDialog::MidiMappingDialog(MidiControlManager* manager, QWidget* paren
 
         auto populateParams = [this]() {
             m_paramCombo->clear();
-            QString cat = m_categoryCombo->currentText();
+            const QString cat = m_categoryCombo->currentData().toString();
             for (const auto& p : m_manager->params()) {
-                if (cat != "All" && p.category != cat) continue;
+                if (cat != QLatin1String("All") && p.category != cat) continue;
                 m_paramCombo->addItem(QString("[%1] %2").arg(p.category, p.displayName), p.id);
             }
         };
-        connect(m_categoryCombo, &QComboBox::currentTextChanged, this, populateParams);
+        connect(m_categoryCombo, QOverload<int>::of(&QComboBox::currentIndexChanged),
+                this, populateParams);
         populateParams();
 
         auto* learnBtn = new QPushButton(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Learn"));
@@ -546,12 +569,12 @@ void MidiMappingDialog::importProfileFromFile()
         detailLines << header;
         detailLines << names;
     };
-    addSection(QStringLiteral("Skipped (no matching AetherSDR control):"),
+    addSection(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Skipped (no matching AetherSDR control):"),
                result.skippedUnknownParam,
                QStringLiteral("%1 control(s) have no AetherSDR equivalent and were skipped."));
-    addSection(QStringLiteral("Skipped (invalid values):"), result.skippedBadType,
+    addSection(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Skipped (invalid values):"), result.skippedBadType,
                QStringLiteral("%1 row(s) had out-of-range values and were skipped."));
-    addSection(QStringLiteral("Dropped duplicates:"), result.duplicates,
+    addSection(QCoreApplication::translate("AetherSDR::MidiMappingDialog", "Dropped duplicates:"), result.duplicates,
                QStringLiteral("%1 duplicate row(s) were dropped."));
 
     if (result.importedCount == 0) {

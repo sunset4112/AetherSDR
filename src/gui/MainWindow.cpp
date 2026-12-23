@@ -715,18 +715,18 @@ bool MainWindow::sendWanRadioClientDisconnects(const QString& serial,
                                                const QList<quint32>& handles)
 {
     if (!m_smartLink.isConnected()) {
-        m_connPanel->setStatusText("SmartLink is not connected");
+        m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "SmartLink is not connected"));
         statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "SmartLink is not connected."), 4000);
         return false;
     }
 
     if (serial.trimmed().isEmpty()) {
-        m_connPanel->setStatusText("SmartLink radio serial unavailable");
+        m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "SmartLink radio serial unavailable"));
         return false;
     }
 
     if (handles.isEmpty()) {
-        m_connPanel->setStatusText("No remote clients to disconnect");
+        m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "No remote clients to disconnect"));
         return false;
     }
 
@@ -771,7 +771,7 @@ void MainWindow::disconnectWanRadioClients(const WanRadioInfo& info)
 {
     const auto clients = buildDisconnectClients(info);
     if (clients.isEmpty()) {
-        m_connPanel->setStatusText("No remote clients to disconnect");
+        m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "No remote clients to disconnect"));
         statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "No remote clients are currently reported for that radio."), 4000);
         return;
     }
@@ -788,7 +788,7 @@ void MainWindow::disconnectWanRadioClients(const WanRadioInfo& info)
         return;
 
     if (sendWanRadioClientDisconnects(info.serial, handles)) {
-        m_connPanel->setStatusText("Disconnect request sent");
+        m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "Disconnect request sent"));
         statusBar()->showMessage(QCoreApplication::translate("AetherSDR::MainWindow", "Remote client disconnect request sent through SmartLink."), 4000);
     }
 }
@@ -829,7 +829,7 @@ void MainWindow::handleMultiFlexClientDisconnect(quint32 handle, const QString& 
             ? m_pendingWanRadio.serial
             : m_radioModel.serial();
         if (sendWanRadioClientDisconnects(serial, {handle})) {
-            m_connPanel->setStatusText("Disconnect request sent");
+            m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "Disconnect request sent"));
             statusBar()->showMessage(
                 QCoreApplication::translate("AetherSDR::MainWindow", "SmartLink disconnect request sent for %1.").arg(name), 4000);
         }
@@ -844,7 +844,7 @@ void MainWindow::startWanRadioConnect(const WanRadioInfo& info, bool promptForCl
 {
     QList<quint32> disconnectHandles;
     if (promptForClientSlots && !confirmClientSlotAvailability(info, &disconnectHandles)) {
-        m_connPanel->setStatusText("Connection canceled");
+        m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "Connection canceled"));
         setPanadapterConnectionAnimation(false);
         return;
     }
@@ -853,7 +853,7 @@ void MainWindow::startWanRadioConnect(const WanRadioInfo& info, bool promptForCl
     m_terminalConnectionError.clear();
     m_pendingWanRadio = info;
     m_pendingWanAccount = m_smartLink.accountId();
-    m_connPanel->setStatusText("Requesting SmartLink connection…");
+    m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "Requesting SmartLink connection…"));
     setPanadapterConnectionAnimation(true, "Connecting to remote radio…");
     if (!m_radioModel.connectViaSmartLink(info.serial, disconnectHandles)) {
         m_wanReconnectAttemptInProgress = false;
@@ -886,7 +886,7 @@ void MainWindow::requestWanReconnect()
         return;
     }
 
-    m_connPanel->setStatusText("Reconnecting via SmartLink…");
+    m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "Reconnecting via SmartLink…"));
     setPanadapterConnectionAnimation(true, "Reconnecting to remote radio…");
     m_wanReconnectAttemptInProgress = true;
 
@@ -905,7 +905,7 @@ void MainWindow::endWanReconnect(const QString& reason)
     m_wanReconnectTimer.stop();
     m_wanReconnectAttemptInProgress = false;
     m_pendingWanRadio = {};
-    m_connPanel->setStatusText("SmartLink sign-in required");
+    m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "SmartLink sign-in required"));
     statusBar()->showMessage("SmartLink reconnect stopped: " + reason, 5000);
     setPanadapterConnectionAnimation(false);
     if (m_reconnectDlg) {
@@ -1060,7 +1060,7 @@ void MainWindow::showForcedDisconnectDialog(bool wasWan,
         dialog->deleteLater();
 
         m_userDisconnected = false;
-        m_connPanel->setStatusText("Reconnecting…");
+        m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "Reconnecting…"));
         setPanadapterConnectionAnimation(true, "Reconnecting to radio…");
 
         QTimer::singleShot(300, this, [this, wasWan, radioInfo, wanInfo] {
@@ -1071,7 +1071,7 @@ void MainWindow::showForcedDisconnectDialog(bool wasWan,
 
             if (radioInfo.address.isNull()) {
                 setPanadapterConnectionAnimation(false);
-                m_connPanel->setStatusText("Select a radio to reconnect");
+                m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "Select a radio to reconnect"));
                 showConnectionDialog();
                 return;
             }
@@ -1079,7 +1079,7 @@ void MainWindow::showForcedDisconnectDialog(bool wasWan,
             QList<quint32> disconnectHandles;
             if (!confirmClientSlotAvailability(radioInfo, &disconnectHandles)) {
                 m_userDisconnected = true;
-                m_connPanel->setStatusText("Connection canceled");
+                m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "Connection canceled"));
                 setPanadapterConnectionAnimation(false);
                 return;
             }
@@ -2521,7 +2521,7 @@ MainWindow::MainWindow(QWidget* parent)
     const QString startupLastSerial =
         AppSettings::instance().value("LastConnectedRadioSerial").toString();
     if (!startupLastSerial.isEmpty() && autoConnectToLastRadio) {
-        m_connPanel->setStatusText("Looking for your radio…");
+        m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "Looking for your radio…"));
         setPanadapterConnectionAnimation(true, "Looking for your radio…");
     } else if (!autoConnectToLastRadio) {
         QTimer::singleShot(0, this, &MainWindow::showConnectionDialog);
@@ -2543,13 +2543,13 @@ MainWindow::MainWindow(QWidget* parent)
             QList<quint32> disconnectHandles;
             if (!confirmClientSlotAvailability(info, &disconnectHandles)) {
                 m_userDisconnected = true;
-                m_connPanel->setStatusText("Connection canceled");
+                m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "Connection canceled"));
                 setPanadapterConnectionAnimation(false);
                 return;
             }
             m_radioModel.setPendingClientDisconnects(disconnectHandles);
             qDebug() << "Auto-connecting to routed radio" << info.address.toString();
-            m_connPanel->setStatusText("Auto-connecting…");
+            m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "Auto-connecting…"));
             setPanadapterConnectionAnimation(true, "Connecting to radio…");
             m_radioModel.connectToRadio(info);
         }
@@ -2595,7 +2595,7 @@ MainWindow::MainWindow(QWidget* parent)
         auto& s = AppSettings::instance();
         const QString routedIp = s.value("LastRoutedRadioIp").toString();
         if (!routedIp.isEmpty() && !m_userDisconnected && autoConnectToLastRadio) {
-            m_connPanel->setStatusText("Looking for your radio…");
+            m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "Looking for your radio…"));
             setPanadapterConnectionAnimation(true, "Looking for your radio…");
             QTimer::singleShot(500, this, [this, routedIp] {
                 if (!m_startupConnectSuperseded && !m_userDisconnected) {
@@ -7109,7 +7109,7 @@ void MainWindow::onConnectionStateChanged(bool connected)
         setStatusBarStationText(m_stationLabel, m_radioModel.nickname());
         updateStatusBarMinimumWidth();
         m_connStatusLabel->setText(QCoreApplication::translate("AetherSDR::MainWindow", "Connected"));
-        m_connPanel->setStatusText("Connected");
+        m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "Connected"));
 
         // Slice tab toggle is initialized from infoChanged when radio
         // reports its actual slice capacity (#1278).

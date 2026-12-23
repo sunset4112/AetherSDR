@@ -298,7 +298,7 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
                                                    NetworkDiagnosticsHistory* history,
                                                    TciServer* tci,
                                                    QWidget* parent)
-    : CanonWindow(QStringLiteral("Network Diagnostics"), parent),
+    : CanonWindow(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Network Diagnostics"), parent),
       m_model(model), m_audio(audio), m_history(history), m_tci(tci)
 {
     theme::setContainer(this, QStringLiteral("dialog/networkDiag"));
@@ -415,17 +415,19 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
         item->setFont(0, font);
         return item;
     };
-    QTreeWidgetItem* statusCategory = addCategory(QStringLiteral("STATUS"));
-    QTreeWidgetItem* trendsCategory = addCategory(QStringLiteral("TRENDS"));
-    QTreeWidgetItem* supportCategory = addCategory(QStringLiteral("SUPPORT"));
+    QTreeWidgetItem* statusCategory = addCategory(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "STATUS"));
+    QTreeWidgetItem* trendsCategory = addCategory(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "TRENDS"));
+    QTreeWidgetItem* supportCategory = addCategory(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "SUPPORT"));
 
     auto addPage = [pages](QTreeWidgetItem* category, QWidget* page,
-                           const QString& name, const QString& keywords) {
+                           const char* pageId, const QString& keywords) {
+        const QString displayTitle =
+            QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", pageId);
         const int index = pages->addWidget(page);
-        auto* item = new QTreeWidgetItem(category, {name});
+        auto* item = new QTreeWidgetItem(category, {displayTitle});
         item->setData(0, Qt::UserRole, index);
-        item->setData(0, Qt::UserRole + 1, keywords);
-        item->setToolTip(0, keywords);
+        item->setData(0, Qt::UserRole + 1, QString::fromLatin1(pageId) + QLatin1Char(' ') + keywords);
+        item->setToolTip(0, displayTitle);
         return item;
     };
     auto* overviewPage = new QWidget(this);
@@ -437,13 +439,13 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
     overviewLayout->setColumnStretch(1, 1);
     overviewLayout->setColumnStretch(2, 1);
     overviewLayout->setColumnStretch(3, 1);
-    QTreeWidgetItem* firstItem = addPage(statusCategory, overviewPage, QStringLiteral("Overview"),
+    QTreeWidgetItem* firstItem = addPage(statusCategory, overviewPage, QT_TRANSLATE_NOOP("AetherSDR::NetworkDiagnosticsDialog", "Overview"),
         QStringLiteral("health status summary quality connection latency loss audio buffer troubleshoot"));
 
     auto* detailsScroll = new QScrollArea(this);
     detailsScroll->setWidgetResizable(true);
     detailsScroll->setFrameShape(QFrame::NoFrame);
-    addPage(statusCategory, detailsScroll, QStringLiteral("Connection Details"),
+    addPage(statusCategory, detailsScroll, QT_TRANSLATE_NOOP("AetherSDR::NetworkDiagnosticsDialog", "Connection Details"),
         QStringLiteral("details route source ip tcp udp endpoint packet streams bitrate throttle support"));
 
     auto* content = new QWidget;
@@ -499,7 +501,7 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
         return std::pair<QFrame*, QLabel*>{card, value};
     };
 
-    const auto statusCard = makeHealthCard("Status", "Overall connection quality");
+    const auto statusCard = makeHealthCard(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Status"), QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Overall connection quality"));
     m_overviewStatusValue = statusCard.second;
     // Throttle badge: inserted before the stretch in the Status card layout
     m_throttleBadge = new QLabel;
@@ -514,7 +516,7 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
         lay->insertWidget(2, m_throttleBadge);
     }
     overviewLayout->addWidget(statusCard.first, 0, 0);
-    const auto latencyCard = makeHealthCard("Latency", "Round-trip time");
+    const auto latencyCard = makeHealthCard(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Latency"), QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Round-trip time"));
     m_overviewLatencyValue = latencyCard.second;
     // The radio side's own view of a tailnet link, under the client's RTT.
     if (QVBoxLayout* latencyLayout = diagnosticsPanelLayout(latencyCard.first)) {
@@ -529,10 +531,10 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
         latencyLayout->insertWidget(latencyLayout->count() - 1, m_overviewTunnelLatencyLabel);
     }
     overviewLayout->addWidget(latencyCard.first, 0, 1);
-    const auto lossCard = makeHealthCard("Packet Loss", "Recent sequence gaps");
+    const auto lossCard = makeHealthCard(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Packet Loss"), QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Recent sequence gaps"));
     m_overviewLossValue = lossCard.second;
     overviewLayout->addWidget(lossCard.first, 0, 2);
-    const auto audioCard = makeHealthCard("Audio Buffer", "Current playback cushion");
+    const auto audioCard = makeHealthCard(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Audio Buffer"), QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Current playback cushion"));
     m_overviewAudioValue = audioCard.second;
     overviewLayout->addWidget(audioCard.first, 0, 3);
 
@@ -548,8 +550,7 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
 
     int row = 0;
     statusGrid->addWidget(makeNote(
-        "Connection path and TCP latency. Use this to confirm the selected route "
-        "to the radio is stable."), row++, 0, 1, 2);
+        QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Connection path and TCP latency. Use this to confirm the selected route " "to the radio is stable.")), row++, 0, 1, 2);
     statusGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Status:")), row, 0);
     m_statusLabel = makeVal();
     statusGrid->addWidget(m_statusLabel, row++, 1);
@@ -595,8 +596,7 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
 
     row = 0;
     rateGrid->addWidget(makeNote(
-        "Current receive/transmit bitrates by stream type. Large swings can indicate "
-        "bursty delivery even when no packets are lost."), row++, 0, 1, 2);
+        QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Current receive/transmit bitrates by stream type. Large swings can indicate " "bursty delivery even when no packets are lost.")), row++, 0, 1, 2);
     rateGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Audio:")), row, 0);
     m_audioRateLabel = makeVal();
     rateGrid->addWidget(m_audioRateLabel, row++, 1);
@@ -637,9 +637,7 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
 
     row = 0;
     dropGrid->addWidget(makeNote(
-        "Audio, FFT, waterfall and meter loss is resolved after a short reorder wait. "
-        "Reordered counts late arrivals separately. DAX still counts arrival-order "
-        "breaks. Late counts display fragments discarded after their frame was replaced."), row++, 0, 1, 2);
+        QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Audio, FFT, waterfall and meter loss is resolved after a short reorder wait. " "Reordered counts late arrivals separately. DAX still counts arrival-order " "breaks. Late counts display fragments discarded after their frame was replaced.")), row++, 0, 1, 2);
     dropGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Audio:")), row, 0);
     m_audioDropLabel = makeDim();
     dropGrid->addWidget(m_audioDropLabel, row++, 1);
@@ -679,8 +677,7 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
 
     row = 0;
     audioGrid->addWidget(makeNote(
-        "Radio-to-PC speaker audio health. The stream rate should stay near 24 kHz while audio is playing. "
-        "The Audio Health page shows per-stream rows and timing trends."),
+        QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Radio-to-PC speaker audio health. The stream rate should stay near 24 kHz while audio is playing. " "The Audio Health page shows per-stream rows and timing trends.")),
         row++, 0, 1, 2);
 
     audioGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Health:")), row, 0);
@@ -770,8 +767,7 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
 
     int throttleRow = 0;
     throttleGrid->addWidget(makeNote(
-        "Adaptive throttle reduces panadapter frame rates when latency or loss is detected. "
-        "The cap lifts automatically once link quality stabilises."), throttleRow++, 0, 1, 2);
+        QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Adaptive throttle reduces panadapter frame rates when latency or loss is detected. " "The cap lifts automatically once link quality stabilises.")), throttleRow++, 0, 1, 2);
 
     throttleGrid->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Current State:")), throttleRow, 0);
     m_throttleStateLabel = makeVal();
@@ -799,9 +795,7 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
 
     int tunnelRow = 0;
     tunnelGrid->addWidget(makeNote(
-        "Reported by the remote-access container in the radio. Breaks before the tunnel "
-        "happened inside the radio; breaks added by the tunnel happened between the radio "
-        "and this computer."), tunnelRow++, 0, 1, 2);
+        QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Reported by the remote-access container in the radio. Breaks before the tunnel " "happened inside the radio; breaks added by the tunnel happened between the radio " "and this computer.")), tunnelRow++, 0, 1, 2);
 
     auto addTunnelRow = [&](const QString& name, QLabel** label) {
         tunnelGrid->addWidget(new QLabel(name), tunnelRow, 0);
@@ -810,14 +804,14 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
         (*label)->setAccessibleName(name.chopped(1));
         tunnelGrid->addWidget(*label, tunnelRow++, 1);
     };
-    addTunnelRow(QStringLiteral("Path:"), &m_tunnelPathLabel);
-    addTunnelRow(QStringLiteral("On This Path:"), &m_tunnelPathAgeLabel);
-    addTunnelRow(QStringLiteral("Radio-Side RTT:"), &m_tunnelRttLabel);
-    addTunnelRow(QStringLiteral("To / From This Client:"), &m_tunnelRatesLabel);
-    addTunnelRow(QStringLiteral("Breaks Before Tunnel:"), &m_tunnelRadioBreaksLabel);
-    addTunnelRow(QStringLiteral("Breaks Added by Tunnel:"), &m_tunnelAddedBreaksLabel);
-    addTunnelRow(QStringLiteral("Send Failures:"), &m_tunnelSendFailuresLabel);
-    addTunnelRow(QStringLiteral("Container:"), &m_tunnelShimLabel);
+    addTunnelRow(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Path:"), &m_tunnelPathLabel);
+    addTunnelRow(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "On This Path:"), &m_tunnelPathAgeLabel);
+    addTunnelRow(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Radio-Side RTT:"), &m_tunnelRttLabel);
+    addTunnelRow(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "To / From This Client:"), &m_tunnelRatesLabel);
+    addTunnelRow(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Breaks Before Tunnel:"), &m_tunnelRadioBreaksLabel);
+    addTunnelRow(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Breaks Added by Tunnel:"), &m_tunnelAddedBreaksLabel);
+    addTunnelRow(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Send Failures:"), &m_tunnelSendFailuresLabel);
+    addTunnelRow(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Container:"), &m_tunnelShimLabel);
 
     contentLayout->addWidget(m_tunnelSection, 3, 0, 1, 2);
 
@@ -832,7 +826,7 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
     overviewLayout->addWidget(m_overviewRatesGraph, 2, 0, 1, 2);
     overviewLayout->addWidget(m_overviewAudioGraph, 2, 2, 1, 2);
 
-    auto makeGraphPage = [&addPage, trendsCategory](const QString& pageName,
+    auto makeGraphPage = [&addPage, trendsCategory](const char* pageName,
                                                     const QString& keywords,
                                                     TimeSeriesGraphWidget** graph,
                                                     const QString& title,
@@ -845,26 +839,26 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
         addPage(trendsCategory, page, pageName, keywords);
         return page;
     };
-    makeGraphPage(QStringLiteral("Latency & Jitter"),
+    makeGraphPage(QT_TRANSLATE_NOOP("AetherSDR::NetworkDiagnosticsDialog", "Latency & Jitter"),
         QStringLiteral("latency rtt jitter arrival gap delay slow connection ping"),
-        &m_latencyGraph, QStringLiteral("Latency, Arrival Gap, and Jitter"), QStringLiteral(" ms"));
-    QWidget* ratesPage = makeGraphPage(QStringLiteral("Stream Rates"),
+        &m_latencyGraph, QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Latency, Arrival Gap, and Jitter"), QStringLiteral(" ms"));
+    QWidget* ratesPage = makeGraphPage(QT_TRANSLATE_NOOP("AetherSDR::NetworkDiagnosticsDialog", "Stream Rates"),
         QStringLiteral("rates bitrate bandwidth throughput rx tx fft waterfall meters dax traffic"),
-        &m_ratesGraph, QStringLiteral("Incoming Stream Rates"), QStringLiteral(" kbps"));
+        &m_ratesGraph, QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Incoming Stream Rates"), QStringLiteral(" kbps"));
     m_ratesGraph->setLogScale(true);
     if (auto* ratesLayout = qobject_cast<QVBoxLayout*>(ratesPage->layout())) {
-        m_fpsCapGraph = new TimeSeriesGraphWidget("Adaptive Throttle — FPS Cap", " fps", ratesPage);
+        m_fpsCapGraph = new TimeSeriesGraphWidget(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Adaptive Throttle — FPS Cap"), " fps", ratesPage);
         m_fpsCapGraph->setMinimumHeight(120);
         m_fpsCapGraph->setMaximumHeight(160);
         ratesLayout->addWidget(m_fpsCapGraph);
     }
-    makeGraphPage(QStringLiteral("Packet Loss"),
+    makeGraphPage(QT_TRANSLATE_NOOP("AetherSDR::NetworkDiagnosticsDialog", "Packet Loss"),
         QStringLiteral("packet loss dropped missing sequence gaps vita udp network"),
-        &m_lossGraph, QStringLiteral("Packet Loss by Stream"), QStringLiteral("%"));
+        &m_lossGraph, QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Packet Loss by Stream"), QStringLiteral("%"));
 
-    QWidget* audioPage = makeGraphPage(QStringLiteral("Audio Health"),
+    QWidget* audioPage = makeGraphPage(QT_TRANSLATE_NOOP("AetherSDR::NetworkDiagnosticsDialog", "Audio Health"),
         QStringLiteral("audio speaker buffer underrun late packets gaps stream slow delivery feed rate"),
-        &m_audioGraph, QStringLiteral("RX Audio Buffer and Timing"), QStringLiteral(" ms"));
+        &m_audioGraph, QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "RX Audio Buffer and Timing"), QStringLiteral(" ms"));
     m_audioGraph->setPrimaryAxisSeries("Buffer");
     if (auto* audioLayout = qobject_cast<QVBoxLayout*>(audioPage->layout())) {
         audioLayout->setSpacing(8);
@@ -879,8 +873,8 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
         m_audioStreamsTable = new QTableWidget(0, 9, audioPage);
         m_audioStreamsTable->setObjectName(QStringLiteral("networkDiagnosticsAudioStreams"));
         m_audioStreamsTable->setHorizontalHeaderLabels({
-            "Stream", "Source", "Format", "Rate", "Slow Delivery",
-            "Late", "Packet Gaps", "Worst Gap", "Last Packet"
+            QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Stream"), QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Source"), QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Format"), QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Rate"), QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Slow Delivery"),
+            QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Late"), QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Packet Gaps"), QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Worst Gap"), QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Last Packet")
         });
         m_audioStreamsTable->verticalHeader()->setVisible(false);
         m_audioStreamsTable->horizontalHeader()->setStretchLastSection(false);
@@ -984,18 +978,18 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
     m_digitalVoiceWaveformNavigationItem = addPage(
         trendsCategory,
         m_digitalVoiceWaveformTab,
-        QStringLiteral("Digital Voice"),
+        QT_TRANSLATE_NOOP("AetherSDR::NetworkDiagnosticsDialog", "Digital Voice"),
         QStringLiteral("digital voice d-star waveform vita samples gaps delivery rx tx thumbdv"));
     m_digitalVoiceWaveformNavigationItem->setHidden(true);
 
 #ifdef Q_OS_WIN
-    addPage(statusCategory, buildFirewallPage(), QStringLiteral("Windows Firewall"),
+    addPage(statusCategory, buildFirewallPage(), QT_TRANSLATE_NOOP("AetherSDR::NetworkDiagnosticsDialog", "Windows Firewall"),
         QStringLiteral("windows defender firewall blocked block allow rule prompt update "
                        "discovery qrz map kiwisdr update check external services norton antivirus"));
 #endif
 
     QWidget* logsTab = buildLogsTab();
-    addPage(supportCategory, logsTab, QStringLiteral("Application Logs"),
+    addPage(supportCategory, logsTab, QT_TRANSLATE_NOOP("AetherSDR::NetworkDiagnosticsDialog", "Application Logs"),
         QStringLiteral("logs errors warnings commands status discovery support export follow live filter"));
 
     // TCI client list — only when a TCI server instance is available.
@@ -1003,7 +997,7 @@ NetworkDiagnosticsDialog::NetworkDiagnosticsDialog(RadioModel* model,
 #ifdef HAVE_WEBSOCKETS
     if (m_tci) {
         tciTab = buildTciTab();
-        addPage(supportCategory, tciTab, QStringLiteral("TCI Clients"),
+        addPage(supportCategory, tciTab, QT_TRANSLATE_NOOP("AetherSDR::NetworkDiagnosticsDialog", "TCI Clients"),
             QStringLiteral("tci websocket clients wsjt-x skimmer iq audio monitor connections messages"));
     }
 #endif
@@ -1312,11 +1306,11 @@ QWidget* NetworkDiagnosticsDialog::buildTciTab()
     m_tciClientTable = new QTableWidget(0, 8, this);
     m_tciClientTable->setObjectName(QStringLiteral("networkDiagnosticsTciClients"));
     m_tciClientTable->setHorizontalHeaderLabels(
-        {QStringLiteral("Name"), QStringLiteral("Endpoint"),
-         QStringLiteral("Likely role"),
-         QStringLiteral("Audio"), QStringLiteral("IQ"),
-         QStringLiteral("RX sensors"), QStringLiteral("TX sensors"),
-         QStringLiteral("HW sensors")});
+        {QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Name"), QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Endpoint"),
+         QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Likely role"),
+         QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Audio"), QStringLiteral("IQ"),
+         QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "RX sensors"), QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "TX sensors"),
+         QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "HW sensors")});
     m_tciClientTable->verticalHeader()->setVisible(false);
     // Only the Name column is editable (per-item flags set in
     // refreshTciClientTable); double-click or F2 to rename.
@@ -1438,8 +1432,8 @@ QWidget* NetworkDiagnosticsDialog::buildTciTab()
     m_tciLogTable = new QTableWidget(0, 3, this);
     m_tciLogTable->setObjectName(QStringLiteral("networkDiagnosticsTciLog"));
     m_tciLogTable->setHorizontalHeaderLabels(
-        {QStringLiteral("Time"), QStringLiteral("Dir/Cmd"),
-         QStringLiteral("Message")});
+        {QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Time"), QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Dir/Cmd"),
+         QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Message")});
     m_tciLogTable->verticalHeader()->setVisible(false);
     m_tciLogTable->setEditTriggers(QAbstractItemView::NoEditTriggers);
     m_tciLogTable->setSelectionBehavior(QAbstractItemView::SelectRows);
@@ -3441,15 +3435,15 @@ void NetworkDiagnosticsDialog::updateCharts()
     if (m_model->hasLinkRtt()) {
         latencySeries.push_back(buildSeriesWithUnit("RTT", QColor("#00b4d8"), " ms", [](const NetworkDiagnosticsSample& s) { return static_cast<double>(s.rttMs); }));
     }
-    latencySeries.push_back(buildSeriesWithUnit("Arrival gap", QColor("#f2c94c"), " ms", [](const NetworkDiagnosticsSample& s) { return static_cast<double>(s.audioGapMs); }));
-    latencySeries.push_back(buildSeriesWithUnit("Jitter", QColor("#eb5757"), " ms", [](const NetworkDiagnosticsSample& s) { return static_cast<double>(s.audioJitterMs); }));
+    latencySeries.push_back(buildSeriesWithUnit(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Arrival gap"), QColor("#f2c94c"), " ms", [](const NetworkDiagnosticsSample& s) { return static_cast<double>(s.audioGapMs); }));
+    latencySeries.push_back(buildSeriesWithUnit(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Jitter"), QColor("#eb5757"), " ms", [](const NetworkDiagnosticsSample& s) { return static_cast<double>(s.audioJitterMs); }));
     // The radio side's own ping to this client over the tailnet, drawn only
     // where the shim reported one, for the same reason as the RTT trace.
     const QColor tunnelColor =
         AetherSDR::ThemeManager::instance().color(this, "color.canon.aqua");
     if (m_history && m_history->hasTunnelTelemetry()) {
         latencySeries.push_back(buildWaveformSeries(
-            "Tunnel RTT", tunnelColor, " ms",
+            QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Tunnel RTT"), tunnelColor, " ms",
             [](const NetworkDiagnosticsSample& s) { return s.tunnelValid && s.tunnelRttMs >= 0.0; },
             [](const NetworkDiagnosticsSample& s) { return s.tunnelRttMs; }));
     }
@@ -3457,48 +3451,48 @@ void NetworkDiagnosticsDialog::updateCharts()
     // Same reasoning for the per-category rate traces: five flat zero lines
     // would claim five dead streams on a transport that never had five.
     QVector<TimeSeriesGraphWidget::Series> rateSeries{
-        buildSeriesWithUnit("RX total", QColor("#00b4d8"), " kbps", [](const NetworkDiagnosticsSample& s) { return s.rxKbps; })
+        buildSeriesWithUnit(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "RX total"), QColor("#00b4d8"), " kbps", [](const NetworkDiagnosticsSample& s) { return s.rxKbps; })
     };
     if (m_model->hasStreamCategoryStats()) {
-        rateSeries.push_back(buildSeriesWithUnit("Audio", QColor("#6fcf97"), " kbps", [](const NetworkDiagnosticsSample& s) { return s.audioKbps; }));
+        rateSeries.push_back(buildSeriesWithUnit(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Audio"), QColor("#6fcf97"), " kbps", [](const NetworkDiagnosticsSample& s) { return s.audioKbps; }));
         rateSeries.push_back(buildSeriesWithUnit("FFT", QColor("#bb6bd9"), " kbps", [](const NetworkDiagnosticsSample& s) { return s.fftKbps; }));
-        rateSeries.push_back(buildSeriesWithUnit("Waterfall", QColor("#f2994a"), " kbps", [](const NetworkDiagnosticsSample& s) { return s.waterfallKbps; }));
-        rateSeries.push_back(buildSeriesWithUnit("Meters", QColor("#56ccf2"), " kbps", [](const NetworkDiagnosticsSample& s) { return s.meterKbps; }));
+        rateSeries.push_back(buildSeriesWithUnit(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Waterfall"), QColor("#f2994a"), " kbps", [](const NetworkDiagnosticsSample& s) { return s.waterfallKbps; }));
+        rateSeries.push_back(buildSeriesWithUnit(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Meters"), QColor("#56ccf2"), " kbps", [](const NetworkDiagnosticsSample& s) { return s.meterKbps; }));
         rateSeries.push_back(buildSeriesWithUnit("DAX", QColor("#bdbdbd"), " kbps", [](const NetworkDiagnosticsSample& s) { return s.daxKbps; }));
     }
     // The TOTAL loss trace is real on both transports — it is the per-category
     // breakdown underneath it that only the VITA-49 multiplex has.
     QVector<TimeSeriesGraphWidget::Series> lossSeries{
-        buildSeriesWithUnit("Recent total", QColor("#eb5757"), "%", [](const NetworkDiagnosticsSample& s) { return s.packetLossPct; })
+        buildSeriesWithUnit(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Recent total"), QColor("#eb5757"), "%", [](const NetworkDiagnosticsSample& s) { return s.packetLossPct; })
     };
     if (m_history && m_history->hasTunnelTelemetry()) {
         lossSeries.push_back(buildWaveformSeries(
-            "Added by tunnel", tunnelColor, "%",
+            QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Added by tunnel"), tunnelColor, "%",
             [](const NetworkDiagnosticsSample& s) { return s.tunnelValid; },
             [](const NetworkDiagnosticsSample& s) { return s.tunnelAddedBreakPct; }));
     }
     if (m_model->hasStreamCategoryStats()) {
-        lossSeries.push_back(buildSeriesWithUnit("Audio", QColor("#6fcf97"), "%", [](const NetworkDiagnosticsSample& s) { return s.audioLossPct; }));
+        lossSeries.push_back(buildSeriesWithUnit(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Audio"), QColor("#6fcf97"), "%", [](const NetworkDiagnosticsSample& s) { return s.audioLossPct; }));
         lossSeries.push_back(buildSeriesWithUnit("FFT", QColor("#bb6bd9"), "%", [](const NetworkDiagnosticsSample& s) { return s.fftLossPct; }));
-        lossSeries.push_back(buildSeriesWithUnit("Waterfall", QColor("#f2994a"), "%", [](const NetworkDiagnosticsSample& s) { return s.waterfallLossPct; }));
-        lossSeries.push_back(buildSeriesWithUnit("Meters", QColor("#56ccf2"), "%", [](const NetworkDiagnosticsSample& s) { return s.meterLossPct; }));
+        lossSeries.push_back(buildSeriesWithUnit(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Waterfall"), QColor("#f2994a"), "%", [](const NetworkDiagnosticsSample& s) { return s.waterfallLossPct; }));
+        lossSeries.push_back(buildSeriesWithUnit(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Meters"), QColor("#56ccf2"), "%", [](const NetworkDiagnosticsSample& s) { return s.meterLossPct; }));
         lossSeries.push_back(buildSeriesWithUnit("DAX", QColor("#bdbdbd"), "%", [](const NetworkDiagnosticsSample& s) { return s.daxLossPct; }));
     }
     QVector<TimeSeriesGraphWidget::Series> audioBufferSeries{
-        buildSeriesWithUnit("Buffer", QColor("#00b4d8"), " ms", [](const NetworkDiagnosticsSample& s) { return s.audioBufferMs; }),
-        buildSeriesWithUnit("Slow delivery", QColor("#f2c94c"), " ms", [](const NetworkDiagnosticsSample& s) { return s.audioFeedDeficitMs; }),
-        buildSeriesWithUnit("Playback underruns", QColor("#eb5757"), "/s", [](const NetworkDiagnosticsSample& s) { return s.underrunsPerSecond; }),
-        buildSeriesWithUnit("Late arrivals", QColor("#bb6bd9"), "/s", [](const NetworkDiagnosticsSample& s) { return s.audioLatePacketsPerSecond; })
+        buildSeriesWithUnit(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Buffer"), QColor("#00b4d8"), " ms", [](const NetworkDiagnosticsSample& s) { return s.audioBufferMs; }),
+        buildSeriesWithUnit(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Slow delivery"), QColor("#f2c94c"), " ms", [](const NetworkDiagnosticsSample& s) { return s.audioFeedDeficitMs; }),
+        buildSeriesWithUnit(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Playback underruns"), QColor("#eb5757"), "/s", [](const NetworkDiagnosticsSample& s) { return s.underrunsPerSecond; }),
+        buildSeriesWithUnit(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Late arrivals"), QColor("#bb6bd9"), "/s", [](const NetworkDiagnosticsSample& s) { return s.audioLatePacketsPerSecond; })
     };
     QVector<TimeSeriesGraphWidget::Series> audioFeedSeries{
-        buildSeriesWithUnit("Avg stream rate", QColor("#6fcf97"), " Hz", [](const NetworkDiagnosticsSample& s) { return s.audioFeedRateHz; }),
-        buildSeriesWithUnit("Target", QColor("#8aa8c0"), " Hz", [](const NetworkDiagnosticsSample&) {
+        buildSeriesWithUnit(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Avg stream rate"), QColor("#6fcf97"), " Hz", [](const NetworkDiagnosticsSample& s) { return s.audioFeedRateHz; }),
+        buildSeriesWithUnit(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Target"), QColor("#8aa8c0"), " Hz", [](const NetworkDiagnosticsSample&) {
             return static_cast<double>(AudioEngine::DEFAULT_SAMPLE_RATE);
         })
     };
     QVector<TimeSeriesGraphWidget::Series> waveformRateSeries{
         buildWaveformSeries(
-            "Actual RX",
+            QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Actual RX"),
             QColor("#56ccf2"),
             " ksps",
             [](const NetworkDiagnosticsSample& s) {
@@ -3508,7 +3502,7 @@ void NetworkDiagnosticsDialog::updateCharts()
                 return s.digitalVoiceRxSampleRateHz / 1000.0;
             }),
         buildWaveformSeries(
-            "Actual TX",
+            QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Actual TX"),
             QColor("#f2c94c"),
             " ksps",
             [](const NetworkDiagnosticsSample& s) {
@@ -3519,7 +3513,7 @@ void NetworkDiagnosticsDialog::updateCharts()
                 return s.digitalVoiceTxSampleRateHz / 1000.0;
             }),
         buildWaveformSeries(
-            "24.00 ksps target",
+            QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "24.00 ksps target"),
             QColor("#8aa8c0"),
             " ksps",
             [](const NetworkDiagnosticsSample& s) {
@@ -3529,7 +3523,7 @@ void NetworkDiagnosticsDialog::updateCharts()
     };
     QVector<TimeSeriesGraphWidget::Series> waveformErrorSeries{
         buildWaveformSeries(
-            "VITA sequence gaps",
+            QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "VITA sequence gaps"),
             QColor("#f2c94c"),
             "/s",
             [](const NetworkDiagnosticsSample& s) {
@@ -3539,7 +3533,7 @@ void NetworkDiagnosticsDialog::updateCharts()
                 return s.digitalVoiceVitaGapsPerSecond;
             }),
         buildWaveformSeries(
-            "Inferred source blocks",
+            QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "Inferred source blocks"),
             QColor("#56ccf2"),
             "/s",
             [](const NetworkDiagnosticsSample& s) {
@@ -3549,7 +3543,7 @@ void NetworkDiagnosticsDialog::updateCharts()
                 return s.digitalVoiceSourceBlocksPerSecond;
             }),
         buildWaveformSeries(
-            "TX VITA sequence gaps",
+            QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "TX VITA sequence gaps"),
             QColor("#eb5757"),
             "/s",
             [](const NetworkDiagnosticsSample& s) {
@@ -3596,8 +3590,8 @@ void NetworkDiagnosticsDialog::updateCharts()
     m_overviewLossGraph->setSeries({lossSeries.first()}, rangeSeconds);
     m_overviewLossGraph->setThrottleSpans(throttleSpans);
     m_overviewRatesGraph->setSeries({
-        buildSeriesWithUnit("RX total", QColor("#00b4d8"), " kbps", [](const NetworkDiagnosticsSample& s) { return s.rxKbps; }),
-        buildSeriesWithUnit("TX total", QColor("#f2c94c"), " kbps", [](const NetworkDiagnosticsSample& s) { return s.txKbps; })
+        buildSeriesWithUnit(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "RX total"), QColor("#00b4d8"), " kbps", [](const NetworkDiagnosticsSample& s) { return s.rxKbps; }),
+        buildSeriesWithUnit(QCoreApplication::translate("AetherSDR::NetworkDiagnosticsDialog", "TX total"), QColor("#f2c94c"), " kbps", [](const NetworkDiagnosticsSample& s) { return s.txKbps; })
     }, rangeSeconds);
     m_overviewRatesGraph->setThrottleSpans(throttleSpans);
     m_overviewAudioGraph->setSeries(audioBufferSeries, rangeSeconds);

@@ -356,20 +356,20 @@ QString statusText(const PeripheralDeviceUi& ui)
     }
     QString text;
     if (effectivelyConnecting(ui)) {
-        text = peripheralTr("Connecting…");
+        text = QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Connecting…");
     } else if (state.source == Source::Direct || state.source == Source::Network) {
-        text = peripheralTr("Connected");
+        text = QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Connected");
     } else if (state.source == Source::Radio) {
-        text = peripheralTr("Not connected directly; using the radio relay");
+        text = QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Not connected directly; using the radio relay");
     } else {
-        text = peripheralTr("Not connected");
+        text = QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Not connected");
     }
     if (state.discardedAuthCode) {
-        text += peripheralTr(" — entered code was discarded before verification; enter it again");
+        text += QCoreApplication::translate("AetherSDR::RadioSetupDialog", " — entered code was discarded before verification; enter it again");
     }
     if (state.codeNotSaved) {
         text += QStringLiteral(" — ")
-            + peripheralTr("device did not request authentication; code not saved");
+            + QCoreApplication::translate("AetherSDR::RadioSetupDialog", "device did not request authentication; code not saved");
     }
     if (!state.note.isEmpty()) {
         text += QStringLiteral(" — ") + state.note;
@@ -466,7 +466,7 @@ void connectionFailed(PeripheralDeviceUi& ui, const QString& error, bool authBlo
 {
     ui.state.connecting = false;
     ui.state.attention = Attention::ConnectError;
-    ui.state.message = peripheralTr("Connection failed: %1").arg(error);
+    ui.state.message = QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Connection failed: %1").arg(error);
     if (authBlocked) {
         ui.state.pendingAuthCode = false;
     }
@@ -477,7 +477,7 @@ void codeAccepted(PeripheralDeviceUi& ui)
     ui.state.pendingAuthCode = false;
     ui.state.discardedAuthCode = false;
     ui.state.note = PeripheralAuthStore::persistentStoreAvailable()
-        ? QString() : peripheralTr("code for this session only");
+        ? QString() : QCoreApplication::translate("AetherSDR::RadioSetupDialog", "code for this session only");
 }
 
 bool codeDiscarded(PeripheralDeviceUi& ui)

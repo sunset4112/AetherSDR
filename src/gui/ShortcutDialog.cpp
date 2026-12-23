@@ -137,7 +137,7 @@ bool confirm(QWidget* parent, const QString& title, const QString& text,
 } // namespace
 
 ShortcutDialog::ShortcutDialog(ShortcutManager* mgr, QWidget* parent)
-    : CanonWindow(QStringLiteral("Keyboard Shortcuts"), parent), m_mgr(mgr)
+    : CanonWindow(QCoreApplication::translate("AetherSDR::ShortcutDialog", "Keyboard Shortcuts"), parent), m_mgr(mgr)
 {
     theme::setContainer(this, QStringLiteral("canon/shortcuts"));
     // 700 px tall fits a 768 px screen's usable height.
@@ -157,7 +157,7 @@ void ShortcutDialog::buildUI()
     auto* root = new QVBoxLayout(bodyWidget());
     root->setContentsMargins(14, 12, 14, 14);
     root->setSpacing(10);
-    root->addWidget(makeCanonHeader(QStringLiteral("Keyboard Shortcuts")));
+    root->addWidget(makeCanonHeader(QCoreApplication::translate("AetherSDR::ShortcutDialog", "Keyboard Shortcuts")));
 
     // ── Keyboard map ────────────────────────────────────────────────────
     m_keyboardMap = new KeyboardMapWidget(m_mgr, this);
@@ -253,7 +253,7 @@ void ShortcutDialog::buildUI()
 
     m_table = new QTableWidget;
     m_table->setColumnCount(4);
-    m_table->setHorizontalHeaderLabels({"Action", "Category", "Current Key", "Default Key"});
+    m_table->setHorizontalHeaderLabels({QCoreApplication::translate("AetherSDR::ShortcutDialog", "Action"), QCoreApplication::translate("AetherSDR::ShortcutDialog", "Category"), QCoreApplication::translate("AetherSDR::ShortcutDialog", "Current Key"), QCoreApplication::translate("AetherSDR::ShortcutDialog", "Default Key")});
     m_table->horizontalHeader()->setSectionResizeMode(0, QHeaderView::Stretch);
     m_table->horizontalHeader()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
     m_table->horizontalHeader()->setSectionResizeMode(2, QHeaderView::ResizeToContents);

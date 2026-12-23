@@ -605,7 +605,7 @@ bool editNetEntry(QWidget* parent, NetEntry& entry,
 } // namespace
 
 NetSchedulerDialog::NetSchedulerDialog(NetScheduleService& service, CaptureFn capture, QWidget* parent)
-    : CanonWindow(QStringLiteral("Net Scheduler"), parent, Kind::Workspace)
+    : CanonWindow(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Net Scheduler"), parent, Kind::Workspace)
     , m_service(service)
     , m_capture(std::move(capture))
 {
@@ -622,7 +622,7 @@ NetSchedulerDialog::NetSchedulerDialog(NetScheduleService& service, CaptureFn ca
     auto* root = new QVBoxLayout(bodyWidget());
     root->setContentsMargins(14, 12, 14, 14);
     root->setSpacing(10);
-    root->addWidget(makeCanonHeader(QStringLiteral("Net Scheduler")));
+    root->addWidget(makeCanonHeader(QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Net Scheduler")));
 
     auto* intro = new QLabel(
         QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Schedule recurring nets and get a reminder with one-click tuning."),
@@ -633,8 +633,8 @@ NetSchedulerDialog::NetSchedulerDialog(NetScheduleService& service, CaptureFn ca
     m_table = new QTableWidget(bodyWidget());
     m_table->setColumnCount(6);
     m_table->setHorizontalHeaderLabels(
-        {QStringLiteral("On"), QStringLiteral("Name"), QStringLiteral("Repeats"),
-         QStringLiteral("Next"), QStringLiteral("Frequency"), QStringLiteral("Mode")});
+        {QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "On"), QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Name"), QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Repeats"),
+         QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Next"), QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Frequency"), QCoreApplication::translate("AetherSDR::NetSchedulerDialog", "Mode")});
     m_table->setSelectionBehavior(QAbstractItemView::SelectRows);
     m_table->setSelectionMode(QAbstractItemView::SingleSelection);
     m_table->setEditTriggers(QAbstractItemView::NoEditTriggers);

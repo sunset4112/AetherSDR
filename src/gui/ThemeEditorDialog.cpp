@@ -296,7 +296,7 @@ QIcon gradientSwatchIcon(const ThemeGradient& g)
 } // namespace
 
 ThemeEditorDialog::ThemeEditorDialog(QWidget* parent)
-    : CanonWindow(QStringLiteral("Theme Editor"), parent, Kind::Workspace)
+    : CanonWindow(QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Theme Editor"), parent, Kind::Workspace)
 {
     setObjectName(QStringLiteral("ThemeEditorDialog"));
     // Size and position persist under the key it used as a PersistentDialog,
@@ -318,7 +318,7 @@ ThemeEditorDialog::ThemeEditorDialog(QWidget* parent)
     auto* root = new QVBoxLayout(bodyWidget());
     root->setContentsMargins(14, 12, 14, 14);
     root->setSpacing(6);
-    root->addWidget(makeCanonHeader(QStringLiteral("Theme Editor")));
+    root->addWidget(makeCanonHeader(QCoreApplication::translate("AetherSDR::ThemeEditorDialog", "Theme Editor")));
 
     m_themeLabel = new QLabel(bodyWidget());
     m_themeLabel->setObjectName(QStringLiteral("themeEditorTitle"));

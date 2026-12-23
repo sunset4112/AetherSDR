@@ -267,7 +267,7 @@ AgcCalibrationDialog::AgcCalibrationDialog(RadioModel* radio,
                                            TciServer* tci,
                                            NoiseFloorFn noiseFloorFn,
                                            QWidget* parent)
-    : CanonWindow(QStringLiteral("AGC-T Calibration"), parent),
+    : CanonWindow(QCoreApplication::translate("AetherSDR::AgcCalibrationDialog", "AGC-T Calibration"), parent),
       m_radio(radio), m_audio(audio), m_tci(tci), m_noiseFloorFn(std::move(noiseFloorFn))
 {
     setObjectName(QStringLiteral("agcCalibrationDialog"));
@@ -282,7 +282,7 @@ AgcCalibrationDialog::AgcCalibrationDialog(RadioModel* radio,
     auto* body = new QVBoxLayout(bodyWidget());
     body->setContentsMargins(14, 12, 14, 14);
     body->setSpacing(8);
-    body->addWidget(makeCanonHeader(QStringLiteral("AGC-T Calibration")));
+    body->addWidget(makeCanonHeader(QCoreApplication::translate("AetherSDR::AgcCalibrationDialog", "AGC-T Calibration")));
 
     // Slice selector — visible only when more than one receiver is open.
     // Lets the operator switch calibration target without leaving the dialog.

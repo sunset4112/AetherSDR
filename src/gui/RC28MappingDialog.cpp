@@ -197,7 +197,7 @@ QPlainTextEdit {
 
 RC28MappingDialog::RC28MappingDialog(HidEncoderManager* encoder,
                                      QWidget* parent)
-    : CanonWindow(QStringLiteral("Icom RC-28 Button Mapping"), parent)
+    : CanonWindow(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Icom RC-28 Button Mapping"), parent)
     , m_encoder(encoder)
 {
     setObjectName(QStringLiteral("rc28MappingDialog"));
@@ -214,7 +214,7 @@ RC28MappingDialog::RC28MappingDialog(HidEncoderManager* encoder,
     auto* root = new QVBoxLayout(bodyWidget());
     root->setContentsMargins(14, 12, 14, 14);
     root->setSpacing(6);
-    root->addWidget(makeCanonHeader(QStringLiteral("Icom RC-28 Button Mapping")));
+    root->addWidget(makeCanonHeader(QCoreApplication::translate("AetherSDR::RC28MappingDialog", "Icom RC-28 Button Mapping")));
 
     buildDeviceSection();
     buildTxBarSection();

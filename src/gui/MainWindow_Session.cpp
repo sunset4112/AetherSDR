@@ -680,7 +680,7 @@ void MainWindow::connectSelectedRadio(const RadioInfo& info)
     }
     m_radioModel.setPendingClientDisconnects(disconnectHandles);
     m_terminalConnectionError.clear();
-    m_connPanel->setStatusText("Connecting…");
+    m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "Connecting…"));
     m_userDisconnected = false;
     setPanadapterConnectionAnimation(true, "Connecting to radio…");
     armRadioSwitchTimeout();
@@ -1193,8 +1193,8 @@ void MainWindow::wireDiscovery()
         m_wanReconnectAttemptInProgress = false;
         if (connected) {
             m_wanReconnectTimer.stop();
-            m_connPanel->setStatusText("Connected via SmartLink");
-        } else { m_connPanel->setStatusText("SmartLink disconnected"); }
+            m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "Connected via SmartLink"));
+        } else { m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "SmartLink disconnected")); }
         m_connPanel->setConnected(connected);
     });
 
@@ -1270,13 +1270,13 @@ void MainWindow::maybeAutoConnectToDiscoveredRadio(const RadioInfo& info)
     QList<quint32> disconnectHandles;
     if (!confirmClientSlotAvailability(info, &disconnectHandles)) {
         m_userDisconnected = true;
-        m_connPanel->setStatusText("Connection canceled");
+        m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "Connection canceled"));
         setPanadapterConnectionAnimation(false);
         return;
     }
     m_radioModel.setPendingClientDisconnects(disconnectHandles);
     qDebug() << "Auto-connecting to" << info.displayName();
-    m_connPanel->setStatusText("Auto-connecting…");
+    m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "Auto-connecting…"));
     setPanadapterConnectionAnimation(true, "Connecting to radio…");
     // Claim the attempt BEFORE handing off. connectToRadio() can emit
     // synchronously, so setting this afterwards would leave the window it exists
@@ -1611,7 +1611,7 @@ void MainWindow::wireRadioModel()
         const WanRadioInfo wanInfo = m_pendingWanRadio;
 
         m_userDisconnected = true;
-        m_connPanel->setStatusText("Disconnected by another client");
+        m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "Disconnected by another client"));
         setPanadapterConnectionAnimation(false);
         showForcedDisconnectDialog(wasWan, radioInfo, wanInfo);
     });
@@ -1645,7 +1645,7 @@ void MainWindow::wireRadioModel()
         });
         connect(dlg, &QDialog::rejected, this, [this] {
             m_userDisconnected = true;
-            m_connPanel->setStatusText("Connection canceled");
+            m_connPanel->setStatusText(QCoreApplication::translate("AetherSDR::MainWindow", "Connection canceled"));
             setPanadapterConnectionAnimation(false);
             m_radioModel.cancelMultiFlexConflict();
         });

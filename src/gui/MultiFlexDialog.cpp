@@ -113,7 +113,7 @@ constexpr int kDisconnectActionColumnWidth = 144;
 constexpr int kDisconnectButtonWidth = 128;
 
 MultiFlexDialog::MultiFlexDialog(RadioModel* model, QWidget* parent)
-    : CanonWindow(QStringLiteral("multiFLEX Dashboard"), parent),
+    : CanonWindow(QCoreApplication::translate("AetherSDR::MultiFlexDialog", "multiFLEX Dashboard"), parent),
       m_model(model)
 {
     setObjectName(QStringLiteral("MultiFlexDialog"));
@@ -134,7 +134,7 @@ MultiFlexDialog::MultiFlexDialog(RadioModel* model, QWidget* parent)
     auto* root = new QVBoxLayout(bodyWidget());
     root->setContentsMargins(14, 12, 14, 14);
     root->setSpacing(10);
-    root->addWidget(makeCanonHeader(QStringLiteral("multiFLEX Dashboard")));
+    root->addWidget(makeCanonHeader(QCoreApplication::translate("AetherSDR::MultiFlexDialog", "multiFLEX Dashboard")));
 
     // Enable/disable button
     auto* btnRow = new QHBoxLayout;
@@ -152,7 +152,7 @@ MultiFlexDialog::MultiFlexDialog(RadioModel* model, QWidget* parent)
     // Client table
     m_table = new QTableWidget;
     m_table->setColumnCount(5);
-    m_table->setHorizontalHeaderLabels({"LOCAL PTT", "STATION", "TX ANT", "TX FREQ (MHz)", ""});
+    m_table->setHorizontalHeaderLabels({QCoreApplication::translate("AetherSDR::MultiFlexDialog", "LOCAL PTT"), "STATION", QCoreApplication::translate("AetherSDR::MultiFlexDialog", "TX ANT"), QCoreApplication::translate("AetherSDR::MultiFlexDialog", "TX FREQ (MHz)"), ""});
     m_table->horizontalHeader()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
     m_table->horizontalHeader()->setSectionResizeMode(1, QHeaderView::Stretch);
     m_table->horizontalHeader()->setSectionResizeMode(2, QHeaderView::ResizeToContents);

@@ -167,11 +167,11 @@ static QString kiwiSetupApiPolicyText(KiwiSdrProtocol::ApiPolicy policy)
 {
     switch (policy) {
     case KiwiSdrProtocol::ApiPolicy::Disabled:
-        return QStringLiteral("API disabled");
+        return QCoreApplication::translate("AetherSDR::RadioSetupDialog", "API disabled");
     case KiwiSdrProtocol::ApiPolicy::Limited:
-        return QStringLiteral("API limited");
+        return QCoreApplication::translate("AetherSDR::RadioSetupDialog", "API limited");
     case KiwiSdrProtocol::ApiPolicy::Open:
-        return QStringLiteral("API open");
+        return QCoreApplication::translate("AetherSDR::RadioSetupDialog", "API open");
     case KiwiSdrProtocol::ApiPolicy::Unknown:
         break;
     }
@@ -1200,7 +1200,7 @@ RadioSetupDialog::RadioSetupDialog(RadioModel* model, AudioEngine* audio,
                                    RfkitConnection* rfkit,
                                    MicrohamTrioModel* trio,
                                    Lp500Connection* lp500)
-    : CanonWindow(QStringLiteral("Radio Setup"), parent, Kind::Workspace),
+    : CanonWindow(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Radio Setup"), parent, Kind::Workspace),
       m_model(model), m_audio(audio),
       m_tgxl(tgxl), m_pgxl(pgxl), m_ag(ag),
       m_kiwiSdrManager(kiwiSdrManager), m_acom(acom), m_spe(spe), m_vkamp(vkamp), m_lpMeter(lpMeter),
@@ -1225,7 +1225,7 @@ RadioSetupDialog::RadioSetupDialog(RadioModel* model, AudioEngine* audio,
     auto* layout = new QVBoxLayout(bodyWidget());
     layout->setContentsMargins(22, 18, 22, 20);
     layout->setSpacing(10);
-    layout->addWidget(makeCanonHeader(QStringLiteral("Radio Setup")));
+    layout->addWidget(makeCanonHeader(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Radio Setup")));
 
     auto* search = new QLineEdit;
     search->setObjectName(QStringLiteral("radioSetupSearch"));
@@ -1280,20 +1280,22 @@ RadioSetupDialog::RadioSetupDialog(RadioModel* model, AudioEngine* audio,
         return item;
     };
 
-    auto* radioCategory = addCategory(QStringLiteral("RADIO"));
-    auto* signalCategory = addCategory(QStringLiteral("RECEIVE & TRANSMIT"));
-    auto* hardwareCategory = addCategory(QStringLiteral("CONTROLLERS & HARDWARE"));
-    auto* onlineCategory = addCategory(QStringLiteral("ONLINE & APPEARANCE"));
+    auto* radioCategory = addCategory(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "RADIO"));
+    auto* signalCategory = addCategory(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "RECEIVE & TRANSMIT"));
+    auto* hardwareCategory = addCategory(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "CONTROLLERS & HARDWARE"));
+    auto* onlineCategory = addCategory(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "ONLINE & APPEARANCE"));
 
-    auto addPage = [this](QTreeWidgetItem* category, const QString& name,
+    auto addPage = [this](QTreeWidgetItem* category, const char* pageId,
                          const QString& keywords, std::function<QWidget*()> builder,
                          bool eager = false) {
+        const QString name = QString::fromLatin1(pageId);
+        const QString displayTitle = QCoreApplication::translate("AetherSDR::RadioSetupDialog", pageId);
         QWidget* placeholder = eager ? wrapTabInScrollArea(builder()) : new QWidget;
         const int index = m_pages->addWidget(placeholder);
-        auto* item = new QTreeWidgetItem(category, {name});
+        auto* item = new QTreeWidgetItem(category, {displayTitle});
         item->setData(0, Qt::UserRole, index);
-        item->setData(0, Qt::UserRole + 1, keywords);
-        item->setToolTip(0, keywords);
+        item->setData(0, Qt::UserRole + 1, name + QLatin1Char(' ') + keywords);
+        item->setToolTip(0, displayTitle);
         m_pageIndexes.insert(name, index);
         m_pageItems.insert(index, item);
         if (!eager) {
@@ -1306,37 +1308,37 @@ RadioSetupDialog::RadioSetupDialog(RadioModel* model, AudioEngine* audio,
     // selected.  This avoids hardware-probing calls (QSerialPortInfo,
     // QMediaDevices) during construction, which crash on some Wayland/Qt 6.11
     // configurations (#1776).
-    QTreeWidgetItem* firstItem = addPage(radioCategory, QStringLiteral("Radio"),
+    QTreeWidgetItem* firstItem = addPage(radioCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "Radio"),
         QStringLiteral("identity nickname callsign firmware license model region remote power"),
         [this] { return buildRadioTab(); }, true);
-    addPage(radioCategory, QStringLiteral("Network"),
+    addPage(radioCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "Network"),
         QStringLiteral("ip address dhcp static ethernet connection network"),
         [this] { return buildNetworkTab(); });
-    addPage(radioCategory, QStringLiteral("GPS"),
+    addPage(radioCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "GPS"),
         QStringLiteral("gpsdo satellite location oscillator time"), [this] { return buildGpsTab(); });
     m_gpsPageIndex = m_pageIndexes.value(QStringLiteral("GPS"));
     // Shown on every radio; dimmed with the reason where the radio keeps no NTP
     // sources of its own (#6953).
-    addPage(radioCategory, QStringLiteral("Time"),
+    addPage(radioCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "Time"),
         QStringLiteral("ntp time server clock pool chrony sync"),
         [this] { return new NtpSourcesPage(*m_model); });
-    addPage(signalCategory, QStringLiteral("Audio"),
+    addPage(signalCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "Audio"),
         QStringLiteral("speaker microphone device sample rate latency sound dax"), [this] { return buildAudioTab(); });
-    addPage(signalCategory, QStringLiteral("Transmit"),
+    addPage(signalCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "Transmit"),
         QStringLiteral("tx transmit rf power tune ptt mic override band settings time-out timeout tot"),
         [this] { return buildTxTab(); });
-    addPage(signalCategory, QStringLiteral("Phone & CW"),
+    addPage(signalCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "Phone & CW"),
         QStringLiteral("phone cw keyer break-in sidetone microphone voice"), [this] { return buildPhoneCwTab(); });
-    addPage(signalCategory, QStringLiteral("Receive"),
+    addPage(signalCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "Receive"),
         QStringLiteral("rx receive calibration rf gain preamp"), [this] { return buildRxTab(); });
-    addPage(signalCategory, QStringLiteral("Filters"),
+    addPage(signalCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "Filters"),
         QStringLiteral("filter bandwidth low high cut mode"), [this] { return buildFiltersTab(); });
     m_filtersPageIndex = m_pageIndexes.value(QStringLiteral("Filters"));
     // Calibration page (HL2 and any future family that cannot calibrate itself).
     // Gated on the CAPABILITY, not on the family name: "does this radio correct
     // its own oscillator" is the question, and a Flex answers it on the Receive
     // page with its own hardware calibration.
-    QTreeWidgetItem* calItem = addPage(radioCategory, QStringLiteral("Calibration"),
+    QTreeWidgetItem* calItem = addPage(radioCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "Calibration"),
         QStringLiteral("frequency calibration ppb ppm oscillator crystal clock error wwv gpsdo zero beat "
                        "level s-meter dbm signal generator"),
         [this] { return buildCalibrationTab(); });
@@ -1350,7 +1352,7 @@ RadioSetupDialog::RadioSetupDialog(RadioModel* model, AudioEngine* audio,
         if (m_calibrationReseed)
             m_calibrationReseed();
     });
-    addPage(radioCategory, QStringLiteral("RTL Receiver"),
+    addPage(radioCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "RTL Receiver"),
         QStringLiteral("rtl receiver ppm oscillator frequency correction calibration iq dc suppression serial"),
         [this] { return new RtlReceiverSettingsWidget(*m_model); });
     m_rtlReceiverPageIndex = m_pageIndexes.value(QStringLiteral("RTL Receiver"));
@@ -1360,7 +1362,7 @@ RadioSetupDialog::RadioSetupDialog(RadioModel* model, AudioEngine* audio,
     // backend declaring the hw.get/hw.set extension
     // (capabilities().extensionNamespaces), not a family string (#5554), like
     // the Calibration page.
-    QTreeWidgetItem* hwItem = addPage(radioCategory, QStringLiteral("HL2 Hardware"),
+    QTreeWidgetItem* hwItem = addPage(radioCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "HL2 Hardware"),
         QStringLiteral("hermes lite hl2 squaresdr square sdr codec ak4951 dither band volts "
                        "speaker random filter board n2adr hpf cl1 reference clock gpsdo atu tuner "
                        "io board ioboard exttr fault firmware"),
@@ -1378,7 +1380,7 @@ RadioSetupDialog::RadioSetupDialog(RadioModel* model, AudioEngine* audio,
     // Droop Correction page — mirrors the Calibration page immediately above:
     // gated on the CAPABILITY (RadioCapabilities::hostDroopCalibration, the
     // ANAN-G2 today), with the ANAN namespace enforced at the request boundary.
-    QTreeWidgetItem* droopItem = addPage(radioCategory, QStringLiteral("Droop Correction"),
+    QTreeWidgetItem* droopItem = addPage(radioCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "Droop Correction"),
         QStringLiteral("droop calibration ddc panadapter spectrum sweep decimation edge cic"),
         [this] { return buildDroopCalibrationTab(); });
     m_droopCalibrationPageIndex = m_pageIndexes.value(QStringLiteral("Droop Correction"));
@@ -1392,7 +1394,7 @@ RadioSetupDialog::RadioSetupDialog(RadioModel* model, AudioEngine* audio,
     // ANAN Front End page -- gated on RadioCapabilities::adcFrontEnd, but shown
     // with nothing connected, which the two pages above are not. See
     // ananFrontEndAvailable().
-    QTreeWidgetItem* ananItem = addPage(radioCategory, QStringLiteral("ANAN Front End"),
+    QTreeWidgetItem* ananItem = addPage(radioCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "ANAN Front End"),
         QStringLiteral("anan g2 saturn openhpsdr protocol 2 ddc sample rate adc select dither "
                        "random filter bank bypass speaker audio"),
         [this] { return buildAnanFrontEndTab(); });
@@ -1407,13 +1409,13 @@ RadioSetupDialog::RadioSetupDialog(RadioModel* model, AudioEngine* audio,
         if (m_ananFrontEndReseed)
             m_ananFrontEndReseed();
     });
-    addPage(hardwareCategory, QStringLiteral("Antennas"),
+    addPage(hardwareCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "Antennas"),
         QStringLiteral("antenna names ant1 ant2 rx in transverter"), [this] { return buildAntennaNamesTab(); });
-    addPage(hardwareCategory, QStringLiteral("Transverters"),
+    addPage(hardwareCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "Transverters"),
         QStringLiteral("xvtr transverter if frequency offset power"), [this] { return buildXvtrTab(); });
     // External APD tab (#2186) — only present on radios that report
     // `apd configurable=1` (FLEX-8x00 series with SmartSDR 4.2.18+).
-    QTreeWidgetItem* apdItem = addPage(hardwareCategory, QStringLiteral("APD"),
+    QTreeWidgetItem* apdItem = addPage(hardwareCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "APD"),
         QStringLiteral("adaptive predistortion amplifier sampler linearization"), [this] { return buildApdTab(); });
     m_apdPageIndex = m_pageIndexes.value(QStringLiteral("APD"));
     setNavigationItemHidden(apdItem, !m_model->transmitModel().apdConfigurable());
@@ -1422,19 +1424,19 @@ RadioSetupDialog::RadioSetupDialog(RadioModel* model, AudioEngine* audio,
         settleNavigationLayout(m_navigation, setNavigationItemHidden(
             apdItem, !m_model->transmitModel().apdConfigurable()));
     });
-    addPage(hardwareCategory, QStringLiteral("USB Cables"),
+    addPage(hardwareCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "USB Cables"),
         QStringLiteral("usb cable gpio bit bcd amplifier tuner accessory"), [this] { return buildUsbCablesTab(); });
-    addPage(hardwareCategory, QStringLiteral("Peripherals"),
+    addPage(hardwareCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "Peripherals"),
         QStringLiteral("controllers amplifier tuner antenna genius pgxl tgxl manual ip"), [this] { return buildPeripheralsTab(); });
-    addPage(onlineCategory, QStringLiteral("Appearance & Behavior"),
+    addPage(onlineCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "Appearance & Behavior"),
         QStringLiteral("themes colors display font vision contrast click wheel ui enhancements"), [this] { return buildUiEnhancementsTab(); });
-    addPage(onlineCategory, QStringLiteral("SmartLink"),
+    addPage(onlineCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "SmartLink"),
         QStringLiteral("remote internet certificate security pin wan"), [this] { return buildSmartLinkTab(); });
     m_smartLinkPageIndex = m_pageIndexes.value(QStringLiteral("SmartLink"));
-    addPage(onlineCategory, QStringLiteral("QRZ & Callsigns"),
+    addPage(onlineCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "QRZ & Callsigns"),
         QStringLiteral("qrz callsign lookup spots contact online account"), [this] { return buildQrzTab(); });
 #ifdef HAVE_SERIALPORT
-    addPage(hardwareCategory, QStringLiteral("Serial & Controllers"),
+    addPage(hardwareCategory, QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "Serial & Controllers"),
         QStringLiteral("serial flexcontrol midi controller knob com port baud ptt cw"), [this] { return buildSerialTab(); });
 #endif
 
@@ -2838,16 +2840,16 @@ QWidget* RadioSetupDialog::buildGpsTab()
             grid->addWidget(val, row, col * 2 + 1);
         };
 
-        addField(0, 0, "Latitude:",     m_model->gpsLat());
-        addField(0, 1, "Longitude:",    m_model->gpsLon());
-        addField(1, 0, "Grid Square:",  m_model->gpsGrid());
-        addField(1, 1, "Altitude:",     m_model->gpsAltitude());
-        addField(2, 0, "Sat Tracked:",  QString::number(m_model->gpsTracked()));
-        addField(2, 1, "Sat Visible:",  QString::number(m_model->gpsVisible()));
-        addField(3, 0, "Speed:",        m_model->gpsSpeed());
-        addField(3, 1, "Freq Error:",   m_model->gpsFreqError());
-        addField(4, 0, "Status:",       m_model->gpsStatus());
-        addField(4, 1, "UTC Time:",     m_model->gpsTime());
+        addField(0, 0, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Latitude:"),     m_model->gpsLat());
+        addField(0, 1, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Longitude:"),    m_model->gpsLon());
+        addField(1, 0, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Grid Square:"),  m_model->gpsGrid());
+        addField(1, 1, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Altitude:"),     m_model->gpsAltitude());
+        addField(2, 0, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Sat Tracked:"),  QString::number(m_model->gpsTracked()));
+        addField(2, 1, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Sat Visible:"),  QString::number(m_model->gpsVisible()));
+        addField(3, 0, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Speed:"),        m_model->gpsSpeed());
+        addField(3, 1, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Freq Error:"),   m_model->gpsFreqError());
+        addField(4, 0, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Status:"),       m_model->gpsStatus());
+        addField(4, 1, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "UTC Time:"),     m_model->gpsTime());
 
         vbox->addLayout(grid);
     }
@@ -2936,14 +2938,14 @@ QWidget* RadioSetupDialog::buildTxTab()
             });
         };
 
-        auto* accTxEdit   = addTimingField(0, 0, "ACC TX:",       tx.accTxDelay());
-        auto* txDelayEdit = addTimingField(0, 1, "TX Delay:",      tx.txDelay());
-        auto* tx1Edit     = addTimingField(1, 0, "RCA TX1:",       tx.tx1Delay());
+        auto* accTxEdit   = addTimingField(0, 0, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "ACC TX:"),       tx.accTxDelay());
+        auto* txDelayEdit = addTimingField(0, 1, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "TX Delay:"),      tx.txDelay());
+        auto* tx1Edit     = addTimingField(1, 0, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "RCA TX1:"),       tx.tx1Delay());
         // Timeout stored on the radio in milliseconds (FlexLib Radio.cs:7463);
         // display in whole seconds for readability — minutes lose too much
         // resolution for short-cycle TOT settings.
-        auto* timeoutEdit = addTimingField(1, 1, "Timeout (sec):", tx.interlockTimeout() / 1000);
-        auto* tx2Edit     = addTimingField(2, 0, "RCA TX2:",       tx.tx2Delay());
+        auto* timeoutEdit = addTimingField(1, 1, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Timeout (sec):"), tx.interlockTimeout() / 1000);
+        auto* tx2Edit     = addTimingField(2, 0, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "RCA TX2:"),       tx.tx2Delay());
 
         connectTimingField(accTxEdit, SetupField::AccTxDelayMs);
         connectTimingField(txDelayEdit, SetupField::TxDelayMs);
@@ -2960,7 +2962,7 @@ QWidget* RadioSetupDialog::buildTxTab()
             m_model->transmitModel().loadProfile(name);
         });
 
-        auto* tx3Edit = addTimingField(3, 0, "RCA TX3:", tx.tx3Delay());
+        auto* tx3Edit = addTimingField(3, 0, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "RCA TX3:"), tx.tx3Delay());
         connectTimingField(tx3Edit, SetupField::Tx3DelayMs);
 
         // Client-side, so deliberately not in timingEdits: it never depends on
@@ -3121,7 +3123,9 @@ QWidget* RadioSetupDialog::buildTxTab()
         applyLabelStyle(rcaLbl);
         grid->addWidget(rcaLbl, 0, 0);
         auto* rcaCmb = new QComboBox;
-        rcaCmb->addItems({"Active Low", "Active High"});
+        rcaCmb->addItems({
+            QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Active Low"),
+            QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Active High")});
         rcaCmb->setCurrentIndex(tx.rcaTxReqPolarity());
         AetherSDR::applyComboStyle(rcaCmb);
         grid->addWidget(rcaCmb, 0, 1);
@@ -3130,7 +3134,9 @@ QWidget* RadioSetupDialog::buildTxTab()
         applyLabelStyle(accLbl);
         grid->addWidget(accLbl, 0, 2);
         auto* accCmb = new QComboBox;
-        accCmb->addItems({"Active Low", "Active High"});
+        accCmb->addItems({
+            QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Active Low"),
+            QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Active High")});
         accCmb->setCurrentIndex(tx.accTxReqPolarity());
         AetherSDR::applyComboStyle(accCmb);
         grid->addWidget(accCmb, 0, 3);
@@ -3382,9 +3388,9 @@ QWidget* RadioSetupDialog::buildPhoneCwTab()
             m_model->requestRadioSetup({SetupField::MeterDuringReceive, on});
         });
 
-        addMicRow(0, "Mic Bias Voltage:", biasBtn);
-        addMicRow(1, "Mic +20 dB Boost:", boostBtn);
-        addMicRow(2, "Level Meter During Receive:", metBtn);
+        addMicRow(0, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Mic Bias Voltage:"), biasBtn);
+        addMicRow(1, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Mic +20 dB Boost:"), boostBtn);
+        addMicRow(2, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Level Meter During Receive:"), metBtn);
 
         vbox->addWidget(group);
     }
@@ -3833,9 +3839,9 @@ QWidget* RadioSetupDialog::buildRxTab()
             grid->addWidget(btn, row, 1);
         };
 
-        addToggle(0, "Mute local audio when remote:", m_model->muteLocalWhenRemote(),
+        addToggle(0, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Mute local audio when remote:"), m_model->muteLocalWhenRemote(),
                   SetupField::MuteLocalWhenRemote);
-        addToggle(1, "Binaural audio:", m_model->binauralRx(),
+        addToggle(1, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Binaural audio:"), m_model->binauralRx(),
                   SetupField::BinauralReceive);
 
         auto* audioGroup = new QGroupBox(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Audio"));
@@ -6851,18 +6857,18 @@ QWidget* RadioSetupDialog::buildXvtrTab()
             return edit;
         };
 
-        auto* nameEdit   = addField(0, 0, "Name:", x.name);
+        auto* nameEdit   = addField(0, 0, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Name:"), x.name);
         nameEdit->setMaxLength(4);
         nameEdit->setAccessibleDescription(QStringLiteral("Transverter name, up to four characters."));
         auto* validLbl   = new QLabel(x.isValid ? QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Valid") : QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Invalid"));
         setTone(validLbl, x.isValid ? Tone::Ok : Tone::Error);
         grid->addWidget(validLbl, 0, 3);
 
-        auto* rfEdit     = addField(1, 0, "RF Freq (MHz):", QString::number(x.rfFreq, 'f', 3));
-        auto* ifEdit     = addField(1, 1, "IF Freq (MHz):", QString::number(x.ifFreq, 'f', 3));
-        auto* loEdit     = addField(2, 0, "LO Freq (MHz):", QString::number(x.rfFreq - x.ifFreq, 'f', 3), false);
-        auto* errEdit    = addField(2, 1, "LO Error (MHz):", QString::number(x.loError, 'f', 6));
-        auto* rxGainEdit = addField(3, 0, "RX Gain (dB):", QString::number(x.rxGain, 'f', 1));
+        auto* rfEdit     = addField(1, 0, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "RF Freq (MHz):"), QString::number(x.rfFreq, 'f', 3));
+        auto* ifEdit     = addField(1, 1, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "IF Freq (MHz):"), QString::number(x.ifFreq, 'f', 3));
+        auto* loEdit     = addField(2, 0, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "LO Freq (MHz):"), QString::number(x.rfFreq - x.ifFreq, 'f', 3), false);
+        auto* errEdit    = addField(2, 1, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "LO Error (MHz):"), QString::number(x.loError, 'f', 6));
+        auto* rxGainEdit = addField(3, 0, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "RX Gain (dB):"), QString::number(x.rxGain, 'f', 1));
 
         // RX Only toggle
         auto* rxOnlyLbl = new QLabel(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "RX Only:"));
@@ -6877,7 +6883,7 @@ QWidget* RadioSetupDialog::buildXvtrTab()
         });
         grid->addWidget(rxOnlyBtn, 3, 3);
 
-        auto* maxPwrEdit = addField(4, 0, "Max Power (dBm):", QString::number(x.maxPower, 'f', 1));
+        auto* maxPwrEdit = addField(4, 0, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Max Power (dBm):"), QString::number(x.maxPower, 'f', 1));
 
         // Remove button
         auto* removeBtn = new QPushButton(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Remove"));
@@ -7201,9 +7207,9 @@ QWidget* RadioSetupDialog::buildAntennaNamesTab()
             setTone(lbl, Tone::Heading);
             grid->addWidget(lbl, 0, col);
         };
-        addHeader("Port", 0);
-        addHeader("Custom Name", 1);
-        addHeader("Preview", 2);
+        addHeader(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Port"), 0);
+        addHeader(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Custom Name"), 1);
+        addHeader(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Preview"), 2);
 
         const QStringList tokens = m_model->knownAntennaTokens();
         if (tokens.isEmpty()) {
@@ -7409,7 +7415,7 @@ QWidget* RadioSetupDialog::buildAntennaNamesTab()
                 return QString();
             };
 
-            addSectionHeader("Configured Receivers");
+            addSectionHeader(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Configured Receivers"));
             if (profiles.isEmpty()) {
                 auto* empty = new QLabel(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "No KiwiSDR receivers configured."));
                 empty->setAccessibleName("No configured KiwiSDR receivers");
@@ -7457,10 +7463,10 @@ QWidget* RadioSetupDialog::buildAntennaNamesTab()
                 status->setToolTip(status->text());
                 rowLayout->addWidget(status, 0, 2, 1, 2);
 
-                addFieldLabel(rowLayout, "Name", 0);
-                addFieldLabel(rowLayout, "Server", 1);
-                addFieldLabel(rowLayout, "Password", 2);
-                addFieldLabel(rowLayout, "Type", 3);
+                addFieldLabel(rowLayout, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Name"), 0);
+                addFieldLabel(rowLayout, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Server"), 1);
+                addFieldLabel(rowLayout, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Password"), 2);
+                addFieldLabel(rowLayout, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Type"), 3);
 
                 auto* nameEdit = new QLineEdit(profile.name);
                 nameEdit->setMaxLength(16);
@@ -7671,7 +7677,7 @@ QWidget* RadioSetupDialog::buildAntennaNamesTab()
                 });
             }
 
-            addSectionHeader("Add Receiver");
+            addSectionHeader(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Add Receiver"));
             auto* rowFrame = new QFrame;
             rowFrame->setObjectName("kiwiAntennaRow");
             auto* rowLayout = new QGridLayout(rowFrame);
@@ -7682,10 +7688,10 @@ QWidget* RadioSetupDialog::buildAntennaNamesTab()
             rowLayout->setColumnStretch(1, 1);
             rowLayout->setColumnStretch(2, 1);
 
-            addFieldLabel(rowLayout, "Name", 0);
-            addFieldLabel(rowLayout, "Server", 1);
-            addFieldLabel(rowLayout, "Password", 2);
-            addFieldLabel(rowLayout, "Type", 3);
+            addFieldLabel(rowLayout, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Name"), 0);
+            addFieldLabel(rowLayout, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Server"), 1);
+            addFieldLabel(rowLayout, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Password"), 2);
+            addFieldLabel(rowLayout, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Type"), 3);
 
             auto* nameEdit = new QLineEdit;
             nameEdit->setMaxLength(16);
@@ -8116,8 +8122,20 @@ QWidget* RadioSetupDialog::buildUsbCablesTab()
         // tab and sends a destructive `source=` set on change, so a stray
         // wheel-scroll must not silently re-route a live cable's source.
         auto* combo = new GuardedComboBox;
-        combo->addItems({"None", "TX Pan", "TX Slice", "Active Slice",
-                         "TX Ant", "RX Ant", "Ordinal Slice"});
+        const struct SourceOpt { const char* proto; const char* label; } kSources[] = {
+            {"None",          QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "None")},
+            {"tx_pan",        QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "TX Pan")},
+            {"tx_slice",      QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "TX Slice")},
+            {"active_slice",  QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "Active Slice")},
+            {"tx_ant",        QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "TX Ant")},
+            {"rx_ant",        QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "RX Ant")},
+            {"ordinal_slice", QT_TRANSLATE_NOOP("AetherSDR::RadioSetupDialog", "Ordinal Slice")},
+        };
+        for (const auto& opt : kSources) {
+            combo->addItem(
+                QCoreApplication::translate("AetherSDR::RadioSetupDialog", opt.label),
+                QString::fromLatin1(opt.proto));
+        }
         combo->setAccessibleName("Cable source");
         combo->setAccessibleDescription(
             "Signal source routed to this cable");
@@ -8353,7 +8371,7 @@ QWidget* RadioSetupDialog::buildUsbCablesTab()
         vbox->addWidget(catHeader.group);
 
         // Serial params
-        catSerialWidgets = makeSerialGroup("Serial Parameters");
+        catSerialWidgets = makeSerialGroup(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Serial Parameters"));
         vbox->addWidget(catSerialWidgets.group);
 
         // CAT source
@@ -8409,7 +8427,9 @@ QWidget* RadioSetupDialog::buildUsbCablesTab()
         bg->addWidget(bcdTypeCombo, 0, 1);
         bg->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Polarity:")), 1, 0);
         bcdPolarityCombo = new GuardedComboBox;  // destructive polarity= on change
-        bcdPolarityCombo->addItems({"Active High", "Active Low"});
+        bcdPolarityCombo->addItems({
+            QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Active High"),
+            QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Active Low")});
         bcdPolarityCombo->setAccessibleName("BCD polarity");
         bg->addWidget(bcdPolarityCombo, 1, 1);
         bg->addWidget(new QLabel(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Source:")), 2, 0);
@@ -8488,49 +8508,51 @@ QWidget* RadioSetupDialog::buildUsbCablesTab()
         };
 
         bitWidgets.enabled = new QCheckBox;
-        addRow("Enabled:", bitWidgets.enabled);
+        addRow(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Enabled:"), bitWidgets.enabled);
 
         bitWidgets.source = makeSourceCombo();
-        addRow("Source:", bitWidgets.source);
+        addRow(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Source:"), bitWidgets.source);
 
         bitWidgets.sourceDetail = new QComboBox;
         bitWidgets.sourceDetail->setEditable(true);
-        bitWidgets.sourceDetailLabel = addRow("Antenna/Slice:", bitWidgets.sourceDetail);
+        bitWidgets.sourceDetailLabel = addRow(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Antenna/Slice:"), bitWidgets.sourceDetail);
 
         bitWidgets.output = new QComboBox;
         bitWidgets.output->addItems({"band", "freq_range"});
-        addRow("Output:", bitWidgets.output);
+        addRow(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Output:"), bitWidgets.output);
 
         bitWidgets.band = new QLineEdit;
         bitWidgets.band->setPlaceholderText("e.g. 20");
-        bitWidgets.bandLabel = addRow("Band:", bitWidgets.band);
+        bitWidgets.bandLabel = addRow(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Band:"), bitWidgets.band);
 
         bitWidgets.lowFreq = new QLineEdit;
         bitWidgets.lowFreq->setPlaceholderText("e.g. 0.100");
-        bitWidgets.lowFreqLabel = addRow("Low Freq (MHz):", bitWidgets.lowFreq);
+        bitWidgets.lowFreqLabel = addRow(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Low Freq (MHz):"), bitWidgets.lowFreq);
 
         bitWidgets.highFreq = new QLineEdit;
         bitWidgets.highFreq->setPlaceholderText("e.g. 54.000");
-        bitWidgets.highFreqLabel = addRow("High Freq (MHz):", bitWidgets.highFreq);
+        bitWidgets.highFreqLabel = addRow(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "High Freq (MHz):"), bitWidgets.highFreq);
 
         bitWidgets.polarity = new QComboBox;
-        bitWidgets.polarity->addItems({"High", "Low"});
-        addRow("Polarity:", bitWidgets.polarity);
+        bitWidgets.polarity->addItems({
+            QCoreApplication::translate("AetherSDR::RadioSetupDialog", "High"),
+            QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Low")});
+        addRow(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Polarity:"), bitWidgets.polarity);
 
         bitWidgets.pttDependent = new QCheckBox;
-        addRow("PTT Dependent:", bitWidgets.pttDependent);
+        addRow(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "PTT Dependent:"), bitWidgets.pttDependent);
 
         bitWidgets.pttDelay = new QSpinBox;
         bitWidgets.pttDelay->setRange(0, 10000);
         bitWidgets.pttDelay->setSingleStep(5);
         bitWidgets.pttDelay->setSuffix(" ms");
-        addRow("PTT Delay:", bitWidgets.pttDelay);
+        addRow(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "PTT Delay:"), bitWidgets.pttDelay);
 
         bitWidgets.txDelay = new QSpinBox;
         bitWidgets.txDelay->setRange(0, 10000);
         bitWidgets.txDelay->setSingleStep(5);
         bitWidgets.txDelay->setSuffix(" ms");
-        addRow("TX Delay:", bitWidgets.txDelay);
+        addRow(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "TX Delay:"), bitWidgets.txDelay);
 
         bd->setRowStretch(row, 1);
         bitSplit->addWidget(bitDetailGroup, 1);
@@ -8554,8 +8576,8 @@ QWidget* RadioSetupDialog::buildUsbCablesTab()
         bitWidgets.highFreq->setVisible(isFreqRange);
         bitWidgets.highFreqLabel->setVisible(isFreqRange);
     };
-    auto refreshBitSourceDetail = [bitWidgets, sourceToProto, this]() {
-        const QString proto = sourceToProto(bitWidgets.source->currentText());
+    auto refreshBitSourceDetail = [bitWidgets, this]() {
+        const QString proto = bitWidgets.source->currentData().toString();
         const bool needsDetail = (proto == "tx_ant" || proto == "rx_ant" || proto == "ordinal_slice");
         bitWidgets.sourceDetail->setVisible(needsDetail);
         bitWidgets.sourceDetailLabel->setVisible(needsDetail);
@@ -8628,7 +8650,7 @@ QWidget* RadioSetupDialog::buildUsbCablesTab()
         ptTypeCombo = ptHeader.typeCombo;
         vbox->addWidget(ptHeader.group);
 
-        ptSerialWidgets = makeSerialGroup("Serial Parameters");
+        ptSerialWidgets = makeSerialGroup(QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Serial Parameters"));
         vbox->addWidget(ptSerialWidgets.group);
 
         vbox->addStretch();
@@ -8918,9 +8940,9 @@ QWidget* RadioSetupDialog::buildUsbCablesTab()
     connect(catEnabledCheck, &QCheckBox::toggled, this, [sendCatProp](bool on) {
         sendCatProp(UsbField::Enabled, on ? "1" : "0");
     });
-    connect(catSourceCombo, &QComboBox::currentTextChanged, this,
-            [sendCatProp, sourceToProto](const QString& text) {
-        sendCatProp(UsbField::Source, sourceToProto(text));
+    connect(catSourceCombo, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
+            [catSourceCombo, sendCatProp](int) {
+        sendCatProp(UsbField::Source, catSourceCombo->currentData().toString());
     });
     connect(catAutoReportCheck, &QCheckBox::toggled, this, [sendCatProp](bool on) {
         sendCatProp(UsbField::AutoReport, on ? "1" : "0");
@@ -8952,9 +8974,9 @@ QWidget* RadioSetupDialog::buildUsbCablesTab()
             [sendBcdProp](int idx) {
         sendBcdProp(UsbField::ActiveHigh, idx == 0 ? "active_high" : "active_low");
     });
-    connect(bcdSourceCombo, &QComboBox::currentTextChanged, this,
-            [sendBcdProp, sourceToProto](const QString& text) {
-        sendBcdProp(UsbField::Source, sourceToProto(text));
+    connect(bcdSourceCombo, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
+            [bcdSourceCombo, sendBcdProp](int) {
+        sendBcdProp(UsbField::Source, bcdSourceCombo->currentData().toString());
     });
     wireTypeCombo(bcdCableTypeCombo);
 
@@ -8977,15 +8999,15 @@ QWidget* RadioSetupDialog::buildUsbCablesTab()
     connect(bitWidgets.enabled, &QCheckBox::toggled, this, [sendBitFieldProp](bool on) {
         sendBitFieldProp(UsbField::Enabled, on ? "1" : "0");
     });
-    connect(bitWidgets.source, &QComboBox::currentTextChanged, this,
-            [sendBitFieldProp, sourceToProto, refreshBitSourceDetail](const QString& text) {
-        sendBitFieldProp(UsbField::Source, sourceToProto(text));
+    connect(bitWidgets.source, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
+            [bitWidgets, sendBitFieldProp, refreshBitSourceDetail](int) {
+        sendBitFieldProp(UsbField::Source, bitWidgets.source->currentData().toString());
         refreshBitSourceDetail();
     });
     connect(bitWidgets.sourceDetail, &QComboBox::currentTextChanged, this,
-            [sendBitFieldProp, sourceToProto, bitWidgets](const QString& text) {
+            [sendBitFieldProp, bitWidgets](const QString& text) {
         if (text.isEmpty()) return;
-        const QString proto = sourceToProto(bitWidgets.source->currentText());
+        const QString proto = bitWidgets.source->currentData().toString();
         if (proto == "tx_ant") sendBitFieldProp(UsbField::SourceTxAntenna, text);
         else if (proto == "rx_ant") sendBitFieldProp(UsbField::SourceRxAntenna, text);
         else if (proto == "ordinal_slice") sendBitFieldProp(UsbField::SourceSlice, text);
@@ -9004,9 +9026,9 @@ QWidget* RadioSetupDialog::buildUsbCablesTab()
     connect(bitWidgets.highFreq, &QLineEdit::editingFinished, this, [sendBitFieldProp, bitWidgets]() {
         sendBitFieldProp(UsbField::HighFrequencyMhz, bitWidgets.highFreq->text());
     });
-    connect(bitWidgets.polarity, &QComboBox::currentTextChanged, this,
-            [sendBitFieldProp](const QString& text) {
-        sendBitFieldProp(UsbField::ActiveHigh, text == "High" ? "active_high" : "active_low");
+    connect(bitWidgets.polarity, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
+            [sendBitFieldProp](int idx) {
+        sendBitFieldProp(UsbField::ActiveHigh, idx == 0 ? "active_high" : "active_low");
     });
     connect(bitWidgets.pttDependent, &QCheckBox::toggled, this, [sendBitFieldProp](bool on) {
         sendBitFieldProp(UsbField::PttDependent, on ? "1" : "0");
@@ -9056,9 +9078,9 @@ QWidget* RadioSetupDialog::buildUsbCablesTab()
     connect(ldpaPreampCheck, &QCheckBox::toggled, this, [sendLdpaProp](bool on) {
         sendLdpaProp(UsbField::Preamp, on ? "1" : "0");
     });
-    connect(ldpaSourceCombo, &QComboBox::currentTextChanged, this,
-            [sendLdpaProp, sourceToProto](const QString& text) {
-        sendLdpaProp(UsbField::Source, sourceToProto(text));
+    connect(ldpaSourceCombo, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
+            [ldpaSourceCombo, sendLdpaProp](int) {
+        sendLdpaProp(UsbField::Source, ldpaSourceCombo->currentData().toString());
     });
 
     // Unconfigured cable
@@ -9763,8 +9785,8 @@ QWidget* RadioSetupDialog::buildSerialTab()
             });
             grid->addWidget(combo, row, 1, 1, 2);
         };
-        addCombo(1, "Action:", kShuttleActions, "action", "WheelFrequency");
-        addCombo(2, "Speed:", kShuttleSpeeds, "speed", "Normal");
+        addCombo(1, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Action:"), kShuttleActions, "action", "WheelFrequency");
+        addCombo(2, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Speed:"), kShuttleSpeeds, "speed", "Normal");
         grid->setColumnStretch(1, 1);
 
         vbox->addWidget(group);
@@ -10080,9 +10102,9 @@ QWidget* RadioSetupDialog::buildSerialTab()
         };
 
         m_tmate2OverlayDurationSpin = addTimingSpin(
-            3, "Overlay duration:", "TMate2OverlayDurationMs", 1500, 100, 10000, 100);
+            3, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Overlay duration:"), "TMate2OverlayDurationMs", 1500, 100, 10000, 100);
         m_tmate2UserInteractionTimeoutSpin = addTimingSpin(
-            4, "User interaction timeout:", "TMate2UserInteractionTimeoutMs", 2000, 0, 60000, 100);
+            4, QCoreApplication::translate("AetherSDR::RadioSetupDialog", "User interaction timeout:"), "TMate2UserInteractionTimeoutMs", 2000, 0, 60000, 100);
 
         // The fields keep their widths; the group's spare width is at its end.
         grid->setColumnStretch(7, 1);
@@ -10651,7 +10673,7 @@ QWidget* RadioSetupDialog::buildSmartLinkTab()
 
     auto* table = new QTableWidget(0, 3, grp);
     m_pinnedCertsTable = table;
-    table->setHorizontalHeaderLabels({"Host", "SHA-256 Fingerprint", "Pinned"});
+    table->setHorizontalHeaderLabels({QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Host"), QCoreApplication::translate("AetherSDR::RadioSetupDialog", "SHA-256 Fingerprint"), QCoreApplication::translate("AetherSDR::RadioSetupDialog", "Pinned")});
     table->horizontalHeader()->setStretchLastSection(false);
     table->horizontalHeader()->setSectionResizeMode(
         0, QHeaderView::ResizeToContents);

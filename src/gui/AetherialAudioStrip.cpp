@@ -46,6 +46,7 @@
 #include <QStandardPaths>
 #include <QVBoxLayout>
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -88,7 +89,7 @@ AetherialAudioStrip::Stage fromChainStage(AudioEngine::TxChainStage s)
 } // namespace
 
 AetherialAudioStrip::AetherialAudioStrip(AudioEngine* engine, QWidget* parent)
-    : CanonWindow(QStringLiteral("AetherTX"), parent, Kind::Workspace)
+    : CanonWindow(QCoreApplication::translate("AetherSDR::AetherialAudioStrip", "AetherTX"), parent, Kind::Workspace)
     , m_audio(engine)
 {
     const QString title = QStringLiteral("AetherTX");

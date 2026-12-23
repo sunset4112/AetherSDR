@@ -228,7 +228,7 @@ QHeaderView::section:last {
 // ── Constructor ────────────────────────────────────────────────────────────
 
 FreeDvReporterDialog::FreeDvReporterDialog(QWidget* parent)
-    : CanonWindow(QStringLiteral("FreeDV Reporter"), parent, Kind::Workspace)
+    : CanonWindow(QCoreApplication::translate("AetherSDR::FreeDvReporterDialog", "FreeDV Reporter"), parent, Kind::Workspace)
 {
     setObjectName(QStringLiteral("freedvReporterWindow"));
     theme::setContainer(this, QStringLiteral("canon/freedvReporter"));
@@ -268,7 +268,7 @@ void FreeDvReporterDialog::buildBody()
     auto* root = new QVBoxLayout(bodyWidget());
     root->setContentsMargins(14, 12, 14, 14);
     root->setSpacing(8);
-    root->addWidget(makeCanonHeader(QStringLiteral("FreeDV Reporter")));
+    root->addWidget(makeCanonHeader(QCoreApplication::translate("AetherSDR::FreeDvReporterDialog", "FreeDV Reporter")));
 
     // ── Status message ─────────────────────────────────────────────────────
     // Shares the FreeDvMyMessage setting with SpotHub's FreeDV tab, so the

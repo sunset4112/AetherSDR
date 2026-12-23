@@ -1939,7 +1939,7 @@ void MainWindow::buildMenuBar()
         auto& tm = AetherSDR::ThemeManager::instance();
         // A CanonWindow: no title bar, rounded corners, the ambient ground,
         // a corner close button; Escape and OK close it too.
-        auto* dlg = new CanonWindow(QStringLiteral("About AetherSDR"), this);
+        auto* dlg = new CanonWindow(QCoreApplication::translate("AetherSDR::MainWindow", "About AetherSDR"), this);
         dlg->setAttribute(Qt::WA_DeleteOnClose);
         m_aboutWindow = dlg;
         dlg->setFixedWidth(400);

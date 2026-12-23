@@ -278,7 +278,7 @@ SystemInfoDialog::SystemInfoDialog(MemoryHistoryRing* history, CpuHistoryRing* c
     // settings id, and changing it would silently discard the saved window
     // position of anyone who has already used this dialog. Same rule LogManager
     // applies to category ids.
-    : CanonWindow(QStringLiteral("Runtime Monitor"), parent, Kind::Workspace)
+    : CanonWindow(QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Runtime Monitor"), parent, Kind::Workspace)
 {
     setObjectName(QStringLiteral("SystemInfoDialog"));
     theme::setContainer(this, QStringLiteral("canon/runtimeMonitor"));
@@ -300,7 +300,7 @@ SystemInfoDialog::SystemInfoDialog(MemoryHistoryRing* history, CpuHistoryRing* c
     }
     auto* layout = new QVBoxLayout(bodyWidget());
     layout->setContentsMargins(14, 12, 14, 14);
-    layout->addWidget(makeCanonHeader(QStringLiteral("Runtime Monitor")));
+    layout->addWidget(makeCanonHeader(QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Runtime Monitor")));
 
     // One timeframe for every chart in the dialog, in the window header where
     // the network dialog keeps its own (#5496). Two per-tab selectors with the
@@ -421,9 +421,9 @@ QWidget* SystemInfoDialog::buildThreadsTab()
 
     m_threadTable = new QTableWidget(0, ColumnCount, page);
     m_threadTable->setHorizontalHeaderLabels(
-        {QStringLiteral("Thread"), QStringLiteral("TID"),
-         QStringLiteral("State"), QStringLiteral("CPU %"), QStringLiteral("Peak 60 s"),
-         QStringLiteral("Total CPU (s)"), QStringLiteral("Last 60 s"), QString()});
+        {QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Thread"), QStringLiteral("TID"),
+         QCoreApplication::translate("AetherSDR::SystemInfoDialog", "State"), QCoreApplication::translate("AetherSDR::SystemInfoDialog", "CPU %"), QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Peak 60 s"),
+         QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Total CPU (s)"), QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Last 60 s"), QString()});
     m_threadTable->horizontalHeaderItem(ColState)->setToolTip(
         QCoreApplication::translate("AetherSDR::SystemInfoDialog", "What the thread is doing at the instant of the sample. " "Running means on a core; Waiting means asleep, which is " "what a healthy idle worker looks like.\n\nA dash means " "the platform does not report it. Windows exposes no " "per-thread state, and a value derived from something " "else would not be the same measurement as the other " "two platforms'."));
     m_threadTable->horizontalHeaderItem(ColCpu)->setToolTip(
@@ -736,14 +736,14 @@ QWidget* SystemInfoDialog::buildMemoryTab()
         return value;
     };
     m_memoryResident = makeReadout(
-        QStringLiteral("Resident"), QStringLiteral("systemInfoMemoryResident"),
+        QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Resident"), QStringLiteral("systemInfoMemoryResident"),
         QStringLiteral("Resident memory"),
         QStringLiteral("Memory the OS currently holds for this process. What "
                        "\"resident\" measures differs per platform — physical "
                        "footprint on macOS, working set on Windows, VmRSS on "
                        "Linux — and the summary line names which."));
     m_memoryPeak = makeReadout(
-        QStringLiteral("Peak"), QStringLiteral("systemInfoMemoryPeak"),
+        QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Peak"), QStringLiteral("systemInfoMemoryPeak"),
         QStringLiteral("Peak resident memory"),
         QStringLiteral("The highest resident figure the OS has recorded for this "
                        "process since it started. It only goes up, which is why "
@@ -752,13 +752,13 @@ QWidget* SystemInfoDialog::buildMemoryTab()
                        "the physical footprint shown as Resident, so it can sit well "
                        "above it."));
     m_memoryPrivate = makeReadout(
-        QStringLiteral("Private"), QStringLiteral("systemInfoMemoryPrivate"),
+        QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Private"), QStringLiteral("systemInfoMemoryPrivate"),
         QStringLiteral("Private memory"),
         QStringLiteral("Memory that belongs to this process alone — not shared "
                        "libraries, not the framebuffer. Growth here that the "
                        "resident figure does not show is a leak's usual shape."));
     m_memoryVirtual = makeReadout(
-        QStringLiteral("Virtual"), QStringLiteral("systemInfoMemoryVirtual"),
+        QCoreApplication::translate("AetherSDR::SystemInfoDialog", "Virtual"), QStringLiteral("systemInfoMemoryVirtual"),
         QStringLiteral("Virtual address space"),
         QStringLiteral("Address space reserved, not memory used; gigabytes here "
                        "are normal for a GPU-backed Qt process. A readout only: "

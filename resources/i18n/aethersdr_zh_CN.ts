@@ -1524,7 +1524,13 @@ For strong signals: 80–100 dB</source>
 <context>
     <name>AetherSDR::AetherRxDialog</name>
     <message>
-        <location filename="../../src/gui/AetherRxDialog.cpp" line="+220" />
+        <location filename="../../src/gui/AetherRxDialog.cpp" line="+93" />
+        <location line="+29" />
+        <source>AetherRX</source>
+        <translation>AetherRX</translation>
+    </message>
+    <message>
+        <location line="+99" />
         <source>REC</source>
         <translation>录音</translation>
     </message>
@@ -1967,7 +1973,12 @@ For strong signals: 80–100 dB</source>
 <context>
     <name>AetherSDR::AetherialAudioStrip</name>
     <message>
-        <location filename="../../src/gui/AetherialAudioStrip.cpp" line="+122" />
+        <location filename="../../src/gui/AetherialAudioStrip.cpp" line="+92" />
+        <source>AetherTX</source>
+        <translation>AetherTX</translation>
+    </message>
+    <message>
+        <location line="+31" />
         <source>AetherTX audio path guidance</source>
         <translation>AetherTX 音频路径引导</translation>
     </message>
@@ -2071,7 +2082,13 @@ For strong signals: 80–100 dB</source>
 <context>
     <name>AetherSDR::AgcCalibrationDialog</name>
     <message>
-        <location filename="../../src/gui/AgcCalibrationDialog.cpp" line="+344" />
+        <location filename="../../src/gui/AgcCalibrationDialog.cpp" line="+270" />
+        <location line="+15" />
+        <source>AGC-T Calibration</source>
+        <translation>AGC-T 校准</translation>
+    </message>
+    <message>
+        <location line="+59" />
         <source>Target audio noise (dB):</source>
         <translation>目标音频噪声 (dB)：</translation>
     </message>
@@ -2832,6 +2849,19 @@ value changes while scrolling</source>
     </message>
 </context>
 <context>
+    <name>AetherSDR::AprsMessagesDialog</name>
+    <message>
+        <location filename="../../src/gui/AprsMessagesDialog.cpp" line="+96" />
+        <source>TIME (UTC)</source>
+        <translation>时间 (UTC)</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>STATUS</source>
+        <translation>状态</translation>
+    </message>
+</context>
+<context>
     <name>AetherSDR::AtuPreTuneDialog</name>
     <message>
         <location filename="../../src/gui/AtuPreTuneDialog.cpp" line="+162" />
@@ -3349,7 +3379,27 @@ FCS 错误：%13
         <translation>查看 APRS 消息</translation>
     </message>
     <message>
-        <location line="-303" />
+        <location line="-480" />
+        <source>TIME</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>GRID</source>
+        <translation>网格</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>CRS/SPD</source>
+        <translation>航向/速度</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>STATUS / COMMENT</source>
+        <translation>状态 / 备注</translation>
+    </message>
+    <message>
+        <location line="+173" />
         <source>none — no GPS lock; enter a manual Lat/Lon to beacon</source>
         <translation>无 — 未锁定 GPS；请手动输入经纬度以发送信标</translation>
     </message>
@@ -3725,7 +3775,13 @@ Pair Auto-save (dwell) with Auto-expiry for a self-pruning rolling history.</sou
 <context>
     <name>AetherSDR::CallsignLookupDialog</name>
     <message>
-        <location filename="../../src/gui/CallsignLookupDialog.cpp" line="+135" />
+        <location filename="../../src/gui/CallsignLookupDialog.cpp" line="+93" />
+        <location line="+34" />
+        <source>Callsign Lookup</source>
+        <translation>呼号查询</translation>
+    </message>
+    <message>
+        <location line="+8" />
         <source>Enter callsign — e.g. KI6BCJ</source>
         <translation>输入呼号 — 例如 KI6BCJ</translation>
     </message>
@@ -4844,7 +4900,12 @@ Click to sample.  Esc or right-click cancels.</source>
         <translation>RTL-SDR（USB）</translation>
     </message>
     <message>
-        <location line="+8" />
+        <location line="+2" />
+        <source>Radio type:</source>
+        <translation>电台类型:</translation>
+    </message>
+    <message>
+        <location line="+6" />
         <location line="+9" />
         <source>IP address or host name for a routed or VPN radio connection</source>
         <translation>用于路由或 VPN 电台连接的 IP 地址或主机名</translation>
@@ -4855,7 +4916,12 @@ Click to sample.  Esc or right-click cancels.</source>
         <translation>示例: 10.0.0.25</translation>
     </message>
     <message>
-        <location line="+14" />
+        <location line="+7" />
+        <source>Radio IP:</source>
+        <translation>电台 IP:</translation>
+    </message>
+    <message>
+        <location line="+7" />
         <source>Icom network username</source>
         <translation>Icom 网络用户名</translation>
     </message>
@@ -4870,7 +4936,12 @@ Click to sample.  Esc or right-click cancels.</source>
         <translation>电台网络用户名</translation>
     </message>
     <message>
-        <location line="+6" />
+        <location line="+2" />
+        <source>Icom user:</source>
+        <translation>Icom 用户名:</translation>
+    </message>
+    <message>
+        <location line="+4" />
         <source>Icom network password</source>
         <translation>Icom 网络密码</translation>
     </message>
@@ -4885,7 +4956,12 @@ Click to sample.  Esc or right-click cancels.</source>
         <translation>电台网络密码</translation>
     </message>
     <message>
-        <location line="+10" />
+        <location line="+2" />
+        <source>Icom password:</source>
+        <translation>Icom 密码:</translation>
+    </message>
+    <message>
+        <location line="+8" />
         <source>Icom network ports</source>
         <translation>Icom 网络端口</translation>
     </message>
@@ -4905,7 +4981,12 @@ Click to sample.  Esc or right-click cancels.</source>
         <translation>自定义 NAT 端口...</translation>
     </message>
     <message>
-        <location line="+7" />
+        <location line="+3" />
+        <source>Icom ports:</source>
+        <translation>Icom 端口:</translation>
+    </message>
+    <message>
+        <location line="+4" />
         <source>Icom first UDP port</source>
         <translation>Icom 起始 UDP 端口</translation>
     </message>
@@ -4920,7 +5001,12 @@ Click to sample.  Esc or right-click cancels.</source>
         <translation>三个连续 UDP 端口中的第一个：控制、CI-V、音频</translation>
     </message>
     <message>
-        <location line="+18" />
+        <location line="+2" />
+        <source>First UDP port:</source>
+        <translation>起始 UDP 端口:</translation>
+    </message>
+    <message>
+        <location line="+16" />
         <source>Icom radio model</source>
         <translation>Icom 电台型号</translation>
     </message>
@@ -4930,7 +5016,12 @@ Click to sample.  Esc or right-click cancels.</source>
         <translation>要寻址的 Icom 型号，或选择自动检测以向电台查询其 CI-V 地址。</translation>
     </message>
     <message>
-        <location line="+8" />
+        <location line="+4" />
+        <source>Icom CI-V:</source>
+        <translation>Icom CI-V:</translation>
+    </message>
+    <message>
+        <location line="+4" />
         <source>IC-7110 radio region</source>
         <translation>IC-7110 电台区域</translation>
     </message>
@@ -4970,7 +5061,12 @@ Click to sample.  Esc or right-click cancels.</source>
         <translation>例如 A2</translation>
     </message>
     <message>
-        <location line="+26" />
+        <location line="+3" />
+        <source>CI-V address:</source>
+        <translation>CI-V 地址:</translation>
+    </message>
+    <message>
+        <location line="+23" />
         <source>Sample rate, ADC choice, dither, randomization, filter bypass and the radio's own speaker are in Settings &gt; Radio Setup &gt; ANAN Front End. They apply to the next connect.</source>
         <translation>采样率、ADC 选择、抖动、随机化、滤波器旁路以及电台自带扬声器位于“设置 &gt; 电台设置 &gt; ANAN 前端”。更改将于下次连接时生效。</translation>
     </message>
@@ -8929,7 +9025,47 @@ Use TCI, or SmartSDR DAX.</source>
 <context>
     <name>AetherSDR::DxClusterDialog</name>
     <message>
-        <location filename="../../src/gui/DxClusterDialog.cpp" line="+602" />
+        <location filename="../../src/gui/DxClusterDialog.cpp" line="+257" />
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Freq (kHz)</source>
+        <translation>频率 (kHz)</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>DX Call</source>
+        <translation>DX 呼号</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Mode</source>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Comment</source>
+        <translation>备注</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Spotter</source>
+        <translation>报告台</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Band</source>
+        <translation>波段</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Source</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <location line="+338" />
         <location line="+44" />
         <location line="+3003" />
         <location line="+14" />
@@ -9463,7 +9599,9 @@ One command per line — e.g. SET/NAME, SET/QTH, ACCEPT/SPOT.</source>
         <location line="+3" />
         <location line="+72" />
         <source> · %n spot(s) last cycle</source>
-        <translation><numerusform> · 上一周期 %n 个电台标</numerusform></translation>
+        <translation>
+            <numerusform> · 上一周期 %n 个电台标</numerusform>
+        </translation>
     </message>
     <message>
         <location line="-69" />
@@ -10785,7 +10923,13 @@ Double tap: %2</source>
 <context>
     <name>AetherSDR::FreeDvReporterDialog</name>
     <message>
-        <location filename="../../src/gui/FreeDvReporterDialog.cpp" line="+286" />
+        <location filename="../../src/gui/FreeDvReporterDialog.cpp" line="+231" />
+        <location line="+40" />
+        <source>FreeDV Reporter</source>
+        <translation>FreeDV Reporter</translation>
+    </message>
+    <message>
+        <location line="+15" />
         <location line="+194" />
         <source>Message</source>
         <translation>消息</translation>
@@ -11024,7 +11168,9 @@ Double tap: %2</source>
     <message numerus="yes">
         <location line="+3" />
         <source>%n capture(s) lost to a long decode since the receiver started.</source>
-        <translation><numerusform>自接收机启动以来，因解码耗时过长已丢失 %n 次采集。</numerusform></translation>
+        <translation>
+            <numerusform>自接收机启动以来，因解码耗时过长已丢失 %n 次采集。</numerusform>
+        </translation>
     </message>
     <message>
         <location line="+37" />
@@ -12013,7 +12159,9 @@ Double tap: %2</source>
     <message numerus="yes">
         <location line="+3" />
         <source>%n satellite(s) listed, %1 heard, %2 used in the fix.</source>
-        <translation><numerusform>已列出 %n 颗卫星，收到 %1 颗，%2 颗参与定位。</numerusform></translation>
+        <translation>
+            <numerusform>已列出 %n 颗卫星，收到 %1 颗，%2 颗参与定位。</numerusform>
+        </translation>
     </message>
     <message>
         <location line="+4" />
@@ -17169,17 +17317,39 @@ LP-100A 仅报告当前使用的量程编号，但不会报告该量程对应的
 <context>
     <name>AetherSDR::MainWindow</name>
     <message>
-        <location filename="../../src/gui/MainWindow.cpp" line="+719" />
+        <location filename="../../src/gui/MainWindow.cpp" line="+718" />
+        <source>SmartLink is not connected</source>
+        <translation>SmartLink 未连接</translation>
+    </message>
+    <message>
+        <location line="+1" />
         <source>SmartLink is not connected.</source>
         <translation>SmartLink 未连接。</translation>
     </message>
     <message>
-        <location line="+56" />
+        <location line="+5" />
+        <source>SmartLink radio serial unavailable</source>
+        <translation>SmartLink 电台序列号不可用</translation>
+    </message>
+    <message>
+        <location line="+5" />
+        <location line="+45" />
+        <source>No remote clients to disconnect</source>
+        <translation>没有可断开的远程客户端</translation>
+    </message>
+    <message>
+        <location line="+1" />
         <source>No remote clients are currently reported for that radio.</source>
         <translation>当前未报告该电台有任何远程客户端。</translation>
     </message>
     <message>
-        <location line="+17" />
+        <location line="+16" />
+        <location line="+41" />
+        <source>Disconnect request sent</source>
+        <translation>已发送断开连接请求</translation>
+    </message>
+    <message>
+        <location line="-40" />
         <source>Remote client disconnect request sent through SmartLink.</source>
         <translation>已通过 SmartLink 发送断开远程客户端的请求。</translation>
     </message>
@@ -17194,7 +17364,12 @@ LP-100A 仅报告当前使用的量程编号，但不会报告该量程对应的
         <translation>已发送断开 %1 的请求。</translation>
     </message>
     <message>
-        <location line="+20" />
+        <location line="+16" />
+        <source>Requesting SmartLink connection…</source>
+        <translation>正在请求 SmartLink 连接…</translation>
+    </message>
+    <message>
+        <location line="+4" />
         <source>SmartLink is unavailable or another radio connection is still closing.</source>
         <translation>SmartLink 不可用，或另一个电台连接仍在关闭中。</translation>
     </message>
@@ -17204,7 +17379,17 @@ LP-100A 仅报告当前使用的量程编号，但不会报告该量程对应的
         <translation>SmartLink 账号已退出登录</translation>
     </message>
     <message>
-        <location line="+74" />
+        <location line="+4" />
+        <source>Reconnecting via SmartLink…</source>
+        <translation>正在通过 SmartLink 重新连接…</translation>
+    </message>
+    <message>
+        <location line="+19" />
+        <source>SmartLink sign-in required</source>
+        <translation>需要登录 SmartLink</translation>
+    </message>
+    <message>
+        <location line="+51" />
         <location line="+6588" />
         <location line="+17" />
         <source>Radio Disconnected</source>
@@ -17217,6 +17402,7 @@ LP-100A 仅报告当前使用的量程编号，但不会报告该量程对应的
     </message>
     <message>
         <location line="+4" />
+        <location filename="../../src/gui/MainWindow_Session.cpp" line="+1614" />
         <source>Disconnected by another client</source>
         <translation>被其他客户端断开</translation>
     </message>
@@ -17236,7 +17422,17 @@ LP-100A 仅报告当前使用的量程编号，但不会报告该量程对应的
         <translation>重新连接</translation>
     </message>
     <message>
-        <location line="+97" />
+        <location line="+33" />
+        <source>Reconnecting…</source>
+        <translation>正在重新连接…</translation>
+    </message>
+    <message>
+        <location line="+11" />
+        <source>Select a radio to reconnect</source>
+        <translation>请选择要重新连接的电台</translation>
+    </message>
+    <message>
+        <location line="+53" />
         <source>AetherSDR v%1</source>
         <translation>AetherSDR v%1</translation>
     </message>
@@ -17278,7 +17474,19 @@ Or switch to Radio Side recording in Radio Settings → Recording. That records 
         <translation>QSO 录音</translation>
     </message>
     <message>
-        <location line="+1665" />
+        <location line="+1185" />
+        <location line="+74" />
+        <source>Looking for your radio…</source>
+        <translation>正在搜索您的电台…</translation>
+    </message>
+    <message>
+        <location line="-46" />
+        <location filename="../../src/gui/MainWindow_Session.cpp" line="-335" />
+        <source>Auto-connecting…</source>
+        <translation>正在自动连接…</translation>
+    </message>
+    <message>
+        <location line="+452" />
         <source>Step: %1</source>
         <translation>步进：%1</translation>
     </message>
@@ -17531,6 +17739,7 @@ Click to switch to %1</source>
     </message>
     <message>
         <location line="+39" />
+        <location filename="../../src/gui/MainWindowHelpers.cpp" line="+220" />
         <source>Network diagnostics</source>
         <translation>网络诊断</translation>
     </message>
@@ -17612,11 +17821,12 @@ Click to cycle OPERATE / STANDBY</source>
     </message>
     <message>
         <location line="+92" />
+        <location line="+1" />
         <source>Connected</source>
         <translation>已连接</translation>
     </message>
     <message>
-        <location line="+344" />
+        <location line="+343" />
         <location line="+166" />
         <source>Error</source>
         <translation>错误</translation>
@@ -18716,11 +18926,12 @@ SpotHub → Display → Signal History 中调整）。CW 和数字
     </message>
     <message>
         <location line="+4" />
+        <location line="+13" />
         <source>About AetherSDR</source>
         <translation>关于 AetherSDR</translation>
     </message>
     <message>
-        <location line="+38" />
+        <location line="+25" />
         <source>Version and the commit this binary was built from.</source>
         <translation>此二进制文件的版本及构建提交号。</translation>
     </message>
@@ -18918,7 +19129,7 @@ for FlexRadio transceivers.</source>
         <translation>已调谐至 %1</translation>
     </message>
     <message>
-        <location filename="../../src/gui/MainWindow_Session.cpp" line="+308" />
+        <location filename="../../src/gui/MainWindow_Session.cpp" line="-971" />
         <source>The simulator keeps its "not on the air" safety label.</source>
         <translation>模拟器保留其“非空中发射”安全标签。</translation>
     </message>
@@ -18992,12 +19203,22 @@ for FlexRadio transceivers.</source>
         <translation>重新连接至 %1</translation>
     </message>
     <message>
-        <location line="+81" />
+        <location filename="../../src/gui/MainWindow.cpp" line="-11675" />
+        <location line="+235" />
+        <location line="+1464" />
+        <location filename="../../src/gui/MainWindow_Session.cpp" line="+81" />
+        <location line="+596" />
+        <location line="+375" />
         <source>Connection canceled</source>
         <translation>连接已取消</translation>
     </message>
     <message>
-        <location line="+21" />
+        <location filename="../../src/gui/MainWindow_Session.cpp" line="-965" />
+        <source>Connecting…</source>
+        <translation>正在连接…</translation>
+    </message>
+    <message>
+        <location line="+15" />
         <source>The radio did not finish connecting.</source>
         <translation>电台未能完成连接。</translation>
     </message>
@@ -19032,7 +19253,17 @@ for FlexRadio transceivers.</source>
         <translation>保存电台昵称</translation>
     </message>
     <message>
-        <location line="+320" />
+        <location line="+117" />
+        <source>Connected via SmartLink</source>
+        <translation>已通过 SmartLink 连接</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>SmartLink disconnected</source>
+        <translation>SmartLink 已断开连接</translation>
+    </message>
+    <message>
+        <location line="+202" />
         <location line="+51" />
         <location line="+6" />
         <source>Experimental radio support</source>
@@ -19076,7 +19307,9 @@ for FlexRadio transceivers.</source>
     <message numerus="yes">
         <location line="+1205" />
         <source>%n panadapter(s) restored docked — AetherSDR last closed unexpectedly while popping out. Pop out again to retry.</source>
-        <translation><numerusform>%n 个频谱窗口已恢复停靠 — 上次弹出时 AetherSDR 意外关闭。请重新弹出以重试。</numerusform></translation>
+        <translation>
+            <numerusform>%n 个频谱窗口已恢复停靠 — 上次弹出时 AetherSDR 意外关闭。请重新弹出以重试。</numerusform>
+        </translation>
     </message>
     <message>
         <location line="+747" />
@@ -19483,12 +19716,16 @@ for FlexRadio transceivers.</source>
     <message numerus="yes">
         <location line="+1" />
         <source>Applied to %n other panadapter(s).</source>
-        <translation><numerusform>已应用到其他 %n 个频谱窗口。</numerusform></translation>
+        <translation>
+            <numerusform>已应用到其他 %n 个频谱窗口。</numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <location line="+3" />
         <source>Radio display values wait on %n panadapter(s) until the band change finishes.</source>
-        <translation><numerusform>%n 个频谱窗口上的电台显示数值将等待波段切换完成。</numerusform></translation>
+        <translation>
+            <numerusform>%n 个频谱窗口上的电台显示数值将等待波段切换完成。</numerusform>
+        </translation>
     </message>
     <message>
         <location line="+5" />
@@ -19705,7 +19942,9 @@ for FlexRadio transceivers.</source>
     <message numerus="yes">
         <location line="+3" />
         <source>%n pop-out(s) imported onto the canvas</source>
-        <translation><numerusform>已将 %n 个弹出窗口导入画布</numerusform></translation>
+        <translation>
+            <numerusform>已将 %n 个弹出窗口导入画布</numerusform>
+        </translation>
     </message>
     <message>
         <location line="+1" />
@@ -19757,6 +19996,232 @@ for FlexRadio transceivers.</source>
         <source>Remove "%1"? Its widgets move back to the main window.</source>
         <translation>确定移除“%1”吗？其中的部件将移回主窗口。</translation>
     </message>
+    <message>
+        <location filename="../../src/gui/MainWindowHelpers.cpp" line="-135" />
+        <location line="+119" />
+        <source>not measured on this link</source>
+        <translation>此链路上未测量</translation>
+    </message>
+    <message>
+        <location line="-109" />
+        <source>0 / 0 packets</source>
+        <translation>0 / 0 个数据包</translation>
+    </message>
+    <message>
+        <location line="+4" />
+        <location line="+38" />
+        <source>%1 / %2 packets (%3%)</source>
+        <translation>%1 / %2 个数据包 (%3%)</translation>
+    </message>
+    <message>
+        <location line="-26" />
+        <source>Excellent</source>
+        <translation>极佳</translation>
+    </message>
+    <message>
+        <location line="+3" />
+        <source>Very Good</source>
+        <translation>非常好</translation>
+    </message>
+    <message>
+        <location line="+3" />
+        <source>Good</source>
+        <translation>良好</translation>
+    </message>
+    <message>
+        <location line="+3" />
+        <source>Fair</source>
+        <translation>一般</translation>
+    </message>
+    <message>
+        <location line="+3" />
+        <source>Poor</source>
+        <translation>较差</translation>
+    </message>
+    <message>
+        <location line="+3" />
+        <source>Off</source>
+        <translation>关</translation>
+    </message>
+    <message>
+        <location line="+98" />
+        <source>Adaptive throttle: %1 fps cap · restoring shortly</source>
+        <translation>自适应限速：%1 fps 上限 · 即将恢复</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Adaptive throttle: %1 fps cap</source>
+        <translation>自适应限速：%1 fps 上限</translation>
+    </message>
+    <message>
+        <location line="+6" />
+        <source>LINK TIMING</source>
+        <translation>链路时序</translation>
+    </message>
+    <message>
+        <location line="+5" />
+        <location line="+5" />
+        <source>Current RTT</source>
+        <translation>当前 RTT</translation>
+    </message>
+    <message>
+        <location line="-3" />
+        <source>Session maximum</source>
+        <translation>会话最大值</translation>
+    </message>
+    <message>
+        <location line="+11" />
+        <location line="+8" />
+        <source>Network jitter</source>
+        <translation>网络抖动</translation>
+    </message>
+    <message>
+        <location line="-5" />
+        <location line="+6" />
+        <source>Audio gap</source>
+        <translation>音频间隔</translation>
+    </message>
+    <message>
+        <location line="-5" />
+        <source>%1 · max %2</source>
+        <translation>%1 · 最大 %2</translation>
+    </message>
+    <message>
+        <location line="+8" />
+        <source>PACKET INTEGRITY</source>
+        <translation>数据包完整性</translation>
+    </message>
+    <message>
+        <location line="+3" />
+        <source>Recent gap events (%1 s)</source>
+        <translation>近期中断事件 (%1 秒)</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Recent loss (%1 s)</source>
+        <translation>近期丢包 (%1 秒)</translation>
+    </message>
+    <message>
+        <location line="+5" />
+        <source>Session missing packets / DAX breaks</source>
+        <translation>会话丢失数据包 / DAX 中断</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>%1 (%2 received)</source>
+        <translation>%1 (已接收 %2)</translation>
+    </message>
+    <message>
+        <location line="+10" />
+        <source>MISSING PACKETS / DAX BREAKS</source>
+        <translation>丢失数据包 / DAX 中断</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Audio</source>
+        <translation>音频</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>FFT</source>
+        <translation>FFT</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Waterfall</source>
+        <translation>瀑布图</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Meters</source>
+        <translation>仪表</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>DAX</source>
+        <translation>DAX</translation>
+    </message>
+    <message>
+        <location line="+4" />
+        <source>UDP TRAFFIC</source>
+        <translation>UDP 流量</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Received</source>
+        <translation>已接收</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Sent</source>
+        <translation>已发送</translation>
+    </message>
+    <message>
+        <location line="+7" />
+        <source>Double-click to open full diagnostics</source>
+        <translation>双击打开完整诊断信息</translation>
+    </message>
+    <message>
+        <location line="+27" />
+        <location line="+6" />
+        <source>Normal</source>
+        <translation>标准</translation>
+    </message>
+    <message>
+        <location line="-4" />
+        <source>Deep</source>
+        <translation>深度</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Very Deep</source>
+        <translation>超深</translation>
+    </message>
+    <message>
+        <location line="+11" />
+        <source>Tracking Notch Filters — click to toggle</source>
+        <translation>跟踪陷波滤波器 — 点击切换</translation>
+    </message>
+    <message>
+        <location line="+4" />
+        <source>No TNF filters exist.</source>
+        <translation>当前没有 TNF 滤波器。</translation>
+    </message>
+    <message>
+        <location line="+27" />
+        <source>Band</source>
+        <translation>波段</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Frequency</source>
+        <translation>频率</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Width</source>
+        <translation>宽度</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Depth</source>
+        <translation>深度</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>State</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <location line="+8" />
+        <source>Persistent</source>
+        <translation>永久</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Temporary</source>
+        <translation>临时</translation>
+    </message>
 </context>
 <context>
     <name>AetherSDR::MapDisplayWidget</name>
@@ -19798,7 +20263,17 @@ for FlexRadio transceivers.</source>
         <translation>暂无可用记忆信道。</translation>
     </message>
     <message>
-        <location line="-204" />
+        <location line="-232" />
+        <source>Frequency</source>
+        <translation>频率</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <location line="+28" />
         <source>Add Memory</source>
         <translation>添加记忆信道</translation>
     </message>
@@ -19832,7 +20307,13 @@ for FlexRadio transceivers.</source>
 <context>
     <name>AetherSDR::MemoryDialog</name>
     <message>
-        <location filename="../../src/gui/MemoryDialog.cpp" line="+385" />
+        <location filename="../../src/gui/MemoryDialog.cpp" line="+362" />
+        <location line="+19" />
+        <source>Memory Channels</source>
+        <translation>记忆信道</translation>
+    </message>
+    <message>
+        <location line="+4" />
         <source>Search:</source>
         <translation>搜索:</translation>
     </message>
@@ -20138,7 +20619,13 @@ Click to show in %1</source>
 <context>
     <name>AetherSDR::MidiMappingDialog</name>
     <message>
-        <location filename="../../src/gui/MidiMappingDialog.cpp" line="+184" />
+        <location filename="../../src/gui/MidiMappingDialog.cpp" line="+166" />
+        <location line="+14" />
+        <source>MIDI Controller Mapping</source>
+        <translation>MIDI 控制器映射</translation>
+    </message>
+    <message>
+        <location line="+4" />
         <source>MIDI Device</source>
         <translation>MIDI 设备</translation>
     </message>
@@ -20155,12 +20642,12 @@ Click to show in %1</source>
     <message>
         <location line="+4" />
         <location line="+5" />
-        <location line="+583" />
+        <location line="+606" />
         <source>Connect</source>
         <translation>连接</translation>
     </message>
     <message>
-        <location line="-561" />
+        <location line="-584" />
         <source>Auto-connect on startup</source>
         <translation>启动时自动连接</translation>
     </message>
@@ -20170,7 +20657,92 @@ Click to show in %1</source>
         <translation>参数绑定</translation>
     </message>
     <message>
-        <location line="+58" />
+        <location line="+8" />
+        <source>Parameter</source>
+        <translation>参数</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>MIDI Source</source>
+        <translation>MIDI 来源</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Channel</source>
+        <translation>通道</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Invert</source>
+        <translation>反转</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Relative</source>
+        <translation>相对</translation>
+    </message>
+    <message>
+        <location line="+32" />
+        <source>All</source>
+        <translation>全部</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>RX</source>
+        <translation>RX</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>TX</source>
+        <translation>TX</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Phone/CW</source>
+        <translation>话音/CW</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>EQ</source>
+        <translation>EQ</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Global</source>
+        <translation>全局</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Mode</source>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Band</source>
+        <translation>波段</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Filter</source>
+        <translation>滤波器</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Slice</source>
+        <translation>切片</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Display</source>
+        <translation>显示</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Frequency</source>
+        <translation>频率</translation>
+    </message>
+    <message>
+        <location line="+26" />
         <location line="+6" />
         <location line="+12" />
         <location line="+6" />
@@ -20311,7 +20883,22 @@ Click to show in %1</source>
         <translation>未从 %1 导入任何绑定。</translation>
     </message>
     <message>
-        <location line="+30" />
+        <location line="+20" />
+        <source>Skipped (no matching AetherSDR control):</source>
+        <translation>已跳过（无匹配的 AetherSDR 控件）:</translation>
+    </message>
+    <message>
+        <location line="+3" />
+        <source>Skipped (invalid values):</source>
+        <translation>已跳过（无效值）:</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Dropped duplicates:</source>
+        <translation>已丢弃重复项:</translation>
+    </message>
+    <message>
+        <location line="+5" />
         <source>No usable bindings in %1.</source>
         <translation>%1 中没有可用的绑定。</translation>
     </message>
@@ -20602,7 +21189,28 @@ Click to show in %1</source>
 <context>
     <name>AetherSDR::MultiFlexDialog</name>
     <message>
-        <location filename="../../src/gui/MultiFlexDialog.cpp" line="+174" />
+        <location filename="../../src/gui/MultiFlexDialog.cpp" line="+116" />
+        <location line="+21" />
+        <source>multiFLEX Dashboard</source>
+        <translation>multiFLEX 仪表板</translation>
+    </message>
+    <message>
+        <location line="+18" />
+        <source>LOCAL PTT</source>
+        <translation>本地 PTT</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>TX ANT</source>
+        <translation>发射天线</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>TX FREQ (MHz)</source>
+        <translation>发射频率 (MHz)</translation>
+    </message>
+    <message>
+        <location line="+19" />
         <location line="+201" />
         <source>Enable</source>
         <translation>启用</translation>
@@ -20676,11 +21284,12 @@ Click to show in %1</source>
     </message>
     <message>
         <location line="+1" />
+        <location line="+319" />
         <source>Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location line="+9" />
+        <location line="-310" />
         <source>every</source>
         <translation>每</translation>
     </message>
@@ -20691,21 +21300,23 @@ Click to show in %1</source>
     </message>
     <message>
         <location line="+3" />
+        <location line="+301" />
         <source>Repeats</source>
         <translation>重复</translation>
     </message>
     <message>
-        <location line="+6" />
+        <location line="-295" />
         <source>On date</source>
         <translation>指定日期</translation>
     </message>
     <message>
         <location line="+19" />
+        <location line="+276" />
         <source>On</source>
         <translation>开</translation>
     </message>
     <message>
-        <location line="+7" />
+        <location line="-269" />
         <source>on the</source>
         <translation>在</translation>
     </message>
@@ -20742,11 +21353,12 @@ Click to show in %1</source>
     </message>
     <message>
         <location line="-93" />
+        <location line="+211" />
         <source>Frequency</source>
         <translation>频率</translation>
     </message>
     <message>
-        <location line="+13" />
+        <location line="-198" />
         <source>Filter</source>
         <translation>滤波器</translation>
     </message>
@@ -20776,7 +21388,17 @@ Click to show in %1</source>
         <translation>安排定期台网并接收带一键调谐功能的提醒。</translation>
     </message>
     <message>
-        <location line="+43" />
+        <location line="+9" />
+        <source>Next</source>
+        <translation>下一个</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Mode</source>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <location line="+34" />
         <source>Add…</source>
         <translation>添加…</translation>
     </message>
@@ -20827,7 +21449,9 @@ Click to show in %1</source>
         <translation>启用</translation>
     </message>
     <message>
-        <location line="+28" />
+        <location line="-175" />
+        <location line="+17" />
+        <location line="+186" />
         <source>Net Scheduler</source>
         <translation>台网日程</translation>
     </message>
@@ -20858,7 +21482,8 @@ Click to show in %1</source>
 <context>
     <name>AetherSDR::NetworkDiagnosticsDialog</name>
     <message>
-        <location filename="../../src/gui/NetworkDiagnosticsDialog.cpp" line="+325" />
+        <location filename="../../src/gui/NetworkDiagnosticsDialog.cpp" line="+301" />
+        <location line="+24" />
         <source>Network Diagnostics</source>
         <translation>网络诊断</translation>
     </message>
@@ -20898,7 +21523,78 @@ Click to show in %1</source>
         <translation>1 周</translation>
     </message>
     <message>
-        <location line="+168" />
+        <location line="+33" />
+        <source>STATUS</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>TRENDS</source>
+        <translation>趋势</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>SUPPORT</source>
+        <translation>支持</translation>
+    </message>
+    <message>
+        <location line="+22" />
+        <source>Overview</source>
+        <translation>概览</translation>
+    </message>
+    <message>
+        <location line="+6" />
+        <source>Connection Details</source>
+        <translation>连接详情</translation>
+    </message>
+    <message>
+        <location line="+56" />
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Overall connection quality</source>
+        <translation>整体连接质量</translation>
+    </message>
+    <message>
+        <location line="+15" />
+        <source>Latency</source>
+        <translation>延迟</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Round-trip time</source>
+        <translation>往返时间</translation>
+    </message>
+    <message>
+        <location line="+15" />
+        <location line="+321" />
+        <source>Packet Loss</source>
+        <translation>丢包</translation>
+    </message>
+    <message>
+        <location line="-321" />
+        <source>Recent sequence gaps</source>
+        <translation>近期序号中断</translation>
+    </message>
+    <message>
+        <location line="+3" />
+        <source>Audio Buffer</source>
+        <translation>音频缓冲</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Current playback cushion</source>
+        <translation>当前播放缓冲余量</translation>
+    </message>
+    <message>
+        <location line="+16" />
+        <source>Connection path and TCP latency. Use this to confirm the selected route to the radio is stable.</source>
+        <translation>连接路径和 TCP 延迟。用于确认所选的电台路由是否稳定。</translation>
+    </message>
+    <message>
+        <location line="+1" />
         <source>Status:</source>
         <translation>状态：</translation>
     </message>
@@ -20938,25 +21634,30 @@ Click to show in %1</source>
         <translation>最大延迟 (RTT)：</translation>
     </message>
     <message>
-        <location line="+18" />
-        <location line="+43" />
+        <location line="+16" />
+        <source>Current receive/transmit bitrates by stream type. Large swings can indicate bursty delivery even when no packets are lost.</source>
+        <translation>按流类型显示的当前接收/发射比特率。即使没有丢包，大幅波动也可能表示突发传输。</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <location line="+41" />
         <source>Audio:</source>
         <translation>音频：</translation>
     </message>
     <message>
-        <location line="-35" />
-        <location line="+43" />
+        <location line="-33" />
+        <location line="+41" />
         <source>Waterfall:</source>
         <translation>瀑布图：</translation>
     </message>
     <message>
-        <location line="-39" />
-        <location line="+43" />
+        <location line="-37" />
+        <location line="+41" />
         <source>Meters:</source>
         <translation>仪表：</translation>
     </message>
     <message>
-        <location line="-35" />
+        <location line="-33" />
         <source>Total RX:</source>
         <translation>总接收：</translation>
     </message>
@@ -20966,7 +21667,17 @@ Click to show in %1</source>
         <translation>总发射：</translation>
     </message>
     <message>
-        <location line="+62" />
+        <location line="+16" />
+        <source>Audio, FFT, waterfall and meter loss is resolved after a short reorder wait. Reordered counts late arrivals separately. DAX still counts arrival-order breaks. Late counts display fragments discarded after their frame was replaced.</source>
+        <translation>音频、FFT、瀑布图和仪表的丢包会在短暂的乱序等待后判定。乱序单独统计晚到达的数据包。DAX 仍按到达顺序统计中断。晚到计数统计帧被替换后丢弃的显示分片。</translation>
+    </message>
+    <message>
+        <location line="+40" />
+        <source>Radio-to-PC speaker audio health. The stream rate should stay near 24 kHz while audio is playing. The Audio Health page shows per-stream rows and timing trends.</source>
+        <translation>电台到电脑扬声器的音频健康状态。播放音频时，流速率应保持在 24 kHz 附近。音频健康页面显示各流的详细信息和时序趋势。</translation>
+    </message>
+    <message>
+        <location line="+3" />
         <source>Health:</source>
         <translation>健康状态：</translation>
     </message>
@@ -21055,7 +21766,12 @@ Click to show in %1</source>
         <translation>网络抖动：</translation>
     </message>
     <message>
-        <location line="+24" />
+        <location line="+21" />
+        <source>Adaptive throttle reduces panadapter frame rates when latency or loss is detected. The cap lifts automatically once link quality stabilises.</source>
+        <translation>检测到延迟或丢包时，自适应限速会降低频谱图帧率。链路质量稳定后，上限将自动解除。</translation>
+    </message>
+    <message>
+        <location line="+2" />
         <source>Current State:</source>
         <translation>当前状态：</translation>
     </message>
@@ -21070,12 +21786,162 @@ Click to show in %1</source>
         <translation>本次运行会话数：</translation>
     </message>
     <message>
-        <location line="+88" />
+        <location line="+18" />
+        <source>Reported by the remote-access container in the radio. Breaks before the tunnel happened inside the radio; breaks added by the tunnel happened between the radio and this computer.</source>
+        <translation>由电台内的远程访问容器报告。隧道前的中断发生在电台内部；隧道新增的中断发生在电台与本计算机之间。</translation>
+    </message>
+    <message>
+        <location line="+9" />
+        <source>Path:</source>
+        <translation>路径:</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>On This Path:</source>
+        <translation>在此路径上:</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Radio-Side RTT:</source>
+        <translation>电台侧 RTT:</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>To / From This Client:</source>
+        <translation>往返本客户端:</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Breaks Before Tunnel:</source>
+        <translation>隧道前中断:</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Breaks Added by Tunnel:</source>
+        <translation>隧道新增中断:</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Send Failures:</source>
+        <translation>发送失败:</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Container:</source>
+        <translation>容器:</translation>
+    </message>
+    <message>
+        <location line="+28" />
+        <source>Latency &amp; Jitter</source>
+        <translation>延迟与抖动</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Latency, Arrival Gap, and Jitter</source>
+        <translation>延迟、到达间隔与抖动</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Stream Rates</source>
+        <translation>流速率</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Incoming Stream Rates</source>
+        <translation>传入流速率</translation>
+    </message>
+    <message>
+        <location line="+3" />
+        <source>Adaptive Throttle — FPS Cap</source>
+        <translation>自适应限速 — FPS 上限</translation>
+    </message>
+    <message>
+        <location line="+7" />
+        <source>Packet Loss by Stream</source>
+        <translation>各流丢包情况</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Audio Health</source>
+        <translation>音频健康</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>RX Audio Buffer and Timing</source>
+        <translation>接收音频缓冲与时序</translation>
+    </message>
+    <message>
+        <location line="+5" />
         <source>PC speaker audio is normally one radio-mixed stream. If more than one transport stream appears, each row below is shown separately; slice letters list the unmuted slices feeding the speaker mix.</source>
         <translation>PC 扬声器音频通常是一路电台混合流。如果出现多路传输流，下方会分别显示每一行；切片字母列出了馈入扬声器混音的未静音切片。</translation>
     </message>
     <message>
-        <location line="+140" />
+        <location line="+10" />
+        <source>Stream</source>
+        <translation>流</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Source</source>
+        <translation>来源</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Format</source>
+        <translation>格式</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Rate</source>
+        <translation>速率</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Slow Delivery</source>
+        <translation>传输缓慢</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Late</source>
+        <translation>晚到</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Packet Gaps</source>
+        <translation>数据包中断</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Worst Gap</source>
+        <translation>最大间隔</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Last Packet</source>
+        <translation>最后数据包</translation>
+    </message>
+    <message>
+        <location line="+104" />
+        <source>Digital Voice</source>
+        <translation>数字话音</translation>
+    </message>
+    <message>
+        <location line="+5" />
+        <source>Windows Firewall</source>
+        <translation>Windows 防火墙</translation>
+    </message>
+    <message>
+        <location line="+6" />
+        <source>Application Logs</source>
+        <translation>应用程序日志</translation>
+    </message>
+    <message>
+        <location line="+8" />
+        <source>TCI Clients</source>
+        <translation>TCI 客户端</translation>
+    </message>
+    <message>
+        <location line="+6" />
         <source>Close</source>
         <translation>关闭</translation>
     </message>
@@ -21121,7 +21987,44 @@ Click to show in %1</source>
         <translation>已连接的客户端</translation>
     </message>
     <message>
-        <location line="+66" />
+        <location line="+12" />
+        <source>Name</source>
+        <translation>名称</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Endpoint</source>
+        <translation>端点</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Likely role</source>
+        <translation>可能角色</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <location line="+2146" />
+        <location line="+18" />
+        <source>Audio</source>
+        <translation>音频</translation>
+    </message>
+    <message>
+        <location line="-2163" />
+        <source>RX sensors</source>
+        <translation>接收传感器</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>TX sensors</source>
+        <translation>发射传感器</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>HW sensors</source>
+        <translation>硬件传感器</translation>
+    </message>
+    <message>
+        <location line="+50" />
         <source>TCI traffic monitor</source>
         <translation>TCI 流量监视器</translation>
     </message>
@@ -21158,7 +22061,22 @@ Click to show in %1</source>
         <translation>清除屏蔽</translation>
     </message>
     <message>
-        <location line="+88" />
+        <location line="+26" />
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Dir/Cmd</source>
+        <translation>方向/命令</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Message</source>
+        <translation>消息</translation>
+    </message>
+    <message>
+        <location line="+61" />
         <source>Your own label for this client (saved locally, keyed by IP)</source>
         <translation>此客户端的自定义标签（按 IP 保存在本地）</translation>
     </message>
@@ -21406,6 +22324,114 @@ Category: %2</source>
         <location line="+9" />
         <source>v%1, %2% CPU, %3 MB, MTU %4</source>
         <translation>v%1，%2% CPU，%3 MB，MTU %4</translation>
+    </message>
+    <message>
+        <location line="+144" />
+        <source>Arrival gap</source>
+        <translation>到达间隔</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Jitter</source>
+        <translation>抖动</translation>
+    </message>
+    <message>
+        <location line="+7" />
+        <source>Tunnel RTT</source>
+        <translation>隧道 RTT</translation>
+    </message>
+    <message>
+        <location line="+8" />
+        <location line="+139" />
+        <source>RX total</source>
+        <translation>接收总计</translation>
+    </message>
+    <message>
+        <location line="-134" />
+        <location line="+18" />
+        <source>Waterfall</source>
+        <translation>瀑布图</translation>
+    </message>
+    <message>
+        <location line="-17" />
+        <location line="+18" />
+        <source>Meters</source>
+        <translation>仪表</translation>
+    </message>
+    <message>
+        <location line="-12" />
+        <source>Recent total</source>
+        <translation>近期总计</translation>
+    </message>
+    <message>
+        <location line="+4" />
+        <source>Added by tunnel</source>
+        <translation>隧道新增</translation>
+    </message>
+    <message>
+        <location line="+12" />
+        <source>Buffer</source>
+        <translation>缓冲</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Slow delivery</source>
+        <translation>传输缓慢</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Playback underruns</source>
+        <translation>播放欠载</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Late arrivals</source>
+        <translation>晚到数据包</translation>
+    </message>
+    <message>
+        <location line="+3" />
+        <source>Avg stream rate</source>
+        <translation>平均流速率</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Target</source>
+        <translation>目标</translation>
+    </message>
+    <message>
+        <location line="+6" />
+        <source>Actual RX</source>
+        <translation>实际接收</translation>
+    </message>
+    <message>
+        <location line="+10" />
+        <source>Actual TX</source>
+        <translation>实际发射</translation>
+    </message>
+    <message>
+        <location line="+11" />
+        <source>24.00 ksps target</source>
+        <translation>目标 24.00 ksps</translation>
+    </message>
+    <message>
+        <location line="+10" />
+        <source>VITA sequence gaps</source>
+        <translation>VITA 序号中断</translation>
+    </message>
+    <message>
+        <location line="+10" />
+        <source>Inferred source blocks</source>
+        <translation>推断的源端阻断</translation>
+    </message>
+    <message>
+        <location line="+10" />
+        <source>TX VITA sequence gaps</source>
+        <translation>发射 VITA 序号中断</translation>
+    </message>
+    <message>
+        <location line="+48" />
+        <source>TX total</source>
+        <translation>发射总计</translation>
     </message>
 </context>
 <context>
@@ -22831,7 +23857,13 @@ Carrier:</source>
 <context>
     <name>AetherSDR::ProfileImportExportDialog</name>
     <message>
-        <location filename="../../src/gui/ProfileImportExportDialog.cpp" line="+164" />
+        <location filename="../../src/gui/ProfileImportExportDialog.cpp" line="+143" />
+        <location line="+17" />
+        <source>Import/Export Profiles</source>
+        <translation>导入/导出配置文件</translation>
+    </message>
+    <message>
+        <location line="+4" />
         <location line="+205" />
         <source>Export</source>
         <translation>导出</translation>
@@ -22927,7 +23959,13 @@ Carrier:</source>
 <context>
     <name>AetherSDR::ProfileManagerDialog</name>
     <message>
-        <location filename="../../src/gui/ProfileManagerDialog.cpp" line="+143" />
+        <location filename="../../src/gui/ProfileManagerDialog.cpp" line="+118" />
+        <location line="+17" />
+        <source>Profile Manager</source>
+        <translation>配置文件管理器</translation>
+    </message>
+    <message>
+        <location line="+8" />
         <source>Global</source>
         <translation>全局</translation>
     </message>
@@ -23153,7 +24191,47 @@ settings are automatically saved to the active profile.</source>
         <translation>夜间</translation>
     </message>
     <message>
-        <location line="+34" />
+        <location line="+25" />
+        <source>X-Ray</source>
+        <translation>X 射线</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Latest solar X-ray flare class.</source>
+        <translation>最新太阳 X 射线耀斑级别。</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Solar Wind</source>
+        <translation>太阳风</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Current solar wind speed at Earth.</source>
+        <translation>当前到达地球的太阳风速。</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Geomagnetic</source>
+        <translation>地磁</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>N0NBH geomagnetic field assessment.</source>
+        <translation>N0NBH 地磁场评估。</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Noise</source>
+        <translation>噪声</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Expected atmospheric noise floor.</source>
+        <translation>预期大气噪声底。</translation>
+    </message>
+    <message>
+        <location line="+6" />
         <source>VHF Conditions</source>
         <translation>VHF 传播状况</translation>
     </message>
@@ -24231,12 +25309,16 @@ Regional playback uses original observations at or before this clock, up to 10 m
     <message numerus="yes">
         <location line="+125" />
         <source>%n report(s)</source>
-        <translation><numerusform>%n 条报告</numerusform></translation>
+        <translation>
+            <numerusform>%n 条报告</numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <location line="+2" />
         <source>%n active monitor(s)</source>
-        <translation><numerusform>%n 个活动监测台</numerusform></translation>
+        <translation>
+            <numerusform>%n 个活动监测台</numerusform>
+        </translation>
     </message>
     <message>
         <location line="+3" />
@@ -24251,12 +25333,16 @@ Regional playback uses original observations at or before this clock, up to 10 m
     <message numerus="yes">
         <location line="+3" />
         <source>%n spot(s)</source>
-        <translation><numerusform>%n 个电台标</numerusform></translation>
+        <translation>
+            <numerusform>%n 个电台标</numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <location line="+1" />
         <source>%n band(s)</source>
-        <translation><numerusform>%n 个波段</numerusform></translation>
+        <translation>
+            <numerusform>%n 个波段</numerusform>
+        </translation>
     </message>
     <message>
         <location line="+2" />
@@ -24659,7 +25745,13 @@ Regional playback uses original observations at or before this clock, up to 10 m
 <context>
     <name>AetherSDR::RC28MappingDialog</name>
     <message>
-        <location filename="../../src/gui/RC28MappingDialog.cpp" line="+225" />
+        <location filename="../../src/gui/RC28MappingDialog.cpp" line="+200" />
+        <location line="+17" />
+        <source>Icom RC-28 Button Mapping</source>
+        <translation>Icom RC-28 按键映射</translation>
+    </message>
+    <message>
+        <location line="+8" />
         <source>Close</source>
         <translation>关闭</translation>
     </message>
@@ -24796,7 +25888,13 @@ Regional playback uses original observations at or before this clock, up to 10 m
 <context>
     <name>AetherSDR::RadioHealthDialog</name>
     <message>
-        <location filename="../../src/gui/RadioHealthDialog.cpp" line="+99" />
+        <location filename="../../src/gui/RadioHealthDialog.cpp" line="+80" />
+        <location line="+17" />
+        <source>Radio Health</source>
+        <translation>电台健康</translation>
+    </message>
+    <message>
+        <location line="+3" />
         <source>Health and status registers reported by the connected radio. A dash means the radio has not reported that value — which is not the same as a value of zero.</source>
         <translation>已连接电台上报的健康与状态寄存器。短横线表示电台尚未上报该值 — 这与数值为零并不相同。</translation>
     </message>
@@ -24859,7 +25957,7 @@ Regional playback uses original observations at or before this clock, up to 10 m
         <translation>搜索设置 (%1)</translation>
     </message>
     <message>
-        <location line="+429" />
+        <location line="+431" />
         <location line="+5" />
         <location line="+4" />
         <location line="+12" />
@@ -24883,7 +25981,7 @@ Regional playback uses original observations at or before this clock, up to 10 m
         <location line="+4" />
         <location line="+51" />
         <location line="+20" />
-        <location line="+805" />
+        <location line="+809" />
         <location line="+99" />
         <location line="+4" />
         <location line="+123" />
@@ -24897,13 +25995,13 @@ Regional playback uses original observations at or before this clock, up to 10 m
         <location line="+189" />
         <location line="+4" />
         <location line="+102" />
-        <location line="+1250" />
-        <location line="+2091" />
+        <location line="+1262" />
+        <location line="+2095" />
         <source>Enabled</source>
         <translation>已启用</translation>
     </message>
     <message>
-        <location line="-8505" />
+        <location line="-8525" />
         <location line="+41" />
         <location line="+18" />
         <location line="+13" />
@@ -24913,7 +26011,7 @@ Regional playback uses original observations at or before this clock, up to 10 m
         <location line="+4" />
         <location line="+51" />
         <location line="+20" />
-        <location line="+805" />
+        <location line="+809" />
         <location line="+99" />
         <location line="+4" />
         <location line="+123" />
@@ -24926,12 +26024,12 @@ Regional playback uses original observations at or before this clock, up to 10 m
         <location line="+525" />
         <location line="+4" />
         <location line="+102" />
-        <location line="+3341" />
+        <location line="+3357" />
         <source>Disabled</source>
         <translation>已禁用</translation>
     </message>
     <message>
-        <location line="-8497" />
+        <location line="-8517" />
         <source>Radio Information</source>
         <translation>电台信息</translation>
     </message>
@@ -24978,7 +26076,8 @@ Defaults to OS hostname if empty.</source>
         <translation>许可证信息</translation>
     </message>
     <message>
-        <location line="+90" />
+        <location line="-821" />
+        <location line="+911" />
         <location filename="../../src/gui/RadioSetupDialog_Peripherals.cpp" line="+1079" />
         <source>Network</source>
         <translation>网络</translation>
@@ -25156,13 +26255,13 @@ The granted size accounts for any operating system limit.</source>
     </message>
     <message>
         <location line="+16" />
-        <location line="+2700" />
+        <location line="+2704" />
         <location line="+1333" />
         <source>Apply</source>
         <translation>应用</translation>
     </message>
     <message>
-        <location line="-3925" />
+        <location line="-3929" />
         <source>GPS is installed</source>
         <translation>已安装 GPS</translation>
     </message>
@@ -25275,12 +26374,12 @@ Stored on this computer, for this radio.</source>
         <translation>RCA:</translation>
     </message>
     <message>
-        <location line="+9" />
+        <location line="+11" />
         <source>Accessory:</source>
         <translation>附件接口:</translation>
     </message>
     <message>
-        <location line="+13" />
+        <location line="+15" />
         <source>PTT Mic Override:</source>
         <translation>PTT 话筒覆盖:</translation>
     </message>
@@ -25492,19 +26591,263 @@ Disabled during Split operation.</source>
     </message>
     <message>
         <location line="+4" />
-        <location line="+4584" />
-        <location line="+52" />
-        <location line="+256" />
+        <location line="+4596" />
+        <location line="+54" />
+        <location line="+79" />
+        <location line="+179" />
         <source>Source:</source>
         <translation>来源:</translation>
     </message>
     <message>
-        <location line="-4830" />
+        <location line="-7368" />
+        <location line="+2522" />
         <source>Audio</source>
         <translation>音频</translation>
     </message>
     <message>
+        <location line="-3677" />
+        <source>API disabled</source>
+        <translation>API 已禁用</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>API limited</source>
+        <translation>API 受限</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>API open</source>
+        <translation>API 开放</translation>
+    </message>
+    <message>
+        <location line="+1029" />
+        <location line="+25" />
+        <source>Radio Setup</source>
+        <translation>电台设置</translation>
+    </message>
+    <message>
+        <location line="+55" />
+        <source>RADIO</source>
+        <translation>电台</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>RECEIVE &amp; TRANSMIT</source>
+        <translation>接收与发射</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>CONTROLLERS &amp; HARDWARE</source>
+        <translation>控制器与硬件</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>ONLINE &amp; APPEARANCE</source>
+        <translation>在线与外观</translation>
+    </message>
+    <message>
+        <location line="+25" />
+        <source>Radio</source>
+        <translation>电台</translation>
+    </message>
+    <message>
+        <location line="+6" />
+        <source>GPS</source>
+        <translation>GPS</translation>
+    </message>
+    <message>
+        <location line="+5" />
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <location line="+5" />
+        <source>Transmit</source>
+        <translation>发射</translation>
+    </message>
+    <message>
+        <location line="+3" />
+        <source>Phone &amp; CW</source>
+        <translation>话音与 CW</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Receive</source>
+        <translation>接收</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Filters</source>
+        <translation>滤波器</translation>
+    </message>
+    <message>
+        <location line="+7" />
+        <source>Calibration</source>
+        <translation>校准</translation>
+    </message>
+    <message>
+        <location line="+14" />
+        <source>RTL Receiver</source>
+        <translation>RTL 接收机</translation>
+    </message>
+    <message>
+        <location line="+10" />
+        <source>HL2 Hardware</source>
+        <translation>HL2 硬件</translation>
+    </message>
+    <message>
         <location line="+18" />
+        <source>Droop Correction</source>
+        <translation>滚降校正</translation>
+    </message>
+    <message>
+        <location line="+14" />
+        <source>ANAN Front End</source>
+        <translation>ANAN 前端</translation>
+    </message>
+    <message>
+        <location line="+15" />
+        <source>Antennas</source>
+        <translation>天线</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Transverters</source>
+        <translation>变频器</translation>
+    </message>
+    <message>
+        <location line="+4" />
+        <source>APD</source>
+        <translation>APD</translation>
+    </message>
+    <message>
+        <location line="+9" />
+        <source>USB Cables</source>
+        <translation>USB 线缆</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Peripherals</source>
+        <translation>外设</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Appearance &amp; Behavior</source>
+        <translation>外观与行为</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>SmartLink</source>
+        <translation>SmartLink</translation>
+    </message>
+    <message>
+        <location line="+3" />
+        <source>QRZ &amp; Callsigns</source>
+        <translation>QRZ 与呼号</translation>
+    </message>
+    <message>
+        <location line="+3" />
+        <source>Serial &amp; Controllers</source>
+        <translation>串口与控制器</translation>
+    </message>
+    <message>
+        <location line="+1404" />
+        <source>Latitude:</source>
+        <translation>纬度:</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Longitude:</source>
+        <translation>经度:</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Grid Square:</source>
+        <translation>网格:</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Altitude:</source>
+        <translation>海拔:</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Sat Tracked:</source>
+        <translation>跟踪卫星:</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Sat Visible:</source>
+        <translation>可见卫星:</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Freq Error:</source>
+        <translation>频率误差:</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>UTC Time:</source>
+        <translation>UTC 时间:</translation>
+    </message>
+    <message>
+        <location line="+89" />
+        <source>ACC TX:</source>
+        <translation>ACC TX:</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <location line="+5613" />
+        <source>TX Delay:</source>
+        <translation>发射延迟:</translation>
+    </message>
+    <message>
+        <location line="-5612" />
+        <source>RCA TX1:</source>
+        <translation>RCA TX1:</translation>
+    </message>
+    <message>
+        <location line="+4" />
+        <source>Timeout (sec):</source>
+        <translation>超时 (秒):</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>RCA TX2:</source>
+        <translation>RCA TX2:</translation>
+    </message>
+    <message>
+        <location line="+17" />
+        <source>RCA TX3:</source>
+        <translation>RCA TX3:</translation>
+    </message>
+    <message>
+        <location line="+426" />
+        <source>Mic Bias Voltage:</source>
+        <translation>话筒偏置电压:</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Mic +20 dB Boost:</source>
+        <translation>话筒 +20 dB 增益:</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Level Meter During Receive:</source>
+        <translation>接收时显示电平表:</translation>
+    </message>
+    <message>
+        <location line="+449" />
+        <source>Mute local audio when remote:</source>
+        <translation>远程操作时静音本地音频:</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Binaural audio:</source>
+        <translation>双耳音频:</translation>
+    </message>
+    <message>
+        <location line="+21" />
         <source>Frequency Calibration</source>
         <translation>频率校准</translation>
     </message>
@@ -25606,12 +26949,12 @@ A local GPSDO is the most accurate choice — attenuate it at least 30 dB or cou
     <message>
         <location line="+4" />
         <location line="+4073" />
-        <location line="+2517" />
+        <location line="+2533" />
         <source>Reset</source>
         <translation>重置</translation>
     </message>
     <message>
-        <location line="-6588" />
+        <location line="-6604" />
         <source>Return this radio to uncalibrated (0 ppb)</source>
         <translation>将此电台恢复为未校准状态 (0 ppb)</translation>
     </message>
@@ -26246,12 +27589,12 @@ Takes effect at once.</source>
     </message>
     <message>
         <location line="+12" />
-        <location line="+3366" />
+        <location line="+3382" />
         <source>Connection</source>
         <translation>连接</translation>
     </message>
     <message>
-        <location line="-3355" />
+        <location line="-3371" />
         <source>Smooth packet loss (conceal dropped audio packets)</source>
         <translation>平滑丢包 (丢包音频隐藏)</translation>
     </message>
@@ -26296,11 +27639,12 @@ TCP/UDP/音频流不断开。</translation>
     </message>
     <message>
         <location line="+12" />
+        <location line="+2371" />
         <source>Output:</source>
         <translation>输出:</translation>
     </message>
     <message>
-        <location line="+17" />
+        <location line="-2354" />
         <source>Input Level:</source>
         <translation>输入电平:</translation>
     </message>
@@ -26448,11 +27792,13 @@ Compensates for lower levels with AGC-controlled audio.</source>
     </message>
     <message>
         <location line="+12" />
+        <location line="+780" />
+        <location line="+225" />
         <source>Name</source>
         <translation>名称</translation>
     </message>
     <message>
-        <location line="+0" />
+        <location line="-1005" />
         <source>IF low (MHz)</source>
         <translation>IF 下限 (MHz)</translation>
     </message>
@@ -26496,13 +27842,13 @@ Compensates for lower levels with AGC-controlled audio.</source>
         <location line="+1" />
         <location line="+138" />
         <location line="+715" />
-        <location line="+2541" />
+        <location line="+2557" />
         <location filename="../../src/gui/RadioSetupDialog_Peripherals.cpp" line="+6" />
         <source>Remove</source>
         <translation>移除</translation>
     </message>
     <message>
-        <location line="-3349" />
+        <location line="-3365" />
         <source>Two rows are named "%1"; nothing was saved</source>
         <translation>有两行均命名为“%1”；未保存任何更改</translation>
     </message>
@@ -26534,12 +27880,42 @@ Compensates for lower levels with AGC-controlled audio.</source>
         <translation>无效</translation>
     </message>
     <message>
-        <location line="-110" />
+        <location line="-117" />
+        <source>RF Freq (MHz):</source>
+        <translation>RF 频率 (MHz):</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>IF Freq (MHz):</source>
+        <translation>IF 频率 (MHz):</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>LO Freq (MHz):</source>
+        <translation>LO 频率 (MHz):</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>LO Error (MHz):</source>
+        <translation>LO 误差 (MHz):</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>RX Gain (dB):</source>
+        <translation>接收增益 (dB):</translation>
+    </message>
+    <message>
+        <location line="+3" />
         <source>RX Only:</source>
         <translation>仅接收:</translation>
     </message>
     <message>
-        <location line="+127" />
+        <location line="+12" />
+        <source>Max Power (dBm):</source>
+        <translation>最大功率 (dBm):</translation>
+    </message>
+    <message>
+        <location line="+115" />
         <source>Create New Transverter</source>
         <translation>新建变频器</translation>
     </message>
@@ -26554,7 +27930,12 @@ Compensates for lower levels with AGC-controlled audio.</source>
         <translation>KiwiSDR 接收天线</translation>
     </message>
     <message>
-        <location line="+102" />
+        <location line="+98" />
+        <source>Preview</source>
+        <translation>预览</translation>
+    </message>
+    <message>
+        <location line="+4" />
         <source>Waiting for antenna ports from the radio.</source>
         <translation>正在等待电台上报天线端口。</translation>
     </message>
@@ -26564,12 +27945,35 @@ Compensates for lower levels with AGC-controlled audio.</source>
         <translation>清除</translation>
     </message>
     <message>
-        <location line="+182" />
+        <location line="+180" />
+        <source>Configured Receivers</source>
+        <translation>已配置的接收机</translation>
+    </message>
+    <message>
+        <location line="+2" />
         <source>No KiwiSDR receivers configured.</source>
         <translation>未配置 KiwiSDR 接收机。</translation>
     </message>
     <message>
-        <location line="+76" />
+        <location line="+47" />
+        <location line="+225" />
+        <source>Server</source>
+        <translation>服务器</translation>
+    </message>
+    <message>
+        <location line="-224" />
+        <location line="+225" />
+        <source>Password</source>
+        <translation>密码</translation>
+    </message>
+    <message>
+        <location line="-224" />
+        <location line="+225" />
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <location line="-198" />
         <source>Loading secure password…</source>
         <translation>正在加载安全密码…</translation>
     </message>
@@ -26620,7 +28024,8 @@ No effect while "Keep audio during TX" is on.</source>
         <translation>连接</translation>
     </message>
     <message>
-        <location line="+103" />
+        <location line="-384" />
+        <location line="+487" />
         <source>Custom Name</source>
         <translation>自定义名称</translation>
     </message>
@@ -26635,7 +28040,8 @@ No effect while "Keep audio during TX" is on.</source>
         <translation>浏览公共节点…</translation>
     </message>
     <message>
-        <location line="+32" />
+        <location line="-88" />
+        <location line="+120" />
         <source>Add Receiver</source>
         <translation>添加接收机</translation>
     </message>
@@ -26676,18 +28082,19 @@ into the radio's rear USB port.</source>
 电台背面的 USB 端口。</translation>
     </message>
     <message>
-        <location line="+108" />
+        <location line="+120" />
         <source>Cable Settings</source>
         <translation>数据线设置</translation>
     </message>
     <message>
-        <location line="+5" />
+        <location line="-1372" />
+        <location line="+1377" />
         <source>Name:</source>
         <translation>名称:</translation>
     </message>
     <message>
         <location line="+13" />
-        <location line="+538" />
+        <location line="+542" />
         <location line="+18" />
         <location line="+14" />
         <location line="+17" />
@@ -26697,34 +28104,37 @@ into the radio's rear USB port.</source>
         <translation>已拔出</translation>
     </message>
     <message>
-        <location line="-616" />
-        <location line="+1236" />
+        <location line="-6021" />
+        <location line="+5401" />
+        <location line="+1240" />
         <source>Status:</source>
         <translation>状态：</translation>
     </message>
     <message>
-        <location line="-1232" />
+        <location line="-1236" />
         <source>Type:</source>
         <translation>类型：</translation>
     </message>
     <message>
-        <location line="+68" />
+        <location line="-5407" />
+        <location line="+5475" />
+        <location line="+1465" />
         <source>Speed:</source>
         <translation>速度:</translation>
     </message>
     <message>
-        <location line="+6" />
+        <location line="-1459" />
         <source>Data Bits:</source>
         <translation>数据位:</translation>
     </message>
     <message>
         <location line="+5" />
-        <location line="+915" />
+        <location line="+919" />
         <source>Parity:</source>
         <translation>校验位:</translation>
     </message>
     <message>
-        <location line="-910" />
+        <location line="-914" />
         <source>Stop Bits:</source>
         <translation>停止位:</translation>
     </message>
@@ -26755,11 +28165,12 @@ into the radio's rear USB port.</source>
     </message>
     <message>
         <location line="+12" />
+        <location line="+112" />
         <source>Polarity:</source>
         <translation>极性:</translation>
     </message>
     <message>
-        <location line="+58" />
+        <location line="-52" />
         <source>Bits</source>
         <translation>位控制</translation>
     </message>
@@ -26769,12 +28180,13 @@ into the radio's rear USB port.</source>
         <translation>位控制设置</translation>
     </message>
     <message>
-        <location line="+182" />
+        <location line="+184" />
         <source>LDPA Settings</source>
         <translation>LDPA 设置</translation>
     </message>
     <message>
-        <location line="+3" />
+        <location line="-155" />
+        <location line="+158" />
         <source>Band:</source>
         <translation>波段:</translation>
     </message>
@@ -26855,7 +28267,8 @@ into the radio's rear USB port.</source>
         <translation>数据位:</translation>
     </message>
     <message>
-        <location line="+11" />
+        <location line="-1119" />
+        <location line="+1130" />
         <location line="+59" />
         <location line="+42" />
         <source>None</source>
@@ -26907,17 +28320,99 @@ into the radio's rear USB port.</source>
         <translation>CW PTT</translation>
     </message>
     <message>
-        <location line="+14" />
+        <location line="-6190" />
+        <location line="+11" />
+        <location line="+5292" />
+        <location line="+901" />
         <source>Active High</source>
         <translation>高电平有效</translation>
     </message>
     <message>
-        <location line="+1" />
+        <location line="-6205" />
+        <location line="+11" />
+        <location line="+5294" />
+        <location line="+901" />
         <source>Active Low</source>
         <translation>低电平有效</translation>
     </message>
     <message>
-        <location line="+25" />
+        <location line="-1206" />
+        <source>TX Pan</source>
+        <translation>发射频谱</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>TX Slice</source>
+        <translation>发射切片</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Active Slice</source>
+        <translation>当前切片</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>TX Ant</source>
+        <translation>发射天线</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>RX Ant</source>
+        <translation>接收天线</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Ordinal Slice</source>
+        <translation>序号切片</translation>
+    </message>
+    <message>
+        <location line="+242" />
+        <location line="+279" />
+        <source>Serial Parameters</source>
+        <translation>串口参数</translation>
+    </message>
+    <message>
+        <location line="-142" />
+        <source>Enabled:</source>
+        <translation>已启用:</translation>
+    </message>
+    <message>
+        <location line="+7" />
+        <source>Antenna/Slice:</source>
+        <translation>天线/切片:</translation>
+    </message>
+    <message>
+        <location line="+12" />
+        <source>Low Freq (MHz):</source>
+        <translation>最低频率 (MHz):</translation>
+    </message>
+    <message>
+        <location line="+4" />
+        <source>High Freq (MHz):</source>
+        <translation>最高频率 (MHz):</translation>
+    </message>
+    <message>
+        <location line="+4" />
+        <source>High</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Low</source>
+        <translation>低</translation>
+    </message>
+    <message>
+        <location line="+4" />
+        <source>PTT Dependent:</source>
+        <translation>依赖 PTT:</translation>
+    </message>
+    <message>
+        <location line="+6" />
+        <source>PTT Delay:</source>
+        <translation>PTT 延迟:</translation>
+    </message>
+    <message>
+        <location line="+809" />
         <source>PTT Input</source>
         <translation>PTT 输入</translation>
     </message>
@@ -27031,7 +28526,12 @@ into the radio's rear USB port.</source>
         <translation>带弹簧回位的外环在扭住时连续调谐：轻转缓慢微调，打满快速扫频，松手即停。各步进档位下打满的扫频速度相同。</translation>
     </message>
     <message>
-        <location line="+44" />
+        <location line="+35" />
+        <source>Action:</source>
+        <translation>操作:</translation>
+    </message>
+    <message>
+        <location line="+9" />
         <source>StreamDeck+ Encoder Push Actions</source>
         <translation>StreamDeck+ 编码器按下动作</translation>
     </message>
@@ -27087,7 +28587,17 @@ into the radio's rear USB port.</source>
         <translation>背光颜色与临时显示反馈。浮层持续时间控制更改后的数值在 TMate 2 LCD 上的显示时长。</translation>
     </message>
     <message>
-        <location line="+112" />
+        <location line="+73" />
+        <source>Overlay duration:</source>
+        <translation>浮层显示时长:</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>User interaction timeout:</source>
+        <translation>用户交互超时:</translation>
+    </message>
+    <message>
+        <location line="+37" />
         <source>Remove %1?
 
 This disconnects it and clears its saved connection settings.</source>
@@ -27242,7 +28752,22 @@ Forget a pin when you deliberately change a radio's certificate (firmware update
 当您有意更换电台证书（如固件更新、更换硬件）时，可忘记对应指纹，以便下次连接时静默重新固定。威胁模型参见 GHSA-wfx7-w6p8-4jr2。</translation>
     </message>
     <message>
-        <location line="+24" />
+        <location line="+7" />
+        <source>Host</source>
+        <translation>主机</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>SHA-256 Fingerprint</source>
+        <translation>SHA-256 指纹</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Pinned</source>
+        <translation>已固定</translation>
+    </message>
+    <message>
+        <location line="+17" />
         <source>Forget Selected</source>
         <translation>忘记所选</translation>
     </message>
@@ -27341,7 +28866,17 @@ Next connect to each radio will silently re-pin whatever certificate it presents
         <translation>%1 正在连接</translation>
     </message>
     <message>
-        <location line="+138" />
+        <location line="+83" />
+        <source>Connection failed: %1</source>
+        <translation>连接失败: %1</translation>
+    </message>
+    <message>
+        <location line="+11" />
+        <source>code for this session only</source>
+        <translation>验证码仅对本次会话有效</translation>
+    </message>
+    <message>
+        <location line="+44" />
         <source>Connection Settings</source>
         <translation>连接设置</translation>
     </message>
@@ -27415,7 +28950,8 @@ Next connect to each radio will silently re-pin whatever certificate it presents
         <translation>IP 地址</translation>
     </message>
     <message>
-        <location line="-1538" />
+        <location filename="../../src/gui/RadioSetupDialog.cpp" line="-3684" />
+        <location filename="../../src/gui/RadioSetupDialog_Peripherals.cpp" line="-1538" />
         <location line="+649" />
         <location line="+294" />
         <location line="+258" />
@@ -27424,7 +28960,7 @@ Next connect to each radio will silently re-pin whatever certificate it presents
         <translation>端口</translation>
     </message>
     <message>
-        <location line="-1517" />
+        <location filename="../../src/gui/RadioSetupDialog_Peripherals.cpp" line="-1517" />
         <source>Credential deletion from a removal is still pending — retry after the keychain request finishes</source>
         <translation>先前移除操作的凭据删除仍在进行中——请等待钥匙串请求完成后重试</translation>
     </message>
@@ -28475,12 +30011,38 @@ If a device requests authorization, enter its code. An accepted code is saved se
         <translation>未设置地址</translation>
     </message>
     <message>
-        <location line="+1" />
+        <location line="-3409" />
+        <location line="+3410" />
         <source>Connecting…</source>
         <translation>正在连接…</translation>
     </message>
     <message>
-        <location line="+1" />
+        <location line="-3408" />
+        <source>Connected</source>
+        <translation>已连接</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Not connected directly; using the radio relay</source>
+        <translation>未直接连接；正在使用电台中继</translation>
+    </message>
+    <message>
+        <location line="+2" />
+        <source>Not connected</source>
+        <translation>未连接</translation>
+    </message>
+    <message>
+        <location line="+3" />
+        <source> — entered code was discarded before verification; enter it again</source>
+        <translation> — 输入的验证码在验证前已丢弃；请重新输入</translation>
+    </message>
+    <message>
+        <location line="+4" />
+        <source>device did not request authentication; code not saved</source>
+        <translation>设备未要求身份验证；验证码未保存</translation>
+    </message>
+    <message>
+        <location line="+3398" />
         <source>Connecting</source>
         <translation>正在连接</translation>
     </message>
@@ -29865,7 +31427,13 @@ AUTO 不可用: %1</translation>
 <context>
     <name>AetherSDR::SettingsBrowserDialog</name>
     <message>
-        <location filename="../../src/gui/SettingsBrowserDialog.cpp" line="+289" />
+        <location filename="../../src/gui/SettingsBrowserDialog.cpp" line="+249" />
+        <location line="+13" />
+        <source>Settings Browser</source>
+        <translation>设置浏览器</translation>
+    </message>
+    <message>
+        <location line="+27" />
         <source>Filter keys and values…</source>
         <translation>筛选键和值…</translation>
     </message>
@@ -29890,7 +31458,22 @@ AUTO 不可用: %1</translation>
         <translation>导出脱敏配置…</translation>
     </message>
     <message>
-        <location line="+188" />
+        <location line="+44" />
+        <source>App Settings (%1)</source>
+        <translation>应用设置 (%1)</translation>
+    </message>
+    <message>
+        <location line="+5" />
+        <source>Station: %1 (%2)</source>
+        <translation>站点: %1 (%2)</translation>
+    </message>
+    <message>
+        <location line="+8" />
+        <source>Radios</source>
+        <translation>电台</translation>
+    </message>
+    <message>
+        <location line="+131" />
         <source>Credential-shaped values are masked and read-only here — credentials belong in the OS keychain, not this store. To remove this row, quit AetherSDR and run: AetherSDR --config unset %1</source>
         <translation>此处类似凭据的值已被遮蔽且只读 — 凭据应存储在系统钥匙串中，而非此存储。要移除此行，请退出 AetherSDR 并运行: AetherSDR --config unset %1</translation>
     </message>
@@ -30014,7 +31597,13 @@ AUTO 不可用: %1</translation>
 <context>
     <name>AetherSDR::ShortcutDialog</name>
     <message>
-        <location filename="../../src/gui/ShortcutDialog.cpp" line="+194" />
+        <location filename="../../src/gui/ShortcutDialog.cpp" line="+140" />
+        <location line="+20" />
+        <source>Keyboard Shortcuts</source>
+        <translation>键盘快捷键</translation>
+    </message>
+    <message>
+        <location line="+34" />
         <source>Key:</source>
         <translation>键:</translation>
     </message>
@@ -30056,7 +31645,27 @@ AUTO 不可用: %1</translation>
         <translation>分类:</translation>
     </message>
     <message>
-        <location line="+30" />
+        <location line="+14" />
+        <source>Action</source>
+        <translation>操作</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Category</source>
+        <translation>分类</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Current Key</source>
+        <translation>当前按键</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Default Key</source>
+        <translation>默认按键</translation>
+    </message>
+    <message>
+        <location line="+16" />
         <source>Import...</source>
         <translation>导入...</translation>
     </message>
@@ -30627,12 +32236,22 @@ Step size is determined by radio hardware.</source>
         <translation>IQ 通道</translation>
     </message>
     <message>
-        <location line="+21" />
+        <location line="+4" />
+        <source>None</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <location line="+17" />
         <source>Software FM demodulator (DAX IQ → Hi-Fi Cable). Demodulates this pan's DAX IQ stream for the active slice; mode-independent.</source>
         <translation>软件 FM 解调器（DAX IQ → Hi-Fi Cable）。为当前活动切片解调此频谱窗口的 DAX IQ 流，与模式无关。</translation>
     </message>
     <message>
-        <location line="+390" />
+        <location line="+366" />
+        <source>PANADAPTER</source>
+        <translation>频谱图</translation>
+    </message>
+    <message>
+        <location line="+24" />
         <source>Heat Map</source>
         <translation>热力图</translation>
     </message>
@@ -30691,7 +32310,22 @@ Scroll-F 和固定模式会重写电台保存的固定边界
 预设 4；预设 1-3 保持不变。</translation>
     </message>
     <message>
-        <location line="+40" />
+        <location line="+17" />
+        <source>FFT AVG:</source>
+        <translation>FFT 平均:</translation>
+    </message>
+    <message>
+        <location line="+10" />
+        <source>FFT FPS:</source>
+        <translation>FFT FPS:</translation>
+    </message>
+    <message>
+        <location line="+10" />
+        <source>FFT Smooth:</source>
+        <translation>FFT 平滑:</translation>
+    </message>
+    <message>
+        <location line="+3" />
         <source>FFT smoothing</source>
         <translation>FFT 平滑</translation>
     </message>
@@ -30708,7 +32342,12 @@ Averages in linear power, so the floor reads its true average power, about 1-1.5
         <translation>将频谱曲线与左右各此像素数取平均。0 为关闭。瀑布图不受影响。</translation>
     </message>
     <message>
-        <location line="+17" />
+        <location line="+12" />
+        <source>De-comb Hz:</source>
+        <translation>去梳状 Hz:</translation>
+    </message>
+    <message>
+        <location line="+5" />
         <source>FFT de-comb width in hertz</source>
         <translation>FFT 去梳齿宽度（赫兹）</translation>
     </message>
@@ -30747,12 +32386,32 @@ Rounds a signal's steep edges by about half this width. The noise floor and the 
         <translation>选择填充颜色</translation>
     </message>
     <message>
-        <location line="+51" />
+        <location line="+33" />
+        <source>FFT Floor:</source>
+        <translation>FFT 底噪:</translation>
+    </message>
+    <message>
+        <location line="+16" />
+        <source>NF Range:</source>
+        <translation>底噪范围:</translation>
+    </message>
+    <message>
+        <location line="+2" />
         <source>Noise floor range</source>
         <translation>底噪范围</translation>
     </message>
     <message>
-        <location line="+23" />
+        <location line="+16" />
+        <source>WATERFALL</source>
+        <translation>瀑布图</translation>
+    </message>
+    <message>
+        <location line="+3" />
+        <source>NB Blank:</source>
+        <translation>NB 抑制:</translation>
+    </message>
+    <message>
+        <location line="+4" />
         <source>Suppress impulse noise stripes in waterfall</source>
         <translation>抑制瀑布图中的脉冲噪声条纹</translation>
     </message>
@@ -30768,7 +32427,12 @@ Rounds a signal's steep edges by about half this width. The noise floor and the 
         <translation>瀑布速率:</translation>
     </message>
     <message>
-        <location line="+47" />
+        <location line="+32" />
+        <source>BACKGROUND</source>
+        <translation>背景</translation>
+    </message>
+    <message>
+        <location line="+15" />
         <source>Choose...</source>
         <translation>选择...</translation>
     </message>
@@ -30803,7 +32467,12 @@ Rounds a signal's steep edges by about half this width. The noise floor and the 
         <translation>绘制在背景图像下方的纯色填充</translation>
     </message>
     <message>
-        <location line="+26" />
+        <location line="+22" />
+        <source>APPEARANCE</source>
+        <translation>外观</translation>
+    </message>
+    <message>
+        <location line="+4" />
         <source>Grid:</source>
         <translation>网格:</translation>
     </message>
@@ -30835,14 +32504,29 @@ Rounds a signal's steep edges by about half this width. The noise floor and the 
 3D: 透视堆叠曲线频谱流。</translation>
     </message>
     <message>
-        <location line="+20" />
+        <location line="+8" />
+        <source>3D Floor:</source>
+        <translation>3D 底噪:</translation>
+    </message>
+    <message>
+        <location line="+8" />
+        <source>3D Gain:</source>
+        <translation>3D 增益:</translation>
+    </message>
+    <message>
+        <location line="+4" />
         <source>3D surface colour gain: how far down the signal range the colormap reaches.
 Higher = colour down toward the noise floor; lower = colour only on the strongest signals.</source>
         <translation>3D 曲面颜色增益：色带覆盖信号动态范围的深度。
 越高 = 颜色延伸至越接近底噪；越低 = 仅在最强信号上着色。</translation>
     </message>
     <message>
-        <location line="+15" />
+        <location line="+11" />
+        <source>3D Span:</source>
+        <translation>3D 跨度:</translation>
+    </message>
+    <message>
+        <location line="+4" />
         <source>3D Span</source>
         <translation>3D 跨度</translation>
     </message>
@@ -31075,7 +32759,8 @@ driver does not report.</source>
         <translation>瀑布上限:</translation>
     </message>
     <message>
-        <location line="+1" />
+        <location line="-635" />
+        <location line="+636" />
         <source>WtrFall Gain:</source>
         <translation>瀑布增益:</translation>
     </message>
@@ -31085,7 +32770,8 @@ driver does not report.</source>
         <translation>瀑布下限:</translation>
     </message>
     <message>
-        <location line="+1" />
+        <location line="-686" />
+        <location line="+687" />
         <source>Black Level:</source>
         <translation>黑电平:</translation>
     </message>
@@ -32407,7 +34093,13 @@ Snaps ratio + floor to the expander pair; other knobs stay put.</source>
 <context>
     <name>AetherSDR::SupportDialog</name>
     <message>
-        <location filename="../../src/gui/SupportDialog.cpp" line="+152" />
+        <location filename="../../src/gui/SupportDialog.cpp" line="+122" />
+        <location line="+24" />
+        <source>Support &amp; Diagnostics</source>
+        <translation>支持与诊断</translation>
+    </message>
+    <message>
+        <location line="+6" />
         <source>Diagnostic Logging</source>
         <translation>诊断日志</translation>
     </message>
@@ -32452,7 +34144,17 @@ Snaps ratio + floor to the expander pair; other knobs stay put.</source>
         <translation>在浏览器中打开 %1</translation>
     </message>
     <message>
-        <location line="+21" />
+        <location line="+5" />
+        <source>Troubleshooting Guide</source>
+        <translation>故障排除指南</translation>
+    </message>
+    <message>
+        <location line="+5" />
+        <source>Log Analyzer</source>
+        <translation>日志分析器</translation>
+    </message>
+    <message>
+        <location line="+11" />
         <source>&lt;p&gt;To report an issue:&lt;br&gt;1. Enable logging for the relevant module(s) above&lt;br&gt;2. &lt;b&gt;Restart AetherSDR&lt;/b&gt; (logging changes take effect on next launch)&lt;br&gt;3. Reproduce the problem&lt;br&gt;4. Choose &lt;b&gt;Help → File an Issue…&lt;/b&gt; and drag your log file into the GitHub form&lt;/p&gt;</source>
         <translation>&lt;p&gt;报告问题步骤:&lt;br&gt;1. 在上方启用相关模块的日志记录&lt;br&gt;2. &lt;b&gt;重启 AetherSDR&lt;/b&gt;（日志更改在下次启动时生效）&lt;br&gt;3. 复现问题&lt;br&gt;4. 选择 &lt;b&gt;帮助 → 提交问题…&lt;/b&gt; 并将日志文件拖入 GitHub 表单&lt;/p&gt;</translation>
     </message>
@@ -32527,7 +34229,13 @@ and click "Submit Bug Report" to file it on GitHub.</source>
 <context>
     <name>AetherSDR::SystemInfoDialog</name>
     <message>
-        <location filename="../../src/gui/SystemInfoDialog.cpp" line="+313" />
+        <location filename="../../src/gui/SystemInfoDialog.cpp" line="+281" />
+        <location line="+22" />
+        <source>Runtime Monitor</source>
+        <translation>运行监视器</translation>
+    </message>
+    <message>
+        <location line="+10" />
         <source>Timeframe</source>
         <translation>时间范围</translation>
     </message>
@@ -32578,7 +34286,37 @@ and click "Submit Bug Report" to file it on GitHub.</source>
         <translation>正在采样…</translation>
     </message>
     <message>
-        <location line="-283" />
+        <location line="-287" />
+        <source>Thread</source>
+        <translation>线程</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>State</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>CPU %</source>
+        <translation>CPU %</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Peak 60 s</source>
+        <translation>60 秒峰值</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Total CPU (s)</source>
+        <translation>总 CPU (秒)</translation>
+    </message>
+    <message>
+        <location line="+0" />
+        <source>Last 60 s</source>
+        <translation>近 60 秒</translation>
+    </message>
+    <message>
+        <location line="+2" />
         <source>What the thread is doing at the instant of the sample. Running means on a core; Waiting means asleep, which is what a healthy idle worker looks like.
 
 A dash means the platform does not report it. Windows exposes no per-thread state, and a value derived from something else would not be the same measurement as the other two platforms'.</source>
@@ -32620,7 +34358,27 @@ Sorting this column sorts by peak.</source>
         <translation>%1 超过了单核的 %2 %%。单个线程占满一个核心而其他核心空闲是本应用的典型卡顿特征，状态栏的整机数值无法体现这一点。</translation>
     </message>
     <message>
-        <location line="+183" />
+        <location line="+148" />
+        <source>Resident</source>
+        <translation>常驻内存</translation>
+    </message>
+    <message>
+        <location line="+7" />
+        <source>Peak</source>
+        <translation>峰值</translation>
+    </message>
+    <message>
+        <location line="+9" />
+        <source>Private</source>
+        <translation>私有内存</translation>
+    </message>
+    <message>
+        <location line="+6" />
+        <source>Virtual</source>
+        <translation>虚拟内存</translation>
+    </message>
+    <message>
+        <location line="+13" />
         <source>Resident, private and peak memory over the selected timeframe, sampled every %1 ms while this dialog is open. A break in a line is time with no samples: the dialog hidden, the machine asleep, or a late tick. Click a legend entry to show that series alone.</source>
         <translation>所选时间范围内的常驻内存、私有内存和峰值内存，对话框打开期间每 %1 ms 采样一次。曲线中断表示该时段无采样（对话框已隐藏、机器休眠或定时器延迟）。点击图例项可单独显示该序列。</translation>
     </message>
@@ -33174,7 +34932,9 @@ Warnings and criticals only: this category's full logging is switched off. Turn 
     <message numerus="yes">
         <location line="+4" />
         <source>%n remote session(s)</source>
-        <translation><numerusform>%n 个远程会话</numerusform></translation>
+        <translation>
+            <numerusform>%n 个远程会话</numerusform>
+        </translation>
     </message>
     <message>
         <location line="+16" />
@@ -33660,7 +35420,13 @@ HL2 硬件设置</translation>
         <translation>取消</translation>
     </message>
     <message>
-        <location line="+222" />
+        <location line="+173" />
+        <location line="+22" />
+        <source>Theme Editor</source>
+        <translation>主题编辑器</translation>
+    </message>
+    <message>
+        <location line="+27" />
         <source>Scope:</source>
         <translation>视窗:</translation>
     </message>
@@ -33819,7 +35585,12 @@ token(s) painting it.  ESC cancels.</source>
         <translation>发射计时器 — 累计按下发射时长</translation>
     </message>
     <message>
-        <location line="+112" />
+        <location line="+56" />
+        <source>PC Audio</source>
+        <translation>电脑音频</translation>
+    </message>
+    <message>
+        <location line="+56" />
         <source>Click to mute/unmute line out</source>
         <translation>点击静音/取消静音线路输出</translation>
     </message>
@@ -35175,18 +36946,18 @@ PC 话筒发射使用所选输入设备。
     <name>AetherSDR::VfoWidget</name>
     <message>
         <location filename="../../src/gui/VfoWidget.cpp" line="+920" />
-        <location line="+4805" />
+        <location line="+4809" />
         <source>DUP+</source>
         <translation>DUP+</translation>
     </message>
     <message>
-        <location line="-4771" />
-        <location line="+4789" />
+        <location line="-4775" />
+        <location line="+4793" />
         <source>SWAP</source>
         <translation>交换</translation>
     </message>
     <message>
-        <location line="-4718" />
+        <location line="-4722" />
         <source>⏺</source>
         <translation>⏺</translation>
     </message>
@@ -35262,33 +37033,35 @@ PC 话筒发射使用所选输入设备。
     </message>
     <message>
         <location line="+2" />
+        <location line="+292" />
         <source>Slow</source>
         <translation>慢</translation>
     </message>
     <message>
-        <location line="+1" />
+        <location line="-291" />
         <source>Medium</source>
         <translation>中</translation>
     </message>
     <message>
         <location line="+1" />
+        <location line="+292" />
         <source>Fast</source>
         <translation>快</translation>
     </message>
     <message>
-        <location line="+16" />
+        <location line="-276" />
         <source>Show values</source>
         <translation>显示数值</translation>
     </message>
     <message>
         <location line="+2" />
         <location line="+22" />
-        <location line="+6351" />
+        <location line="+6354" />
         <source>None</source>
         <translation>无</translation>
     </message>
     <message>
-        <location line="-6372" />
+        <location line="-6375" />
         <source>Signal</source>
         <translation>信号</translation>
     </message>
@@ -35334,12 +37107,12 @@ PC 话筒发射使用所选输入设备。
     </message>
     <message>
         <location line="+1" />
-        <location line="+1779" />
+        <location line="+1784" />
         <source>DSP settings</source>
         <translation>DSP 设置</translation>
     </message>
     <message>
-        <location line="-1778" />
+        <location line="-1783" />
         <source>Mode settings</source>
         <translation>模式设置</translation>
     </message>
@@ -35354,7 +37127,7 @@ PC 话筒发射使用所选输入设备。
         <translation>DAX 设置</translation>
     </message>
     <message>
-        <location line="+154" />
+        <location line="+157" />
         <source>Auto</source>
         <translation>自动</translation>
     </message>
@@ -35396,12 +37169,12 @@ PC 话筒发射使用所选输入设备。
     </message>
     <message>
         <location line="+1" />
-        <location line="+173" />
+        <location line="+171" />
         <source>AGC Threshold: %1</source>
         <translation>AGC 阈值：%1</translation>
     </message>
     <message>
-        <location line="-172" />
+        <location line="-170" />
         <source>Pans audio between left and right channels.</source>
         <translation>在左右声道之间调节音频声像。</translation>
     </message>
@@ -35416,7 +37189,7 @@ PC 话筒发射使用所选输入设备。
         <translation>ESC：</translation>
     </message>
     <message>
-        <location line="+92" />
+        <location line="+90" />
         <source>AGC Off Level: %1</source>
         <translation>AGC 关闭电平：%1</translation>
     </message>
@@ -35526,7 +37299,7 @@ PC 话筒发射使用所选输入设备。
         <translation>调节 APF 带宽。数值越高，峰值越窄，CW 选择性越好。在 DSP 网格中开启 APF 时可用。</translation>
     </message>
     <message>
-        <location line="+60" />
+        <location line="+64" />
         <source>NB2 fill — Zero blanks the impulse to silence, as NB does. The others reconstruct the blanked window from the samples either side, which sounds better when the impulse lands on a signal and worse when the noise is dense.</source>
         <translation>NB2 填充模式 — Zero（置零）会像 NB 一样将脉冲置为静音；其他模式根据两侧采样点重建被抑制窗口，在脉冲叠加于信号上时听感更好，但在噪声密集时效果较差。</translation>
     </message>
@@ -35551,12 +37324,43 @@ PC 话筒发射使用所选输入设备。
         <translation>双击直接输入频偏</translation>
     </message>
     <message>
-        <location line="+106" />
+        <location line="-813" />
+        <location line="+919" />
         <source>Off</source>
         <translation>关</translation>
     </message>
     <message>
+        <location line="-917" />
+        <source>Med</source>
+        <translation>中</translation>
+    </message>
+    <message>
+        <location line="+651" />
+        <source>Zero</source>
+        <translation>置零</translation>
+    </message>
+    <message>
         <location line="+1" />
+        <source>Sample hold</source>
+        <translation>采样保持</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Mean hold</source>
+        <translation>均值保持</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Hold sample</source>
+        <translation>保持采样</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>Interpolate</source>
+        <translation>插值</translation>
+    </message>
+    <message>
+        <location line="+263" />
         <source>CTCSS TX</source>
         <translation>CTCSS 发射</translation>
     </message>
@@ -35681,7 +37485,7 @@ PC 话筒发射使用所选输入设备。
         <translation>表头 ---</translation>
     </message>
     <message>
-        <location line="+730" />
+        <location line="+729" />
         <source>DUP−</source>
         <translation>DUP−</translation>
     </message>
@@ -35696,7 +37500,7 @@ PC 话筒发射使用所选输入设备。
         <translation>中继双工已开启，未报告频偏。点击切换为单频。</translation>
     </message>
     <message>
-        <location line="+315" />
+        <location line="+314" />
         <source>LOCKED</source>
         <translation>已锁定</translation>
     </message>
@@ -36936,7 +38740,9 @@ PC 话筒发射使用所选输入设备。
     <message numerus="yes">
         <location line="+5" />
         <source>%n CPU core(s)</source>
-        <translation><numerusform>%n 个 CPU 核心</numerusform></translation>
+        <translation>
+            <numerusform>%n 个 CPU 核心</numerusform>
+        </translation>
     </message>
     <message>
         <location line="+2" />
@@ -37924,13 +39730,29 @@ RF 增益：%1%2</translation>
 <context>
     <name>AetherSDR::WhatsNewDialog</name>
     <message>
-        <location filename="../../src/gui/WhatsNewDialog.cpp" line="+329" />
+        <location filename="../../src/gui/WhatsNewDialog.cpp" line="+298" />
+        <source>What's New - AetherSDR</source>
+        <translation>新功能 - AetherSDR</translation>
+    </message>
+    <message>
+        <location line="+28" />
+        <source>Welcome!</source>
+        <translation>欢迎！</translation>
+    </message>
+    <message>
+        <location line="+1" />
+        <source>What's New</source>
+        <translation>新功能</translation>
+    </message>
+    <message>
+        <location line="+2" />
         <source>AETHERSDR V%1</source>
         <translation>AETHERSDR V%1</translation>
     </message>
     <message>
         <location line="+46" />
-        <location line="+218" />
+        <location line="+205" />
+        <location line="+13" />
         <source>Find</source>
         <translation>查找</translation>
     </message>
@@ -38374,12 +40196,16 @@ RF 增益：%1%2</translation>
     <message numerus="yes">
         <location line="+2" />
         <source>%n spot(s) uploaded, %1 waiting. Last problem: %2</source>
-        <translation><numerusform>已上传 %n 条电台标，%1 条待上传。上次问题：%2</numerusform></translation>
+        <translation>
+            <numerusform>已上传 %n 条电台标，%1 条待上传。上次问题：%2</numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <location line="+4" />
         <source>%n spot(s) uploaded since the receiver started, %1 waiting.</source>
-        <translation><numerusform>自接收机启动以来已上传 %n 条电台标，%1 条待上传。</numerusform></translation>
+        <translation>
+            <numerusform>自接收机启动以来已上传 %n 条电台标，%1 条待上传。</numerusform>
+        </translation>
     </message>
     <message>
         <location line="+46" />
@@ -39211,12 +41037,12 @@ Reconnect to check the firmware version before retrying. Close anyway?</source>
         <translation>将 %1 置于前台</translation>
     </message>
     <message>
-        <location filename="../../src/gui/MainWindowHelpers.cpp" line="+66" />
+        <location filename="../../src/gui/MainWindowHelpers.cpp" line="-324" />
         <source>Band %1 is outside this radio's tuning range (%2–%3 MHz)</source>
         <translation>波段 %1 超出此电台的调谐范围 (%2–%3 MHz)</translation>
     </message>
     <message>
-        <location line="+581" />
+        <location line="+612" />
         <source>New client connection from %1 (%2)</source>
         <translation>来自 %1 (%2) 的新客户端连接</translation>
     </message>

@@ -20,6 +20,7 @@
 #include <QTableWidget>
 #include <QTimer>
 #include <QVBoxLayout>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -76,7 +77,7 @@ QHeaderView::section {
 }  // namespace
 
 RadioHealthDialog::RadioHealthDialog(RadioModel* model, QWidget* parent)
-    : CanonWindow(QStringLiteral("Radio Health"), parent, Kind::Workspace)
+    : CanonWindow(QCoreApplication::translate("AetherSDR::RadioHealthDialog", "Radio Health"), parent, Kind::Workspace)
     , m_model(model)
 {
     setObjectName(QStringLiteral("RadioHealthDialog"));
@@ -93,7 +94,7 @@ RadioHealthDialog::RadioHealthDialog(RadioModel* model, QWidget* parent)
     auto* root = new QVBoxLayout(bodyWidget());
     root->setContentsMargins(14, 12, 14, 14);
     root->setSpacing(10);
-    root->addWidget(makeCanonHeader(QStringLiteral("Radio Health")));
+    root->addWidget(makeCanonHeader(QCoreApplication::translate("AetherSDR::RadioHealthDialog", "Radio Health")));
 
     auto* intro = new QLabel(
         tr("Health and status registers reported by the connected radio. "

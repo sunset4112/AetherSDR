@@ -756,7 +756,7 @@ PropDashboardDialog::PropDashboardDialog(PropForecastClient* client, QWidget* pa
         }
 
         int r = 5;
-        auto addRow = [&](const char* name, QLabel*& label, const QString& tip) {
+        auto addRow = [&](const QString& name, QLabel*& label, const QString& tip) {
             auto* lbl = new QLabel(name);
             applyThemed(lbl, kLabelStyle);
             lbl->setToolTip(tip);
@@ -765,10 +765,10 @@ PropDashboardDialog::PropDashboardDialog(PropForecastClient* client, QWidget* pa
             label->setToolTip(tip);
             g->addWidget(label, r++, 1, 1, 2);
         };
-        addRow("X-Ray", m_xrayLabel, "Latest solar X-ray flare class.");
-        addRow("Solar Wind", m_windLabel, "Current solar wind speed at Earth.");
-        addRow("Geomagnetic", m_geoFieldLabel, "N0NBH geomagnetic field assessment.");
-        addRow("Noise", m_noiseLabel, "Expected atmospheric noise floor.");
+        addRow(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "X-Ray"), m_xrayLabel, QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Latest solar X-ray flare class."));
+        addRow(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Solar Wind"), m_windLabel, QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Current solar wind speed at Earth."));
+        addRow(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Geomagnetic"), m_geoFieldLabel, QCoreApplication::translate("AetherSDR::PropDashboardDialog", "N0NBH geomagnetic field assessment."));
+        addRow(QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Noise"), m_noiseLabel, QCoreApplication::translate("AetherSDR::PropDashboardDialog", "Expected atmospheric noise floor."));
 
         row2->addWidget(group, 3);
     }

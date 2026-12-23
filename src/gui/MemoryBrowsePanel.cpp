@@ -56,7 +56,7 @@ MemoryBrowsePanel::MemoryBrowsePanel(QWidget* parent)
     root->addWidget(m_emptyLabel, 1);
 
     m_table = new QTableWidget(0, 2, this);
-    m_table->setHorizontalHeaderLabels({"Frequency", "Name"});
+    m_table->setHorizontalHeaderLabels({QCoreApplication::translate("AetherSDR::MemoryBrowsePanel", "Frequency"), QCoreApplication::translate("AetherSDR::MemoryBrowsePanel", "Name")});
     m_table->setSelectionBehavior(QAbstractItemView::SelectRows);
     m_table->setSelectionMode(QAbstractItemView::SingleSelection);
     m_table->setEditTriggers(QAbstractItemView::NoEditTriggers);

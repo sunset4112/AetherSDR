@@ -8,6 +8,7 @@
 #include <QShowEvent>
 #include <QTableWidget>
 #include <QVBoxLayout>
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -92,9 +93,9 @@ AprsMessagesDialog::AprsMessagesDialog(AprsMessenger* messenger, QWidget* parent
     m_table = new QTableWidget(bodyWidget());
     m_table->setColumnCount(5);
     m_table->setHorizontalHeaderLabels({
-        QStringLiteral("TIME (UTC)"), QStringLiteral(""),
+        QCoreApplication::translate("AetherSDR::AprsMessagesDialog", "TIME (UTC)"), QStringLiteral(""),
         QStringLiteral("STATION"), QStringLiteral("MESSAGE"),
-        QStringLiteral("STATUS"),
+        QCoreApplication::translate("AetherSDR::AprsMessagesDialog", "STATUS"),
     });
     m_table->setEditTriggers(QAbstractItemView::NoEditTriggers);
     m_table->setSelectionBehavior(QAbstractItemView::SelectRows);

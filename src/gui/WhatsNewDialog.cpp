@@ -295,7 +295,7 @@ WhatsNewDialog::WhatsNewDialog(const QString& lastSeenVersion,
                                QWidget* parent,
                                bool showUpgrade,
                                bool currentVersionOnly)
-    : CanonWindow(QStringLiteral("What's New - AetherSDR"), parent)
+    : CanonWindow(QCoreApplication::translate("AetherSDR::WhatsNewDialog", "What's New - AetherSDR"), parent)
     , m_currentVersion(currentVersion)
 {
     setObjectName(QStringLiteral("WhatsNewDialog"));
@@ -323,8 +323,8 @@ void WhatsNewDialog::buildUI(const QString& lastSeenVersion,
     auto* layout = new QVBoxLayout(bodyWidget());
     layout->setContentsMargins(14, 12, 14, 14);
     layout->setSpacing(8);
-    layout->addWidget(makeCanonHeader(m_isWelcome ? QStringLiteral("Welcome!")
-                                                  : QStringLiteral("What's New")));
+    layout->addWidget(makeCanonHeader(m_isWelcome ? QCoreApplication::translate("AetherSDR::WhatsNewDialog", "Welcome!")
+                                                  : QCoreApplication::translate("AetherSDR::WhatsNewDialog", "What's New")));
 
     auto* eyebrow = new QLabel(QCoreApplication::translate("AetherSDR::WhatsNewDialog", "AETHERSDR V%1").arg(currentVersion));
     eyebrow->setObjectName(QStringLiteral("whatsNewEyebrow"));
@@ -577,7 +577,7 @@ void WhatsNewDialog::promptFind()
     auto* root = new QVBoxLayout(prompt.bodyWidget());
     root->setContentsMargins(14, 12, 14, 14);
     root->setSpacing(10);
-    root->addWidget(makeCanonHeader(QStringLiteral("Find")));
+    root->addWidget(makeCanonHeader(QCoreApplication::translate("AetherSDR::WhatsNewDialog", "Find")));
     auto* field = new QLineEdit(m_lastFindText, prompt.bodyWidget());
     field->setObjectName(QStringLiteral("whatsNewFindField"));
     field->setAccessibleName(QStringLiteral("Text to find in the release notes"));

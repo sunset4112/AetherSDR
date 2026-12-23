@@ -254,14 +254,14 @@ QVariant SpotTableModel::headerData(int section, Qt::Orientation orientation, in
     if (orientation != Qt::Horizontal || role != Qt::DisplayRole)
         return {};
     switch (section) {
-    case ColTime:    return "Time";
-    case ColFreq:    return "Freq (kHz)";
-    case ColDxCall:  return "DX Call";
-    case ColMode:    return "Mode";
-    case ColComment: return "Comment";
-    case ColSpotter: return "Spotter";
-    case ColBand:    return "Band";
-    case ColSource:  return "Source";
+    case ColTime:    return QCoreApplication::translate("AetherSDR::DxClusterDialog", "Time");
+    case ColFreq:    return QCoreApplication::translate("AetherSDR::DxClusterDialog", "Freq (kHz)");
+    case ColDxCall:  return QCoreApplication::translate("AetherSDR::DxClusterDialog", "DX Call");
+    case ColMode:    return QCoreApplication::translate("AetherSDR::DxClusterDialog", "Mode");
+    case ColComment: return QCoreApplication::translate("AetherSDR::DxClusterDialog", "Comment");
+    case ColSpotter: return QCoreApplication::translate("AetherSDR::DxClusterDialog", "Spotter");
+    case ColBand:    return QCoreApplication::translate("AetherSDR::DxClusterDialog", "Band");
+    case ColSource:  return QCoreApplication::translate("AetherSDR::DxClusterDialog", "Source");
     }
     return {};
 }

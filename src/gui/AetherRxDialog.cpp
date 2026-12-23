@@ -45,6 +45,7 @@
 #include "core/ClientPudu.h"
 #include "core/ClientTube.h"
 #include "core/ThemeManager.h"
+#include <QCoreApplication>
 
 namespace AetherSDR {
 
@@ -89,7 +90,7 @@ AetherRxDialog::Stage fromChainStage(AudioEngine::RxChainStage s)
 } // namespace
 
 AetherRxDialog::AetherRxDialog(AudioEngine* audio, QWidget* parent)
-    : CanonWindow(QStringLiteral("AetherRX"), parent, Kind::Workspace)
+    : CanonWindow(QCoreApplication::translate("AetherSDR::AetherRxDialog", "AetherRX"), parent, Kind::Workspace)
     , m_audio(audio)
 {
     theme::setContainer(this, QStringLiteral("canon/aetherRx"));
@@ -118,7 +119,7 @@ AetherRxDialog::AetherRxDialog(AudioEngine* audio, QWidget* parent)
     auto* outer = new QVBoxLayout(bodyWidget());
     outer->setContentsMargins(14, 12, 14, 14);
     outer->setSpacing(10);
-    outer->addWidget(makeCanonHeader(QStringLiteral("AetherRX")));
+    outer->addWidget(makeCanonHeader(QCoreApplication::translate("AetherSDR::AetherRxDialog", "AetherRX")));
 
     auto* body = new QHBoxLayout;
     body->setContentsMargins(0, 0, 0, 0);

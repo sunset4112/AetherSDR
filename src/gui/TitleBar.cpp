@@ -391,7 +391,7 @@ TitleBar::TitleBar(QWidget* parent)
     });
 
     // PC Audio pill
-    m_pcBtn = new QPushButton("PC Audio");
+    m_pcBtn = new QPushButton(QCoreApplication::translate("AetherSDR::TitleBar", "PC Audio"));
     m_pcBtn->setObjectName(QStringLiteral("pcAudioBtn"));
     m_pcBtn->setCheckable(true);
     m_pcBtn->setFixedHeight(24);

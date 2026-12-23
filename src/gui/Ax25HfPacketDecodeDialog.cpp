@@ -5018,11 +5018,11 @@ void Ax25HfPacketDecodeDialog::buildAprsUi(QWidget* page, QVBoxLayout* pageLayou
     m_aprsTable = new QTableWidget(tableFrame);
     m_aprsTable->setColumnCount(kColCount);
     m_aprsTable->setHorizontalHeaderLabels({
-        QStringLiteral("TIME"), QStringLiteral("STATION"),
+        QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "TIME"), QStringLiteral("STATION"),
         QStringLiteral("SYMBOL"), QStringLiteral("AGE"),
-        QStringLiteral("PKTS"), QStringLiteral("GRID"),
-        QStringLiteral("DIST"), QStringLiteral("CRS/SPD"),
-        QStringLiteral("STATUS / COMMENT"),
+        QStringLiteral("PKTS"), QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "GRID"),
+        QStringLiteral("DIST"), QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "CRS/SPD"),
+        QCoreApplication::translate("AetherSDR::Ax25HfPacketDecodeDialog", "STATUS / COMMENT"),
     });
     m_aprsTable->setEditTriggers(QAbstractItemView::NoEditTriggers);
     m_aprsTable->setSelectionBehavior(QAbstractItemView::SelectRows);

@@ -140,7 +140,7 @@ QString sanitizedVersion(QString version)
 } // namespace
 
 ProfileImportExportDialog::ProfileImportExportDialog(RadioModel* model, QWidget* parent)
-    : CanonWindow(QStringLiteral("Import/Export Profiles"), parent, Kind::Workspace),
+    : CanonWindow(QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Import/Export Profiles"), parent, Kind::Workspace),
       m_model(model)
 {
     setObjectName(QStringLiteral("ProfileImportExportDialog"));
@@ -157,7 +157,7 @@ ProfileImportExportDialog::ProfileImportExportDialog(RadioModel* model, QWidget*
     auto* root = new QVBoxLayout(bodyWidget());
     root->setContentsMargins(14, 12, 14, 14);
     root->setSpacing(9);
-    root->addWidget(makeCanonHeader(QStringLiteral("Import/Export Profiles")));
+    root->addWidget(makeCanonHeader(QCoreApplication::translate("AetherSDR::ProfileImportExportDialog", "Import/Export Profiles")));
 
     m_transfer = new ProfileTransfer(model, this);
     m_tabs = new QTabWidget(this);
